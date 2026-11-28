@@ -102,6 +102,27 @@ Fähigkeiten ab, die der Roboter tatsächlich meldet**: Zwei Roboter, auch mit �
 nicht zwangsläufig genau dieselbe Liste. Ein fehlender Befehl bedeutet eine bei diesem Roboter nicht
 erkannte Fähigkeit, keinen Fehler des Plugins.
 
+**Einen Befehl finden.** Ein Roboter trägt oft mehr als hundert Befehle. Im Reiter **Befehle** des
+Geräts grenzt eine Filterzeile unter den Spaltenköpfen der Tabelle, wie bei vielen Tabellen von Jeedom,
+die Liste Spalte für Spalte ein: ID, Name oder logische ID (zum Beispiel „Saug“), Typ oder Untertyp wie in
+der Spalte Typ angezeigt, und angehakte Optionen („Anzeigen“ behält nur die angezeigten Befehle,
+„!Anzeigen“ nur die ausgeblendeten). Groß-/Kleinschreibung und Akzente werden ignoriert, und die Filter
+mehrerer Spalten wirken zusammen. Der Filter ändert nichts am Gerät: Die von ihm ausgeblendeten Befehle
+werden von „Speichern“ normal gespeichert.
+
+**Verknüpfter Info-Befehl.** Aktionen mit einer passenden Statusinformation werden automatisch mit ihr
+verknüpft (Spalte „Verknüpfter Info-Befehl“ im Reiter Befehle): Die Auswahlliste einer Einstellung zeigt
+dann die aktuelle Stufe des Roboters, der Lautstärkeregler seinen tatsächlichen Wert, und die Paare
+Aktivieren/Deaktivieren können ein Schalter-Widget verwenden. Betroffen sind die Einstellungen
+Saugleistung, Wasserdurchfluss, Wischroute und Reinigungsmodus (mit dem Code der Einstellung verknüpft,
+einem ausgeblendeten Befehl), „Lautstärke einstellen“ (mit „Lautstärke“ verknüpft) und die Aktionen
+Aktivieren/Deaktivieren der Kindersicherung, von „Nicht stören“ und der Nebenzeiten. Die Entleerungs- und
+Waschmodi der Station werden nicht verknüpft: Ihre Information trägt eine Bezeichnung und keinen Code,
+die Auswahlliste würde bei jeder Aktualisierung leer. Die Verknüpfung wird nur einmal gesetzt: Wenn Sie
+eine andere wählen oder sie entfernen, kommt das Plugin nicht darauf zurück. Die Steuerbefehle (Starten,
+Pause, Zurück zur Basis…) werden nie mit dem Status verknüpft, damit Jeedom einen Befehl nie mit der
+Begründung überspringt, der Roboter sei „schon dort“.
+
 ### Befehle je nach Modell
 
 Das Plugin kennt keine Befehlsliste „pro Modell“. Es erstellt einen Befehl, wenn der Roboter oder seine
@@ -1077,6 +1098,17 @@ Je nach den bei Ihrem Roboter erkannten Fähigkeiten können folgende Befehle er
   außer wenn Sie diesen Namen manuell in Jeedom angepasst haben, in diesem Fall wird Ihr angepasster
   Name beibehalten.
   Für eine Reinigung in mehreren Durchgängen siehe „Anzahl der Durchgänge“ unten.
+  - **Im Dashboard und mobil** wird der allgemeine Befehl als **Kontrollkästchen** angezeigt: Haken Sie
+    einen oder mehrere Räume an (Links „Alle auswählen“ / „Auswahl aufheben“), wählen Sie bei Bedarf
+    die Anzahl der Durchgänge (nur angeboten, wenn der Roboter Wiederholungen unterstützt) und klicken
+    Sie auf **Reinigen**. Es ist genau der Befehl, den ein Szenario sendet. Angeboten werden die Räume
+    des Panels „Karte“: Ein Raum ohne Namen, mit doppeltem Namen oder mit einem Komma im Namen wird nicht
+    angeboten (eine Meldung nennt ihre Anzahl). Hatten Sie für diesen Befehl ein anderes Widget gewählt,
+    bleibt es erhalten.
+  - Die Schaltflächen „<Raum> reinigen“ bestehen weiter (Szenarien, Sprachassistenten…), werden aber
+    **im Dashboard ausgeblendet**, sobald die Kontrollkästchen eingerichtet sind, nur ein einziges Mal:
+    Um eine wieder anzuzeigen, haken Sie „Anzeigen“ im Reiter Befehle an, das Plugin blendet sie nicht
+    erneut aus.
 - **Eine Zone reinigen** — erhält vier Koordinaten `x1,y1,x2,y2` in Millimetern und reinigt das
   entsprechende Rechteck. Die Anzahl der Durchgänge wird wie bei den Räumen eingestellt (siehe unten).
 - **Anzahl der Durchgänge** (Befehle „Räume reinigen“ und „Eine Zone reinigen“) — füllen Sie das Feld

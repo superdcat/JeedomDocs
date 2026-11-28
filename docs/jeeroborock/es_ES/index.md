@@ -99,6 +99,26 @@ capacidades que el robot anuncia realmente**: dos robots, incluso de modelos par
 necesariamente exactamente la misma lista. Una orden ausente significa una capacidad no detectada en
 ese robot, no un defecto del plugin.
 
+**Encontrar un comando.** Un robot suele tener más de un centenar de comandos. En la pestaña
+**Comandos** del dispositivo, una fila de filtros bajo los encabezados de la tabla, como en muchas tablas
+de Jeedom, reduce la lista columna por columna: ID, nombre o identificador lógico (por ejemplo
+« aspiración »), tipo o subtipo tal como aparecen en la columna Tipo, y opciones marcadas (« Mostrar »
+conserva solo los comandos mostrados, « !Mostrar » solo los ocultos). Se ignoran las mayúsculas y los
+acentos, y los filtros de varias columnas se combinan. El filtro no cambia nada en el dispositivo: los
+comandos que oculta se guardan normalmente con « Guardar ».
+
+**Comando de información vinculado.** Las acciones que tienen una información de estado correspondiente se vinculan
+a ella automáticamente (columna « Comando de información vinculado » de la pestaña Comandos): la lista desplegable de
+un ajuste muestra entonces el nivel actual del robot, el cursor de volumen su valor real, y los pares
+activar/desactivar pueden usar un widget interruptor. Se trata de los ajustes de potencia de aspiración,
+caudal de agua, recorrido de la mopa y modo de limpieza (vinculados al código del ajuste, una orden
+oculta), « Ajustar el volumen » (vinculado a « Volumen ») y las acciones activar/desactivar del bloqueo
+infantil, de « No molestar » y de las horas valle. Los modos de vaciado y de lavado de la estación no se
+vinculan: su información lleva una etiqueta y no un código, y la lista desplegable se vaciaría en cada
+actualización. El vínculo se establece una sola vez: si eliges otro o lo quitas, el plugin no vuelve
+sobre ello. Las órdenes de control (iniciar, pausa, volver a la base…) nunca se vinculan al estado, para
+que Jeedom no pueda ignorar una orden con el pretexto de que el robot « ya está ahí ».
+
 ### Órdenes según el modelo
 
 El plugin no conoce una lista de órdenes « por modelo ». Crea una orden cuando el robot o su estación **declara** la capacidad correspondiente, o **responde** cuando el plugin lo interroga. Una orden ausente significa, pues, « este equipo no la anuncia (o todavía no) », no « el plugin está averiado ». Un robot con una estación completa no tiene la misma lista que un robot sin estación, ni que un robot más antiguo del mismo fabricante.
@@ -913,6 +933,15 @@ Según las capacidades detectadas en tu robot, pueden aparecer las siguientes ó
   habitación contiene un apóstrofo, un ampersand, una almohadilla o un porcentaje (« Aseo », por
   ejemplo) — salvo si has personalizado ese nombre a mano en Jeedom, en cuyo caso se conserva tu
   nombre personalizado. Para limpiar en varias pasadas, ver « Número de pasadas » más abajo.
+  - **En el panel y en el móvil**, la orden genérica se muestra como **casillas**: marca una o varias
+    habitaciones (enlaces « Marcar todas » / « Desmarcar todas »), elige si hace falta el número de
+    pasadas (propuesto solo si el robot gestiona la repetición) y pulsa **Limpiar**. Es exactamente la
+    orden que envía un escenario. Las habitaciones propuestas son las del panel « Mapa »: una habitación
+    sin nombre, con nombre duplicado o cuyo nombre contiene una coma no se propone (un mensaje indica
+    cuántas). Si habías elegido otro widget para esta orden, se conserva.
+  - Los botones « Limpiar <habitación> » siguen existiendo (escenarios, asistentes de voz…) pero se
+    **ocultan del panel** en cuanto las casillas están en su sitio, una sola vez: para volver a mostrar
+    uno, marca « Mostrar » en la pestaña Comandos, el plugin no volverá a ocultarlo.
 - **Limpiar una zona** — recibe cuatro coordenadas `x1,y1,x2,y2` en milímetros y limpia el rectángulo
   correspondiente. El número de pasadas se ajusta como para las habitaciones (ver más abajo).
 - **Número de pasadas** (órdenes « Limpiar habitaciones » y « Limpiar una zona ») — rellena el

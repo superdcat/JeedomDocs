@@ -4,6 +4,12 @@
 >
 >S'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+# 28/11/2026
+
+- Ajout : l'onglet Commandes d'un équipement a une ligne de filtres sous les en-têtes du tableau, comme de nombreux tableaux de Jeedom (ID, nom ou identifiant logique, type, options cochées comme « Afficher » ; majuscules et accents ignorés), pour retrouver une commande parmi la centaine que porte un robot <!-- UC35 -->
+- Ajout : les actions de réglage sont reliées d'office à leur commande info (puissance d'aspiration, débit d'eau, itinéraire de serpillère, mode de nettoyage, volume, activer/désactiver du verrou enfant, de « Ne pas déranger » et des heures creuses) : la liste déroulante affiche le réglage actuel et les widgets interrupteur fonctionnent sans configuration. Une liaison choisie ou retirée à la main n'est jamais modifiée <!-- UC22 -->
+- Ajout : « Nettoyer des pièces » s'affiche sur le tableau de bord et en mobile sous forme de cases à cocher (avec le nombre de passages quand le robot le gère) ; les boutons « Nettoyer <pièce> », toujours utilisables en scénario, sont masqués du tableau de bord une seule fois et peuvent être réaffichés depuis l'onglet Commandes <!-- UC24 -->
+
 # 22/11/2026
 
 - Correctif : l'usure du sac à poussière de la station, qui tombait à 0 % (« à changer ») au bout d'environ 90 vidages même avec un sac neuf, est retirée : le robot ne fournit que le nombre total de vidages, que rien ne remet à zéro. La commande est supprimée à la mise à jour ; un sac plein reste signalé par « Erreur station », comme dans l'application Roborock <!-- UC51 -->

@@ -4,6 +4,12 @@
 >
 >Si no hay información sobre la actualización, es porque esta se refiere únicamente a una actualización de documentación, de traducción o de texto.
 
+# 28/11/2026
+
+- Añadido: la pestaña Comandos de un dispositivo tiene una fila de filtros bajo los encabezados de la tabla, como muchas tablas de Jeedom (ID, nombre o identificador lógico, tipo, opciones marcadas como « Mostrar »; sin distinguir mayúsculas ni acentos), para encontrar un comando entre el centenar que tiene un robot <!-- UC35 -->
+- Añadido: las acciones de ajuste se vinculan automáticamente a su orden info (potencia de aspiración, caudal de agua, recorrido de la mopa, modo de limpieza, volumen, activar/desactivar del bloqueo infantil, de « No molestar » y de las horas valle): la lista desplegable muestra el ajuste actual y los widgets interruptor funcionan sin configuración. Un vínculo elegido o quitado a mano nunca se modifica <!-- UC22 -->
+- Añadido: « Limpiar habitaciones » se muestra en el panel y en el móvil como casillas (con el número de pasadas cuando el robot lo gestiona); los botones « Limpiar <habitación> », siempre utilizables en escenarios, se ocultan del panel una sola vez y pueden volver a mostrarse desde la pestaña Comandos <!-- UC24 -->
+
 # 22/11/2026
 
 - Corrección: se elimina el desgaste de la bolsa de polvo de la estación, que caía a 0 % (« a cambiar ») tras unos 90 vaciados incluso con una bolsa nueva: el robot solo indica el número total de vaciados, que nada pone a cero. La orden se borra con la actualización; una bolsa llena sigue señalándose en « Error de la base », como en la aplicación Roborock <!-- UC51 -->

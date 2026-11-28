@@ -5,6 +5,12 @@
 >Wenn zu einer Aktualisierung keine Information angegeben ist, betrifft diese ausschließlich eine
 >Aktualisierung der Dokumentation, der Übersetzung oder von Texten.
 
+# 28.11.2026
+
+- Neu: Der Reiter Befehle eines Geräts hat eine Filterzeile unter den Spaltenköpfen der Tabelle, wie viele Tabellen von Jeedom (ID, Name oder logische ID, Typ, angehakte Optionen wie „Anzeigen“; Groß-/Kleinschreibung und Akzente werden ignoriert), um einen Befehl unter den rund hundert eines Roboters zu finden <!-- UC35 -->
+- Neu: Die Einstellungsaktionen werden automatisch mit ihrem Info-Befehl verknüpft (Saugleistung, Wasserdurchfluss, Wischroute, Reinigungsmodus, Lautstärke, Aktivieren/Deaktivieren der Kindersicherung, von „Nicht stören“ und der Nebenzeiten): Die Auswahlliste zeigt die aktuelle Einstellung, und Schalter-Widgets funktionieren ohne Konfiguration. Eine von Hand gewählte oder entfernte Verknüpfung wird nie geändert <!-- UC22 -->
+- Neu: „Räume reinigen“ wird im Dashboard und mobil als Kontrollkästchen angezeigt (mit der Anzahl der Durchgänge, wenn der Roboter sie unterstützt); die Schaltflächen „<Raum> reinigen“, weiterhin in Szenarien nutzbar, werden ein einziges Mal im Dashboard ausgeblendet und können im Reiter Befehle wieder angezeigt werden <!-- UC24 -->
+
 # 22.11.2026
 
 - Korrektur: Die Verschleißanzeige des Staubbeutels der Station, die nach etwa 90 Entleerungen auch mit einem neuen Beutel auf 0 % („zu ersetzen“) fiel, wurde entfernt: Der Roboter meldet nur die Gesamtzahl der Entleerungen, die durch nichts zurückgesetzt wird. Der Befehl wird bei der Aktualisierung gelöscht; ein voller Beutel wird weiterhin über „Stationsfehler“ gemeldet, wie in der Roborock-App <!-- UC51 -->

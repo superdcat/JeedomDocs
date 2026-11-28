@@ -5,6 +5,12 @@
 >If there is no information about an update, it means that update only concerns documentation,
 >translation or text changes.
 
+# 11/28/2026
+
+- Added: a device's Commands tab has a row of filters under the table headers, as on many Jeedom tables (ID, name or logical ID, type, ticked options such as "Show"; case and accents ignored), to find a command among the hundred or so a robot carries <!-- UC35 -->
+- Added: setting actions are linked automatically to their info command (suction power, water flow, mop route, cleaning mode, volume, enable/disable of the child lock, "Do not disturb" and off-peak hours): the drop-down list shows the current setting and switch widgets work without configuration. A link chosen or removed by hand is never changed <!-- UC22 -->
+- Added: "Clean rooms" is shown on the dashboard and on mobile as checkboxes (with the number of passes when the robot handles it); the "Clean <room>" buttons, still usable in scenarios, are hidden from the dashboard only once and can be shown again from the Commands tab <!-- UC24 -->
+
 # 11/22/2026
 
 - Fix: the dock's dust bag wear, which dropped to 0% ("to replace") after about 90 emptyings even with a new bag, is removed: the robot only reports the total number of emptyings, which nothing resets. The command is deleted on update; a full bag is still reported by "Dock error", as in the Roborock app <!-- UC51 -->

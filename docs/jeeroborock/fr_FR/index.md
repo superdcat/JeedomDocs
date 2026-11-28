@@ -96,6 +96,27 @@ le robot annonce réellement** : deux robots, même de modèles proches, n'ont p
 même liste. Une commande absente signifie une capacité non détectée sur ce robot, pas un défaut du
 plugin.
 
+**Retrouver une commande.** Un robot porte souvent plus d'une centaine de commandes. Dans l'onglet
+**Commandes** de l'équipement, une ligne de filtres sous les en-têtes du tableau, comme sur de nombreux
+tableaux de Jeedom, réduit la liste colonne par colonne : ID, nom ou identifiant logique (par exemple
+« régler »), type ou sous-type tels qu'affichés dans la colonne Type, et options cochées (« Afficher » ne
+garde que les commandes affichées, « !Afficher » que les commandes masquées). Les majuscules et les accents
+sont ignorés, et les filtres de plusieurs colonnes se cumulent. Le filtre ne change rien à l'équipement :
+les commandes qu'il masque sont enregistrées normalement par « Sauvegarder ».
+
+**Commande info liée.** Les actions qui ont une information d'état correspondante sont reliées à elle
+d'office (colonne « Commande info liée » de l'onglet Commandes) : la liste déroulante d'un réglage affiche
+alors le palier actuel du robot, le curseur de volume sa valeur réelle, et les paires activer/désactiver
+peuvent utiliser un widget interrupteur. Sont concernées : les réglages de puissance d'aspiration, de
+débit d'eau, d'itinéraire de serpillère et de mode de nettoyage (reliés au code du réglage, une
+commande masquée), « Régler le volume » (relié à « Volume ») et les actions activer/désactiver du verrou
+enfant, de « Ne pas déranger » et des heures creuses. Les modes de vidage et de lavage de la station ne
+le sont pas : leur information porte un libellé et non un code, la liste déroulante se viderait à chaque
+mise à jour. La liaison n'est posée qu'une fois : si vous en choisissez une autre ou la retirez, le
+plugin n'y revient pas. Les commandes de pilotage (démarrer, pause, retour à la base…) ne sont jamais
+reliées à l'état, pour qu'un ordre ne puisse pas être ignoré par Jeedom au motif que le robot « y est
+déjà ».
+
 ### Commandes selon le modèle
 
 Le plugin ne connaît pas de liste de commandes « par modèle ». Il crée une commande quand le robot ou sa
@@ -933,6 +954,16 @@ Selon les capacités détectées sur votre robot, les commandes suivantes peuven
   apostrophe, une esperluette, un dièse ou un pourcentage (« Salle d'eau », par exemple) — sauf si vous
   avez personnalisé ce nom à la main dans Jeedom, auquel cas votre nom personnalisé est conservé.
   Pour nettoyer en plusieurs passages, voir « Nombre de passages » ci-dessous.
+  - **Sur le tableau de bord et en mobile**, la commande générique s'affiche sous forme de **cases à
+    cocher** : cochez une ou plusieurs pièces (liens « Tout cocher » / « Tout décocher »), choisissez si
+    besoin le nombre de passages (proposé seulement si le robot gère la répétition), puis cliquez
+    **Nettoyer**. C'est exactement l'ordre qu'envoie un scénario. Les pièces proposées sont celles du
+    panneau « Carte » : une pièce sans nom, en double ou dont le nom contient une virgule n'est pas
+    proposée (un message en donne le nombre). Si vous aviez choisi un autre widget pour cette commande,
+    il est conservé.
+  - Les boutons « Nettoyer <pièce> » existent toujours (scénarios, assistants vocaux…) mais sont
+    **masqués du tableau de bord** dès que les cases à cocher sont en place, une seule fois : pour en
+    réafficher un, cochez « Afficher » dans l'onglet Commandes, le plugin ne le masquera plus.
 - **Nettoyer une zone** — reçoit quatre coordonnées `x1,y1,x2,y2` en millimètres et nettoie le
   rectangle correspondant. Le nombre de passages se règle comme pour les pièces (voir ci-dessous).
 - **Nombre de passages** (commandes « Nettoyer des pièces » et « Nettoyer une zone ») — renseignez le

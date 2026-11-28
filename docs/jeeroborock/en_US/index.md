@@ -92,6 +92,24 @@ Each robot becomes a Jeedom device. The list of commands it carries **depends on
 robot actually reports**: two robots, even of similar models, do not necessarily have exactly the same
 list. A missing command means a capability not detected on that robot, not a plugin defect.
 
+**Finding a command.** A robot often carries more than a hundred commands. In the device's
+**Commands** tab, a row of filters under the table headers, as on many Jeedom tables, narrows the list
+column by column: ID, name or logical ID (for example "suction"), type or subtype as shown in the Type
+column, and ticked options ("Show" keeps only the displayed commands, "!Show" only the hidden ones). Case
+and accents are ignored, and the filters of several columns add up. The filter changes nothing on the
+device: the commands it hides are saved normally by "Save".
+
+**Linked info command.** Actions that have a matching status information are linked to it
+automatically ("Linked info command" column of the Commands tab): the drop-down list of a setting then
+shows the robot's current level, the volume slider its real value, and the enable/disable pairs can use
+a switch widget. This applies to the suction power, water flow, mop route and cleaning mode settings
+(linked to the setting's code, a hidden command), "Set the volume" (linked to "Volume") and the
+enable/disable actions of the child lock, "Do not disturb" and off-peak hours. The dock's emptying and
+washing modes are not linked: their information carries a label, not a code, and the drop-down list
+would go blank at each update. The link is set only once: if you choose another one or remove it, the
+plugin does not come back to it. Control commands (start, pause, return to base…) are never linked to
+the status, so that Jeedom can never skip an order on the grounds that the robot "is already there".
+
 ### Commands by model
 
 The plugin has no list of commands "per model". It creates a command when the robot or its dock
@@ -987,6 +1005,15 @@ Depending on the capabilities detected on your robot, the following commands may
   including when the room name contains an apostrophe, an ampersand, a hash sign or a percent sign
   ("Salle d'eau", for example) — unless you have manually customized this name in Jeedom, in which case
   your customized name is kept. To clean in several passes, see "Number of passes" below.
+  - **On the dashboard and on mobile**, the generic command is shown as **checkboxes**: tick one or
+    more rooms ("Select all" / "Clear all" links), choose the number of passes if needed (offered only
+    if the robot handles repetition), then click **Clean**. It is exactly the order a scenario sends.
+    The rooms offered are those of the "Map" panel: a room with no name, a duplicate name or a name
+    containing a comma is not offered (a message gives their number). If you had chosen another widget
+    for this command, it is kept.
+  - The "Clean <room>" buttons still exist (scenarios, voice assistants…) but are **hidden from the
+    dashboard** once the checkboxes are in place, only once: to show one again, tick "Show" in the
+    Commands tab, the plugin will not hide it again.
 - **"Clean a zone (x1,y1,x2,y2 in mm)"** — takes four coordinates `x1,y1,x2,y2` in millimeters and cleans
   the corresponding rectangle. The number of passes is set as for rooms (see below).
 - **Number of passes** ("Clean rooms" and "Clean a zone" commands) — fill in the command's **Message**
