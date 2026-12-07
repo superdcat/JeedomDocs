@@ -1,0 +1,204 @@
+# Changelog — Stellantis Cars
+
+> **IMPORTANT**
+>
+> If there is no information about an update, it means that update only concerns documentation,
+> translation or text changes.
+
+> ⚠️ The plugin is under **active development** and relies on an **unofficial API** (the one used by the
+> MyPeugeot / MyCitroën / MyDS / MyOpel / MyVauxhall mobile apps). Read the warning at the top of the
+> documentation before use.
+
+# 12/05/2026
+
+- **"My vehicles" panel — display fix**: the title of each card showed raw HTML code
+  (`<span class="label" …>`) instead of the vehicle name. It now shows the name of the parent Jeedom
+  object, followed by the vehicle name.
+
+# 09/22/2026
+
+- **Plugin renamed**: "Stellantis" becomes **"Stellantis Cars"**, and its technical identifier
+  `stellantis` becomes `stellantiscars`.
+  ⚠️ **Breaking change**: Jeedom treats it as a **different** plugin (new folder, new configuration,
+  new devices). The old installation must be removed and the plugin reconfigured.
+- **Easier migration**: an authentication configuration backup file exported under the old name is now
+  **accepted on restore**. You get your credentials, your OTP activation and your tokens back **without
+  using another SMS** (the quota of 20 activations per account is permanent). Remember to export your
+  configuration **before** removing the old installation.
+- Documentation and changelog links updated; the stable and beta versions now point to the same
+  documentation.
+
+# 09/21/2026
+
+- **Readable remaining charge time**: new "Time remaining" information showing "5 h 55" or "45 min",
+  next to the existing duration in minutes (rechargeable vehicles only).
+- **12 V battery — unit fix**: the value is exposed in **%** and no longer in `V`. The field returned by
+  the API is a **charge percentage**, not a voltage.
+  ⚠️ A scenario that compared this value to a threshold expressed in volts (for example `< 12`) was
+  already comparing a percentage: it needs to be reviewed. Existing history is simply relabeled, nothing
+  is lost. A page refresh (F5) may be needed to see the new unit.
+- **Alarm and outside temperature**: two new pieces of information, "Outside temperature" (°C,
+  historized) and "Alarm" (state of the vehicle's anti-theft system, when the vehicle reports it).
+- Automatic publication of the documentation to the documentation site.
+
+# 07/21/2026
+
+- **Authentication configuration backup and restore**: a new block on the configuration page lets you
+  export to an **encrypted file** (AES-256-GCM, protected by a passphrase of at least 12 characters)
+  the OAuth credentials of each account, the OTP activation, the customer number and the broker
+  settings, then restore them on a fresh installation **without using any more activation SMS**. A
+  corrupted or forged file, or one opened with the wrong passphrase, is rejected **without any write**.
+- Fixes: customer number (CID) resolution for remote control, API call statistics, brand name display,
+  saving of the checkboxes in the vehicle form.
+
+# 07/20/2026
+
+- OAuth2 authentication fix.
+
+# 07/18/2026
+
+- **Full internationalization**: plugin fully translated into **English, German and Spanish**
+  (interface, messages, Health page), plugin description provided in all 4 languages.
+
+# 07/17/2026
+
+- **API usage statistics**: new "Usage statistics" page (button on the plugin page) and a dedicated line
+  on the Health page — number of REST calls today, 7-day total, breakdown by endpoint and by account. An
+  alert is logged in case of abnormal drift.
+- **Selective synchronization per vehicle**: new "Include in automatic refresh" checkbox (checked by
+  default). An unchecked vehicle stays visible with its last values but is no longer polled
+  automatically. A vehicle that has disappeared from the account is **disabled** (never deleted) and
+  **automatically re-enabled** if it reappears; a manual deactivation is always respected.
+- **User documentation completed**: warning about the unofficial API, remote control activation
+  procedure (OTP), secondary accounts, limits and best practices.
+- **Functional acceptance testing**: manual validation checklist covering all features.
+- Plugin icon fix.
+
+# 07/16/2026
+
+- **Vehicle "privacy" mode**: when data sharing is turned off on the car, the plugin detects it,
+  explains it with a dedicated message (it is not a failure), exposes a "Privacy mode" information
+  usable in scenarios, and **reduces its polling rate** to ~30 minutes to save call quota — while still
+  detecting when the mode is exited.
+- **Token renewal alerts**: an expired or revoked session now triggers an explicit Jeedom message (in
+  addition to the banner and the Health page), without any call loop.
+- **12 V battery protection — adaptive automatic wake-up** (option, disabled by default): the plugin can
+  wake the vehicle at a rate **adapted to its state** (while driving: never; while charging: 5 min by
+  default; at rest: 60 min by default), in strict compliance with the existing anti-ban safeguards.
+  ⚠️ Enable this feature knowingly (risk of draining the 12 V battery); it is only available on the
+  main account.
+
+# 07/15/2026
+
+- **Multi-brand and multi-account (read-only)**: up to **3 accounts** can be attached to the same
+  installation, each with its own brand. The **main account** keeps remote control; secondary accounts
+  are **read-only**. An authentication block or failure on one account no longer affects the others.
+- **Health page completed**: link to the documentation, daemon status, and last command result per
+  vehicle.
+- **Stronger anti-ban protection**: vehicles are no longer all polled in the same minute (automatic
+  spreading), and any temporary account block (HTTP 429) now generates a **visible alert**.
+- **Vehicle image**: each device gets a thumbnail — the model photo when the API provides it, otherwise
+  the brand badge. A manually set image is never overwritten.
+
+# 07/14/2026
+
+- **Vehicle identity**: the vehicle label (the nickname set in the mobile app) is displayed in the
+  configuration and exposed as an information.
+- **Vehicle alerts**: new "Number of alerts" information (historized, ideal as a scenario trigger) and
+  **one information per alert type encountered** (AdBlue, washer fluid, warning lights, service…),
+  created automatically as they appear.
+- **Detailed openings**: state of each opening (front/rear doors, trunk, rear window, sunroof, hood)
+  and a "An opening is open" aggregate usable in scenarios.
+
+# 07/13/2026
+
+- **Tyre pressure alert**: new "Tyre alert" information. ⚠️ The consumer API provides **no numeric
+  pressure value** (neither in bar nor per wheel): only an alert state is available.
+
+# 07/12/2026
+
+- **Mileage and maintenance**: distance and time before the next service, plus a "Service due soon"
+  information usable in scenarios, with **alert thresholds adjustable per vehicle** (1000 km / 30 days
+  by default). Feature availability depends on the vehicle's plan.
+- **Home zone (geofencing)**: a single home zone (latitude, longitude, radius) is set in the plugin
+  configuration and produces, per vehicle, the "At home" (scenario trigger) and "Distance from home"
+  information. The home coordinates are **stored encrypted**.
+- **Trip history**: trips are rebuilt locally (departure, arrival, distance, duration, positions) — the
+  API's "trips" endpoints being no longer accessible.
+- **"My vehicles" map panel**: new page in the home menu showing the position of each vehicle on a map,
+  plus a **map widget** on the dashboard. Coordinates, freshness and an OpenStreetMap link remain
+  displayed even if the tile is unavailable.
+
+# 07/11/2026
+
+- **Detailed GPS position**: latitude, longitude, heading, signal quality and a position-specific
+  timestamp, in addition to the "lat,lon" position.
+- **Charge tracking and statistics**: at the end of each charging session, estimated energy (kWh),
+  duration and estimated cost. Two settings per vehicle were added: **battery capacity** (kWh) and
+  **price per kWh** (€).
+- **Fuel and hybrid vehicles**: range is now **split by energy** — "Electric range", "Fuel range" and
+  "Total range" (hybrids).
+  ⚠️ On an already discovered **combustion** vehicle, the former "Range" information is hidden in favor
+  of "Fuel range" (no data is deleted).
+- **Charge scheduling**: new command to set the delayed charge time (entered in `HHMM` format, for
+  example `2030`). ⚠️ Scheduling a time **interrupts an immediate charge in progress**. Setting a
+  charge threshold in % is not offered: the consumer API does not allow it.
+- **Battery and charge details**: charging speed (km/h), time remaining, charging mode, next scheduled
+  charge time and 12 V battery.
+- **MQTT daemon connection resilience**: reconnection with progressive delay, attempts stopped after 5
+  consecutive authentication failures (the daemon stays alive and re-arms itself), and connection state
+  reported on the Health page.
+
+# 07/10/2026
+
+- **Remote command status feedback**: each command sent produces a readable result ("Accepted",
+  "Succeeded", "Vehicle asleep", "Failed"…) in a "Last command result" information, also visible on the
+  Health page. A failure is never silent.
+- **Horn and lights**: two new commands to locate your vehicle.
+
+# 07/09/2026
+
+- **Remote control activation (OTP)**: two-step procedure from the configuration page (an SMS is sent,
+  then you enter the code received and the PIN of the mobile app), with safeguards on the strict quotas
+  imposed by the manufacturer (6 codes per 24 h, 20 SMS activations per account for life). The remote
+  token is then renewed **without a new SMS**.
+- **On-demand wake-up / refresh**: "Wake up" command, strictly limited to protect the 12 V battery (at
+  least 5 minutes between two wake-ups of the same vehicle, global cap per account). Information is
+  refreshed as soon as the command is acknowledged.
+- **Charging**: "Start charging" and "Stop charging" commands (rechargeable vehicles).
+- **Climate preconditioning**: "Enable" and "Disable" commands (all vehicles, including combustion ones
+  — cabin heating).
+- **Door lock / unlock**: **unlocking asks for confirmation** before running, to prevent accidental use.
+
+# 07/08/2026
+
+- **MQTT daemon**: foundation for real-time communication with the manufacturer, required for remote
+  control (`paho-mqtt` Python dependency).
+- **Automatic credentials extraction**: a button on the configuration page automatically retrieves the
+  `Client ID` and `Client Secret` from your brand's mobile app — no external tool needed. Manual
+  extraction remains possible as a fallback.
+- **Robustness**: anti-ban delay on quota overrun (HTTP 429), bounded token replay, explicit degraded
+  mode when authentication is broken.
+- **Connection state and freshness**: status banner on the plugin page, dedicated Health page, and
+  privacy mode indicator per vehicle.
+- Plugin icon.
+
+# 07/07/2026
+
+- **Periodic refresh**: automatic polling every 5 minutes by default, with a rate customizable per
+  vehicle.
+- **Telemetry**: battery/SOC, charge state and status, range, fuel level, GPS position, mileage, door
+  and lock state.
+- **Automatic device creation**: one Jeedom device per vehicle on the account, with synchronization.
+
+# 07/06/2026
+
+- **Vehicle discovery** for the account.
+- **Connection test** from the configuration page.
+- **OAuth2 authentication** (Authorization Code + PKCE) and automatic access token management.
+- **HTTP client** for the consumer API.
+- **Plugin configuration**: brand, credentials, country.
+
+# 06/25/2026
+
+- Plugin initialization.

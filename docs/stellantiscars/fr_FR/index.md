@@ -220,7 +220,8 @@ disponible.
   charge et programmation d'horaire, préconditionnement climatique, verrouillage/déverrouillage,
   klaxon, feux.
 - **Panneau carte « Mes véhicules »** : vue d'ensemble de la position de vos véhicules, accessible
-  depuis le menu d'accueil de Jeedom.
+  depuis le menu d'accueil de Jeedom. Chaque carte est titrée du nom du véhicule, précédé de l'objet
+  Jeedom auquel il est rattaché.
 - **Geofencing / zone domicile** : détection « au domicile » / distance au domicile, à partir d'une
   zone domicile unique configurée pour le foyer.
 - **Alertes véhicule** : remontée générique des alertes constructeur (pneus, AdBlue, lave-glace,

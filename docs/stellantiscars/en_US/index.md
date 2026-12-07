@@ -210,7 +210,7 @@ obtaining credentials and connecting as above applies, but these accounts remain
 - **Remote commands** (primary account, after OTP activation): wake-up, starting/stopping charging
   and schedule programming, climate preconditioning, locking/unlocking, horn, lights.
 - **"My vehicles" map panel**: overview of your vehicles' position, accessible from Jeedom's home
-  menu.
+  menu. Each card is titled with the vehicle name, preceded by the Jeedom object it belongs to.
 - **Geofencing / home zone**: "at home" detection / distance to home, based on a single home zone
   configured for the household.
 - **Vehicle alerts**: generic reporting of manufacturer alerts (tyres, AdBlue, windshield washer

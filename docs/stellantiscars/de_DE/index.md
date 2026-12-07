@@ -228,7 +228,8 @@ Beschaffung der Anmeldedaten und zur Verbindung wie oben, doch diese Konten blei
 - **Fernbefehle** (Hauptkonto, nach OTP-Aktivierung): Aufwecken, Starten/Stoppen des Ladevorgangs und
   Zeitplanprogrammierung, Klima-Vorklimatisierung, Ver-/Entriegeln, Hupen, Licht.
 - **Kartenpanel „Meine Fahrzeuge"**: Überblick über die Position Ihrer Fahrzeuge, zugänglich über das
-  Startmenü von Jeedom.
+  Startmenü von Jeedom. Jede Karte trägt den Fahrzeugnamen, darüber das Jeedom-Objekt, dem es
+  zugeordnet ist.
 - **Geofencing / Zuhause-Zone**: Erkennung „zu Hause" / Entfernung zum Zuhause, basierend auf einer
   einzigen, für den Haushalt konfigurierten Zuhause-Zone.
 - **Fahrzeugwarnungen**: generische Meldung von Herstellerwarnungen (Reifen, AdBlue, Scheibenwaschwasser,

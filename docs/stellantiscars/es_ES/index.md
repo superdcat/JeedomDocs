@@ -221,7 +221,8 @@ de credenciales y de conexión que el anterior, pero estas cuentas permanecen de
 - **Comandos remotos** (cuenta principal, tras la activación OTP): despertar, iniciar/detener la
   carga y programación de horario, preacondicionamiento climático, bloqueo/desbloqueo, claxon, luces.
 - **Panel de mapa «Mis vehículos»**: vista general de la posición de sus vehículos, accesible desde el
-  menú de inicio de Jeedom.
+  menú de inicio de Jeedom. Cada tarjeta lleva el nombre del vehículo, precedido del objeto Jeedom al
+  que está asociado.
 - **Geofencing / zona del domicilio**: detección «en casa» / distancia al domicilio, a partir de una
   única zona del domicilio configurada para el hogar.
 - **Alertas del vehículo**: notificación genérica de las alertas del fabricante (neumáticos, AdBlue,

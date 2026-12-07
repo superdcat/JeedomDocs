@@ -1,0 +1,213 @@
+# Changelog — Stellantis Cars
+
+> **IMPORTANTE**
+>
+> Si no hay información sobre una actualización, es porque esta se refiere únicamente a documentación,
+> traducción o texto.
+
+> ⚠️ El plugin está en **desarrollo activo** y se basa en una **API no oficial** (la de las aplicaciones
+> móviles MyPeugeot / MyCitroën / MyDS / MyOpel / MyVauxhall). Consulte la advertencia al principio de
+> la documentación antes de usarlo.
+
+# 05/12/2026
+
+- **Panel «Mis vehículos» — corrección de visualización**: el título de cada tarjeta mostraba código
+  HTML en bruto (`<span class="label" …>`) en lugar del nombre del vehículo. Ahora muestra el nombre del
+  objeto Jeedom al que está asociado, seguido del nombre del vehículo.
+
+# 22/09/2026
+
+- **Cambio de nombre del plugin**: «Stellantis» pasa a ser **«Stellantis Cars»**, y su identificador
+  técnico `stellantis` pasa a ser `stellantiscars`.
+  ⚠️ **Cambio incompatible**: Jeedom lo considera un plugin **distinto** (nueva carpeta, nueva
+  configuración, nuevos dispositivos). La instalación antigua debe eliminarse y el plugin debe
+  reconfigurarse.
+- **Migración facilitada**: un archivo de copia de seguridad de la configuración de autenticación
+  exportado con el nombre antiguo se **acepta ahora al restaurar**. Recupera sus credenciales, su
+  activación OTP y sus tokens **sin consumir otro SMS** (el cupo de 20 activaciones por cuenta es
+  definitivo). Recuerde exportar su configuración **antes** de eliminar la instalación antigua.
+- Enlaces de documentación y de changelog actualizados; las versiones estable y beta apuntan ahora a la
+  misma documentación.
+
+# 21/09/2026
+
+- **Tiempo de carga restante legible**: nueva información «Tiempo restante» que muestra «5 h 55» o
+  «45 min», junto a la duración en minutos ya existente (solo vehículos recargables).
+- **Batería de 12 V — corrección de unidad**: el valor se expone en **%** y ya no en `V`. El campo que
+  devuelve la API es un **porcentaje de carga**, no una tensión.
+  ⚠️ Un escenario que comparaba este valor con un umbral expresado en voltios (por ejemplo `< 12`) ya
+  comparaba un porcentaje: debe revisarse. El historial existente simplemente se reetiqueta, no se
+  pierde nada. Puede ser necesario actualizar la página (F5) para ver la nueva unidad.
+- **Alarma y temperatura exterior**: dos nuevas informaciones, «Temperatura exterior» (°C, historizada)
+  y «Alarma» (estado del antirrobo del vehículo, cuando el vehículo lo notifica).
+- Publicación automática de la documentación en el sitio de documentación.
+
+# 21/07/2026
+
+- **Copia de seguridad y restauración de la configuración de autenticación**: un nuevo bloque de la
+  página de configuración permite exportar a un **archivo cifrado** (AES-256-GCM, protegido por una
+  frase secreta de al menos 12 caracteres) las credenciales OAuth de cada cuenta, la activación OTP, el
+  número de cliente y los parámetros del broker, y luego restaurarlos en una instalación nueva **sin
+  volver a consumir SMS de activación**. Un archivo dañado, falsificado o abierto con una frase secreta
+  incorrecta se rechaza **sin ninguna escritura**.
+- Correcciones: resolución del número de cliente (CID) para el control remoto, estadísticas de llamadas,
+  visualización del nombre de la marca, guardado de las casillas del formulario del vehículo.
+
+# 20/07/2026
+
+- Corrección de la autenticación OAuth2.
+
+# 18/07/2026
+
+- **Internacionalización completa**: plugin totalmente traducido al **inglés, alemán y español**
+  (interfaz, mensajes, página Salud), descripción del plugin proporcionada en los 4 idiomas.
+
+# 17/07/2026
+
+- **Estadísticas de uso de la API**: nueva página «Estadísticas de uso» (botón en la página del plugin)
+  y una línea específica en la página Salud — número de llamadas REST del día, total de 7 días, detalle
+  por punto de acceso y desglose por cuenta. Se registra una alerta en caso de desviación anormal.
+- **Sincronización selectiva por vehículo**: nueva casilla «Incluir en la actualización automática»
+  (marcada por defecto). Un vehículo desmarcado sigue visible con sus últimos valores, pero ya no se
+  consulta automáticamente. Un vehículo que desaparece de la cuenta se **desactiva** (nunca se elimina)
+  y se **reactiva automáticamente** si reaparece; una desactivación manual siempre se respeta.
+- **Documentación de usuario completada**: advertencia sobre la API no oficial, procedimiento de
+  activación del control remoto (OTP), cuentas secundarias, límites y buenas prácticas.
+- **Pruebas funcionales de aceptación**: lista de comprobación de validación manual que cubre todas las
+  funciones.
+- Corrección del icono del plugin.
+
+# 16/07/2026
+
+- **Modo «privacy» del vehículo**: cuando se corta el uso compartido de datos en el coche, el plugin lo
+  detecta, lo explica con un mensaje específico (no es una avería), expone una información «Modo
+  privacy» utilizable en escenarios y **reduce su cadencia de consulta** a unos 30 minutos para ahorrar
+  cupo de llamadas — sin dejar de detectar la salida del modo.
+- **Alertas de renovación del token**: una sesión caducada o revocada genera ahora un mensaje Jeedom
+  explícito (además del banner y de la página Salud), sin bucle de llamadas.
+- **Protección de la batería de 12 V — despertar automático adaptativo** (opción, desactivada por
+  defecto): el plugin puede despertar el vehículo a una cadencia **adaptada a su estado** (en marcha:
+  nunca; en carga: 5 min por defecto; en reposo: 60 min por defecto), respetando estrictamente las
+  salvaguardas antibloqueo existentes. ⚠️ Función que debe activarse con conocimiento de causa (riesgo de
+  descarga de la batería de 12 V); solo está disponible en la cuenta principal.
+
+# 15/07/2026
+
+- **Multimarca y multicuenta (solo lectura)**: se pueden asociar hasta **3 cuentas** a la misma
+  instalación, cada una con su marca. La **cuenta principal** conserva el control remoto; las cuentas
+  secundarias son de **solo lectura**. Un bloqueo o un fallo de autenticación en una cuenta ya no afecta
+  a las demás.
+- **Página Salud completada**: enlace a la documentación, estado del demonio y último resultado de
+  comando por vehículo.
+- **Protección antibloqueo reforzada**: ya no se consulta a todos los vehículos en el mismo minuto
+  (reparto automático), y cualquier bloqueo temporal de la cuenta (HTTP 429) genera ahora una **alerta
+  visible**.
+- **Imagen del vehículo**: cada dispositivo recibe una miniatura — la foto del modelo cuando la API la
+  proporciona, o si no la insignia de la marca. Una imagen establecida manualmente nunca se sobrescribe.
+
+# 14/07/2026
+
+- **Identidad del vehículo**: la etiqueta del vehículo (el apodo definido en la aplicación móvil) se
+  muestra en la configuración y se expone como información.
+- **Alertas del vehículo**: nueva información «Número de alertas» (historizada, ideal como disparador de
+  escenario) y **una información por tipo de alerta encontrado** (AdBlue, líquido limpiaparabrisas,
+  testigos, revisión…), creadas automáticamente sobre la marcha.
+- **Aperturas detalladas**: estado de cada apertura (puertas delanteras/traseras, maletero, luneta,
+  techo solar, capó) y un agregado «Una apertura está abierta» utilizable en escenarios.
+
+# 13/07/2026
+
+- **Alerta de presión de los neumáticos**: nueva información «Alerta de neumáticos». ⚠️ La API para el
+  gran público **no proporciona ningún valor numérico de presión** (ni en bar, ni por rueda): solo hay
+  disponible un estado de alerta.
+
+# 12/07/2026
+
+- **Kilometraje y mantenimiento**: distancia y plazo hasta la próxima revisión, además de una
+  información «Revisión próxima» utilizable en escenarios, con **umbrales de alerta ajustables por
+  vehículo** (1000 km / 30 días por defecto). Función disponible según el plan del vehículo.
+- **Zona de casa (geofencing)**: una única zona de casa (latitud, longitud, radio) se configura en la
+  configuración del plugin y produce, por vehículo, las informaciones «En casa» (disparador de
+  escenario) y «Distancia a casa». Las coordenadas de casa se **almacenan cifradas**.
+- **Historial de trayectos**: los trayectos se reconstruyen localmente (salida, llegada, distancia,
+  duración, posiciones), ya que los puntos de acceso «trayectos» de la API dejaron de ser accesibles.
+- **Panel de mapa «Mis vehículos»**: nueva página en el menú de inicio que muestra la posición de cada
+  vehículo en un mapa, además de un **widget de mapa** en el panel de control. Las coordenadas, la
+  actualidad del dato y un enlace a OpenStreetMap siguen mostrándose aunque la tesela no esté
+  disponible.
+
+# 11/07/2026
+
+- **Posición GPS detallada**: latitud, longitud, rumbo, calidad de la señal y marca de tiempo propia de
+  la posición, además de la posición «lat,lon».
+- **Seguimiento y estadísticas de carga**: al final de cada sesión de carga, energía estimada (kWh),
+  duración y coste estimado. Se han añadido dos ajustes por vehículo: **capacidad de la batería** (kWh)
+  y **precio del kWh** (€).
+- **Combustible y vehículos híbridos**: la autonomía ahora está **separada por energía** — «Autonomía
+  eléctrica», «Autonomía de combustible» y «Autonomía total» (híbridos).
+  ⚠️ En un vehículo **de combustión** ya descubierto, la antigua información «Autonomía» se oculta en
+  favor de «Autonomía de combustible» (no se elimina ningún dato).
+- **Programación de la carga**: nuevo comando para fijar la hora de carga diferida (introducida en
+  formato `HHMM`, por ejemplo `2030`). ⚠️ Programar una hora **interrumpe una carga inmediata en
+  curso**. No se ofrece el ajuste de un umbral de carga en %: la API para el gran público no lo permite.
+- **Detalle de batería y carga**: velocidad de carga (km/h), tiempo restante, modo de carga, próxima hora
+  de carga programada y batería de 12 V.
+- **Resiliencia de la conexión del demonio MQTT**: reconexión con espera progresiva, detención de los
+  intentos tras 5 fallos de autenticación consecutivos (el demonio sigue activo y se rearma solo) e
+  información del estado de conexión en la página Salud.
+
+# 10/07/2026
+
+- **Retorno de estado de los comandos remotos**: cada comando enviado produce un resultado legible
+  («Aceptado», «Correcto», «Vehículo en reposo», «Fallo»…) en una información «Último resultado de
+  comando», visible también en la página Salud. Un fallo nunca pasa en silencio.
+- **Claxon y luces**: dos nuevos comandos para encontrar su vehículo.
+
+# 09/07/2026
+
+- **Activación del control remoto (OTP)**: procedimiento en dos pasos desde la página de configuración
+  (envío de un SMS y luego introducción del código recibido y del código PIN de la aplicación móvil),
+  con salvaguardas sobre los cupos estrictos impuestos por el fabricante (6 códigos cada 24 h, 20
+  activaciones por SMS por cuenta de por vida). El token remoto se renueva después **sin nuevo SMS**.
+- **Despertar / actualización bajo demanda**: comando «Despertar», estrictamente limitado para preservar
+  la batería de 12 V (5 minutos como mínimo entre dos despertares de un mismo vehículo, límite global por
+  cuenta). La información se actualiza en cuanto se confirma el comando.
+- **Carga**: comandos «Iniciar la carga» y «Detener la carga» (vehículos recargables).
+- **Preacondicionamiento climático**: comandos «Activar» y «Desactivar» (todos los vehículos, incluidos
+  los de combustión — calefacción del habitáculo).
+- **Bloqueo / desbloqueo de las puertas**: el **desbloqueo pide confirmación** antes de ejecutarse, para
+  evitar cualquier manipulación accidental.
+
+# 08/07/2026
+
+- **Demonio MQTT**: base de comunicación en tiempo real con el fabricante, necesaria para el control
+  remoto (dependencia Python `paho-mqtt`).
+- **Extracción automática de las credenciales**: un botón de la página de configuración recupera
+  automáticamente el `Client ID` y el `Client Secret` desde la aplicación móvil de su marca — ya no hace
+  falta ninguna herramienta externa. La extracción manual sigue siendo posible como alternativa.
+- **Robustez**: espera antibloqueo al superar el cupo (HTTP 429), reintento acotado del token, modo
+  degradado explícito cuando la autenticación falla.
+- **Estado de conexión y actualidad de los datos**: banner de estado en la página del plugin, página
+  Salud específica e indicador del modo privacy por vehículo.
+- Icono del plugin.
+
+# 07/07/2026
+
+- **Actualización periódica**: consulta automática cada 5 minutos por defecto, con una cadencia
+  personalizable por vehículo.
+- **Telemetría**: batería/SOC, estado y situación de la carga, autonomía, nivel de combustible, posición
+  GPS, kilometraje, estado de las puertas y del bloqueo.
+- **Creación automática de los dispositivos**: un dispositivo Jeedom por cada vehículo de la cuenta, con
+  sincronización.
+
+# 06/07/2026
+
+- **Descubrimiento de los vehículos** de la cuenta.
+- **Prueba de conexión** desde la página de configuración.
+- **Autenticación OAuth2** (Authorization Code + PKCE) y gestión automática del token de acceso.
+- **Cliente HTTP** hacia la API para el gran público.
+- **Configuración del plugin**: marca, credenciales, país.
+
+# 25/06/2026
+
+- Inicialización del plugin.

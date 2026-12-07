@@ -9,6 +9,12 @@
 > applications mobiles MyPeugeot / MyCitroën / MyDS / MyOpel / MyVauxhall). Consultez l'avertissement
 > en tête de la documentation avant utilisation.
 
+# 05/12/2026
+
+- **Panneau « Mes véhicules » — correction d'affichage** : le titre de chaque carte affichait du code
+  HTML brut (`<span class="label" …>`) au lieu du nom du véhicule. Il affiche désormais le nom de
+  l'objet Jeedom de rattachement, puis le nom du véhicule.
+
 # 22/09/2026
 
 - **Renommage du plugin** : « Stellantis » devient **« Stellantis Cars »**, et son identifiant technique
