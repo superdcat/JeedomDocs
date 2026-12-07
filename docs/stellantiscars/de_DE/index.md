@@ -384,6 +384,11 @@ Client-Secret): Nur die Marke zu leeren genügt nicht, wenn noch ein Zugangsdate
 - **Kartenpanel „Meine Fahrzeuge"**: Überblick über die Position Ihrer Fahrzeuge, zugänglich über das
   Startmenü von Jeedom. Jede Karte trägt den Fahrzeugnamen, darüber das Jeedom-Objekt, dem es
   zugeordnet ist.
+- **Fahrzeugfoto**: Jedes Fahrzeug wird in der Geräteliste und oben auf seiner Konfigurationsseite
+  (Tab Gerät) durch das Foto seines Modells dargestellt, sofern die API es liefert, andernfalls durch
+  ein Abzeichen in den Farben seiner Marke. Es wird bei jedem „Fahrzeuge synchronisieren"
+  aktualisiert (das neue Foto erscheint beim erneuten Öffnen des Fahrzeugs). Ein manuell gesetztes Bild
+  wird nie ersetzt. Jeedom 4.5 oder neuer ist erforderlich: andernfalls wird das Plugin-Symbol angezeigt.
 - **Geofencing / Zuhause-Zone**: Erkennung „zu Hause" / Entfernung zum Zuhause, basierend auf einer
   einzigen, für den Haushalt konfigurierten Zuhause-Zone.
 - **Fahrzeugwarnungen**: generische Meldung von Herstellerwarnungen (Reifen, AdBlue, Scheibenwaschwasser,

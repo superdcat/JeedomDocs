@@ -373,6 +373,12 @@ Secret): vaciar solo la marca no basta si todavía hay un par de identificadores
 - **Panel de mapa «Mis vehículos»**: vista general de la posición de sus vehículos, accesible desde el
   menú de inicio de Jeedom. Cada tarjeta lleva el nombre del vehículo, precedido del objeto Jeedom al
   que está asociado.
+- **Foto del vehículo**: cada vehículo se ilustra, en la lista de dispositivos y en la parte superior
+  de su página de configuración (pestaña Dispositivo), con la foto de su modelo cuando la API la
+  proporciona, y si no con una insignia con los colores de su marca. Se actualiza en cada
+  «Sincronizar los vehículos» (la nueva foto aparece al volver a abrir el vehículo). Una imagen
+  colocada manualmente nunca se sustituye. Se requiere Jeedom 4.5 o superior: de lo contrario, se
+  muestra el icono del plugin.
 - **Geofencing / zona del domicilio**: detección «en casa» / distancia al domicilio, a partir de una
   única zona del domicilio configurada para el hogar.
 - **Alertas del vehículo**: notificación genérica de las alertas del fabricante (neumáticos, AdBlue,

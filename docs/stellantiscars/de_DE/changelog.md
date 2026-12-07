@@ -26,6 +26,8 @@
 - Dokumentation: Die Konfigurationsdokumentation beschreibt den neuen Ablauf in drei Schritten, die Rückleitungsadresse jeder Marke und wie man sie in Firefox und Chrome/Edge findet. <!-- UC63 -->
 - Korrektur: die GPS-Position wird wieder aktualisiert (sie wird aus den Fahrzeugdaten gelesen statt über einen separaten, fehlschlagenden Aufruf), was auch die Zahl der API-Aufrufe senkt; das Kontingent von 6 OTP-Codes pro Tag wird durch das Leeren des Caches nicht mehr zurückgesetzt und seine Meldung nennt den Zeitpunkt der Freigabe; der Jeedom-API-Schlüssel erscheint im Debug-Modus nicht mehr im Daemon-Log; der Verriegelungszustand wird unabhängig vom von der API gelieferten Format erkannt
 - Weiterentwicklung: die Seite Nutzungsstatistiken zeigt die Aufrufe je Endpoint in einer Tabelle
+- Neu: Die Konfigurationsseite jedes Fahrzeugs zeigt dessen Bild (Modellfoto, sonst das Markenabzeichen) oben auf der Registerkarte Gerät, wie in der Fahrzeugliste. <!-- UC57 -->
+- Dokumentation: Die Dokumentation erläutert die Herkunft des Fahrzeugbilds (Modell oder Marke), seine Aktualisierung und die erforderliche Jeedom-Version. <!-- UC57 -->
 
 # 05.12.2026
 

@@ -26,6 +26,8 @@
 - Documentation : la documentation de configuration décrit le nouveau parcours en trois étapes, l'adresse de retour propre à chaque marque et comment la retrouver sous Firefox et Chrome/Edge. <!-- UC63 -->
 - Correctif : la position GPS est de nouveau mise à jour (elle est lue dans les données du véhicule au lieu d'un appel séparé qui échouait), ce qui réduit aussi le nombre d'appels à l'API ; le quota de 6 codes OTP par jour n'est plus remis à zéro par un vidage du cache et son message indique l'heure à laquelle il se libère ; la clé API Jeedom n'apparaît plus dans le log du démon en mode debug ; l'état de verrouillage est reconnu quel que soit le format renvoyé par l'API
 - Évolution : la page Statistiques d'usage présente le détail des appels par endpoint dans un tableau
+- Ajout : la page de configuration de chaque véhicule affiche sa photo (photo du modèle, sinon badge de la marque) en tête de l'onglet Equipement, comme dans la liste des véhicules. <!-- UC57 -->
+- Documentation : la documentation précise l'origine de la photo du véhicule (modèle ou marque), sa mise à jour et la version de Jeedom requise. <!-- UC57 -->
 
 # 05/12/2026
 

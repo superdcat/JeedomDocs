@@ -26,6 +26,8 @@
 - Documentation: the configuration documentation describes the new three-step flow, each brand's return address and how to find it in Firefox and Chrome/Edge. <!-- UC63 -->
 - Fix: the GPS position is updated again (it is read from the vehicle data instead of a separate call that was failing), which also reduces the number of API calls; the 6 OTP codes per day quota is no longer reset by clearing the cache and its message shows when it frees up; the Jeedom API key no longer appears in the daemon log in debug mode; the lock state is recognised whatever format the API returns
 - Change: the Usage statistics page shows the per-endpoint call breakdown in a table
+- Added: each vehicle's configuration page shows its picture (model photo, otherwise the brand badge) at the top of the Device tab, as in the vehicle list. <!-- UC57 -->
+- Documentation: the documentation explains where the vehicle picture comes from (model or brand), how it is updated and the required Jeedom version. <!-- UC57 -->
 
 # 12/05/2026
 

@@ -357,6 +357,11 @@ Secret): emptying the brand alone is not enough if a pair of credentials is stil
   and schedule programming, climate preconditioning, locking/unlocking, horn, lights.
 - **"My vehicles" map panel**: overview of your vehicles' position, accessible from Jeedom's home
   menu. Each card is titled with the vehicle name, preceded by the Jeedom object it belongs to.
+- **Vehicle photo**: each vehicle is illustrated, in the device list and at the top of its
+  configuration page (Device tab), by the photo of its model when the API provides it, otherwise by a
+  badge in its brand colors. It is updated at each "Synchronize vehicles" (the new photo appears when
+  the vehicle is reopened). A manually set image is never replaced. Jeedom 4.5 or later is required:
+  otherwise, the plugin icon is displayed.
 - **Geofencing / home zone**: "at home" detection / distance to home, based on a single home zone
   configured for the household.
 - **Vehicle alerts**: generic reporting of manufacturer alerts (tyres, AdBlue, windshield washer

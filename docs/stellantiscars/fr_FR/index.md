@@ -370,6 +370,11 @@ Secret) : vider la seule marque ne suffit pas si une paire d'identifiants y est 
 - **Panneau carte « Mes véhicules »** : vue d'ensemble de la position de vos véhicules, accessible
   depuis le menu d'accueil de Jeedom. Chaque carte est titrée du nom du véhicule, précédé de l'objet
   Jeedom auquel il est rattaché.
+- **Photo du véhicule** : chaque véhicule est illustré, dans la liste des équipements et en tête de sa
+  page de configuration (onglet Équipement), par la photo de son modèle quand l'API la fournit, sinon
+  par un badge aux couleurs de sa marque. Elle est mise à jour à chaque « Synchroniser les véhicules »
+  (la nouvelle photo apparaît à la réouverture du véhicule). Une image posée manuellement n'est jamais
+  remplacée. Jeedom 4.5 ou plus récent est nécessaire : sinon, l'icône du plugin s'affiche.
 - **Geofencing / zone domicile** : détection « au domicile » / distance au domicile, à partir d'une
   zone domicile unique configurée pour le foyer.
 - **Alertes véhicule** : remontée générique des alertes constructeur (pneus, AdBlue, lave-glace,
