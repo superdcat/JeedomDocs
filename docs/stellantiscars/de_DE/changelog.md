@@ -22,6 +22,10 @@
 - Dokumentation: Dokumentation zu Kontoverbindung, Fernsteuerung und Überwachung aktualisiert: Sitzung bleibt bei Neustarts erhalten, Token-Pflege bei gestopptem Daemon, Meldung nur bei fehlgeschlagener automatischer Erneuerung. <!-- UC64 -->
 - Neu: Die Basisinformationen eines Fahrzeugs (Türen, Vorklimatisierung, Energie, Position, Kilometerstand) werden nicht mehr angelegt, wenn die API die entsprechenden Daten für dieses Fahrzeug nie liefert, und ein neues Feld „Erkannte Datenblöcke“ auf der Geräteseite zeigt, was die API bereits geliefert hat; Daten, die nicht mehr geliefert werden, löschen nie einen Befehl oder seinen Verlauf. <!-- UC55 -->
 - Dokumentation: Neuer Abschnitt „Welche Befehle werden für mein Fahrzeug angelegt?“, der erklärt, warum die Befehlsliste von Fahrzeug zu Fahrzeug variiert und wie das Feld „Erkannte Datenblöcke“ zu lesen ist. <!-- UC55 -->
+- Neu: Die Konfigurationsseite wird zu einem Assistenten in drei Schritten (Verbindung, Fahrzeuge, Fernsteuerung) mit Fortschrittsleiste und Statusanzeigen; technische Einstellungen sind unter „Erweiterte Einstellungen und Fehlerbehebung“ eingeklappt, und die angezeigte Rückleitungsadresse folgt der gewählten Marke. <!-- UC63 -->
+- Dokumentation: Die Konfigurationsdokumentation beschreibt den neuen Ablauf in drei Schritten, die Rückleitungsadresse jeder Marke und wie man sie in Firefox und Chrome/Edge findet. <!-- UC63 -->
+- Korrektur: die GPS-Position wird wieder aktualisiert (sie wird aus den Fahrzeugdaten gelesen statt über einen separaten, fehlschlagenden Aufruf), was auch die Zahl der API-Aufrufe senkt; das Kontingent von 6 OTP-Codes pro Tag wird durch das Leeren des Caches nicht mehr zurückgesetzt und seine Meldung nennt den Zeitpunkt der Freigabe; der Jeedom-API-Schlüssel erscheint im Debug-Modus nicht mehr im Daemon-Log; der Verriegelungszustand wird unabhängig vom von der API gelieferten Format erkannt
+- Weiterentwicklung: die Seite Nutzungsstatistiken zeigt die Aufrufe je Endpoint in einer Tabelle
 
 # 05.12.2026
 

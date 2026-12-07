@@ -22,6 +22,10 @@
 - Documentación: documentación sobre la conexión con la cuenta, el control remoto y la supervisión actualizada: sesión conservada tras reiniciar, mantenimiento del token con el demonio detenido, alerta solo si falla la renovación automática. <!-- UC64 -->
 - Añadido: la información básica de un vehículo (puertas, preacondicionamiento, energía, posición, kilometraje) ya no se crea cuando la API nunca devuelve el dato correspondiente para ese vehículo, y un nuevo campo «Bloques de datos detectados» en la página del equipo muestra lo que la API ya ha devuelto; un dato que deja de devolverse nunca elimina un comando ni su historial. <!-- UC55 -->
 - Documentación: nueva sección «¿Qué comandos se crean para mi vehículo?» que explica por qué la lista de comandos varía de un vehículo a otro y cómo leer el campo «Bloques de datos detectados». <!-- UC55 -->
+- Añadido: la página de configuración se convierte en un asistente de tres pasos (Conexión, Vehículos, Comandos a distancia) con barra de progreso e indicadores de estado; los ajustes técnicos quedan plegados en «Parámetros avanzados y solución de problemas» y la dirección de retorno mostrada sigue la marca elegida. <!-- UC63 -->
+- Documentación: la documentación de configuración describe el nuevo recorrido en tres pasos, la dirección de retorno de cada marca y cómo encontrarla en Firefox y Chrome/Edge. <!-- UC63 -->
+- Corrección: la posición GPS vuelve a actualizarse (se lee en los datos del vehículo en lugar de una llamada aparte que fallaba), lo que también reduce el número de llamadas a la API; la cuota de 6 códigos OTP al día ya no se reinicia al vaciar la caché y su mensaje indica cuándo se libera; la clave API de Jeedom ya no aparece en el registro del demonio en modo depuración; el estado de bloqueo se reconoce sea cual sea el formato que devuelve la API
+- Evolución: la página Estadísticas de uso muestra el detalle de llamadas por endpoint en una tabla
 
 # 05/12/2026
 

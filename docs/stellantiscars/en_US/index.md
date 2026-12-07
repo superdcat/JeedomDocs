@@ -34,22 +34,98 @@ Consequences to be aware of before activating the plugin:
 
 ## Plugin configuration
 
-Go to `Plugins → Plugin management → Stellantis Cars → Configuration`. The settings in the
-"Primary account (remote control)" fieldset are shared by all vehicles on this account.
-**Only the brand and the country are required**: the Client ID and the Client Secret are optional.
+Go to `Plugins → Plugin management → Stellantis Cars → Configuration`. The page is a **guided
+wizard**: a progress bar at the top shows where you are, then three cards follow one another.
+**Only the brand and the country are required** to get started: the OAuth credentials are built into
+the plugin.
 
-| Field | Description |
+The progress bar shows three steps: **Connection → Vehicles → Remote commands**. A completed step
+turns green with a tick; the current step is highlighted. Each card carries a status **badge**. A card
+whose step is completed **collapses by itself** (one click reopens it); a "Connection" card in error
+always stays open.
+
+If you change the brand, the country or a credential without **saving**, the page displays "Save the
+configuration first": click **Save** before continuing.
+
+### Card 1 — Connect your account
+
+The title reuses the chosen brand ("Connect your Peugeot account"…). Badges: **Connected**, **Not
+connected**, **Connection error** (a token exists but the manufacturer refuses the connection; the
+cause is written under the badge, for example rejected credentials).
+
+| Field / button | Description |
 |---|---|
-| **Brand** | The brand of your vehicles (Peugeot, Citroën, DS, Opel or Vauxhall). **Required**: the list starts on "Choose your brand". It determines the authentication server, the domain and the built-in credentials used. |
-| **Country** | 2-letter country code (e.g. `fr`). It is used to build the default redirect URL, to pick the built-in credentials suited to your country, and for automatic extraction. |
-| **Redirect URL** | OAuth2 `redirect_uri` of the mobile application (e.g. `mymap://oauth2redirect/fr`). Leave empty to use the brand's default value. |
-| **Client ID** and **Client Secret** (optional) | In the collapsible area **"Advanced settings (optional)"**. Leave them empty under normal circumstances: the plugin uses the built-in credentials. See "OAuth credentials" below. The secret is **stored encrypted** in Jeedom and never appears in the logs. |
+| **Brand** | Peugeot, Citroën, DS, Opel or Vauxhall. **Required**: the list starts on "Choose your brand". It determines the login server and the built-in credentials. |
+| **Country** | 2-letter country code (e.g. `fr`). It is used to build the default return URL and to pick the built-in credentials. |
+| **1. Prepare the connection** | Generates the login link. Save the configuration first. |
+| **2. Open …** | Opens your brand's login page in a new tab (greyed out until button 1 has been used). The expected return URL is displayed below. |
+| **3. Code or return URL** | Area where you paste the address of the error page displayed after logging in (recommended), or the code alone. |
+| **4. Validate the connection** | Exchanges the code for access to your account. |
 
-Under "Advanced settings", a line shows the credentials in use: "Credentials in use: built into the
-plugin", "custom (entered or extracted)" or "none".
+The full procedure is described in "Connecting your account". Under button 4, the **"I can't find the
+return URL?"** help details what to copy depending on your browser.
 
-As long as no brand is chosen, the page displays a "Plugin not configured" banner and the other
-plugin functions remain inactive. Choose the brand then save.
+#### Return URL schemes by brand
+
+After logging in, the address of the error page starts with your brand's *scheme*. It is displayed by
+the page ("Expected return URL" field, "Return scheme" setting).
+
+| Brand | Default return address (`fr` as an example) |
+|---|---|
+| Peugeot | `mymap://oauth2redirect/fr` |
+| Citroën | `mymacsdk://oauth2redirect/fr` |
+| DS | `mymdssdk://oauth2redirect/fr` |
+| Opel | `mymopsdk://oauth2redirect/fr` |
+| Vauxhall | `mymvxsdk://oauth2redirect/fr` |
+
+### Card 2 — Retrieve your vehicles
+
+Click **Synchronize vehicles**: the plugin queries your account and creates one device per vehicle
+found. The badge shows the number of vehicles ("2 vehicle(s)") and the vehicle list is displayed below
+("(disabled)" for a disabled device). The page is not reloaded: if new devices are created, reload it
+to see them.
+
+### Card 3 — Enable remote commands
+
+This card unlocks remote control (wake-up, charging, locking…). It requires a one-time activation by
+SMS with the PIN of your mobile app, detailed in "Remote control". Badges: **Active**, **Expired**,
+**SMS sent — waiting for activation**, **Not configured**.
+
+A line permanently recalls the quota: "20 activation SMS per account for life (used: X / 20) and 6
+codes per 24 h". The steps are:
+
+1. **A. Receive the SMS**: "Send activation SMS" button (confirmation requested).
+2. **B. Enter the received code and the PIN**: "Code received by SMS" and "4-digit PIN code".
+3. **C. Activate**: "Activate remote control" button.
+
+When remote control is already active, the card says a new activation is only useful after expiry.
+When it is **Expired**, a **Renew the remote token** button appears (no SMS).
+
+### Collapsed sections
+
+Under the cards, three sections are **collapsed by default**; their title recalls the essentials.
+
+| Section | Content |
+|---|---|
+| **Secondary accounts** | Summary: "none" or "N account(s) configured". See "Secondary accounts". Visible once the primary account is configured; otherwise the page asks you to configure it first (then to reload the page). |
+| **Options** | **Home zone (geofencing)**: latitude, longitude and radius in metres (150 m by default). The summary says "Home zone: set" or "not set". Leave empty to disable. |
+| **Advanced settings and troubleshooting** | See below. The title recalls the credentials in use: "built into the plugin", "custom (entered or extracted)" or "none". |
+
+#### Advanced settings and troubleshooting
+
+- **OAuth credentials**: Client ID, Client Secret, **Extract automatically** button (see "OAuth
+  credentials"). Nothing to fill in under normal circumstances.
+- **Servers and addresses**: **Redirect URL** (empty = the brand's default, shown greyed out),
+  **Mobile app URL (advanced)**, **MQTT broker host (advanced)**, **Daemon port (advanced)** and
+  **Map tile service URL (optional)**. Leave them empty unless you have a specific need.
+- **Technical settings (read-only)**: API URL, Authorization URL, Token URL, Realm, Return scheme,
+  Scope and **Customer ID**. They follow the chosen brand. The Customer ID is displayed **truncated**
+  (start and end only): that is enough to check it was obtained. It is retrieved automatically when
+  remote commands are activated; before that, the page says "Not obtained yet".
+- **Troubleshooting**: **Test connection** checks access to your account without creating a device and
+  displays the result. A **Backup & restoration of authentication** block lets you export then restore
+  your connection in a file encrypted with a passphrase (12 characters minimum, never stored). After a
+  successful restoration, the page reloads by itself.
 
 ## OAuth credentials (Client ID / Client Secret)
 
@@ -61,7 +137,7 @@ needed if the manufacturer changes them.
 
 ### Method 1 (default): nothing to do, built-in credentials
 
-Choose the **brand** and the **country**, save, then move on to "Connecting your account": the plugin
+Choose the **brand** and the **country** (card 1), save, then move on to "Connecting your account": the plugin
 uses the built-in credentials of the chosen brand (and country). Leave the **Client ID** and
 **Client Secret** fields empty.
 
@@ -87,10 +163,10 @@ uses the built-in credentials of the chosen brand (and country). Leave the **Cli
 ### Method 2 (if the built-in credentials are rejected): automatic extraction in Jeedom
 
 The plugin can download your brand's mobile application and extract the credentials itself, with no
-external tool to install. The button is in the collapsible area **"Advanced settings (optional)"**:
+external tool to install. The button is in the collapsed section **"Advanced settings and troubleshooting"** ("OAuth credentials" block):
 
 1. In the plugin configuration, select the **Brand** and enter the **Country** (e.g. `fr`), then
-   expand **Advanced settings (optional)**.
+   expand **Advanced settings and troubleshooting**.
 2. Click the **Extract automatically** button.
 3. Confirm the warning shown ("This API is not official. Continue?"): the download of the
    application (~100 MB) starts, hosted on a third-party community repository.
@@ -103,7 +179,7 @@ external tool to install. The button is in the collapsible area **"Advanced sett
 > On a **Raspberry Pi with an SD card** (where it is better to spare storage space and write cycles)
 > — or **if it fails** — prefer **Method 3** below, carried out on a computer.
 
-The advanced field **Mobile app URL (advanced)** (`apk_url`) lets you specify a different
+The **Mobile app URL (advanced)** field ("Advanced settings and troubleshooting" section, "Servers and addresses" block) lets you specify a different
 `.apk.bz2` archive URL if the default community repository is unavailable or has moved; leave it
 empty in the general case.
 
@@ -132,8 +208,7 @@ print("Client Secret =", p.client_secret)
 PY
 ```
 
-Copy the two displayed values into the **Client ID** and **Client Secret** fields of "Advanced
-settings (optional)", and select the brand matching the APK used.
+Copy the two displayed values into the **Client ID** and **Client Secret** fields of "Advanced settings and troubleshooting", and select the brand matching the APK used.
 
 APK per brand (repository [flobz/psa_apk](https://github.com/flobz/psa_apk), which archives versions
 known to work):
@@ -157,40 +232,49 @@ known to work):
 
 ## Connecting your account
 
-Once the configuration is saved, connect the plugin to your account (the "Account connection"
-section of the configuration page). This connection is best done from a **computer with a browser
-that has developer tools**:
+Once the brand and the country are saved, connect the plugin to your account (**card 1 — "Connect
+your account"** of the configuration page). This connection is best done from a **computer with a
+browser that has developer tools**:
 
-1. Click **Generate authorization URL**, then open the displayed link in your browser.
+1. Click **1. Prepare the connection**, then **2. Open …** (the button is greyed out until 1 has been
+   used): your brand's login page opens in a new tab. The **expected return URL** is displayed under
+   the buttons.
 2. Log in with the credentials of your brand's mobile application (email + password).
    > ⚠️ PSA accounts limit the **password to 16 characters**: if yours is longer, the login may fail
    > on the brand's website.
-3. After logging in, the browser tries to open the mobile application (address starting with
-   `mymap://…`, `mymacsdk://…` depending on the brand) and displays an **error page: this is normal**,
-   the browser cannot open this kind of address.
-   - **Simple case**: the address bar contains the full URL `…://oauth2redirect/…?code=…`. Copy it
-     **entirely**.
-   - **If the address bar shows nothing usable**: open the developer tools (**F12**) → **Network**
-     tab, then trigger the redirection. Find the line whose address starts with your brand's scheme
-     (`mymap://…`) and copy the value of the **`code`** parameter (a string of **36 characters**).
-4. Paste the full URL (or, failing that, the `code` alone) into the **Authorization code** field, then
-   click **Validate code** **without delay**: the code is valid for only a few moments and is
-   single-use.
-   > If a message reports a **rejected code (invalid, expired or already used)** or that a **new
-   > connection is required**, regenerate the URL (step 1) and paste the new URL quickly. A message
-   > mentioning the *realm* means the **selected brand does not match the account**.
-   >
-   > If the message reports **OAuth credentials rejected by the manufacturer (`invalid_client`)**, this
-   > is not an expired code: the credentials in use (built-in or custom) are no longer accepted.
-   > Regenerating the URL will not change anything. Follow "OAuth credentials": update the plugin, or
-   > use **Extract automatically** (method 2); if you had entered your own credentials, check them or
-   > empty both fields to use the built-in ones. Likewise, if the **brand's login page** (step 2)
-   > displays an "unknown client" error, the credentials need to be reviewed the same way.
+3. After logging in, the browser tries to open the mobile application (address starting with your
+   brand's *scheme*, see the "Return URL schemes by brand" table) and displays an **error page: this
+   is normal**, the browser cannot open this kind of address. Copy the full address of this page (it
+   contains `code=`).
+4. Paste it into the **3. Code or return URL** field (failing that, paste just the `code`, 36
+   characters), then click **4. Validate the connection** **without delay**: the code is valid for
+   only a few moments and is single-use.
 
-The status changes to "Connected to account". You can check that it works at any time using the
-**Test connection** button on the plugin page (`Plugins → Connected devices → Stellantis
-Cars`), which displays the number of vehicles found on the account. The plugin then manages the
-access token refresh. Your session is **kept in the database (encrypted)**: it survives a reboot of
+**I can't find the return URL?** Expand the help of the same name under button 4:
+
+- **Firefox**: copy the full address shown in the address bar of the error page.
+- **Chrome and Edge**: if the address bar goes back to the previous page, open the developer tools
+  (**F12** key) **before** logging in, choose the **Network** tab and tick **Preserve log**. Log in,
+  then find the last failed request: its address contains `code=`.
+- **Error page**: it is normal, its address contains precisely the code the plugin needs.
+- **Failing that**: paste only the value of the `code` parameter (36 characters).
+
+> If a message reports a **rejected code (invalid, expired or already used)** or that a **new
+> connection is required**, restart buttons 1 and 2 and paste the new URL quickly. A message
+> mentioning the *realm* means the **selected brand does not match the account**.
+>
+> If the message reports **OAuth credentials rejected by the manufacturer (`invalid_client`)**, this
+> is not an expired code: the credentials in use (built-in or custom) are no longer accepted.
+> Restarting the connection will not change anything. Follow "OAuth credentials": update the plugin,
+> or use **Extract automatically** (method 2); if you had entered your own credentials, check them or
+> empty both fields. The "Advanced settings and troubleshooting" section then opens by itself.
+> Likewise, if the **brand's login page** (step 2) displays an "unknown client" error, the
+> credentials need to be reviewed the same way.
+
+The card badge changes to "Connected". You can check that it works at any time using the **Test
+connection** button of the "Advanced settings and troubleshooting" section, which displays the result
+without creating a device. Then **card 2** ("Synchronize vehicles") creates your devices. The plugin
+then manages the access token refresh. Your session is **kept in the database (encrypted)**: it survives a reboot of
 the box, including after a power cut, and a Jeedom cache clear. You will only need to repeat this
 procedure if the connection is revoked on the manufacturer side, after a change of brand or
 credentials, or after **restoring an old Jeedom backup** (the session it contains may no longer be
@@ -202,7 +286,7 @@ Jeedom messages; it carries a link **"Open the plugin configuration"**.
 Simply connecting your account (previous section) is only enough for **reading** telemetry. To
 unlock **remote commands** (wake-up, starting/stopping charging, charge scheduling,
 preconditioning, locking/unlocking, horn, lights), an additional activation is required: it is done
-in the **"Remote control (OTP activation)"** fieldset of the configuration page.
+in **card 3 — "Enable remote commands"** of the configuration page.
 
 > **Prerequisite**: the primary account must already be **connected** (the "Account connection"
 > section above) — the phone number associated with this account is used to receive the activation
@@ -210,13 +294,14 @@ in the **"Remote control (OTP activation)"** fieldset of the configuration page.
 
 3-step procedure:
 
-1. Click **Send activation SMS** ("1. Receive the SMS") and confirm: an SMS containing a code is
+1. Step **A. Receive the SMS**: click **Send activation SMS** and confirm: an SMS containing a code is
    sent to the phone number associated with your brand account.
-2. Enter this code in the **Code received by SMS** field ("2. Code received by SMS").
-3. Enter your **App PIN code** ("3. App PIN code" — the 4-digit code you use in your brand's mobile
-   application), then click **Activate remote control**.
+2. Step **B. Enter the received code and the PIN**: enter the code in **Code received by SMS**, then
+   your **4-digit PIN code** (the one you use in your brand's mobile application).
+3. Step **C. Activate**: click **Activate remote control**.
 
-The displayed status changes to "Activated".
+The card badge changes to "Active". The card permanently recalls your quota consumption ("used: X /
+20").
 
 > ⚠️ **Hard, permanent quotas on Stellantis' side**: **6 codes per 24 h** and **20 SMS activations
 > per account, for life** — these counters are **never reset to zero**. Only use this activation
@@ -240,7 +325,7 @@ This automatic code-based renewal (without SMS) only takes place **while the dae
 longer possible**. While the daemon is stopped, **no alert** is issued: the renewal will happen when
 the daemon restarts. The alert message carries a link **"Open the plugin configuration"**.
 
-In that case, click **Renew the remote token**: it reuses the registered OTP device, **without a new
+In that case, the badge says "Expired": click **Renew the remote token** (button only visible in this state): it reuses the registered OTP device, **without a new
 SMS**, and **consumes 1 unit of the 6 codes / 24 h quota**. Only redo the full 3-step activation if
 this renewal also fails, then **make a new backup right away**: the OTP device changes with every
 generated code, so a backup can no longer repair it once a code has been generated after it. A
@@ -252,12 +337,13 @@ check the remote control reactivation box.
 
 ## Secondary accounts (multi-brand, read-only)
 
-You can link up to two additional accounts/brands (collapsible sections "Secondary account 2" /
-"Secondary account 3", visible once the primary account is configured): choose the **brand**, save,
-then connect as described above — **the brand and the connection are enough**, the built-in
-credentials are used (the "Advanced settings (optional)" work as for the primary account). These
-accounts remain **read-only** (telemetry only) — no OTP activation or remote command is available on
-them.
+You can link up to two additional accounts/brands, in the collapsed **"Secondary accounts"** section
+(visible once the primary account is configured; otherwise reload the page after configuring it). Each
+account has its own "Connection" and "Vehicles" cards: choose the **brand**, save, then connect as
+described above — **the brand and the connection are enough**, the built-in credentials are used. Its
+collapsible **"Advanced settings (optional)"** area (credentials, redirect URL, Test connection) works
+like the primary account's. These accounts remain **read-only** (telemetry only) — no OTP activation
+or remote command is available on them.
 
 To **disable** a secondary account, empty its **brand AND its credentials** (Client ID and Client
 Secret): emptying the brand alone is not enough if a pair of credentials is still entered.

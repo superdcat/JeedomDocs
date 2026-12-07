@@ -39,22 +39,101 @@ Folgen, die Sie kennen sollten, bevor Sie das Plugin aktivieren:
 
 ## Plugin-Konfiguration
 
-Gehen Sie zu `Plugins → Plugin-Verwaltung → Stellantis Cars → Konfiguration`. Die Einstellungen im
-Fieldset „Hauptkonto (Fernsteuerung)" gelten für alle Fahrzeuge dieses Kontos.
-**Nur Marke und Land sind erforderlich**: Client-ID und Client-Secret sind optional.
+Gehen Sie zu `Plugins → Plugin-Verwaltung → Stellantis Cars → Konfiguration`. Die Seite ist ein
+**geführter Assistent**: Eine Fortschrittsleiste oben zeigt, wo Sie stehen, danach folgen drei Karten
+nacheinander. **Zum Start sind nur Marke und Land erforderlich**: Die OAuth-Zugangsdaten sind im Plugin
+integriert.
 
-| Feld | Beschreibung |
+Die Fortschrittsleiste zeigt drei Schritte: **Verbindung → Fahrzeuge → Fernbefehle**. Ein
+abgeschlossener Schritt wird grün mit einem Häkchen; der aktuelle Schritt wird hervorgehoben. Jede
+Karte trägt ein **Badge** mit dem Status. Eine Karte, deren Schritt abgeschlossen ist, **klappt sich
+von selbst zu** (ein Klick öffnet sie wieder); eine „Verbindung"-Karte mit Fehler bleibt immer offen.
+
+Wenn Sie die Marke, das Land oder eine Zugangsdate ändern, ohne zu **speichern**, zeigt die Seite
+„Speichern Sie zuerst die Konfiguration" an: Klicken Sie auf **Speichern**, bevor Sie fortfahren.
+
+### Karte 1 — Verbinden Sie Ihr Konto
+
+Der Titel übernimmt die gewählte Marke („Verbinden Sie Ihr Peugeot-Konto" …). Badges: **Verbunden**,
+**Nicht verbunden**, **Verbindungsfehler** (ein Token existiert, aber der Hersteller verweigert die
+Verbindung; die Ursache steht unter dem Badge, z. B. abgelehnte Zugangsdaten).
+
+| Feld / Schaltfläche | Beschreibung |
 |---|---|
-| **Marke** | Die Marke Ihrer Fahrzeuge (Peugeot, Citroën, DS, Opel oder Vauxhall). **Erforderlich**: Die Liste beginnt mit „Wählen Sie Ihre Marke". Sie bestimmt den verwendeten Authentifizierungsserver, die Domain und die integrierten Zugangsdaten. |
-| **Land** | Zweistelliger Ländercode (z. B. `fr`). Er dient zur Erstellung der Standard-Weiterleitungs-URL, zur Auswahl der zu Ihrem Land passenden integrierten Zugangsdaten und für die automatische Extraktion. |
-| **Weiterleitungs-URL** | OAuth2 `redirect_uri` der mobilen App (z. B. `mymap://oauth2redirect/fr`). Leer lassen, um den Standardwert der Marke zu verwenden. |
-| **Client-ID** und **Client-Secret** (optional) | Im einklappbaren Bereich **„Erweiterte Einstellungen (optional)"**. Lassen Sie sie normalerweise leer: Das Plugin verwendet die integrierten Zugangsdaten. Siehe „OAuth-Zugangsdaten" unten. Das Secret wird in Jeedom **verschlüsselt gespeichert** und erscheint niemals in den Logs. |
+| **Marke** | Peugeot, Citroën, DS, Opel oder Vauxhall. **Erforderlich**: Die Liste beginnt mit „Wählen Sie Ihre Marke". Sie bestimmt den Anmeldeserver und die integrierten Zugangsdaten. |
+| **Land** | Ländercode mit 2 Buchstaben (z. B. `fr`). Er dient zum Erstellen der Standard-Rückgabe-URL und zur Auswahl der integrierten Zugangsdaten. |
+| **1. Verbindung vorbereiten** | Erzeugt den Anmeldelink. Speichern Sie zuerst die Konfiguration. |
+| **2. … öffnen** | Öffnet die Anmeldeseite Ihrer Marke in einem neuen Tab (ausgegraut, solange Schaltfläche 1 nicht verwendet wurde). Die erwartete Rückgabe-URL wird darunter angezeigt. |
+| **3. Code oder Rückgabe-URL** | Feld zum Einfügen der Adresse der nach der Anmeldung angezeigten Fehlerseite (empfohlen) oder des Codes allein. |
+| **4. Verbindung bestätigen** | Tauscht den Code gegen den Zugriff auf Ihr Konto. |
 
-Unter „Erweiterte Einstellungen" zeigt eine Zeile die verwendeten Zugangsdaten an: „Verwendete
-Zugangsdaten: im Plugin integriert", „benutzerdefiniert (eingegeben oder extrahiert)" oder „keine".
+Das vollständige Verfahren ist unter „Kontoverbindung" beschrieben. Unter Schaltfläche 4 erläutert die
+Hilfe **„Sie finden die Rückgabe-URL nicht?"**, was je nach Browser zu kopieren ist.
 
-Solange keine Marke gewählt ist, zeigt die Seite ein Banner „Plugin nicht konfiguriert" an, und die
-übrigen Funktionen des Plugins bleiben inaktiv. Wählen Sie die Marke und speichern Sie.
+#### Rückgabe-URL-Schemas je Marke
+
+Nach der Anmeldung beginnt die Adresse der Fehlerseite mit dem *Schema* Ihrer Marke. Es wird von der
+Seite angezeigt (Feld „Erwartete Rückgabe-URL", Einstellung „Rückgabe-Schema").
+
+| Marke | Standard-Rückgabeadresse (Beispiel `fr`) |
+|---|---|
+| Peugeot | `mymap://oauth2redirect/fr` |
+| Citroën | `mymacsdk://oauth2redirect/fr` |
+| DS | `mymdssdk://oauth2redirect/fr` |
+| Opel | `mymopsdk://oauth2redirect/fr` |
+| Vauxhall | `mymvxsdk://oauth2redirect/fr` |
+
+### Karte 2 — Rufen Sie Ihre Fahrzeuge ab
+
+Klicken Sie auf **Fahrzeuge synchronisieren**: Das Plugin fragt Ihr Konto ab und erstellt für jedes
+gefundene Fahrzeug ein Gerät. Das Badge zeigt die Anzahl der Fahrzeuge („2 Fahrzeug(e)") und darunter
+wird die Fahrzeugliste angezeigt („(deaktiviert)" bei einem deaktivierten Gerät). Die Seite wird nicht
+neu geladen: Wenn neue Geräte erstellt werden, laden Sie sie neu, um sie zu sehen.
+
+### Karte 3 — Aktivieren Sie die Fernbefehle
+
+Diese Karte schaltet die Fernsteuerung frei (Aufwecken, Laden, Verriegeln …). Sie erfordert eine
+einmalige Aktivierung per SMS mit der PIN Ihrer mobilen App, beschrieben unter „Fernsteuerung".
+Badges: **Aktiv**, **Abgelaufen**, **SMS gesendet — Aktivierung ausstehend**, **Nicht konfiguriert**.
+
+Eine Zeile erinnert dauerhaft an das Kontingent: „20 Aktivierungs-SMS pro Konto auf Lebenszeit
+(verwendet: X / 20) und 6 Codes pro 24 Std.". Die Schritte sind:
+
+1. **A. SMS erhalten**: Schaltfläche „Aktivierungs-SMS senden" (Bestätigung erforderlich).
+2. **B. Erhaltenen Code und PIN eingeben**: „Per SMS erhaltener Code" und „4-stelliger PIN-Code".
+3. **C. Aktivieren**: Schaltfläche „Fernsteuerung aktivieren".
+
+Ist die Fernsteuerung bereits aktiv, weist die Karte darauf hin, dass eine neue Aktivierung erst nach
+Ablauf nützlich ist. Ist sie **Abgelaufen**, erscheint eine Schaltfläche **Remote-Token erneuern**
+(ohne SMS).
+
+### Eingeklappte Bereiche
+
+Unter den Karten sind drei Bereiche **standardmäßig eingeklappt**; ihr Titel nennt das Wesentliche.
+
+| Bereich | Inhalt |
+|---|---|
+| **Zweitkonten** | Zusammenfassung: „keine" oder „N Konto/Konten konfiguriert". Siehe „Zweitkonten". Sichtbar, sobald das Hauptkonto konfiguriert ist; andernfalls bittet die Seite, es zuerst zu konfigurieren (und die Seite dann neu zu laden). |
+| **Optionen** | **Zuhause-Zone (Geofencing)**: Breitengrad, Längengrad und Radius in Metern (standardmäßig 150 m). Die Zusammenfassung zeigt „Heimatzone: festgelegt" oder „nicht festgelegt". Zum Deaktivieren leer lassen. |
+| **Erweiterte Einstellungen und Fehlerbehebung** | Siehe unten. Der Titel nennt die verwendeten Zugangsdaten: „im Plugin integriert", „benutzerdefiniert (eingegeben oder extrahiert)" oder „keine". |
+
+#### Erweiterte Einstellungen und Fehlerbehebung
+
+- **OAuth-Zugangsdaten**: Client-ID, Client-Secret, Schaltfläche **Automatisch extrahieren** (siehe
+  „OAuth-Zugangsdaten"). Im Normalfall ist nichts einzutragen.
+- **Server und Adressen**: **Weiterleitungs-URL** (leer = Standard der Marke, ausgegraut angezeigt),
+  **URL der mobilen App (erweitert)**, **MQTT-Broker-Host (erweitert)**, **Daemon-Port (erweitert)** und
+  **URL des Karten-Kacheldienstes (optional)**. Lassen Sie sie leer, außer bei konkretem Bedarf.
+- **Technische Einstellungen (schreibgeschützt)**: API-URL, Autorisierungs-URL, Token-URL, Realm,
+  Rückgabe-Schema, Scope und **Customer-ID**. Sie folgen der gewählten Marke. Die Customer-ID wird
+  **gekürzt** angezeigt (nur Anfang und Ende): Das genügt, um zu prüfen, dass sie erhalten wurde. Sie
+  wird bei der Aktivierung der Fernbefehle automatisch abgerufen; davor zeigt die Seite „Noch nicht
+  erhalten".
+- **Fehlerbehebung**: **Verbindung testen** prüft den Zugriff auf Ihr Konto, ohne ein Gerät zu
+  erstellen, und zeigt das Ergebnis an. Ein Block **Sicherung & Wiederherstellung der
+  Authentifizierung** erlaubt es, Ihre Verbindung in eine mit einer Passphrase verschlüsselte Datei
+  zu exportieren und wiederherzustellen (mindestens 12 Zeichen, nie gespeichert). Nach erfolgreicher
+  Wiederherstellung lädt sich die Seite von selbst neu.
 
 ## OAuth-Zugangsdaten (Client ID / Client Secret)
 
@@ -66,7 +145,7 @@ nur nötig, wenn der Hersteller sie ändert.
 
 ### Methode 1 (Standard): nichts zu tun, integrierte Zugangsdaten
 
-Wählen Sie die **Marke** und das **Land**, speichern Sie und fahren Sie mit „Kontoverbindung" fort: Das
+Wählen Sie die **Marke** und das **Land** (Karte 1), speichern Sie und fahren Sie mit „Kontoverbindung" fort: Das
 Plugin verwendet die integrierten Zugangsdaten der gewählten Marke (und des Landes). Lassen Sie die
 Felder **Client-ID** und **Client-Secret** leer.
 
@@ -94,10 +173,10 @@ Felder **Client-ID** und **Client-Secret** leer.
 
 Das Plugin kann die mobile App Ihrer Marke selbst herunterladen und daraus die Anmeldedaten
 extrahieren, ohne dass ein externes Tool installiert werden muss. Die Schaltfläche befindet sich im
-einklappbaren Bereich **„Erweiterte Einstellungen (optional)"**:
+eingeklappten Bereich **„Erweiterte Einstellungen und Fehlerbehebung"** (Block „OAuth-Zugangsdaten"):
 
 1. Wählen Sie in der Plugin-Konfiguration die **Marke** aus und geben Sie das **Land** ein (z. B. `fr`)
-   und klappen Sie dann **Erweiterte Einstellungen (optional)** auf.
+   und klappen Sie dann **Erweiterte Einstellungen und Fehlerbehebung** auf.
 2. Klicken Sie auf die Schaltfläche **Automatisch extrahieren**.
 3. Bestätigen Sie die angezeigte Warnung („Diese API ist nicht offiziell. Fortfahren?"): Der
    Download der Anwendung (~100 MB) beginnt, gehostet auf einem Community-Repository eines
@@ -112,7 +191,7 @@ einklappbaren Bereich **„Erweiterte Einstellungen (optional)"**:
 > geschont werden sollten) — oder **bei einem Fehlschlag** — bevorzugen Sie die untenstehende
 > **Methode 3**, die auf einem Computer durchzuführen ist.
 
-Das erweiterte Feld **URL der mobilen App (erweitert)** (`apk_url`) ermöglicht die Angabe einer
+Das Feld **URL der mobilen App (erweitert)** (Bereich „Erweiterte Einstellungen und Fehlerbehebung", Block „Server und Adressen") ermöglicht die Angabe einer
 anderen `.apk.bz2`-Archiv-URL, falls das Standard-Community-Repository nicht verfügbar ist oder
 verschoben wurde; lassen Sie es im Normalfall leer.
 
@@ -142,8 +221,7 @@ print("Client Secret =", p.client_secret)
 PY
 ```
 
-Übertragen Sie die beiden angezeigten Werte in die Felder **Client-ID** und **Client-Secret** unter
-„Erweiterte Einstellungen (optional)" und wählen Sie die Marke, die zur verwendeten APK passt.
+Übertragen Sie die beiden angezeigten Werte in die Felder **Client-ID** und **Client-Secret** unter „Erweiterte Einstellungen und Fehlerbehebung" und wählen Sie die Marke, die zur verwendeten APK passt.
 
 APK je Marke (Repository [flobz/psa_apk](https://github.com/flobz/psa_apk), das bekanntermaßen
 funktionierende Versionen archiviert):
@@ -169,45 +247,53 @@ Befehlszeile ist daher im Normalfall vorzuziehen.
 
 ## Kontoverbindung
 
-Sobald die Konfiguration gespeichert ist, verbinden Sie das Plugin mit Ihrem Konto (Abschnitt
-„Kontoverbindung" der Konfigurationsseite). Diese Verbindung erfolgt am besten von einem **Computer
-mit einem Browser, der über Entwicklertools verfügt**:
+Sobald Marke und Land gespeichert sind, verbinden Sie das Plugin mit Ihrem Konto (**Karte 1 —
+„Verbinden Sie Ihr Konto"** der Konfigurationsseite). Diese Verbindung erfolgt am besten von einem
+**Computer mit einem Browser, der über Entwicklertools verfügt**:
 
-1. Klicken Sie auf **Autorisierungs-URL generieren** und öffnen Sie dann den angezeigten Link in Ihrem
-   Browser.
+1. Klicken Sie auf **1. Verbindung vorbereiten** und dann auf **2. … öffnen** (die Schaltfläche ist
+   ausgegraut, solange 1 nicht verwendet wurde): Die Anmeldeseite Ihrer Marke öffnet sich in einem
+   neuen Tab. Die **erwartete Rückgabe-URL** wird unter den Schaltflächen angezeigt.
 2. Melden Sie sich mit den Anmeldedaten der mobilen App Ihrer Marke an (E-Mail + Passwort).
-   > ⚠️ PSA-Konten begrenzen das **Passwort auf 16 Zeichen**: Ist Ihres länger, kann die Anmeldung auf
-   > der Website der Marke fehlschlagen.
-3. Nach der Anmeldung versucht der Browser, die mobile App zu öffnen (Adresse beginnend mit
-   `mymap://…`, `mymacsdk://…` je nach Marke), und zeigt eine **Fehlerseite an: das ist normal**, der
-   Browser kann diese Art von Adresse nicht öffnen.
-   - **Einfacher Fall**: Die Adressleiste enthält die vollständige URL `…://oauth2redirect/…?code=…`.
-     Kopieren Sie sie **vollständig**.
-   - **Wenn die Adressleiste nichts Verwertbares zeigt**: Öffnen Sie die Entwicklertools (**F12**) →
-     Tab **Netzwerk (Network)**, und lösen Sie dann die Weiterleitung aus. Suchen Sie die Zeile, deren
-     Adresse mit dem Schema Ihrer Marke beginnt (`mymap://…`), und kopieren Sie den Wert des Parameters
-     **`code`** (eine Zeichenfolge mit **36 Zeichen**).
-4. Fügen Sie die vollständige URL (oder ersatzweise nur den `code`) in das Feld **Autorisierungscode**
-   ein und klicken Sie **ohne Verzögerung** auf **Code bestätigen**: Der Code ist nur wenige Augenblicke
-   gültig und nur einmal verwendbar.
-   > Erscheint eine Meldung über einen **abgelehnten Code (ungültig, abgelaufen oder bereits
-   > verwendet)** oder dass eine **neue Verbindung erforderlich** ist, generieren Sie die URL neu
-   > (Schritt 1) und fügen Sie die neue URL schnell ein. Eine Meldung mit dem Begriff *Realm* bedeutet,
-   > dass die **gewählte Marke nicht zum Konto passt**.
-   >
-   > Meldet die Nachricht **vom Hersteller abgelehnte OAuth-Zugangsdaten (`invalid_client`)**, handelt es
-   > sich nicht um einen abgelaufenen Code: Die verwendeten Zugangsdaten (integrierte oder
-   > benutzerdefinierte) werden nicht mehr akzeptiert. Die URL neu zu generieren ändert nichts. Folgen
-   > Sie „OAuth-Zugangsdaten": Aktualisieren Sie das Plugin oder verwenden Sie **Automatisch
-   > extrahieren** (Methode 2); falls Sie eigene Zugangsdaten eingegeben hatten, prüfen Sie sie oder
-   > leeren Sie beide Felder, um die integrierten zu verwenden. Ebenso sind die Zugangsdaten zu
-   > überprüfen, wenn die **Anmeldeseite der Marke** (Schritt 2) einen Fehler „unbekannter Client"
-   > anzeigt.
+   > ⚠️ PSA-Konten begrenzen das **Passwort auf 16 Zeichen**: Ist Ihres länger, kann die Anmeldung
+   > auf der Website der Marke fehlschlagen.
+3. Nach der Anmeldung versucht der Browser, die mobile App zu öffnen (Adresse beginnt mit dem
+   *Schema* Ihrer Marke, siehe Tabelle „Rückgabe-URL-Schemas je Marke") und zeigt eine
+   **Fehlerseite an: Das ist normal**, der Browser kann diese Art von Adresse nicht öffnen. Kopieren
+   Sie die vollständige Adresse dieser Seite (sie enthält `code=`).
+4. Fügen Sie sie in das Feld **3. Code oder Rückgabe-URL** ein (ersatzweise nur den `code`, 36
+   Zeichen) und klicken Sie dann **sofort** auf **4. Verbindung bestätigen**: Der Code ist nur wenige
+   Augenblicke gültig und nur einmal verwendbar.
 
-Der Status wechselt zu „Mit Konto verbunden". Sie können die korrekte Funktion jederzeit über die
-Schaltfläche **Verbindung testen** auf der Plugin-Seite (`Plugins → Vernetzte Objekte → Stellantis
-Cars`) überprüfen, die die Anzahl der im Konto gefundenen Fahrzeuge anzeigt. Das Plugin verwaltet
-anschließend selbstständig die Erneuerung des Zugriffstokens. Ihre Sitzung wird **verschlüsselt in der
+**Sie finden die Rückgabe-URL nicht?** Klappen Sie die gleichnamige Hilfe unter Schaltfläche 4 auf:
+
+- **Firefox**: Kopieren Sie die vollständige Adresse aus der Adressleiste der Fehlerseite.
+- **Chrome und Edge**: Springt die Adressleiste auf die vorherige Seite zurück, öffnen Sie **vor** der
+  Anmeldung die Entwicklertools (Taste **F12**), wählen Sie den Tab **Netzwerk** und aktivieren Sie
+  **Log beibehalten**. Melden Sie sich an und suchen Sie dann die letzte fehlerhafte Anfrage: Ihre
+  Adresse enthält `code=`.
+- **Fehlerseite**: Sie ist normal, ihre Adresse enthält genau den Code, den das Plugin benötigt.
+- **Ersatzweise**: Fügen Sie nur den Wert des Parameters `code` ein (36 Zeichen).
+
+> Meldet eine Meldung einen **abgelehnten Code (ungültig, abgelaufen oder bereits verwendet)** oder
+> dass eine **neue Verbindung erforderlich** ist, starten Sie die Schaltflächen 1 und 2 neu und fügen
+> Sie die neue URL schnell ein. Eine Meldung, die den *Realm* erwähnt, bedeutet, dass die **gewählte
+> Marke nicht zum Konto passt**.
+>
+> Meldet die Meldung **vom Hersteller abgelehnte OAuth-Zugangsdaten (`invalid_client`)**, handelt es
+> sich nicht um einen abgelaufenen Code: Die verwendeten Zugangsdaten (integriert oder
+> benutzerdefiniert) werden nicht mehr akzeptiert. Die Verbindung neu zu starten ändert nichts. Folgen
+> Sie „OAuth-Zugangsdaten": Aktualisieren Sie das Plugin oder verwenden Sie **Automatisch
+> extrahieren** (Methode 2); haben Sie eigene Zugangsdaten eingegeben, prüfen Sie sie oder leeren Sie
+> beide Felder. Der Bereich „Erweiterte Einstellungen und Fehlerbehebung" öffnet sich dann von selbst.
+> Ebenso sind die Zugangsdaten auf die gleiche Weise zu prüfen, wenn die **Anmeldeseite der Marke**
+> (Schritt 2) einen Fehler „Client unbekannt" anzeigt.
+
+Das Badge der Karte wechselt zu „Verbunden". Sie können die Funktion jederzeit über die Schaltfläche
+**Verbindung testen** im Bereich „Erweiterte Einstellungen und Fehlerbehebung" überprüfen, die das
+Ergebnis anzeigt, ohne ein Gerät zu erstellen. Anschließend erstellt **Karte 2** („Fahrzeuge
+synchronisieren") Ihre Geräte. Das Plugin verwaltet anschließend selbstständig die Erneuerung des
+Zugriffstokens. Ihre Sitzung wird **verschlüsselt in der
 Datenbank gespeichert**: Sie übersteht einen Neustart der Box, auch nach einem Stromausfall, sowie
 eine Leerung des Jeedom-Caches. Sie müssen dieses Vorgehen nur wiederholen, wenn die Verbindung
 herstellerseitig widerrufen wird, nach einem Wechsel von Marke oder Anmeldedaten oder nach der
@@ -221,7 +307,7 @@ Jeedom-Meldungen an, dass eine erneute Verbindung erforderlich ist; sie enthält
 Die einfache Verbindung Ihres Kontos (vorheriger Abschnitt) genügt nur für das **Lesen** der
 Telemetriedaten. Um die **Fernbefehle** freizuschalten (Aufwecken, Starten/Stoppen des Ladevorgangs,
 Ladeprogrammierung, Vorklimatisierung, Ver-/Entriegeln, Hupen, Licht), ist eine zusätzliche
-Aktivierung erforderlich: Sie erfolgt im Fieldset **„Fernsteuerung (OTP-Aktivierung)"** der
+Aktivierung erforderlich: Sie erfolgt in **Karte 3 — „Aktivieren Sie die Fernbefehle"** der
 Konfigurationsseite.
 
 > **Voraussetzung**: Das Hauptkonto muss bereits **verbunden** sein (Abschnitt „Kontoverbindung"
@@ -230,13 +316,14 @@ Konfigurationsseite.
 
 Verfahren in 3 Schritten:
 
-1. Klicken Sie auf **Aktivierungs-SMS senden** („1. SMS empfangen") und bestätigen Sie: Eine SMS mit
-   einem Code wird an die mit Ihrem Markenkonto verknüpfte Nummer gesendet.
-2. Geben Sie diesen Code in das Feld **Per SMS erhaltener Code** ein („2. Per SMS erhaltener Code").
-3. Geben Sie Ihren **PIN-Code der App** ein („3. PIN-Code der App" — der 4-stellige Code, den Sie in
-   der mobilen App Ihrer Marke verwenden), und klicken Sie dann auf **Fernsteuerung aktivieren**.
+1. Schritt **A. SMS erhalten**: Klicken Sie auf **Aktivierungs-SMS senden** und bestätigen Sie: Eine
+   SMS mit einem Code wird an die mit Ihrem Markenkonto verknüpfte Nummer gesendet.
+2. Schritt **B. Erhaltenen Code und PIN eingeben**: Geben Sie den Code in **Per SMS erhaltener Code**
+   ein, dann Ihren **4-stelligen PIN-Code** (den Sie in der mobilen App Ihrer Marke verwenden).
+3. Schritt **C. Aktivieren**: Klicken Sie auf **Fernsteuerung aktivieren**.
 
-Der angezeigte Status wechselt zu „Aktiviert".
+Das Badge der Karte wechselt zu „Aktiv". Die Karte erinnert dauerhaft an Ihren Kontingentverbrauch
+(„verwendet: X / 20").
 
 > ⚠️ **Feste und endgültige Kontingente auf Stellantis-Seite**: **6 Codes pro 24 Std.** und **20
 > SMS-Aktivierungen pro Konto, auf Lebenszeit** — diese Zähler werden **nie zurückgesetzt**. Nutzen
@@ -261,7 +348,7 @@ Diese automatische Erneuerung per Code (ohne SMS) findet nur **bei laufendem Dä
 nicht mehr möglich** ist. Bei gestopptem Dämon wird **keine Meldung** ausgegeben: Die Erneuerung erfolgt
 beim Neustart des Dämons. Die Meldung enthält einen Link **„Plugin-Konfiguration öffnen"**.
 
-Klicken Sie in diesem Fall auf **Remote-Token erneuern**: Die Schaltfläche verwendet das registrierte
+Das Badge zeigt in diesem Fall „Abgelaufen": Klicken Sie auf **Remote-Token erneuern** (Schaltfläche nur in diesem Zustand sichtbar): Sie verwendet das registrierte
 OTP-Gerät, **ohne neue SMS**, und **verbraucht 1 Einheit des Kontingents von 6 Codes / 24 Std.**.
 Führen Sie die vollständige 3-Schritte-Aktivierung nur durch, wenn auch diese Erneuerung fehlschlägt,
 und **erstellen Sie danach sofort eine neue Sicherung**: Das OTP-Gerät ändert sich mit jedem erzeugten
@@ -274,11 +361,13 @@ ausprobiert, wenn Sie die Reaktivierung der Fernsteuerung ankreuzen.
 
 ## Zweitkonten (Mehrmarken, nur Lesezugriff)
 
-Sie können bis zu zwei zusätzliche Konten/Marken verknüpfen (einklappbare Abschnitte „Zweitkonto 2"/
-„Zweitkonto 3", sichtbar sobald das Hauptkonto konfiguriert ist): Wählen Sie die **Marke**,
-speichern Sie und verbinden Sie sich dann wie oben beschrieben — **Marke und Verbindung genügen**, es
-werden die integrierten Zugangsdaten verwendet (die „Erweiterten Einstellungen (optional)" funktionieren
-wie beim Hauptkonto). Diese Konten bleiben **schreibgeschützt** (nur Telemetrie) — keine
+Sie können bis zu zwei zusätzliche Konten/Marken im eingeklappten Bereich **„Zweitkonten"** verknüpfen
+(sichtbar, sobald das Hauptkonto konfiguriert ist; laden Sie andernfalls die Seite nach der
+Konfiguration neu). Jedes Konto hat seine eigenen Karten „Verbindung" und „Fahrzeuge": Wählen Sie die
+**Marke**, speichern Sie und verbinden Sie sich dann wie oben beschrieben — **Marke und Verbindung
+genügen**, es werden die integrierten Zugangsdaten verwendet. Sein einklappbarer Bereich
+**„Erweiterte Einstellungen (optional)"** (Zugangsdaten, Weiterleitungs-URL, Verbindung testen)
+funktioniert wie beim Hauptkonto. Diese Konten bleiben **schreibgeschützt** (nur Telemetrie) — keine
 OTP-Aktivierung oder Fernbefehl ist dort verfügbar.
 
 Um ein Zweitkonto zu **deaktivieren**, leeren Sie seine **Marke UND seine Zugangsdaten** (Client-ID und

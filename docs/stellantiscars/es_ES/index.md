@@ -38,22 +38,101 @@ Consecuencias que debe conocer antes de activar el plugin:
 
 ## Configuración del plugin
 
-Vaya a `Plugins → Gestión de plugins → Stellantis Cars → Configuración`. Los parámetros del
-fieldset «Cuenta principal (control remoto)» son comunes a todos los vehículos de esta cuenta.
-**Solo la marca y el país son necesarios**: el Client ID y el Client Secret son opcionales.
+Vaya a `Plugins → Gestión de plugins → Stellantis Cars → Configuración`. La página es un **asistente
+guiado**: una barra de progreso en la parte superior indica dónde se encuentra y a continuación se
+suceden tres tarjetas. **Solo la marca y el país son necesarios** para empezar: los identificadores
+OAuth están integrados en el plugin.
 
-| Campo | Descripción |
+La barra de progreso muestra tres pasos: **Conexión → Vehículos → Comandos remotos**. Un paso
+terminado se pone en verde con una marca de verificación; el paso en curso se resalta. Cada tarjeta
+lleva una **insignia** de estado. Una tarjeta cuyo paso está terminado se **pliega sola** (un clic la
+vuelve a abrir); una tarjeta «Conexión» con error permanece siempre abierta.
+
+Si modifica la marca, el país o un identificador sin **guardar**, la página muestra «Guarde primero la
+configuración»: haga clic en **Guardar** antes de continuar.
+
+### Tarjeta 1 — Conecte su cuenta
+
+El título retoma la marca elegida («Conecte su cuenta Peugeot»…). Insignias: **Conectado**, **No
+conectado**, **Error de conexión** (existe un token pero el fabricante rechaza la conexión; la causa
+se escribe bajo la insignia, por ejemplo identificadores rechazados).
+
+| Campo / botón | Descripción |
 |---|---|
-| **Marca** | La marca de sus vehículos (Peugeot, Citroën, DS, Opel o Vauxhall). **Obligatoria**: la lista empieza en «Elija su marca». Determina el servidor de autenticación, el dominio y los identificadores integrados utilizados. |
-| **País** | Código de país de 2 letras (p. ej. `fr`). Sirve para construir la URL de redirección por defecto, para elegir los identificadores integrados adecuados a su país y para la extracción automática. |
-| **URL de redirección** | `redirect_uri` OAuth2 de la aplicación móvil (p. ej. `mymap://oauth2redirect/fr`). Déjelo vacío para usar el valor por defecto de la marca. |
-| **Client ID** y **Client Secret** (opcionales) | En la zona plegable **«Parámetros avanzados (opcional)»**. Déjelos vacíos en condiciones normales: el plugin usa los identificadores integrados. Véase «Identificadores OAuth» a continuación. El secreto se **almacena cifrado** en Jeedom y nunca aparece en los registros. |
+| **Marca** | Peugeot, Citroën, DS, Opel o Vauxhall. **Obligatoria**: la lista empieza en «Elija su marca». Determina el servidor de conexión y los identificadores integrados. |
+| **País** | Código de país de 2 letras (p. ej. `fr`). Sirve para construir la URL de retorno por defecto y para elegir los identificadores integrados. |
+| **1. Preparar la conexión** | Genera el enlace de conexión. Guarde primero la configuración. |
+| **2. Abrir …** | Abre la página de inicio de sesión de su marca en una pestaña nueva (en gris mientras no se haya usado el botón 1). La URL de retorno esperada se muestra debajo. |
+| **3. Código o URL de retorno** | Zona donde pegar la dirección de la página de error que aparece tras la conexión (recomendado), o solo el código. |
+| **4. Validar la conexión** | Intercambia el código por el acceso a su cuenta. |
 
-Bajo «Parámetros avanzados», una línea indica los identificadores en uso: «Identificadores utilizados:
-integrados en el plugin», «personalizados (introducidos o extraídos)» o «ninguno».
+El procedimiento completo se describe en «Conexión de la cuenta». Bajo el botón 4, la ayuda **«¿No
+encuentra la URL de retorno?»** detalla qué copiar según su navegador.
 
-Mientras no se elija ninguna marca, la página muestra un aviso «Plugin no configurado» y las demás
-funciones del plugin permanecen inactivas. Elija la marca y guarde.
+#### Esquemas de URL de retorno por marca
+
+Tras la conexión, la dirección de la página de error empieza por el *esquema* de su marca. La página
+lo muestra (campo «URL de retorno esperada», parámetro «Scheme de retorno»).
+
+| Marca | Dirección de retorno por defecto (ejemplo `fr`) |
+|---|---|
+| Peugeot | `mymap://oauth2redirect/fr` |
+| Citroën | `mymacsdk://oauth2redirect/fr` |
+| DS | `mymdssdk://oauth2redirect/fr` |
+| Opel | `mymopsdk://oauth2redirect/fr` |
+| Vauxhall | `mymvxsdk://oauth2redirect/fr` |
+
+### Tarjeta 2 — Recupere sus vehículos
+
+Haga clic en **Sincronizar los vehículos**: el plugin consulta su cuenta y crea un dispositivo por
+cada vehículo encontrado. La insignia indica el número de vehículos («2 vehículo(s)») y debajo se
+muestra la lista de vehículos («(desactivado)» para un dispositivo desactivado). La página no se
+recarga: si se crean nuevos dispositivos, recárguela para verlos.
+
+### Tarjeta 3 — Active los comandos remotos
+
+Esta tarjeta desbloquea el control remoto (despertar, carga, bloqueo…). Requiere una activación única
+por SMS con el PIN de su aplicación móvil, detallada en «Control remoto». Insignias: **Activo**,
+**Caducado**, **SMS enviado — a la espera de activación**, **No configurado**.
+
+Una línea recuerda permanentemente la cuota: «20 SMS de activación de por vida por cuenta (usados:
+X / 20) y 6 códigos cada 24 h». Los pasos son:
+
+1. **A. Recibir el SMS**: botón «Enviar el SMS de activación» (se pide confirmación).
+2. **B. Introducir el código recibido y el PIN**: «Código recibido por SMS» y «Código PIN de 4
+   cifras».
+3. **C. Activar**: botón «Activar el control remoto».
+
+Cuando el control remoto ya está activo, la tarjeta indica que una nueva activación solo es útil tras
+la caducidad. Cuando está **Caducado**, aparece un botón **Renovar el token remoto** (sin SMS).
+
+### Secciones plegadas
+
+Bajo las tarjetas, tres secciones están **plegadas por defecto**; su título recuerda lo esencial.
+
+| Sección | Contenido |
+|---|---|
+| **Cuentas secundarias** | Resumen: «ninguno» o «N cuenta(s) configurada(s)». Véase «Cuentas secundarias». Visible una vez configurada la cuenta principal; si no, la página pide configurarla primero (y luego recargar la página). |
+| **Opciones** | **Zona del domicilio (geofencing)**: latitud, longitud y radio en metros (150 m por defecto). El resumen indica «Zona de domicilio: definida» o «no definida». Déjelo vacío para desactivar. |
+| **Parámetros avanzados y solución de problemas** | Véase más abajo. El título recuerda los identificadores en uso: «integrados en el plugin», «personalizados (introducidos o extraídos)» o «ninguno». |
+
+#### Parámetros avanzados y solución de problemas
+
+- **Credenciales OAuth** (bloque «Identificadores OAuth»): Client ID, Client Secret, botón **Extraer
+  automáticamente** (véase «Identificadores OAuth»). Nada que rellenar en condiciones normales.
+- **Servidores y direcciones**: **URL de redirección** (vacío = valor por defecto de la marca, en
+  gris), **URL de la aplicación móvil (avanzado)**, **Host del broker MQTT (avanzado)**, **Puerto del
+  demonio (avanzado)** y **URL del servicio de teselas del mapa (opcional)**. Déjelos vacíos salvo
+  necesidad concreta.
+- **Parámetros técnicos (solo lectura)**: URL de la API, URL de autorización, URL del token, Realm,
+  Scheme de retorno, Scope y **Customer ID**. Siguen la marca elegida. El Customer ID se muestra
+  **truncado** (solo el principio y el final): basta para comprobar que se ha obtenido. Se recupera
+  automáticamente al activar los comandos remotos; antes, la página indica «Aún no obtenido».
+- **Solución de problemas**: **Probar la conexión** comprueba el acceso a su cuenta sin crear ningún
+  dispositivo y muestra el resultado. Un bloque **Copia de seguridad y restauración de la
+  autenticación** permite exportar y luego restaurar su conexión en un archivo cifrado con una frase
+  de contraseña (12 caracteres como mínimo, nunca almacenada). Tras una restauración correcta, la
+  página se recarga sola.
 
 ## Identificadores OAuth (Client ID / Client Secret)
 
@@ -65,7 +144,7 @@ solo sirven si el fabricante los cambia.
 
 ### Método 1 (por defecto): nada que hacer, identificadores integrados
 
-Elija la **marca** y el **país**, guarde y pase a «Conexión de la cuenta»: el plugin usa los
+Elija la **marca** y el **país** (tarjeta 1), guarde y pase a «Conexión de la cuenta»: el plugin usa los
 identificadores integrados de la marca (y del país) elegidos. Deje vacíos los campos **Client ID** y
 **Client Secret**.
 
@@ -91,11 +170,10 @@ identificadores integrados de la marca (y del país) elegidos. Deje vacíos los 
 ### Método 2 (si se rechazan los identificadores integrados): extracción automática en Jeedom
 
 El propio plugin puede descargar la aplicación móvil de su marca y extraer las credenciales, sin
-necesidad de instalar ninguna herramienta externa. El botón se encuentra en la zona plegable
-**«Parámetros avanzados (opcional)»**:
+necesidad de instalar ninguna herramienta externa. El botón se encuentra en la sección plegada **«Parámetros avanzados y solución de problemas»** (bloque «Identificadores OAuth»):
 
 1. En la configuración del plugin, seleccione la **Marca** e introduzca el **País** (p. ej. `fr`) y
-   luego despliegue **Parámetros avanzados (opcional)**.
+   luego despliegue **Parámetros avanzados y solución de problemas**.
 2. Haga clic en el botón **Extraer automáticamente**.
 3. Confirme el aviso mostrado («Esta API no es oficial. ¿Continuar?»): comienza la descarga de la
    aplicación (~100 MB), alojada en un repositorio comunitario de terceros.
@@ -108,7 +186,7 @@ necesidad de instalar ninguna herramienta externa. El botón se encuentra en la 
 > **Raspberry Pi con tarjeta SD** (donde conviene ahorrar espacio y escrituras) — o **en caso de
 > fallo** — prefiera el **Método 3** siguiente, que debe realizarse en un ordenador.
 
-El campo avanzado **URL de la aplicación móvil (avanzado)** (`apk_url`) permite indicar otra URL de
+El campo **URL de la aplicación móvil (avanzado)** (sección «Parámetros avanzados y solución de problemas», bloque «Servidores y direcciones») permite indicar otra URL de
 archivo `.apk.bz2` si el repositorio comunitario por defecto no está disponible o se ha trasladado;
 déjelo vacío en el caso general.
 
@@ -137,8 +215,7 @@ print("Client Secret =", p.client_secret)
 PY
 ```
 
-Copie los dos valores mostrados en los campos **Client ID** y **Client Secret** de «Parámetros
-avanzados (opcional)» y seleccione la marca correspondiente al APK utilizado.
+Copie los dos valores mostrados en los campos **Client ID** y **Client Secret** de «Parámetros avanzados y solución de problemas» y seleccione la marca correspondiente al APK utilizado.
 
 APK por marca (repositorio [flobz/psa_apk](https://github.com/flobz/psa_apk), que archiva versiones
 que se sabe que funcionan):
@@ -162,44 +239,52 @@ que se sabe que funcionan):
 
 ## Conexión de la cuenta
 
-Una vez guardada la configuración, conecte el plugin a su cuenta (sección «Conexión de la cuenta» de
-la página de configuración). Esta conexión se realiza preferentemente desde un **ordenador con un
-navegador que disponga de herramientas de desarrollo**:
+Una vez guardados la marca y el país, conecte el plugin a su cuenta (**tarjeta 1 — «Conecte su
+cuenta»** de la página de configuración). Esta conexión se realiza preferentemente desde un
+**ordenador con un navegador que disponga de herramientas de desarrollo**:
 
-1. Haga clic en **Generar URL de autorización** y luego abra el enlace mostrado en su navegador.
-2. Inicie sesión con las credenciales de la aplicación móvil de su marca (correo electrónico +
-   contraseña).
-   > ⚠️ Las cuentas PSA limitan la **contraseña a 16 caracteres**: si la suya es más larga, el inicio
-   > de sesión puede fallar en el sitio web de la marca.
-3. Tras iniciar sesión, el navegador intenta abrir la aplicación móvil (dirección que empieza por
-   `mymap://…`, `mymacsdk://…` según la marca) y muestra una **página de error: esto es normal**, el
-   navegador no sabe abrir este tipo de dirección.
-   - **Caso sencillo**: la barra de direcciones contiene la URL completa `…://oauth2redirect/…?code=…`.
-     Cópiela **entera**.
-   - **Si la barra de direcciones no muestra nada aprovechable**: abra las herramientas de desarrollo
-     (**F12**) → pestaña **Red (Network)** y luego provoque la redirección. Localice la línea cuya
-     dirección empieza por el esquema de su marca (`mymap://…`) y copie el valor del parámetro
-     **`code`** (una cadena de **36 caracteres**).
-4. Pegue la URL completa (o, en su defecto, solo el `code`) en el campo **Código de autorización** y
-   haga clic en **Validar el código** **sin esperar**: el código solo es válido unos instantes y es de
-   un solo uso.
-   > Si aparece un mensaje de **código rechazado (no válido, caducado o ya utilizado)** o de que se
-   > **requiere una nueva conexión**, regenere la URL (paso 1) y pegue la nueva URL rápidamente. Un
-   > mensaje que mencione el *realm* significa que la **marca seleccionada no corresponde a la
-   > cuenta**.
-   >
-   > Si el mensaje indica **identificadores OAuth rechazados por el fabricante (`invalid_client`)**, no
-   > se trata de un código caducado: los identificadores utilizados (integrados o personalizados) ya no
-   > se aceptan. Regenerar la URL no cambiará nada. Siga «Identificadores OAuth»: actualice el plugin o
-   > use **Extraer automáticamente** (método 2); si había introducido sus propios identificadores,
-   > compruébelos o vacíe ambos campos para usar los integrados. Del mismo modo, si la **página de
-   > inicio de sesión de la marca** (paso 2) muestra un error «cliente desconocido», hay que revisar los
-   > identificadores de la misma manera.
+1. Haga clic en **1. Preparar la conexión** y luego en **2. Abrir …** (el botón está en gris mientras
+   no se haya usado el 1): la página de inicio de sesión de su marca se abre en una pestaña nueva. La
+   **URL de retorno esperada** se muestra bajo los botones.
+2. Inicie sesión con las credenciales de la aplicación móvil de su marca (correo + contraseña).
+   > ⚠️ Las cuentas PSA limitan la **contraseña a 16 caracteres**: si la suya es más larga, la
+   > conexión puede fallar en el sitio de la marca.
+3. Tras iniciar sesión, el navegador intenta abrir la aplicación móvil (dirección que empieza por el
+   *esquema* de su marca, véase la tabla «Esquemas de URL de retorno por marca») y muestra una
+   **página de error: es normal**, el navegador no sabe abrir este tipo de dirección. Copie la
+   dirección completa de esta página (contiene `code=`).
+4. Péguela en el campo **3. Código o URL de retorno** (en su defecto, pegue solo el `code`, 36
+   caracteres) y luego haga clic en **4. Validar la conexión** **sin esperar**: el código solo es
+   válido unos instantes y es de un solo uso.
 
-El estado pasa a «Conectado a la cuenta». Puede comprobar en cualquier momento su correcto
-funcionamiento mediante el botón **Probar la conexión** de la página del plugin (`Plugins → Objetos
-conectados → Stellantis Cars`), que muestra el número de vehículos encontrados en la cuenta. A
-partir de entonces, el plugin gestiona por sí solo la renovación del token de acceso. Su sesión se **conserva en la base
+**¿No encuentra la URL de retorno?** Despliegue la ayuda del mismo nombre bajo el botón 4:
+
+- **Firefox**: copie la dirección completa que aparece en la barra de direcciones de la página de
+  error.
+- **Chrome y Edge**: si la barra de direcciones vuelve a la página anterior, abra las herramientas de
+  desarrollo (tecla **F12**) **antes** de iniciar sesión, elija la pestaña **Red** y marque
+  **Conservar registro**. Inicie sesión y localice la última solicitud con error: su dirección
+  contiene `code=`.
+- **Página de error**: es normal, su dirección contiene precisamente el código que necesita el plugin.
+- **En su defecto**: pegue solo el valor del parámetro `code` (36 caracteres).
+
+> Si un mensaje indica un **código rechazado (inválido, caducado o ya utilizado)** o que es necesaria
+> una **nueva conexión**, vuelva a lanzar los botones 1 y 2 y pegue rápidamente la nueva URL. Un
+> mensaje que mencione el *realm* significa que la **marca elegida no corresponde a la cuenta**.
+>
+> Si el mensaje indica **credenciales OAuth rechazadas por el fabricante (`invalid_client`)**, no se
+> trata de un código caducado: las credenciales utilizadas (integradas o personalizadas) ya no son
+> aceptadas. Relanzar la conexión no cambiará nada. Siga «Identificadores OAuth»: actualice el plugin o
+> utilice **Extraer automáticamente** (método 2); si había introducido sus propias credenciales,
+> compruébelas o vacíe los dos campos. La sección «Parámetros avanzados y solución de problemas» se
+> abre entonces sola. Del mismo modo, si la **página de inicio de sesión de la marca** (paso 2) muestra
+> un error «cliente desconocido», las credenciales deben revisarse de la misma manera.
+
+La insignia de la tarjeta pasa a «Conectado». Puede comprobar el buen funcionamiento en cualquier
+momento mediante el botón **Probar la conexión** de la sección «Parámetros avanzados y solución de
+problemas», que muestra el resultado sin crear ningún dispositivo. Después, la **tarjeta 2**
+(«Sincronizar los vehículos») crea sus dispositivos. A partir de entonces, el plugin gestiona por sí
+solo la renovación del token de acceso. Su sesión se **conserva en la base
 de datos (cifrada)**: sobrevive al reinicio de la caja, incluso tras un corte de corriente, y al
 vaciado de la caché de Jeedom. Solo deberá repetir este procedimiento si la conexión es revocada por
 el fabricante, tras un cambio de marca o de credenciales, o tras **restaurar una copia de seguridad
@@ -212,7 +297,7 @@ enlace **«Abrir la configuración del plugin»**.
 La simple conexión de su cuenta (sección anterior) solo es suficiente para la **lectura** de la
 telemetría. Para desbloquear los **comandos remotos** (despertar, iniciar/detener la carga,
 programación de la carga, preacondicionamiento, bloqueo/desbloqueo, claxon, luces), es necesaria una
-activación adicional: se realiza en el fieldset **«Control remoto (activación OTP)»** de la página de
+activación adicional: se realiza en la **tarjeta 3 — «Active los comandos remotos»** de la página de
 configuración.
 
 > **Requisito previo**: la cuenta principal ya debe estar **conectada** (sección «Conexión de la
@@ -221,14 +306,14 @@ configuración.
 
 Procedimiento en 3 pasos:
 
-1. Haga clic en **Enviar el SMS de activación** («1. Recibir el SMS») y confirme: se envía un SMS con
-   un código al número asociado a su cuenta de marca.
-2. Introduzca este código en el campo **Código recibido por SMS** («2. Código recibido por SMS»).
-3. Introduzca su **Código PIN de la aplicación** («3. Código PIN de la aplicación» — el código de 4
-   cifras que utiliza en la aplicación móvil de su marca), y luego haga clic en **Activar el control
-   remoto**.
+1. Paso **A. Recibir el SMS**: haga clic en **Enviar el SMS de activación** y confirme: se envía un
+   SMS con un código al número asociado a su cuenta de marca.
+2. Paso **B. Introducir el código recibido y el PIN**: introduzca el código en **Código recibido por
+   SMS** y luego su **Código PIN de 4 cifras** (el que utiliza en la aplicación móvil de su marca).
+3. Paso **C. Activar**: haga clic en **Activar el control remoto**.
 
-El estado mostrado pasa a «Activado».
+La insignia de la tarjeta pasa a «Activo». La tarjeta recuerda permanentemente su consumo de la cuota
+(«usados: X / 20»).
 
 > ⚠️ **Cuotas estrictas y definitivas por parte de Stellantis**: **6 códigos por 24 h** y **20
 > activaciones por SMS por cuenta, de por vida** — estos contadores **nunca se reinician**. Utilice
@@ -253,7 +338,7 @@ Esta renovación automática por código (sin SMS) solo se realiza **con el demo
 posible**. Con el demonio detenido, **no se emite ninguna alerta**: la renovación se hará al reiniciar
 el demonio. El mensaje de alerta incluye un enlace **«Abrir la configuración del plugin»**.
 
-En ese caso, haga clic en **Renovar el token remoto**: reutiliza el dispositivo OTP registrado, **sin
+En ese caso, la insignia indica «Caducado»: haga clic en **Renovar el token remoto** (botón visible solo en este estado): reutiliza el dispositivo OTP registrado, **sin
 nuevo SMS**, y **consume 1 unidad de la cuota de 6 códigos / 24 h**. Repita la activación completa en
 3 pasos solo si esta renovación también falla, y **haga enseguida una nueva copia de seguridad**: el
 dispositivo OTP cambia con cada código generado, por lo que una copia ya no puede repararlo en cuanto
@@ -265,12 +350,14 @@ actual: el de la copia solo se prueba si marca la casilla de reactivación del c
 
 ## Cuentas secundarias (multi-marca, solo lectura)
 
-Puede vincular hasta dos cuentas/marcas adicionales (secciones plegables «Cuenta secundaria 2»/«Cuenta
-secundaria 3», visibles una vez configurada la cuenta principal): elija la **marca**, guarde y
-realice después la conexión descrita anteriormente — **la marca y la conexión bastan**, se usan los
-identificadores integrados (los «Parámetros avanzados (opcional)» funcionan como en la cuenta
-principal). Estas cuentas permanecen de **solo lectura** (únicamente telemetría) — no hay activación
-OTP ni comando remoto disponible en ellas.
+Puede vincular hasta dos cuentas/marcas adicionales, en la sección plegada **«Cuentas secundarias»**
+(visible una vez configurada la cuenta principal; si no, recargue la página tras configurarla). Cada
+cuenta tiene sus propias tarjetas «Conexión» y «Vehículos»: elija la **marca**, guarde y realice
+después la conexión descrita anteriormente — **la marca y la conexión bastan**, se usan los
+identificadores integrados. Su zona plegable **«Parámetros avanzados (opcional)»** (identificadores,
+URL de redirección, Probar la conexión) funciona como la de la cuenta principal. Estas cuentas
+permanecen de **solo lectura** (únicamente telemetría) — no hay activación OTP ni comando remoto
+disponible en ellas.
 
 Para **desactivar** una cuenta secundaria, vacíe su **marca Y sus identificadores** (Client ID y Client
 Secret): vaciar solo la marca no basta si todavía hay un par de identificadores introducido.

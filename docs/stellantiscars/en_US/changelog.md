@@ -22,6 +22,10 @@
 - Documentation: documentation on account connection, remote control and supervision updated: session kept across restarts, token maintenance with the daemon stopped, alert only if automatic renewal fails. <!-- UC64 -->
 - Added: a vehicle's basic information (doors, preconditioning, energy, position, mileage) is no longer created when the API never returns the matching data for that vehicle, and a new "Detected data blocks" field on the equipment page shows what the API has already returned; data that stops being returned never deletes a command or its history. <!-- UC55 -->
 - Documentation: new "Which commands are created for my vehicle?" section explaining why the list of commands varies from one vehicle to another and how to read the "Detected data blocks" field. <!-- UC55 -->
+- Added: the configuration page becomes a three-step wizard (Connection, Vehicles, Remote commands) with a progress bar and status badges; technical settings are folded into "Advanced settings and troubleshooting" and the displayed return address follows the selected brand. <!-- UC63 -->
+- Documentation: the configuration documentation describes the new three-step flow, each brand's return address and how to find it in Firefox and Chrome/Edge. <!-- UC63 -->
+- Fix: the GPS position is updated again (it is read from the vehicle data instead of a separate call that was failing), which also reduces the number of API calls; the 6 OTP codes per day quota is no longer reset by clearing the cache and its message shows when it frees up; the Jeedom API key no longer appears in the daemon log in debug mode; the lock state is recognised whatever format the API returns
+- Change: the Usage statistics page shows the per-endpoint call breakdown in a table
 
 # 12/05/2026
 

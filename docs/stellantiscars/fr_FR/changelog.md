@@ -22,6 +22,10 @@
 - Documentation : documentation de la connexion au compte, du pilotage à distance et de la supervision mise à jour : session conservée au redémarrage, entretien du jeton démon arrêté, alerte seulement si le renouvellement automatique échoue. <!-- UC64 -->
 - Ajout : les informations de base d'un véhicule (portes, préconditionnement, énergie, position, kilométrage) ne sont plus créées quand l'API ne renvoie jamais la donnée correspondante pour ce véhicule, et un nouveau champ « Blocs de données détectés » sur la page de l'équipement indique ce que l'API a déjà renvoyé ; une donnée qui cesse d'être renvoyée ne supprime jamais une commande ni son historique. <!-- UC55 -->
 - Documentation : nouvelle section « Quelles commandes sont créées pour mon véhicule ? » expliquant pourquoi la liste des commandes varie d'un véhicule à l'autre et comment lire le champ « Blocs de données détectés ». <!-- UC55 -->
+- Ajout : la page de configuration devient un assistant en trois étapes (Connexion, Véhicules, Commandes à distance) avec frise de progression et badges d'état ; les réglages techniques sont repliés dans « Paramètres avancés et dépannage » et l'adresse de retour affichée suit la marque choisie. <!-- UC63 -->
+- Documentation : la documentation de configuration décrit le nouveau parcours en trois étapes, l'adresse de retour propre à chaque marque et comment la retrouver sous Firefox et Chrome/Edge. <!-- UC63 -->
+- Correctif : la position GPS est de nouveau mise à jour (elle est lue dans les données du véhicule au lieu d'un appel séparé qui échouait), ce qui réduit aussi le nombre d'appels à l'API ; le quota de 6 codes OTP par jour n'est plus remis à zéro par un vidage du cache et son message indique l'heure à laquelle il se libère ; la clé API Jeedom n'apparaît plus dans le log du démon en mode debug ; l'état de verrouillage est reconnu quel que soit le format renvoyé par l'API
+- Évolution : la page Statistiques d'usage présente le détail des appels par endpoint dans un tableau
 
 # 05/12/2026
 
