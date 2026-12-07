@@ -236,6 +236,89 @@ Beschaffung der Anmeldedaten und zur Verbindung wie oben, doch diese Konten blei
   Kontrollleuchten…) als in Szenarien nutzbare Befehle.
 - **Ladestatistiken**: Erkennung von Ladevorgängen, geschätzte Energie/Dauer/Kosten.
 
+- **Szenariofähige Überwachung**: drei Statusbefehle (Kontoverbindung, Fernsteuerung, Alter der
+  letzten Synchronisierung), um bei Verbindungsverlust benachrichtigt zu werden (siehe nächster
+  Abschnitt).
+
+## Überwachung: bei Verbindungsverlust benachrichtigt werden
+
+Jedes Fahrzeug verfügt über drei **Info**-Befehle, die **im Widget ausgeblendet**, aber im Reiter
+**Befehle** des Geräts sichtbar sind. Verwenden Sie sie als **Szenario-Auslöser**, um bei
+Verbindungsverlust gewarnt zu werden.
+
+| Befehl | Kennung | Inhalt |
+|---|---|---|
+| Status Kontoverbindung | `connection_status` | Status der Verbindung zum Herstellerkonto (Datenabruf). |
+| Status Fernsteuerung | `remote_status` | Status der Fernsteuerung (OTP-Aktivierung + MQTT-Dämon). |
+| Alter der letzten Synchronisierung | `last_sync_age` | Seit der letzten **erfolgreichen** Synchronisierung durch das Plugin vergangene Minuten. |
+
+### Statuswerte
+
+Die Werte sind feste Codes, **nie übersetzt**: Geben Sie sie in Ihren Szenarien unverändert ein.
+
+| Wert | Bedeutung |
+|---|---|
+| `OK` | Die Verbindung funktioniert (oder erleidet eine vorübergehende, noch tolerierte Störung, siehe unten). |
+| `EXPIRED` | Eine Aktion Ihrerseits ist erforderlich: **manuelle Neuverbindung** des Kontos oder **Reaktivierung / Erneuerung** der Fernsteuerung. |
+| `ERROR` | Die Verbindung ist fehlgeschlagen: lang andauernde Störung oder vom Broker abgelehnter MQTT-Dämon. |
+| `UNKNOWN` | Konto nicht konfiguriert: Der Status kann nicht bestimmt werden. |
+| `UNCONFIGURED` | Fernsteuerung nicht aktiviert oder Fahrzeug eines **Zweitkontos** (die Fernsteuerung ist dem Hauptkonto vorbehalten). Wert nur für `remote_status`. |
+
+**Karenzzeit von 1 Stunde**: Eine vorübergehende Netzwerk- oder Serverstörung lässt den Status auf
+`OK`. Er wechselt nur auf `ERROR`, wenn sie **länger als 1 Stunde** dauert. `EXPIRED` wird dagegen
+**sofort** veröffentlicht, wenn eine manuelle Neuverbindung erforderlich ist (Konto) oder die
+Fernsteuerung reaktiviert werden muss, und `ERROR` wird **sofort** veröffentlicht, wenn der Broker den
+Dämon ablehnt (wiederholte Authentifizierungsfehler).
+
+### Alter der letzten Synchronisierung
+
+`last_sync_age` zählt die **Minuten seit der letzten erfolgreichen Synchronisierung durch das
+Plugin**. Es unterscheidet sich vom Befehl „Letzte Aktualisierung", dem Datum der Daten auf
+Fahrzeugseite (ein im Ruhezustand geparktes Fahrzeug kann alte Daten haben, obwohl die
+Synchronisierung funktioniert). Bei normaler Taktung bleibt der Wert nahe 0; im **Privacy-Modus** kann
+er bis auf ca. 30 Minuten steigen.
+
+### Warnung „Synchronisierung gestört"
+
+Ist seit **3 Stunden** keine Synchronisierung erfolgreich, während die Kontoverbindung `OK` ist,
+veröffentlicht das Plugin eine Warnung „Synchronisierung gestört" im **Nachrichtencenter**. Sie wird
+nicht im **Privacy-Modus** ausgegeben, wenn die **automatische Aktualisierung** für das Fahrzeug
+**deaktiviert** ist oder wenn Sie eine **benutzerdefinierte Taktung** eingestellt haben. Sie wird bei
+Wiederaufnahme **automatisch aufgehoben**.
+
+### Beispiele für Szenario-Auslöser
+
+- Verlust der Kontoverbindung: `#[Objekt][Fahrzeug][Status Kontoverbindung]# != "OK"`
+- Fernsteuerung zu reaktivieren: `#[Objekt][Fahrzeug][Status Fernsteuerung]# == "EXPIRED"`
+- Eingefrorene Synchronisierung: `#[Objekt][Fahrzeug][Alter der letzten Synchronisierung]# > 180`
+
+Tipp: `last_sync_age` ändert sich sehr häufig. Um nicht ständig benachrichtigt zu werden, aktivieren
+Sie die Wiederholungsoption des Szenarios auf „nicht wiederholen" oder verwenden Sie lieber die
+Status `connection_status` / `remote_status`, die sich nur bei einer Störung ändern.
+
+### Gesundheitsseite
+
+Die Seite **Gesundheit** von Jeedom zeigt dieselben Codes an. Während der Karenzzeit fügt sie den
+Hinweis „vorübergehende Beeinträchtigung läuft" hinzu: Der Status bleibt `OK`, aber eine Störung
+besteht.
+
+### Gut zu wissen
+
+- Ein Steuerbefehl wird **sofort abgelehnt**, mit einer eindeutigen Meldung, wenn der MQTT-Dämon
+  gestoppt, blockiert oder in Wiederverbindung ist: Er wird nicht mehr ins Leere gesendet. Prüfen Sie
+  die Gesundheitsseite und versuchen Sie es erneut, sobald der Dämon wieder verbunden ist.
+- Eine Netzwerkstörung bei der Erneuerung des Fernsteuerungs-Tokens **erzwingt keine Reaktivierung
+  mehr**: Das Token wird behalten und die Erneuerung erneut versucht.
+- Die native Jeedom-Option **„Maximal zulässige Verzögerung zwischen 2 Nachrichten"** des Geräts
+  **löst nicht mehr aus**: Die Status werden regelmäßig neu geschrieben. Verwenden Sie stattdessen
+  `last_sync_age`.
+
+### Grenzen der Überwachung
+
+- Die Schwellen (1 h Karenz, 3 h für die Warnung) können in einer zukünftigen Version anpassbar werden.
+- Nach einem **Leeren des Jeedom-Caches** bleibt `last_sync_age` bis zur nächsten erfolgreichen
+  Synchronisierung eingefroren.
+
 ## Grenzen & bewährte Praktiken
 
 - **Datenaktualität**: Die Telemetriedaten werden durch **periodische Abfrage** (standardmäßig
@@ -256,5 +339,8 @@ Beschaffung der Anmeldedaten und zur Verbindung wie oben, doch diese Konten blei
   Plugins**.
 - **Fernsteuerung nur für ein Konto**: Fernbefehle funktionieren nur beim Hauptkonto; Zweitkonten
   bleiben schreibgeschützt (siehe oben).
+- **Überwachung**: Um bei Verbindungsverlust benachrichtigt zu werden, stützen Sie Ihre Szenarien
+  auf die Statusbefehle (Abschnitt „Überwachung") statt auf die native maximale Verzögerung von Jeedom,
+  die wirkungslos geworden ist.
 - **Inoffizielle API**: Wie oben erwähnt, kann diese Integration bei einer Änderung auf
   Stellantis-Seite ohne Vorankündigung aufhören zu funktionieren.

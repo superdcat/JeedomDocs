@@ -9,6 +9,13 @@
 > applications mobiles MyPeugeot / MyCitroën / MyDS / MyOpel / MyVauxhall). Consultez l'avertissement
 > en tête de la documentation avant utilisation.
 
+# 07/12/2026
+
+- Ajout : trois nouvelles informations masquées par véhicule (« État connexion compte », « État pilotage à distance », « Âge dernière synchronisation ») permettent de déclencher un scénario (mail, notification…) quand la connexion au compte ou le pilotage à distance est perdu, ou quand les données ne se mettent plus à jour ; une alerte apparaît dans le centre de messages après 3 h sans synchronisation, et la page Santé affiche les mêmes états. <!-- UC79 -->
+- Évolution : une commande de pilotage à distance est désormais refusée immédiatement, avec un message explicite, quand le démon MQTT est arrêté, bloqué ou en reconnexion (au lieu d'être envoyée dans le vide), et une coupure réseau pendant le renouvellement du jeton de pilotage à distance n'oblige plus à réactiver le pilotage. <!-- UC79 -->
+- Documentation : nouvelle section de documentation « Supervision : être prévenu d'une perte de connexion ». <!-- UC79 -->
+- Correctif : restaurer une sauvegarde d'authentification ne déconnecte plus le compte (la session en cours est conservée au lieu d'être remplacée par celle, périmée, de la sauvegarde) ; « Renouveler le jeton distant » indique désormais la vraie cause d'un échec (quota, serveur OTP, dépendances) et n'efface plus l'appareil OTP, ce qui évitait de consommer un SMS d'activation.
+
 # 05/12/2026
 
 - **Panneau « Mes véhicules » — correction d'affichage** : le titre de chaque carte affichait du code

@@ -9,6 +9,13 @@
 > móviles MyPeugeot / MyCitroën / MyDS / MyOpel / MyVauxhall). Consulte la advertencia al principio de
 > la documentación antes de usarlo.
 
+# 07/12/2026
+
+- Añadido: tres nuevos comandos de información ocultos por vehículo (« État connexion compte » – estado de la conexión de la cuenta, « État pilotage à distance » – estado del control remoto, « Âge dernière synchronisation » – antigüedad de la última sincronización) permiten lanzar un escenario (correo, notificación…) cuando se pierde la conexión con la cuenta o el control remoto, o cuando los datos dejan de actualizarse; aparece una alerta en el centro de mensajes tras 3 h sin sincronización, y la página Salud muestra los mismos estados. <!-- UC79 -->
+- Evolución: un comando de control remoto se rechaza ahora de inmediato, con un mensaje explícito, cuando el demonio MQTT está detenido, bloqueado o reconectándose (en lugar de enviarse al vacío), y un corte de red durante la renovación del token de control remoto ya no obliga a reactivar el control remoto. <!-- UC79 -->
+- Documentación: nueva sección de documentación sobre supervisión: recibir un aviso cuando se pierde la conexión. <!-- UC79 -->
+- Corrección: restaurar una copia de seguridad de autenticación ya no desconecta la cuenta (se conserva la sesión actual en lugar de sustituirla por la caducada de la copia); «Renovar el token remoto» indica ahora la causa real de un fallo (cuota, servidor OTP, dependencias) y ya no borra el dispositivo OTP, lo que obligaba a gastar un SMS de activación.
+
 # 05/12/2026
 
 - **Panel «Mis vehículos» — corrección de visualización**: el título de cada tarjeta mostraba código

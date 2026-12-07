@@ -227,6 +227,83 @@ disponible.
 - **Alertes véhicule** : remontée générique des alertes constructeur (pneus, AdBlue, lave-glace,
   voyants…) sous forme de commandes exploitables en scénario.
 - **Statistiques de charge** : détection des sessions de charge, énergie/durée/coût estimés.
+- **Supervision scénarisable** : trois commandes d'état (connexion au compte, pilotage à distance,
+  âge de la dernière synchronisation) pour être prévenu d'une perte de connexion (cf. section
+  suivante).
+
+## Supervision : être prévenu d'une perte de connexion
+
+Chaque véhicule dispose de trois commandes **info**, **masquées du widget** mais visibles dans l'onglet
+**Commandes** de l'équipement. Utilisez-les comme **déclencheurs de scénario** pour être averti quand la
+connexion se perd.
+
+| Commande | Identifiant | Contenu |
+|---|---|---|
+| État connexion compte | `connection_status` | État de la connexion au compte constructeur (lecture des données). |
+| État pilotage à distance | `remote_status` | État du pilotage à distance (activation OTP + démon MQTT). |
+| Âge dernière synchronisation | `last_sync_age` | Minutes écoulées depuis la dernière synchronisation **réussie** par le plugin. |
+
+### Valeurs des états
+
+Les valeurs sont des codes fixes, **jamais traduits** : tapez-les tels quels dans vos scénarios.
+
+| Valeur | Signification |
+|---|---|
+| `OK` | La connexion fonctionne (ou subit un incident passager encore toléré, voir ci-dessous). |
+| `EXPIRED` | Une action de votre part est nécessaire : **reconnexion manuelle** du compte, ou **réactivation / renouvellement** du pilotage à distance. |
+| `ERROR` | La connexion est en échec : incident prolongé, ou démon MQTT refusé par le broker. |
+| `UNKNOWN` | Compte non configuré : l'état ne peut pas être déterminé. |
+| `UNCONFIGURED` | Pilotage à distance non activé, ou véhicule d'un **compte secondaire** (le pilotage est réservé au compte principal). Valeur propre à `remote_status`. |
+
+**Grâce d'1 heure** : un incident réseau ou serveur passager laisse l'état à `OK`. Il ne passe à `ERROR`
+que s'il dure **plus d'1 heure**. En revanche, `EXPIRED` est publié **immédiatement** quand une
+reconnexion manuelle est requise (compte) ou que le pilotage à distance doit être réactivé, et `ERROR`
+est publié **immédiatement** si le broker refuse le démon (échecs d'authentification répétés).
+
+### Âge de la dernière synchronisation
+
+`last_sync_age` compte les **minutes depuis la dernière synchronisation réussie par le plugin**. Il est
+différent de la commande « Dernière MAJ », qui est la date de la donnée côté véhicule (un véhicule garé
+en veille peut avoir une donnée ancienne alors que la synchronisation fonctionne). En cadence normale,
+la valeur reste proche de 0 ; en **mode privacy**, elle peut monter jusqu'à ~30 minutes.
+
+### Alerte « synchronisation en panne »
+
+Si aucune synchronisation n'a réussi depuis **3 heures** alors que la connexion au compte est `OK`, le
+plugin publie une alerte « Synchronisation en panne » dans le **centre de messages**. Elle n'est pas
+émise en **mode privacy**, si le **rafraîchissement automatique est désactivé** pour le véhicule ou si
+vous avez réglé une **cadence personnalisée**. Elle est **levée automatiquement** à la reprise.
+
+### Exemples de déclencheurs de scénario
+
+- Perte de connexion au compte : `#[Objet][Véhicule][État connexion compte]# != "OK"`
+- Pilotage à distance à réactiver : `#[Objet][Véhicule][État pilotage à distance]# == "EXPIRED"`
+- Synchronisation figée : `#[Objet][Véhicule][Âge dernière synchronisation]# > 180`
+
+Conseil : `last_sync_age` change très souvent. Pour ne pas être notifié en boucle, activez l'option de
+répétition du scénario sur « ne pas répéter », ou utilisez plutôt les états `connection_status` /
+`remote_status` qui ne changent que lors d'un incident.
+
+### Page Santé
+
+La page **Santé** de Jeedom affiche les mêmes codes. Pendant la période de grâce, elle ajoute la mention
+« dégradation transitoire en cours » : l'état reste `OK`, mais un incident est en cours.
+
+### Comportements à connaître
+
+- Une commande de pilotage est **refusée immédiatement**, avec un message explicite, quand le démon
+  MQTT est arrêté, bloqué ou en reconnexion : elle n'est plus envoyée dans le vide. Consultez la page
+  Santé, puis réessayez une fois le démon reconnecté.
+- Un incident réseau pendant le renouvellement du jeton de pilotage à distance **ne force plus de
+  réactivation** : le jeton est conservé et le renouvellement est retenté.
+- L'option native Jeedom **« Délai max autorisé entre 2 messages »** de l'équipement **ne se déclenche
+  plus** : les états sont réécrits régulièrement. Utilisez `last_sync_age` à la place.
+
+### Limites de la supervision
+
+- Les seuils (1 h de grâce, 3 h pour l'alerte) peuvent être ajustés dans une version future.
+- Après un **vidage du cache Jeedom**, `last_sync_age` reste figé jusqu'à la prochaine synchronisation
+  réussie.
 
 ## Limites & bonnes pratiques
 
@@ -246,5 +323,7 @@ disponible.
   véhicule (moins d'interrogations) et signale la situation — **ce n'est pas une panne du plugin**.
 - **Pilotage à distance mono-compte** : les commandes à distance ne fonctionnent que sur le compte
   principal ; les comptes secondaires restent en lecture seule (cf. ci-dessus).
+- **Supervision** : pour être prévenu d'une perte de connexion, basez vos scénarios sur les commandes
+  d'état (section « Supervision ») plutôt que sur le délai max natif de Jeedom, devenu inopérant.
 - **API non officielle** : comme rappelé plus haut, cette intégration peut cesser de fonctionner sans
   préavis en cas de changement côté Stellantis.

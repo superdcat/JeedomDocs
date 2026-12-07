@@ -9,6 +9,13 @@
 > (die der mobilen Apps MyPeugeot / MyCitroën / MyDS / MyOpel / MyVauxhall). Lesen Sie vor der Nutzung
 > den Hinweis am Anfang der Dokumentation.
 
+# 07.12.2026
+
+- Neu: Drei neue ausgeblendete Info-Befehle pro Fahrzeug (« État connexion compte » – Kontoverbindung, « État pilotage à distance » – Fernsteuerung, « Âge dernière synchronisation » – Alter der letzten Synchronisierung) ermöglichen es, ein Szenario (E-Mail, Benachrichtigung…) auszulösen, wenn die Kontoverbindung oder die Fernsteuerung verloren geht oder die Daten nicht mehr aktualisiert werden; nach 3 h ohne Synchronisierung erscheint eine Meldung im Nachrichtencenter, und die Integritätsseite zeigt dieselben Zustände an. <!-- UC79 -->
+- Weiterentwicklung: Ein Fernsteuerungsbefehl wird jetzt sofort mit einer eindeutigen Meldung abgelehnt, wenn der MQTT-Daemon gestoppt, blockiert oder in der Wiederverbindung ist (statt ins Leere gesendet zu werden), und ein Netzwerkausfall während der Erneuerung des Fernsteuerungs-Tokens erfordert keine erneute Aktivierung der Fernsteuerung mehr. <!-- UC79 -->
+- Dokumentation: Neuer Dokumentationsabschnitt zur Überwachung: Benachrichtigung bei Verbindungsverlust. <!-- UC79 -->
+- Korrektur: Das Wiederherstellen einer Authentifizierungssicherung meldet das Konto nicht mehr ab (die laufende Sitzung bleibt erhalten, statt durch die veraltete aus der Sicherung ersetzt zu werden); „Fern-Token erneuern“ nennt nun die tatsächliche Fehlerursache (Kontingent, OTP-Server, Abhängigkeiten) und löscht das OTP-Gerät nicht mehr, was zuvor eine Aktivierungs-SMS kostete.
+
 # 05.12.2026
 
 - **Panel „Meine Fahrzeuge“ — Anzeigekorrektur**: Der Titel jeder Karte zeigte rohen HTML-Code

@@ -217,6 +217,83 @@ obtaining credentials and connecting as above applies, but these accounts remain
   fluid, warning lights…) as commands usable in scenarios.
 - **Charging statistics**: charging session detection, estimated energy/duration/cost.
 
+- **Scriptable monitoring**: three status commands (account connection, remote control,
+  age of the last synchronization) to be notified of a lost connection (see next section).
+
+## Monitoring: getting notified of a lost connection
+
+Each vehicle has three **info** commands, **hidden from the widget** but visible in the equipment's
+**Commands** tab. Use them as **scenario triggers** to be warned when the connection is lost.
+
+| Command | Identifier | Content |
+|---|---|---|
+| Account connection status | `connection_status` | Status of the connection to the manufacturer account (data reading). |
+| Remote control status | `remote_status` | Status of remote control (OTP activation + MQTT daemon). |
+| Last synchronization age | `last_sync_age` | Minutes elapsed since the last **successful** synchronization by the plugin. |
+
+### Status values
+
+The values are fixed codes, **never translated**: type them as is in your scenarios.
+
+| Value | Meaning |
+|---|---|
+| `OK` | The connection works (or suffers a temporary incident that is still tolerated, see below). |
+| `EXPIRED` | An action from you is required: **manual reconnection** of the account, or **reactivation / renewal** of remote control. |
+| `ERROR` | The connection has failed: prolonged incident, or MQTT daemon refused by the broker. |
+| `UNKNOWN` | Account not configured: the status cannot be determined. |
+| `UNCONFIGURED` | Remote control not activated, or vehicle of a **secondary account** (remote control is reserved for the primary account). Value specific to `remote_status`. |
+
+**1-hour grace period**: a temporary network or server incident leaves the status at `OK`. It only
+switches to `ERROR` if it lasts **more than 1 hour**. However, `EXPIRED` is published **immediately**
+when a manual reconnection is required (account) or when remote control must be reactivated, and
+`ERROR` is published **immediately** if the broker refuses the daemon (repeated authentication
+failures).
+
+### Last synchronization age
+
+`last_sync_age` counts the **minutes since the last successful synchronization by the plugin**. It
+differs from the "Last update" command, which is the date of the data on the vehicle side (a parked
+vehicle in sleep mode may have old data while synchronization works fine). At the normal rate, the
+value stays close to 0; in **privacy mode**, it can climb up to ~30 minutes.
+
+### "Synchronization failure" alert
+
+If no synchronization has succeeded for **3 hours** while the account connection is `OK`, the plugin
+publishes a "Synchronization failure" alert in the **message center**. It is not issued in **privacy
+mode**, if **automatic refresh is disabled** for the vehicle, or if you set a **custom rate**. It is
+**cleared automatically** once synchronization resumes.
+
+### Scenario trigger examples
+
+- Account connection lost: `#[Object][Vehicle][Account connection status]# != "OK"`
+- Remote control to be reactivated: `#[Object][Vehicle][Remote control status]# == "EXPIRED"`
+- Frozen synchronization: `#[Object][Vehicle][Last synchronization age]# > 180`
+
+Tip: `last_sync_age` changes very often. To avoid being notified repeatedly, enable the scenario's
+repeat option set to "do not repeat", or rather use the `connection_status` / `remote_status` states,
+which only change during an incident.
+
+### Health page
+
+Jeedom's **Health** page displays the same codes. During the grace period, it adds the mention
+"transient degradation in progress": the status stays `OK`, but an incident is ongoing.
+
+### Behaviors to know
+
+- A control command is **refused immediately**, with an explicit message, when the MQTT daemon is
+  stopped, blocked or reconnecting: it is no longer sent into the void. Check the Health page, then
+  retry once the daemon has reconnected.
+- A network incident during the renewal of the remote control token **no longer forces a
+  reactivation**: the token is kept and the renewal is retried.
+- Jeedom's native **"Maximum allowed delay between 2 messages"** option of the equipment **no longer
+  triggers**: the statuses are rewritten regularly. Use `last_sync_age` instead.
+
+### Monitoring limits
+
+- The thresholds (1 h grace, 3 h for the alert) may be adjustable in a future version.
+- After a **Jeedom cache flush**, `last_sync_age` stays frozen until the next successful
+  synchronization.
+
 ## Limits & best practices
 
 - **Data freshness**: telemetry is obtained through **periodic polling** (~5 minutes by default) —
@@ -235,5 +312,7 @@ obtaining credentials and connecting as above applies, but these accounts remain
   vehicle and reports the situation — **this is not a plugin malfunction**.
 - **Single-account remote control**: remote commands only work on the primary account; secondary
   accounts remain read-only (see above).
+- **Monitoring**: to be notified of a lost connection, base your scenarios on the status commands
+  ("Monitoring" section) rather than on Jeedom's native maximum delay, which is no longer effective.
 - **Unofficial API**: as mentioned above, this integration may stop working without notice in case
   of a change on Stellantis' side.

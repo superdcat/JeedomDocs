@@ -229,6 +229,84 @@ de credenciales y de conexión que el anterior, pero estas cuentas permanecen de
   lavaparabrisas, testigos…) en forma de comandos utilizables en escenarios.
 - **Estadísticas de carga**: detección de sesiones de carga, energía/duración/coste estimados.
 
+- **Supervisión con escenarios**: tres comandos de estado (conexión a la cuenta, control remoto,
+  antigüedad de la última sincronización) para recibir un aviso ante una pérdida de conexión (véase
+  la sección siguiente).
+
+## Supervisión: recibir un aviso ante una pérdida de conexión
+
+Cada vehículo dispone de tres comandos **info**, **ocultos en el widget** pero visibles en la pestaña
+**Comandos** del equipo. Utilícelos como **disparadores de escenario** para recibir un aviso cuando se
+pierde la conexión.
+
+| Comando | Identificador | Contenido |
+|---|---|---|
+| Estado conexión cuenta | `connection_status` | Estado de la conexión a la cuenta del fabricante (lectura de datos). |
+| Estado control remoto | `remote_status` | Estado del control remoto (activación OTP + demonio MQTT). |
+| Antigüedad de la última sincronización | `last_sync_age` | Minutos transcurridos desde la última sincronización **correcta** del plugin. |
+
+### Valores de los estados
+
+Los valores son códigos fijos, **nunca traducidos**: escríbalos tal cual en sus escenarios.
+
+| Valor | Significado |
+|---|---|
+| `OK` | La conexión funciona (o sufre un incidente pasajero aún tolerado, véase más abajo). |
+| `EXPIRED` | Se necesita una acción por su parte: **reconexión manual** de la cuenta, o **reactivación / renovación** del control remoto. |
+| `ERROR` | La conexión ha fallado: incidente prolongado, o demonio MQTT rechazado por el broker. |
+| `UNKNOWN` | Cuenta no configurada: no se puede determinar el estado. |
+| `UNCONFIGURED` | Control remoto no activado, o vehículo de una **cuenta secundaria** (el control remoto está reservado a la cuenta principal). Valor propio de `remote_status`. |
+
+**Gracia de 1 hora**: un incidente pasajero de red o de servidor deja el estado en `OK`. Solo pasa a
+`ERROR` si dura **más de 1 hora**. En cambio, `EXPIRED` se publica **inmediatamente** cuando se
+requiere una reconexión manual (cuenta) o cuando hay que reactivar el control remoto, y `ERROR` se
+publica **inmediatamente** si el broker rechaza el demonio (fallos de autenticación repetidos).
+
+### Antigüedad de la última sincronización
+
+`last_sync_age` cuenta los **minutos desde la última sincronización correcta del plugin**. Es
+distinto del comando «Última actualización», que es la fecha del dato en el lado del vehículo (un
+vehículo aparcado en reposo puede tener un dato antiguo aunque la sincronización funcione). Con la
+cadencia normal, el valor se mantiene cerca de 0; en **modo privacy**, puede subir hasta ~30 minutos.
+
+### Alerta «fallo de sincronización»
+
+Si ninguna sincronización ha tenido éxito en **3 horas** mientras la conexión a la cuenta está en
+`OK`, el plugin publica una alerta «Fallo de sincronización» en el **centro de mensajes**. No se emite
+en **modo privacy**, si la **actualización automática está desactivada** para el vehículo o si ha
+configurado una **cadencia personalizada**. Se **retira automáticamente** al reanudarse.
+
+### Ejemplos de disparadores de escenario
+
+- Pérdida de conexión a la cuenta: `#[Objeto][Vehículo][Estado conexión cuenta]# != "OK"`
+- Control remoto por reactivar: `#[Objeto][Vehículo][Estado control remoto]# == "EXPIRED"`
+- Sincronización congelada: `#[Objeto][Vehículo][Antigüedad de la última sincronización]# > 180`
+
+Consejo: `last_sync_age` cambia muy a menudo. Para no recibir avisos en bucle, active la opción de
+repetición del escenario en «no repetir», o utilice mejor los estados `connection_status` /
+`remote_status`, que solo cambian durante un incidente.
+
+### Página Salud
+
+La página **Salud** de Jeedom muestra los mismos códigos. Durante el periodo de gracia, añade la
+mención «degradación transitoria en curso»: el estado sigue en `OK`, pero hay un incidente en curso.
+
+### Comportamientos que conviene conocer
+
+- Un comando de control es **rechazado inmediatamente**, con un mensaje explícito, cuando el demonio
+  MQTT está detenido, bloqueado o reconectándose: ya no se envía al vacío. Consulte la página Salud y
+  vuelva a intentarlo cuando el demonio se haya reconectado.
+- Un incidente de red durante la renovación del token de control remoto **ya no fuerza una
+  reactivación**: el token se conserva y se reintenta la renovación.
+- La opción nativa de Jeedom **«Retardo máximo permitido entre 2 mensajes»** del equipo **ya no se
+  activa**: los estados se reescriben regularmente. Utilice `last_sync_age` en su lugar.
+
+### Límites de la supervisión
+
+- Los umbrales (1 h de gracia, 3 h para la alerta) podrán ajustarse en una versión futura.
+- Tras un **vaciado de la caché de Jeedom**, `last_sync_age` permanece congelado hasta la próxima
+  sincronización correcta.
+
 ## Límites y buenas prácticas
 
 - **Actualidad de los datos**: la telemetría se obtiene mediante **consultas periódicas** (~5 minutos
@@ -248,5 +326,8 @@ de credenciales y de conexión que el anterior, pero estas cuentas permanecen de
   consultas para ese vehículo y señala la situación — **esto no es un fallo del plugin**.
 - **Control remoto de una sola cuenta**: los comandos remotos solo funcionan en la cuenta principal;
   las cuentas secundarias permanecen de solo lectura (véase más arriba).
+- **Supervisión**: para recibir un aviso ante una pérdida de conexión, base sus escenarios en los
+  comandos de estado (sección «Supervisión») en lugar de en el retardo máximo nativo de Jeedom, que ha
+  quedado inoperante.
 - **API no oficial**: como se ha indicado anteriormente, esta integración puede dejar de funcionar sin
   previo aviso en caso de un cambio por parte de Stellantis.
