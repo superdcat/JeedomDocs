@@ -647,9 +647,51 @@ La pestaña « Dispositivo » de un robot ofrece dos paneles adicionales:
 - **Mapas** — la lista de mapas memorizados por el robot (útil si tu vivienda tiene varias plantas),
   con el mapa activo, un selector para elegir otro y un botón **« Cambiar de mapa »**. El cambio de
   mapa es una operación lenta (el robot debe recargar el mapa solicitado): el plugin rechaza una nueva
-  solicitud de cambio durante dos minutos tras la anterior. **Cambiar de mapa invalida
-  automáticamente la lista de habitaciones y la imagen del mapa mostradas**, que luego se
-  resincronizan.
+  solicitud de cambio durante dos minutos tras la anterior. La imagen del mapa mostrada se renueva; la lista
+  de habitaciones sigue a la planta (ver « Habitaciones guardadas por planta »).
+
+### Cambiar de planta desde la página Dispositivo
+
+La orden de cambio se envía **inmediatamente** al robot. El plugin vuelve a leer luego la planta activa del
+robot, varias veces, durante unos treinta segundos: el robot recarga su mapa, el cambio no es instantáneo.
+La operación puede durar hasta aproximadamente un minuto. El mensaje final puede ser:
+
+- **« Mapa activo: <nombre de la planta> »** — el cambio está confirmado.
+- **« El cambio de mapa se ha transmitido, pero el robot aún no ha confirmado el nuevo mapa activo… »** — la
+  orden ha salido, pero el robot aún no se ha movido. Espera unos instantes y haz clic en **« Actualizar la
+  lista de mapas »**: el mapa activo se actualiza.
+- **« El robot está fuera de línea: no responde a la nube de Roborock. »** — el robot no ha recibido la
+  orden. Comprueba que está encendido y conectado, y vuelve a intentarlo.
+- **Un rechazo del robot** — el robot ha recibido la orden y la ha rechazado. El mensaje lo indica; vuelve a
+  intentarlo desde su base, en reposo.
+- **« Este mapa no existe (o ya no existe) en este robot… »** — el mapa solicitado no figura en la última
+  lista conocida. No se envía nada al robot: actualiza la lista de mapas.
+
+### Habitaciones guardadas por planta
+
+En un robot que tiene **varios mapas** (varias plantas), cada planta conserva su propia lista de
+habitaciones. Cambiar de planta ya no borra nada.
+
+- **Al cambiar de planta**, tanto si lo has hecho desde Jeedom como desde la aplicación móvil Roborock
+  (detectado en segundo plano, en aproximadamente un minuto), la lista de la planta de llegada vuelve a ser
+  de inmediato la lista actual, sin llamada al robot.
+- **Una planta nunca sincronizada** se sincroniza **automáticamente, una sola vez**, unos treinta segundos
+  después de la llegada del robot (por la tarea en segundo plano del minuto). Si el robot no responde, el
+  plugin no reintenta: haz clic en **« Resincronizar habitaciones »**, que sigue disponible en todo momento.
+- **La página Dispositivo, el panel Mapa y la orden « Habitación actual »** solo muestran las habitaciones
+  de la planta activa.
+- **Las órdenes de habitación de todas las plantas se conservan.** Cambiar de planta no suprime ninguna, y
+  sincronizar una planta no suprime las de las demás. Sus identificadores no cambian: tus escenarios y tus
+  widgets permanecen intactos.
+- **Dos habitaciones con el mismo nombre en dos plantas** (por ejemplo « Baño » en la planta baja y en la
+  planta alta): las órdenes de ambas toman el nombre de su planta entre paréntesis, por ejemplo « Limpiar
+  Baño (Planta baja) » y « Limpiar Baño (Planta alta) ». Solo cambia el nombre. Una interacción basada en el
+  **nombre** de la orden (asistente de voz, por ejemplo) debe actualizarse.
+- **Se rechaza lanzar una habitación de otra planta**: el robot no se mueve. El mensaje es « Cette pièce est
+  sur l'étage <A>, le robot est actuellement sur l'étage <B>. » (traducido según el idioma de la
+  interfaz). Lleva el robot a la planta deseada y cambia de planta en Jeedom o en la aplicación móvil. El
+  plugin nunca cambia de planta por sí mismo para limpiar una habitación.
+- **Robot con un solo mapa**: nada cambia.
 
 Los nombres de mapas se muestran **en claro**, incluso en los robots que los transmiten codificados
 (Roborock S7: « %20 » en lugar de los espacios, « %E9 » en lugar de « é »). Si un nombre ya guardado
@@ -682,7 +724,7 @@ La orden de información **« Habitación actual »** indica el nombre de la hab
   **Ejemplo de escenario**: disparador sobre la orden « Habitación actual », condición « vale Cocina » (nombre ficticio: usa el nombre exacto de tu habitación), acción « Enviar una notificación ». El escenario solo se pone en marcha cuando el robot entra en la habitación.
 - **Orden ausente**: no se crea si el mapa no está dividido en habitaciones o si la posición del robot no es utilizable. Aparece por sí sola en cuanto hay una primera imagen utilizable.
 - **Robot fuera de línea**: se conserva el último valor conocido.
-- **Tras un cambio de mapa**, el valor pasa a « Pièce inconnue » hasta que hagas clic en **« Resincronizar habitaciones »**. Haz lo mismo después de volver a dividir tus habitaciones en la aplicación Roborock.
+- **Tras un cambio de mapa**, el valor sigue a la lista de habitaciones de la planta de llegada: se retoma al instante si esa planta ya es conocida; si no, « Pièce inconnue » mientras dura su sincronización automática (ver « Habitaciones guardadas por planta »). Tras volver a dividir tus habitaciones en la aplicación Roborock, haz clic en **« Resincronizar habitaciones »**.
 
 ### Panel « Carte » (Inicio > JeeRoborock)
 
@@ -1210,6 +1252,8 @@ transmitirse tal cual (ver más arriba).
 | « Demasiadas habitaciones elegidas: inicie la limpieza en varias veces. » | El número de habitaciones por orden está limitado | Desmarca habitaciones, lanza en varias veces |
 | « Algunas habitaciones no se pueden elegir aquí… » o « Esta habitación no se puede elegir aquí… » | La habitación no tiene nombre, su nombre está duplicado o contiene una coma | Renómbrala en la aplicación Roborock y resincroniza las habitaciones |
 | « Habitación desconocida en el mapa actual: resincronice las habitaciones desde la página del dispositivo. » | Una habitación marcada ya no existe en el mapa (nueva división, cambio de planta) | Desmárcala, o resincroniza las habitaciones; el botón de lanzamiento permanece inactivo mientras esté marcada |
+| « Cette pièce est sur l'étage …, le robot est actuellement sur l'étage … » | Has lanzado una habitación (botón « Limpiar <habitación> » u orden « Limpiar habitaciones ») que pertenece a una planta distinta de aquella en la que está el robot. No se envía nada al robot | Lleva el robot a la planta de la habitación y cambia de planta (página Dispositivo > Mapas, o aplicación móvil); la lista de habitaciones de esa planta se retoma automáticamente |
+| « El cambio de mapa se ha transmitido, pero el robot aún no ha confirmado… » | El robot aún no ha terminado de recargar su mapa | Espera unos instantes y haz clic en « Actualizar la lista de mapas » |
 | « Mapa antiguo: selección imposible. » o « El mapa no permite delimitar las habitaciones: elíjalas en la lista. » | El mapa mostrado es una imagen antigua, o no contiene contornos de habitaciones | Elige las habitaciones en la lista de la pestaña Habitación; el mapa se renueva durante las limpiezas |
 | « Mapa no disponible: no se puede trazar la zona. », « Zona demasiado pequeña: trace un rectángulo más grande. » o « La zona debe estar completamente dentro del mapa. » | No hay ningún mapa utilizable, o el rectángulo es demasiado pequeño o sobresale del mapa | Traza un rectángulo más grande, completamente dentro del mapa; sin mapa, limpia por habitación o en Total |
 | « Este robot no tiene estación. » (pestaña Estación y mantenimiento) | El robot no tiene estación de carga | Normal: nada que hacer |
@@ -1219,7 +1263,7 @@ transmitirse tal cual (ver más arriba).
 | Móvil: « No se puede cargar el panel: vuelva al inicio y ábralo de nuevo. » o « No se puede cargar el panel de comandos. Recargue la página. » | La lista de robots o los scripts del panel no se pudieron cargar (red, sesión, versión antigua en caché) | Vuelve a abrir el panel; si hace falta, cierra por completo la aplicación Jeedom y vuelve a abrirla |
 | Móvil: « No disponible en móvil » | La página Estación y mantenimiento, la cronología y la tabla de habitaciones detectadas no existen en móvil | Normal: abre la página Mapa de Jeedom en un ordenador |
 | « Habitación desconocida en el mapa actualmente activo de este robot. », « No hay ninguna habitación conocida para este robot. » o « Varias habitaciones tienen este nombre en este robot. » | El nombre introducido no corresponde a ninguna habitación detectada, aún no se ha sincronizado ninguna habitación, o el nombre es ambiguo | Resincroniza las habitaciones desde la pestaña Dispositivo, usa el nombre exacto de la aplicación Roborock, o la orden dedicada a esa habitación en lugar de la orden genérica |
-| La orden « Habitación actual » permanece en « Pièce inconnue » | Las habitaciones nunca se han sincronizado, o el mapa activo ha cambiado | Haz clic en « Resincronizar habitaciones » en la pestaña Dispositivo |
+| La orden « Habitación actual » permanece en « Pièce inconnue » | Las habitaciones nunca se han sincronizado, o el robot acaba de llegar a una planta nunca sincronizada y su sincronización automática ha fallado | Haz clic en « Resincronizar habitaciones » en la pestaña Dispositivo |
 | « Estas coordenadas superan los límites del mapa conocido de este robot. » | La zona o el punto introducido supera el mapa actualmente conocido del robot | Comprueba las coordenadas en el bloque « Zona y punto » de la pestaña Dispositivo, o actualiza la imagen del mapa |
 | « Este consumible no se controla para este robot: actualiza su estado antes de reiniciarlo. » | La orden de reinicialización se utilizó antes de que el desgaste de ese consumible se hubiera reportado al menos una vez | Actualiza el estado del robot antes de reiniciar ese consumible |
 | « Se acaba de realizar una sincronización de rutinas (o de habitaciones): espere un minuto antes de volver a intentarlo. » (rutinas, habitaciones o programaciones) | Ya se realizó una resincronización hace menos de un minuto | Espera un minuto antes de relanzar la misma resincronización |
@@ -1250,11 +1294,12 @@ resincronizar o cerrar por completo la aplicación.
   « Habitación actual ».
 - Un cambio de mapa hecho desde la aplicación móvil ahora se detecta automáticamente, en segundo
   plano, en aproximadamente un minuto: el mapa activo, la imagen y el sistema de coordenadas del mapa
-  se actualizan sin acción por tu parte (la lista de habitaciones, por su parte, se vacía y espera un
-  clic en « Resincronizar habitaciones »). Durante ese breve plazo, la configuración puede seguir
-  mostrando la planta anterior, y una página de Dispositivo ya abierta no se actualiza sola: recárgala. Del mismo modo,
-  la orden « Habitación actual » puede designar brevemente (un minuto como máximo) una habitación de la planta
-  anterior, y luego pasa a « Pièce inconnue » hasta la resincronización de las habitaciones.
+  se actualizan sin acción por tu parte. La lista de habitaciones de la planta de llegada se retoma si es
+  conocida; si no, queda vacía durante una única sincronización automática (unos 30 segundos después de la
+  llegada). Durante ese breve plazo, la configuración puede seguir mostrando la planta anterior, y una
+  página de Dispositivo ya abierta no se actualiza sola: recárgala. Del mismo modo, la orden « Habitación
+  actual » puede designar brevemente (un minuto como máximo) una habitación de la planta anterior, y luego
+  sigue la lista retomada.
 - La conexión local mencionada más arriba (« Lo que el plugin hace, y lo que no hace ») no se puede
   desactivar desde Jeedom.
 - El plugin muestra la versión del **firmware** del robot (pestaña « Dispositivo », actualizada en la
@@ -1344,7 +1389,7 @@ resincronizar o cerrar por completo la aplicación.
 - La orden « Habitación actual » depende de la última imagen de mapa leída: puede tener un retraso
   de un minuto aproximadamente en reposo, y conserva su último valor si el robot está fuera de línea. Tras un
   cambio de mapa hecho desde la aplicación, puede designar brevemente una habitación de la planta
-  anterior antes de pasar a « Pièce inconnue » (ver más arriba).
+  anterior antes de seguir la lista de la planta de llegada (ver más arriba).
 - **Aspirar y luego fregar**: si modificas un ajuste del robot (aspiración, caudal de agua, recorrido) durante
   una secuencia, el restablecimiento final lo **sobrescribe**. Si el plugin deja de seguir la secuencia
   (« Séquence abandonnée », reinicio del demonio) o si se cambia la cuenta, los ajustes originales

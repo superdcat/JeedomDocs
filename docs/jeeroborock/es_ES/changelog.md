@@ -4,6 +4,11 @@
 >
 >Si no hay información sobre la actualización, es porque esta se refiere únicamente a una actualización de documentación, de traducción o de texto.
 
+# 07/12/2026
+
+- Corrección: el cambio de planta desde la página del equipo ya no falla con «La operación no se completó en el tiempo previsto»: la orden se envía de inmediato y luego el robot confirma el cambio. Cada planta conserva su propia lista de habitaciones: cambiar de planta, también desde la aplicación Roborock, ya no la pierde, una planta nunca sincronizada se sincroniza automáticamente una vez, y se conservan los botones de habitación de todas las plantas. Lanzar una habitación de otra planta se rechaza con un mensaje que nombra ambas plantas <!-- UC70 -->
+- Documentación: la sección «Mapa y habitaciones» explica el cambio de planta, sus mensajes y la memorización de las habitaciones por planta <!-- UC70 -->
+
 # 28/11/2026
 
 - Añadido: la pestaña Comandos de un dispositivo tiene una fila de filtros bajo los encabezados de la tabla, como muchas tablas de Jeedom (ID, nombre o identificador lógico, tipo, opciones marcadas como « Mostrar »; sin distinguir mayúsculas ni acentos), para encontrar un comando entre el centenar que tiene un robot <!-- UC35 -->

@@ -5,6 +5,11 @@
 >Wenn zu einer Aktualisierung keine Information angegeben ist, betrifft diese ausschließlich eine
 >Aktualisierung der Dokumentation, der Übersetzung oder von Texten.
 
+# 07.12.2026
+
+- Korrektur: der Etagenwechsel auf der Geräteseite schlägt nicht mehr mit „Der Vorgang wurde nicht innerhalb der vorgesehenen Zeit abgeschlossen“ fehl: Der Befehl wird sofort gesendet, danach bestätigt der Roboter den Wechsel. Jede Etage behält ihre eigene Raumliste: Ein Etagenwechsel, auch über die Roborock-App, löscht sie nicht mehr, eine nie synchronisierte Etage wird einmal automatisch synchronisiert, und die Raum-Schaltflächen aller Etagen bleiben erhalten. Das Starten eines Raums einer anderen Etage wird mit einer Meldung abgelehnt, die beide Etagen nennt <!-- UC70 -->
+- Dokumentation: der Abschnitt „Karte und Räume“ erklärt den Etagenwechsel, seine Meldungen und die Speicherung der Räume pro Etage <!-- UC70 -->
+
 # 28.11.2026
 
 - Neu: Der Reiter Befehle eines Geräts hat eine Filterzeile unter den Spaltenköpfen der Tabelle, wie viele Tabellen von Jeedom (ID, Name oder logische ID, Typ, angehakte Optionen wie „Anzeigen“; Groß-/Kleinschreibung und Akzente werden ignoriert), um einen Befehl unter den rund hundert eines Roboters zu finden <!-- UC35 -->

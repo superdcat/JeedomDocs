@@ -5,6 +5,11 @@
 >If there is no information about an update, it means that update only concerns documentation,
 >translation or text changes.
 
+# 12/07/2026
+
+- Fix: changing floor from the device page no longer fails with "The operation did not complete within the allotted time": the order is sent immediately, then the switch is confirmed by the robot. Each floor keeps its own room list: changing floor, including from the Roborock app, no longer loses it, a floor never synchronised is synchronised automatically once, and the room buttons of every floor are kept. Starting a room on another floor is refused with a message naming both floors <!-- UC70 -->
+- Documentation: the "Map and rooms" section explains floor changes, their messages, and how rooms are kept per floor <!-- UC70 -->
+
 # 11/28/2026
 
 - Added: a device's Commands tab has a row of filters under the table headers, as on many Jeedom tables (ID, name or logical ID, type, ticked options such as "Show"; case and accents ignored), to find a command among the hundred or so a robot carries <!-- UC35 -->

@@ -655,9 +655,52 @@ L'onglet « Équipement » d'un robot propose deux panneaux supplémentaires :
 - **Cartes** — la liste des cartes mémorisées par le robot (utile si votre logement a plusieurs étages),
   avec la carte active, un sélecteur pour en choisir une autre et un bouton **« Changer de carte »**. Le
   changement de carte est une opération lente (le robot doit recharger la carte demandée) : le plugin
-  refuse une nouvelle demande de changement pendant deux minutes après la précédente. **Changer de carte
-  invalide automatiquement la liste des pièces et l'image de la carte affichées**, qui sont ensuite
-  resynchronisées.
+  refuse une nouvelle demande de changement pendant deux minutes après la précédente. L'image de la carte
+  affichée est renouvelée ; la liste des pièces suit l'étage (voir « Pièces mémorisées par étage »).
+
+### Changer d'étage depuis la page Équipement
+
+L'ordre de changement part **immédiatement** vers le robot. Le plugin relit ensuite l'étage actif du robot,
+plusieurs fois, pendant une trentaine de secondes : le robot recharge sa carte, la bascule n'est pas
+instantanée. L'opération peut durer jusqu'à environ une minute. Le message final peut être :
+
+- **« Carte active : <nom de l'étage> »** — la bascule est confirmée.
+- **« Le changement de carte a été transmis, mais le robot n'a pas encore confirmé la nouvelle carte
+  active… »** — l'ordre est parti, mais le robot n'a pas encore bougé. Patientez quelques instants, puis
+  cliquez sur **« Rafraîchir la liste des cartes »** : la carte active se met à jour.
+- **« Le robot est hors ligne : il ne répond pas au cloud Roborock. »** — le robot n'a pas reçu l'ordre.
+  Vérifiez qu'il est allumé et connecté, puis recommencez.
+- **Un refus du robot** — le robot a reçu l'ordre et l'a refusé. Le message le dit ; recommencez depuis
+  sa base, à l'arrêt.
+- **« Cette carte n'existe pas (ou plus) sur ce robot… »** — la carte demandée ne figure pas dans la
+  dernière liste connue. Rien n'est envoyé au robot : rafraîchissez la liste des cartes.
+
+### Pièces mémorisées par étage
+
+Sur un robot qui a **plusieurs cartes** (plusieurs étages), chaque étage garde sa propre liste de pièces.
+Changer d'étage n'efface plus rien.
+
+- **Au changement d'étage**, que vous l'ayez fait depuis Jeedom ou depuis l'application mobile Roborock
+  (détecté en tâche de fond, dans la minute environ), la liste de l'étage d'arrivée redevient
+  immédiatement la liste courante, sans appel au robot.
+- **Un étage jamais synchronisé** est synchronisé **automatiquement, une seule fois**, une trentaine de
+  secondes après l'arrivée du robot (par la tâche de fond de la minute). Si le robot ne répond pas, le
+  plugin ne réessaie pas : cliquez sur **« Resynchroniser les pièces »**, qui reste disponible à tout
+  moment.
+- **La page Équipement, le panneau Carte et la commande « Pièce courante »** n'affichent que les pièces de
+  l'étage actif.
+- **Les commandes de pièce de tous les étages sont conservées.** Changer d'étage n'en supprime aucune, et
+  synchroniser un étage ne supprime pas celles des autres. Leurs identifiants ne changent pas : vos
+  scénarios et vos widgets restent intacts.
+- **Deux pièces de même nom sur deux étages** (par exemple « Salle de bain » au RDC et à l'étage) : les
+  commandes des deux prennent le nom de leur étage entre parenthèses, par exemple « Nettoyer Salle de
+  bain (RDC) » et « Nettoyer Salle de bain (Étage) ». Seul le nom change. Une interaction fondée sur le
+  **nom** de la commande (assistant vocal, par exemple) doit être mise à jour.
+- **Lancer une pièce d'un autre étage est refusé** : le robot ne bouge pas. Le message est « Cette pièce est
+  sur l'étage <A>, le robot est actuellement sur l'étage <B>. » Portez le robot sur l'étage voulu, puis
+  changez d'étage dans Jeedom, ou dans l'application mobile. Le plugin ne change jamais d'étage de
+  lui-même pour nettoyer une pièce.
+- **Robot à une seule carte** : rien ne change.
 
 Les noms de cartes s'affichent **en clair**, y compris sur les robots qui les transmettent codés (Roborock
 S7 : « %20 » à la place des espaces, « %E9 » à la place de « é »). Si un nom déjà enregistré apparaît
@@ -703,9 +746,10 @@ La commande d'information **« Pièce courante »** indique le nom de la pièce 
 - **Commande absente** : elle n'est pas créée si la carte n'est pas découpée en pièces ou si la
   position du robot n'est pas exploitable. Elle apparaît d'elle-même dès la première image exploitable.
 - **Robot hors ligne** : la dernière valeur connue est conservée.
-- **Après un changement de carte**, la valeur passe à « Pièce inconnue » jusqu'à un clic sur
-  **« Resynchroniser les pièces »**. Faites de même après avoir redécoupé vos pièces dans l'application
-  Roborock.
+- **Après un changement de carte**, la valeur suit la liste de pièces de l'étage d'arrivée : reprise
+  aussitôt si cet étage est déjà connu, sinon « Pièce inconnue » le temps de sa synchronisation
+  automatique (voir « Pièces mémorisées par étage »). Après avoir redécoupé vos pièces dans
+  l'application Roborock, cliquez sur **« Resynchroniser les pièces »**.
 
 ### Panneau « Carte » (Accueil > JeeRoborock)
 
@@ -1226,6 +1270,8 @@ quel (voir ci-dessus).
 | « Trop de pièces choisies : lancez le nettoyage en plusieurs fois. » | Le nombre de pièces par ordre est limité | Décochez des pièces, lancez en plusieurs fois |
 | « Certaines pièces ne peuvent pas être choisies ici… » ou « Cette pièce ne peut pas être choisie ici… » | La pièce n'a pas de nom, son nom est en double ou contient une virgule | Renommez-la dans l'application Roborock, puis resynchronisez les pièces |
 | « Pièce inconnue de la carte actuelle : resynchronisez les pièces depuis la page de l'équipement. » | Une pièce cochée n'existe plus sur la carte (redécoupage, changement d'étage) | Décochez-la, ou resynchronisez les pièces ; le bouton de lancement reste inactif tant qu'elle est cochée |
+| « Cette pièce est sur l'étage …, le robot est actuellement sur l'étage … » | Vous avez lancé une pièce (bouton « Nettoyer <pièce> » ou commande « Nettoyer des pièces ») qui appartient à un autre étage que celui où se trouve le robot. Rien n'est envoyé au robot | Portez le robot sur l'étage de la pièce, puis changez d'étage (page Équipement > Cartes, ou application mobile) ; la liste des pièces de cet étage est reprise automatiquement |
+| « Le changement de carte a été transmis, mais le robot n'a pas encore confirmé… » | Le robot n'a pas encore terminé de recharger sa carte | Patientez quelques instants, puis cliquez sur « Rafraîchir la liste des cartes » |
 | « Carte ancienne : sélection impossible. » ou « La carte ne permet pas de délimiter les pièces : choisissez-les dans la liste. » | La carte affichée est une ancienne image, ou ne contient pas de contours de pièces | Choisissez les pièces dans la liste de l'onglet Pièce ; la carte se renouvelle pendant les nettoyages |
 | « Carte indisponible : tracé de zone impossible. », « Zone trop petite : tracez un rectangle plus grand. » ou « La zone doit être entièrement sur la carte. » | Aucune carte exploitable, ou le rectangle est trop petit ou dépasse de la carte | Tracez un rectangle plus grand, entièrement sur la carte ; sans carte, nettoyez par pièce ou en Total |
 | « Ce robot n'a pas de station. » (onglet Station et entretien) | Le robot n'a pas de station d'accueil | Normal : rien à faire |
@@ -1235,7 +1281,7 @@ quel (voir ci-dessus).
 | Mobile : « Le panneau ne peut pas être chargé : revenez à l'accueil puis rouvrez-le. » ou « Le panneau de commandes ne peut pas être chargé. Rechargez la page. » | La liste des robots ou les scripts du panneau n'ont pas pu être chargés (réseau, session, ancienne version en cache) | Rouvrez le panneau ; au besoin, fermez complètement l'application Jeedom puis rouvrez-la |
 | Mobile : « Non disponible sur mobile » | La page Station et entretien, le déroulé et le tableau des pièces détectées n'existent pas sur mobile | Normal : ouvrez la page Carte de Jeedom sur un ordinateur |
 | « Pièce inconnue », « aucune pièce connue » ou « plusieurs pièces portent ce nom » | Le nom saisi ne correspond à aucune pièce détectée, aucune pièce n'a encore été synchronisée, ou le nom est ambigu | Resynchronisez les pièces depuis l'onglet Équipement, utilisez le nom exact de l'application Roborock, ou la commande dédiée à cette pièce plutôt que la commande générique |
-| La commande « Pièce courante » reste sur « Pièce inconnue » | Les pièces n'ont jamais été synchronisées, ou la carte active a changé | Cliquez sur « Resynchroniser les pièces » dans l'onglet Équipement |
+| La commande « Pièce courante » reste sur « Pièce inconnue » | Les pièces n'ont jamais été synchronisées, ou le robot vient d'arriver sur un étage jamais synchronisé et sa synchronisation automatique a échoué | Cliquez sur « Resynchroniser les pièces » dans l'onglet Équipement |
 | « Ces coordonnées sortent des limites de la carte connue » | La zone ou le point saisi dépasse la carte actuellement connue du robot | Vérifiez les coordonnées dans le bloc « Zone et point » de l'onglet Équipement, ou rafraîchissez l'image de la carte |
 | « Ce consommable n'est pas suivi pour ce robot » | La commande de réinitialisation a été utilisée avant que l'usure de ce consommable ait été remontée au moins une fois | Rafraîchissez l'état du robot avant de réinitialiser ce consommable |
 | « Une synchronisation (ou une lecture) vient d'être effectuée, patientez » (usages, pièces ou programmations) | Une resynchronisation a déjà eu lieu il y a moins d'une minute | Patientez une minute avant de relancer la même resynchronisation |
@@ -1265,11 +1311,12 @@ resynchroniser ou fermer complètement l'application.
   de même des valeurs « Aucune pièce » et « Pièce inconnue » de la commande « Pièce courante ».
 - Un changement de carte fait depuis l'application mobile est désormais détecté automatiquement, en
   tâche de fond, dans la minute environ : la carte active, l'image et le repère de la carte se mettent
-  à jour sans action de votre part (la liste des pièces, elle, est vidée et attend un clic sur
-  « Resynchroniser les pièces »). Pendant ce court délai, la configuration peut encore afficher
-  l'ancien étage, et une page Équipement déjà ouverte ne se rafraîchit pas seule : rechargez-la. De même,
-  la commande « Pièce courante » peut brièvement (une minute au plus) désigner une pièce de l'ancien
-  étage, puis passe à « Pièce inconnue » jusqu'à la resynchronisation des pièces.
+  à jour sans action de votre part. La liste des pièces de l'étage d'arrivée est reprise si elle est
+  connue ; sinon elle reste vide le temps d'une synchronisation automatique unique (environ 30 secondes
+  après l'arrivée). Pendant ce court délai, la configuration peut encore afficher l'ancien étage, et une
+  page Équipement déjà ouverte ne se rafraîchit pas seule : rechargez-la. De même, la commande « Pièce
+  courante » peut brièvement (une minute au plus) désigner une pièce de l'ancien étage, puis suit la
+  liste reprise.
 - La connexion locale évoquée plus haut (« Ce que le plugin fait, et ce qu'il ne fait pas ») ne peut pas
   être désactivée depuis Jeedom.
 - Le plugin affiche la version du **micrologiciel** du robot (onglet « Équipement », mise à jour à la
@@ -1363,7 +1410,7 @@ resynchroniser ou fermer complètement l'application.
 - La commande « Pièce courante » dépend de la dernière image de carte lue : elle peut avoir un retard
   d'une minute environ au repos, et garde sa dernière valeur si le robot est hors ligne. Après un
   changement de carte fait depuis l'application, elle peut brièvement désigner une pièce de l'ancien
-  étage avant de passer à « Pièce inconnue » (voir plus haut).
+  étage avant de suivre la liste de l'étage d'arrivée (voir plus haut).
 
 - **Aspirer puis laver** : si vous modifiez un réglage du robot (aspiration, débit d'eau, itinéraire) pendant
   une séquence, le rétablissement de fin l'**écrase**. Si le plugin cesse de suivre la séquence

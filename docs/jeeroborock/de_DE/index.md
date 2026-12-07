@@ -783,8 +783,52 @@ Der Reiter „Gerät“ eines Roboters bietet zwei zusätzliche Panels:
   Etagen hat), mit der aktiven Karte, einem Auswahlfeld für eine andere und einer Schaltfläche
   **„Karte wechseln“**. Der Kartenwechsel ist ein langsamer Vorgang (der Roboter muss die angeforderte
   Karte neu laden): Das Plugin verweigert eine neue Wechselanfrage für zwei Minuten nach der letzten.
-  **Ein Kartenwechsel macht automatisch die angezeigte Raumliste und das Kartenbild ungültig**, die
-  anschließend neu synchronisiert werden.
+  Das Kartenbild wird erneuert; die Raumliste folgt der Etage (siehe „Pro Etage gespeicherte Räume“).
+
+### Etage über die Geräteseite wechseln
+
+Der Wechselbefehl geht **sofort** an den Roboter. Das Plugin liest anschließend mehrfach die aktive Etage
+des Roboters, etwa dreißig Sekunden lang: Der Roboter lädt seine Karte neu, der Wechsel erfolgt nicht
+augenblicklich. Der Vorgang kann bis zu etwa einer Minute dauern. Die Abschlussmeldung kann lauten:
+
+- **„Aktive Karte: <Name der Etage>“** — der Wechsel ist bestätigt.
+- **„Der Kartenwechsel wurde übermittelt, aber der Roboter hat die neue aktive Karte noch nicht
+  bestätigt…“** — der Befehl ist abgeschickt, aber der Roboter hat sich noch nicht bewegt. Warten Sie
+  einen Moment und klicken Sie dann auf **„Kartenliste aktualisieren“**: Die aktive Karte wird aktualisiert.
+- **„Der Roboter ist offline: Er antwortet nicht auf die Roborock-Cloud.“** — der Roboter hat den Befehl
+  nicht erhalten. Prüfen Sie, ob er eingeschaltet und verbunden ist, und versuchen Sie es erneut.
+- **Eine Ablehnung durch den Roboter** — der Roboter hat den Befehl erhalten und abgelehnt. Die Meldung
+  sagt es; versuchen Sie es erneut von seiner Station aus, im Ruhezustand.
+- **„Diese Karte existiert auf diesem Roboter nicht (mehr)…“** — die angeforderte Karte steht nicht in der
+  zuletzt bekannten Liste. Es wird nichts an den Roboter gesendet: Aktualisieren Sie die Kartenliste.
+
+### Pro Etage gespeicherte Räume
+
+Bei einem Roboter mit **mehreren Karten** (mehreren Etagen) behält jede Etage ihre eigene Raumliste. Ein
+Etagenwechsel löscht nichts mehr.
+
+- **Beim Etagenwechsel**, ob von Jeedom oder von der mobilen Roborock-App aus (im Hintergrund erkannt,
+  innerhalb von etwa einer Minute), wird die Liste der Zieletage sofort wieder zur aktuellen Liste, ohne
+  Aufruf beim Roboter.
+- **Eine nie synchronisierte Etage** wird **automatisch und nur einmal** synchronisiert, etwa dreißig
+  Sekunden nach der Ankunft des Roboters (durch die Hintergrundaufgabe der Minute). Antwortet der Roboter
+  nicht, versucht das Plugin es nicht erneut: Klicken Sie auf **„Räume neu synchronisieren“**, das jederzeit
+  verfügbar bleibt.
+- **Die Geräteseite, das Kartenpanel und der Befehl „Aktueller Raum“** zeigen nur die Räume der aktiven
+  Etage.
+- **Die Raumbefehle aller Etagen bleiben erhalten.** Ein Etagenwechsel löscht keinen davon, und die
+  Synchronisierung einer Etage löscht nicht die der anderen. Ihre Kennungen ändern sich nicht: Ihre
+  Szenarien und Widgets bleiben intakt.
+- **Zwei gleichnamige Räume auf zwei Etagen** (zum Beispiel „Bad“ im Erdgeschoss und im Obergeschoss): Die
+  Befehle beider erhalten den Namen ihrer Etage in Klammern, zum Beispiel „Bad reinigen (EG)“ und „Bad
+  reinigen (OG)“. Nur der Name ändert sich. Eine auf dem **Namen** des Befehls beruhende Interaktion
+  (z. B. Sprachassistent) muss angepasst werden.
+- **Das Starten eines Raums auf einer anderen Etage wird abgelehnt**: Der Roboter bewegt sich nicht. Die
+  Meldung lautet „Cette pièce est sur l'étage <A>, le robot est actuellement sur l'étage <B>.“ (je nach
+  Oberflächensprache übersetzt). Tragen Sie den Roboter auf die gewünschte Etage und wechseln Sie dann die
+  Etage in Jeedom oder in der mobilen App. Das Plugin wechselt nie von selbst die Etage, um einen Raum zu
+  reinigen.
+- **Roboter mit nur einer Karte**: Nichts ändert sich.
 
 Die Kartennamen werden **im Klartext** angezeigt, auch bei Robotern, die sie codiert übermitteln
 (Roborock S7: „%20“ statt Leerzeichen, „%E9“ statt „é“). Erscheint ein bereits gespeicherter Name noch
@@ -830,9 +874,10 @@ Der Informationsbefehl **„Aktueller Raum“** gibt den Namen des Raums an, in 
   Position des Roboters nicht verwertbar ist. Er erscheint von selbst, sobald das erste verwertbare Bild
   vorliegt.
 - **Roboter offline**: Der zuletzt bekannte Wert bleibt erhalten.
-- **Nach einem Kartenwechsel** wechselt der Wert auf „Pièce inconnue“, bis Sie auf **„Räume neu
-  synchronisieren“** klicken. Gehen Sie ebenso vor, nachdem Sie Ihre Räume in der Roborock-App neu
-  unterteilt haben.
+- **Nach einem Kartenwechsel** folgt der Wert der Raumliste der Zieletage: sofort übernommen, wenn diese
+  Etage bereits bekannt ist, andernfalls „Pièce inconnue“, solange ihre automatische Synchronisierung läuft
+  (siehe „Pro Etage gespeicherte Räume“). Klicken Sie nach einer neuen Raumunterteilung in der Roborock-App
+  auf **„Räume neu synchronisieren“**.
 
 ### Panel „Karte“ (Startseite > JeeRoborock)
 
@@ -1382,6 +1427,8 @@ Der über die Konfigurationsseite erzeugte Diagnosebericht ist dagegen dafür ko
 | „Zu viele Räume ausgewählt: Starten Sie die Reinigung in mehreren Durchgängen.“ | Die Anzahl der Räume pro Befehl ist begrenzt | Entfernen Sie Häkchen bei einigen Räumen, starten Sie in mehreren Durchgängen |
 | „Einige Räume können hier nicht ausgewählt werden …“ oder „Dieser Raum kann hier nicht ausgewählt werden …“ | Der Raum hat keinen Namen, sein Name kommt doppelt vor oder enthält ein Komma | Benennen Sie ihn in der Roborock-App um und synchronisieren Sie die Räume anschließend erneut |
 | „Raum auf der aktuellen Karte unbekannt: synchronisieren Sie die Räume über die Geräteseite erneut.“ | Ein angehakter Raum existiert auf der Karte nicht mehr (neue Unterteilung, Etagenwechsel) | Entfernen Sie das Häkchen, oder synchronisieren Sie die Räume erneut; die Start-Schaltfläche bleibt inaktiv, solange er angehakt ist |
+| „Cette pièce est sur l'étage …, le robot est actuellement sur l'étage …“ | Sie haben einen Raum gestartet (Schaltfläche „<Raum> reinigen“ oder Befehl „Räume reinigen“), der zu einer anderen Etage gehört als der, auf der sich der Roboter befindet. Es wird nichts an den Roboter gesendet | Tragen Sie den Roboter auf die Etage des Raums und wechseln Sie dann die Etage (Geräteseite > Karten oder mobile App); die Raumliste dieser Etage wird automatisch übernommen |
+| „Der Kartenwechsel wurde übermittelt, aber der Roboter hat … noch nicht bestätigt“ | Der Roboter hat das Neuladen seiner Karte noch nicht abgeschlossen | Warten Sie einen Moment und klicken Sie dann auf „Kartenliste aktualisieren“ |
 | „Veraltete Karte: Auswahl nicht möglich.“ oder „Die Karte erlaubt keine Abgrenzung der Räume: wählen Sie sie in der Liste aus.“ | Die angezeigte Karte ist ein altes Bild oder enthält keine Raumkonturen | Wählen Sie die Räume in der Liste des Reiters Raum aus; die Karte erneuert sich während der Reinigungen |
 | „Karte nicht verfügbar: Bereich kann nicht gezeichnet werden.“, „Bereich zu klein: Zeichnen Sie ein größeres Rechteck.“ oder „Der Bereich muss vollständig auf der Karte liegen.“ | Keine verwertbare Karte, oder das Rechteck ist zu klein oder ragt über die Karte hinaus | Zeichnen Sie ein größeres Rechteck, vollständig auf der Karte; ohne Karte reinigen Sie nach Raum oder im Reiter Gesamt |
 | „Dieser Roboter hat keine Station.“ (Reiter Station und Wartung) | Der Roboter hat keine Dockingstation | Normal: nichts zu tun |
@@ -1391,7 +1438,7 @@ Der über die Konfigurationsseite erzeugte Diagnosebericht ist dagegen dafür ko
 | Mobil: „Das Panel kann nicht geladen werden: Kehren Sie zur Startseite zurück und öffnen Sie es erneut.“ oder „Das Bedienfeld kann nicht geladen werden. Laden Sie die Seite neu.“ | Die Roboterliste oder die Skripte des Panels konnten nicht geladen werden (Netzwerk, Sitzung, alte Version im Cache) | Öffnen Sie das Panel erneut; schließen Sie bei Bedarf die Jeedom-App vollständig und öffnen Sie sie erneut |
 | Mobil: „Auf dem Handy nicht verfügbar“ | Die Seite Station und Wartung, der Tagesverlauf und die Tabelle der erkannten Räume gibt es auf dem Smartphone nicht | Normal: Öffnen Sie die Kartenseite von Jeedom auf einem Computer |
 | „Unbekannter Raum“, „kein bekannter Raum“ oder „mehrere Räume tragen diesen Namen“ | Der eingegebene Name entspricht keinem erkannten Raum, noch wurde kein Raum synchronisiert, oder der Name ist mehrdeutig | Synchronisieren Sie die Räume über den Reiter Gerät neu, verwenden Sie den genauen Namen aus der Roborock-App, oder den diesem Raum zugeordneten Befehl statt des allgemeinen Befehls |
-| Der Befehl „Aktueller Raum“ bleibt auf „Pièce inconnue“ | Die Räume wurden nie synchronisiert, oder die aktive Karte hat sich geändert | Klicken Sie im Reiter Gerät auf „Räume neu synchronisieren“ |
+| Der Befehl „Aktueller Raum“ bleibt auf „Pièce inconnue“ | Die Räume wurden nie synchronisiert, oder der Roboter ist gerade auf einer nie synchronisierten Etage angekommen und ihre automatische Synchronisierung ist fehlgeschlagen | Klicken Sie im Reiter Gerät auf „Räume neu synchronisieren“ |
 | „Diese Koordinaten liegen außerhalb der bekannten Kartengrenzen“ | Die eingegebene Zone oder der Punkt überschreitet die aktuell bekannte Karte des Roboters | Prüfen Sie die Koordinaten im Block „Zone und Punkt“ des Reiters Gerät, oder aktualisieren Sie das Kartenbild |
 | „Dieses Verbrauchsmaterial wird für diesen Roboter nicht erfasst“ | Der Zurücksetzungsbefehl wurde verwendet, bevor der Verschleiß dieses Verbrauchsmaterials mindestens einmal gemeldet wurde | Aktualisieren Sie den Status des Roboters, bevor Sie dieses Verbrauchsmaterial zurücksetzen |
 | „Eine Synchronisierung (oder ein Lesevorgang) wurde gerade durchgeführt, warten Sie“ (Routinen, Räume oder Zeitpläne) | Eine Resynchronisierung hat bereits vor weniger als einer Minute stattgefunden | Warten Sie eine Minute, bevor Sie dieselbe Resynchronisierung erneut starten |
@@ -1422,11 +1469,12 @@ dem Smartphone, die App neu synchronisieren oder vollständig schließen.
   gewählten Sprache. Dasselbe gilt für die Werte „Aucune pièce“ und „Pièce inconnue“ des Befehls „Aktueller Raum“.
 - Ein von der mobilen App aus vorgenommener Kartenwechsel wird nun automatisch im Hintergrund innerhalb
   von etwa einer Minute erkannt: Die aktive Karte, das Bild und das Koordinatensystem der Karte werden
-  ohne Ihr Zutun aktualisiert (die Raumliste dagegen wird geleert und wartet auf einen Klick auf
-  „Räume neu synchronisieren“). Während dieser kurzen Verzögerung kann die Konfiguration noch die
-  alte Etage anzeigen, und eine bereits geöffnete Geräteseite aktualisiert sich nicht von selbst: Laden
-  Sie sie neu. Ebenso kann der Befehl „Aktueller Raum“ kurzzeitig (höchstens eine Minute) einen Raum
-  der alten Etage anzeigen und wechselt dann auf „Pièce inconnue“, bis die Räume neu synchronisiert wurden.
+  ohne Ihr Zutun aktualisiert. Die Raumliste der Zieletage wird übernommen, wenn sie bekannt ist;
+  andernfalls bleibt sie leer, bis eine einmalige automatische Synchronisierung erfolgt (etwa 30 Sekunden
+  nach der Ankunft). Während dieser kurzen Verzögerung kann die Konfiguration noch die alte Etage anzeigen,
+  und eine bereits geöffnete Geräteseite aktualisiert sich nicht von selbst: Laden Sie sie neu. Ebenso kann
+  der Befehl „Aktueller Raum“ kurzzeitig (höchstens eine Minute) einen Raum der alten Etage anzeigen und
+  folgt dann der übernommenen Liste.
 - Die oben erwähnte lokale Verbindung („Was das Plugin tut, und was nicht“) kann von Jeedom aus nicht
   deaktiviert werden.
 - Das Plugin zeigt die Version der **Firmware** des Roboters an (Reiter „Gerät“, bei der
@@ -1523,8 +1571,8 @@ dem Smartphone, die App neu synchronisieren oder vollständig schließen.
   abgelehnt werden. Ein unbekannter Modus-Code wird als „Mode inconnu (N)“ angezeigt.
 - Der Befehl „Aktueller Raum“ hängt vom zuletzt gelesenen Kartenbild ab: Im Ruhezustand kann er etwa eine
   Minute Verzögerung haben, und er behält seinen letzten Wert, wenn der Roboter offline ist. Nach einem in
-  der App vorgenommenen Kartenwechsel kann er kurzzeitig einen Raum der alten Etage anzeigen, bevor er auf
-  „Pièce inconnue“ wechselt (siehe oben).
+  der App vorgenommenen Kartenwechsel kann er kurzzeitig einen Raum der alten Etage anzeigen, bevor er der
+  Liste der Zieletage folgt (siehe oben).
 
 - **Saugen, dann wischen**: Ändern Sie während einer Sequenz eine Einstellung des Roboters (Saugleistung,
   Wasserdurchfluss, Route), wird sie von der Wiederherstellung am Ende **überschrieben**. Hört das Plugin

@@ -4,6 +4,11 @@
 >
 >S'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+# 07/12/2026
+
+- Correctif : le changement d'étage depuis la page de l'équipement n'échoue plus sur « L'opération n'a pas abouti dans le délai imparti » : l'ordre part immédiatement, puis la bascule est confirmée par le robot. Chaque étage garde sa propre liste de pièces : changer d'étage, y compris depuis l'application Roborock, ne la perd plus, un étage jamais synchronisé l'est automatiquement une fois, et les boutons de pièce de tous les étages sont conservés. Lancer une pièce d'un autre étage est refusé avec un message qui nomme les deux étages <!-- UC70 -->
+- Documentation : la section « Carte et pièces » explique le changement d'étage, ses messages, et la mémorisation des pièces par étage <!-- UC70 -->
+
 # 28/11/2026
 
 - Ajout : l'onglet Commandes d'un équipement a une ligne de filtres sous les en-têtes du tableau, comme de nombreux tableaux de Jeedom (ID, nom ou identifiant logique, type, options cochées comme « Afficher » ; majuscules et accents ignorés), pour retrouver une commande parmi la centaine que porte un robot <!-- UC35 -->

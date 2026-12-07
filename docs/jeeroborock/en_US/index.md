@@ -727,8 +727,51 @@ A robot's "Device" tab offers two additional panels:
 - **Maps** — the list of maps stored by the robot (useful if your home has several floors),
   with the active map, a selector to choose another one and a **"Change map"** button. Changing the map
   is a slow operation (the robot has to reload the requested map): the plugin refuses a new change
-  request for two minutes after the previous one. **Changing the map automatically invalidates the
-  displayed room list and map image**, which are then resynchronized.
+  request for two minutes after the previous one. The displayed map image is renewed; the room list follows
+  the floor (see "Rooms stored per floor").
+
+### Changing floor from the Device page
+
+The change order is sent to the robot **immediately**. The plugin then re-reads the robot's active floor,
+several times, for about thirty seconds: the robot reloads its map, so the switch is not instantaneous.
+The operation can take up to about a minute. The final message can be:
+
+- **"Active map: <floor name>"** — the switch is confirmed.
+- **"The map change was sent, but the robot has not yet confirmed the new active map…"** — the order
+  was sent, but the robot has not moved yet. Wait a few moments, then click **"Refresh map list"**: the
+  active map updates.
+- **"The robot is offline: it does not respond to the Roborock cloud."** — the robot did not receive the
+  order. Check that it is on and connected, then try again.
+- **A refusal from the robot** — the robot received the order and refused it. The message says so; try
+  again from its dock, at rest.
+- **"This map does not exist (or no longer exists) on this robot…"** — the requested map is not in the
+  last known list. Nothing is sent to the robot: refresh the map list.
+
+### Rooms stored per floor
+
+On a robot with **several maps** (several floors), each floor keeps its own room list. Changing floor no
+longer erases anything.
+
+- **When the floor changes**, whether you did it from Jeedom or from the Roborock mobile app (detected in
+  the background, within about a minute), the arrival floor's list immediately becomes the current list,
+  with no call to the robot.
+- **A floor never synchronized** is synchronized **automatically, only once**, about thirty seconds after
+  the robot arrives (by the minute background task). If the robot does not respond, the plugin does not
+  retry: click **"Resynchronize rooms"**, which remains available at any time.
+- **The Device page, the Map panel and the "Current room" command** only show the rooms of the active
+  floor.
+- **The room commands of all floors are kept.** Changing floor deletes none of them, and synchronizing a
+  floor does not delete those of the others. Their identifiers do not change: your scenarios and widgets
+  stay intact.
+- **Two rooms with the same name on two floors** (for example "Bathroom" on the ground floor and upstairs):
+  the commands of both take their floor's name in parentheses, for example "Clean Bathroom (Ground)" and
+  "Clean Bathroom (Upstairs)". Only the name changes. An interaction based on the command **name** (a voice
+  assistant, for example) must be updated.
+- **Starting a room on another floor is refused**: the robot does not move. The message is "Cette pièce
+  est sur l'étage <A>, le robot est actuellement sur l'étage <B>." (translated according to the interface
+  language). Carry the robot to the desired floor, then change floor in Jeedom, or in the mobile app. The
+  plugin never changes floor by itself to clean a room.
+- **Robot with a single map**: nothing changes.
 
 Map names are displayed **in clear text**, including on robots that transmit them encoded (Roborock S7:
 "%20" in place of spaces, "%E9" in place of "é"). If a name already saved still appears encoded, click
@@ -769,8 +812,9 @@ The **"Current room"** information command shows the name of the room where the 
 - **Missing command**: it is not created if the map is not divided into rooms or if the robot's position is
   not usable. It appears by itself from the first usable image.
 - **Robot offline**: the last known value is kept.
-- **After a map change**, the value goes to "Pièce inconnue" until you click **"Resynchronize rooms"**. Do
-  the same after redividing your rooms in the Roborock app.
+- **After a map change**, the value follows the room list of the arrival floor: resumed at once if that floor
+  is already known, otherwise "Pièce inconnue" while its automatic synchronization runs (see "Rooms stored
+  per floor"). After redividing your rooms in the Roborock app, click **"Resynchronize rooms"**.
 
 ### "Map" panel (Home > JeeRoborock)
 
@@ -1274,6 +1318,8 @@ as-is (see above).
 | "Too many rooms selected: start the cleaning in several runs." | The number of rooms per order is limited | Untick some rooms, start in several runs |
 | "Some rooms cannot be selected here…" or "This room cannot be selected here…" | The room has no name, its name is duplicated or contains a comma | Rename it in the Roborock app, then resynchronize the rooms |
 | "Room unknown on the current map: resynchronize the rooms from the device page." | A ticked room no longer exists on the map (redivision, floor change) | Untick it, or resynchronize the rooms; the start button stays inactive as long as it is ticked |
+| "Cette pièce est sur l'étage …, le robot est actuellement sur l'étage …" | You started a room ("Clean <room>" button or "Clean rooms" command) that belongs to a different floor than the one the robot is on. Nothing is sent to the robot | Carry the robot to the room's floor, then change floor (Device page > Maps, or mobile app); the room list of that floor is resumed automatically |
+| "The map change was sent, but the robot has not yet confirmed…" | The robot has not finished reloading its map | Wait a few moments, then click "Refresh map list" |
 | "Outdated map: selection impossible." or "The map does not allow rooms to be delimited: select them from the list." | The displayed map is an old image, or contains no room outlines | Choose the rooms from the Room tab's list; the map renews itself during cleanings |
 | "Map unavailable: cannot draw an area.", "Area too small: draw a larger rectangle." or "The area must be entirely within the map." | No usable map, or the rectangle is too small or goes beyond the map | Draw a larger rectangle, entirely on the map; with no map, clean by room or in Total |
 | "This robot has no dock." (Dock and maintenance tab) | The robot has no docking station | Normal: nothing to do |
@@ -1283,7 +1329,7 @@ as-is (see above).
 | Mobile: "The panel cannot be loaded: go back to the home page, then reopen it." or "The control panel cannot be loaded. Reload the page." | The robot list or the panel's scripts could not be loaded (network, session, old version in cache) | Reopen the panel; if needed, close the Jeedom app completely then reopen it |
 | Mobile: "Not available on mobile" | The Dock and maintenance page, the timeline and the table of detected rooms do not exist on mobile | Normal: open Jeedom's Map page on a computer |
 | "Unknown room.", "no known room" or "several rooms share this name" | The entered name does not match any detected room, no room has been synchronized yet, or the name is ambiguous | Resynchronize rooms from the Device tab, use the exact name from the Roborock app, or the command dedicated to this room rather than the generic command |
-| The "Current room" command stays on "Pièce inconnue" | The rooms have never been synchronized, or the active map changed | Click "Resynchronize rooms" in the Device tab |
+| The "Current room" command stays on "Pièce inconnue" | The rooms have never been synchronized, or the robot has just arrived on a floor never synchronized and its automatic synchronization failed | Click "Resynchronize rooms" in the Device tab |
 | "These coordinates fall outside the known map limits of this robot." | The entered zone or point goes beyond the map currently known for the robot | Check the coordinates in the "Zone and point" block of the Device tab, or refresh the map image |
 | "This consumable is not tracked for this robot." | The reset command was used before this consumable's wear had ever been reported | Refresh the robot's status before resetting this consumable |
 | "A routine synchronization has just been performed" / "A room synchronization has just been performed: wait a minute before trying again." (usages, rooms or schedules) | A resynchronization already happened less than a minute ago | Wait a minute before running the same resynchronization again |
@@ -1311,11 +1357,12 @@ state" on the timeline) and, on mobile, resynchronize or fully close the app.
   French**, whatever language is chosen for the Jeedom interface. The same goes for the "Aucune pièce" and
   "Pièce inconnue" values of the "Current room" command.
 - A map change made from the mobile app is now automatically detected, in the background, within about
-  a minute: the active map, image and reference frame of the map update with no action from you (the
-  room list, however, is cleared and awaits a click on "Resynchronize rooms"). During this short delay,
-  the configuration may still show the old floor, and an already-open Device page does not refresh
-  itself: reload it. Likewise, the "Current room" command may briefly (a minute at most) designate a room
-  of the old floor, then goes to "Pièce inconnue" until the rooms are resynchronized.
+  a minute: the active map, image and reference frame of the map update with no action from you. The room
+  list of the arrival floor is resumed if known; otherwise it stays empty during a single automatic
+  synchronization (about 30 seconds after arrival). During this short delay, the configuration may still
+  show the old floor, and an already-open Device page does not refresh itself: reload it. Likewise, the
+  "Current room" command may briefly (a minute at most) designate a room of the old floor, then follows the
+  resumed list.
 - The local connection mentioned above ("What the plugin does, and what it does not") cannot be
   disabled from Jeedom.
 - The plugin shows the robot's **firmware** version (Device tab, updated at device synchronization), but
@@ -1399,7 +1446,7 @@ state" on the timeline) and, on mobile, resynchronize or fully close the app.
   displayed as "Mode inconnu (N)".
 - The "Current room" command depends on the last map image read: it may lag by about a minute at rest, and
   keeps its last value if the robot is offline. After a map change made from the app, it may briefly
-  designate a room of the old floor before going to "Pièce inconnue" (see above).
+  designate a room of the old floor before following the arrival floor's list (see above).
 
 - **Vacuum then mop**: if you change a robot setting (suction, water flow, route) during a sequence, the
   end-of-sequence restoration **overwrites** it. If the plugin stops tracking the sequence ("Séquence
