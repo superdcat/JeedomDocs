@@ -207,10 +207,14 @@ mit einem Browser, der über Entwicklertools verfügt**:
 Der Status wechselt zu „Mit Konto verbunden". Sie können die korrekte Funktion jederzeit über die
 Schaltfläche **Verbindung testen** auf der Plugin-Seite (`Plugins → Vernetzte Objekte → Stellantis
 Cars`) überprüfen, die die Anzahl der im Konto gefundenen Fahrzeuge anzeigt. Das Plugin verwaltet
-anschließend selbstständig die Erneuerung des Zugriffstokens; Sie müssen dieses Vorgehen nur
-wiederholen, wenn die Verbindung widerrufen wird (eine Meldung zeigt dann an, dass eine erneute
-Verbindung erforderlich ist, auf der Plugin-Seite und in den Jeedom-Meldungen), nach einem Wechsel von
-Marke oder Anmeldedaten oder nach einer vollständigen Leerung des Jeedom-Caches.
+anschließend selbstständig die Erneuerung des Zugriffstokens. Ihre Sitzung wird **verschlüsselt in der
+Datenbank gespeichert**: Sie übersteht einen Neustart der Box, auch nach einem Stromausfall, sowie
+eine Leerung des Jeedom-Caches. Sie müssen dieses Vorgehen nur wiederholen, wenn die Verbindung
+herstellerseitig widerrufen wird, nach einem Wechsel von Marke oder Anmeldedaten oder nach der
+**Wiederherstellung einer alten Jeedom-Sicherung** (die darin enthaltene Sitzung ist möglicherweise
+nicht mehr gültig). In diesen Fällen zeigt eine Meldung auf der Plugin-Seite und in den
+Jeedom-Meldungen an, dass eine erneute Verbindung erforderlich ist; sie enthält einen Link
+**„Plugin-Konfiguration öffnen"**.
 
 ## Fernsteuerung — OTP-Aktivierung
 
@@ -242,7 +246,8 @@ Der angezeigte Status wechselt zu „Aktiviert".
 Das Remote-Token hat eine sehr kurze technische Lebensdauer (**~15 Minuten**). Das Plugin **erneuert
 es automatisch und unbemerkt bei jedem Cron-Durchlauf**, durch eine einfache Aktualisierung — **ohne
 OTP-Code oder SMS** — solange diese Erneuerungskette funktioniert: Normalerweise müssen Sie
-**niemals selbst eingreifen**.
+**niemals selbst eingreifen**. Dieses Token wird auch **bei gestopptem Dämon gepflegt** (etwa alle
+8 Std., ohne OTP-Code), damit es beim Neustart bereit ist.
 
 Wird diese Aktualisierung **abgelehnt** (Remote-Refresh-Token widerrufen oder abgelaufen — das kann
 mehrmals am Tag vorkommen, etwa wenn Sie auch die mobile App nutzen), **erzeugt das Plugin selbst einen
@@ -250,6 +255,11 @@ OTP-Code** mit dem bereits registrierten Gerät, **ohne SMS**: höchstens **3-ma
 Abstand von mindestens einer Stunde, damit vom Kontingent von 6 Codes genug übrig bleibt. Lehnt der
 OTP-Server das Gerät ab, wird diese automatische Erneuerung beendet, um keine Kontosperre zu riskieren,
 und der Status wechselt zu „Abgelaufen — Erneuerung erforderlich".
+
+Diese automatische Erneuerung per Code (ohne SMS) findet nur **bei laufendem Dämon** statt. Die Meldung
+„Fernsteuerungs-Token abgelaufen" erscheint nur, wenn die automatische Erneuerung **fehlgeschlagen oder
+nicht mehr möglich** ist. Bei gestopptem Dämon wird **keine Meldung** ausgegeben: Die Erneuerung erfolgt
+beim Neustart des Dämons. Die Meldung enthält einen Link **„Plugin-Konfiguration öffnen"**.
 
 Klicken Sie in diesem Fall auf **Remote-Token erneuern**: Die Schaltfläche verwendet das registrierte
 OTP-Gerät, **ohne neue SMS**, und **verbraucht 1 Einheit des Kontingents von 6 Codes / 24 Std.**.
@@ -294,6 +304,19 @@ Client-Secret): Nur die Marke zu leeren genügt nicht, wenn noch ein Zugangsdate
 - **Szenariofähige Überwachung**: drei Statusbefehle (Kontoverbindung, Fernsteuerung, Alter der
   letzten Synchronisierung), um bei Verbindungsverlust benachrichtigt zu werden (siehe nächster
   Abschnitt).
+
+### Welche Befehle werden für mein Fahrzeug erstellt?
+
+Zwei Fahrzeuge haben nicht dieselbe Befehlsliste, und das ist normal: Sie hängt davon ab, was die API tatsächlich für **Ihr** Fahrzeug zurückgibt.
+
+- **Basisinformationen** (Türen verriegelt, Zustand der Vorklimatisierung, Energie / Batterie / Kraftstoff, Position, Kilometerstand): Ein Befehl wird nur erstellt, wenn die API die entsprechenden Daten für dieses Fahrzeug **bereits zurückgegeben** hat.
+- **Vor dem allerersten erfolgreichen Auslesen** werden diese Befehle wie bisher gemäß der Antriebsart (elektrisch, Hybrid, Verbrenner) erstellt.
+- **Daten, die später erscheinen** (aktiviertes Abonnement, Fahrzeug-Update), erstellen ihren Befehl bei der nächsten Aktualisierung automatisch.
+- **Daten, die nicht mehr zurückgegeben werden, löschen niemals** den Befehl oder seinen Verlauf: Ihre Szenarien bleiben unverändert.
+- **Bestehende Geräte**: Das Update des Plugins entfernt keine Befehle von ihnen.
+- **Fernsteuerungsbefehle** (Aufwecken, Laden, Verriegeln...): nicht betroffen, ihre Erstellung hängt nicht von diesen Daten ab.
+
+Um zu verstehen, warum ein Befehl nicht existiert, öffnen Sie die Seite des Geräts und sehen Sie sich das schreibgeschützte Feld **Erkannte Datenblöcke** an (unter „Antriebsart"). Es listet die Blöcke auf, die die API für dieses Fahrzeug bereits zurückgegeben hat: `energy`, `precondition`, `doors`, `alarm`, `lighting`, `battery12v`, `position`, `odometer`. Es bleibt **leer, solange noch keine Aktualisierung stattgefunden hat**. Ein Block, der in der Liste fehlt, bedeutet, dass die API ihn nie zurückgegeben hat: Der entsprechende Befehl wird daher nicht erstellt.
 
 ## Überwachung: bei Verbindungsverlust benachrichtigt werden
 
@@ -364,6 +387,9 @@ besteht.
   die Gesundheitsseite und versuchen Sie es erneut, sobald der Dämon wieder verbunden ist.
 - Eine Netzwerkstörung bei der Erneuerung des Fernsteuerungs-Tokens **erzwingt keine Reaktivierung
   mehr**: Das Token wird behalten und die Erneuerung erneut versucht.
+- `remote_status` auf `EXPIRED` kann sich **in weniger als 1 Std. von selbst auflösen**, wenn eine
+  automatische Erneuerung geplant ist (Dämon läuft): Sie müssen nicht sofort eingreifen, außer wenn der
+  Status bestehen bleibt oder die Meldung eine Aktion verlangt.
 - Die native Jeedom-Option **„Maximal zulässige Verzögerung zwischen 2 Nachrichten"** des Geräts
   **löst nicht mehr aus**: Die Status werden regelmäßig neu geschrieben. Verwenden Sie stattdessen
   `last_sync_age`.

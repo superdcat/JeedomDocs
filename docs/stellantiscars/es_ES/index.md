@@ -199,10 +199,13 @@ navegador que disponga de herramientas de desarrollo**:
 El estado pasa a «Conectado a la cuenta». Puede comprobar en cualquier momento su correcto
 funcionamiento mediante el botón **Probar la conexión** de la página del plugin (`Plugins → Objetos
 conectados → Stellantis Cars`), que muestra el número de vehículos encontrados en la cuenta. A
-partir de entonces, el plugin gestiona por sí solo la renovación del token de acceso; solo deberá
-repetir este procedimiento si la conexión es revocada (un mensaje indica entonces que se requiere una
-reconexión, en la página del plugin y en los mensajes de Jeedom), tras un cambio de marca o de
-credenciales, o tras un vaciado completo de la caché de Jeedom.
+partir de entonces, el plugin gestiona por sí solo la renovación del token de acceso. Su sesión se **conserva en la base
+de datos (cifrada)**: sobrevive al reinicio de la caja, incluso tras un corte de corriente, y al
+vaciado de la caché de Jeedom. Solo deberá repetir este procedimiento si la conexión es revocada por
+el fabricante, tras un cambio de marca o de credenciales, o tras **restaurar una copia de seguridad
+antigua de Jeedom** (la sesión que contiene puede dejar de ser válida). En esos casos, un mensaje
+indica que se requiere una reconexión, en la página del plugin y en los mensajes de Jeedom; incluye un
+enlace **«Abrir la configuración del plugin»**.
 
 ## Control remoto — activación OTP
 
@@ -235,7 +238,8 @@ El estado mostrado pasa a «Activado».
 El token remoto tiene una vida técnica muy corta (**~15 minutos**). El plugin lo **renueva de forma
 automática y silenciosa en cada paso del cron**, mediante una simple renovación — **sin código OTP ni
 SMS** — mientras esta cadena de renovación siga funcionando: normalmente **nunca debería tener que
-intervenir usted mismo**.
+intervenir usted mismo**. Este token también se **mantiene con el demonio detenido** (aproximadamente
+cada 8 h, sin código OTP), para estar listo al reiniciarse el demonio.
 
 Si esta actualización es **rechazada** (token de renovación remoto revocado o caducado — puede ocurrir
 varias veces al día, por ejemplo si también usa la aplicación móvil), el plugin **genera él mismo un
@@ -243,6 +247,11 @@ código OTP** con el dispositivo ya registrado, **sin SMS**: como máximo **3 ve
 menos una hora de separación, para dejar margen en la cuota de 6 códigos. Si el servidor OTP rechaza
 el dispositivo, esta renovación automática se detiene para no arriesgar un bloqueo de la cuenta, y el
 estado pasa a «Caducado — renovación necesaria».
+
+Esta renovación automática por código (sin SMS) solo se realiza **con el demonio en marcha**. La alerta
+«token de control remoto caducado» solo aparece si la renovación automática ha **fallado o ya no es
+posible**. Con el demonio detenido, **no se emite ninguna alerta**: la renovación se hará al reiniciar
+el demonio. El mensaje de alerta incluye un enlace **«Abrir la configuración del plugin»**.
 
 En ese caso, haga clic en **Renovar el token remoto**: reutiliza el dispositivo OTP registrado, **sin
 nuevo SMS**, y **consume 1 unidad de la cuota de 6 códigos / 24 h**. Repita la activación completa en
@@ -286,6 +295,19 @@ Secret): vaciar solo la marca no basta si todavía hay un par de identificadores
 - **Supervisión con escenarios**: tres comandos de estado (conexión a la cuenta, control remoto,
   antigüedad de la última sincronización) para recibir un aviso ante una pérdida de conexión (véase
   la sección siguiente).
+
+### ¿Qué comandos se crean para mi vehículo?
+
+Dos vehículos no tienen la misma lista de comandos, y es normal: depende de lo que la API devuelva realmente para **su** vehículo.
+
+- **Información básica** (puertas bloqueadas, estado del preacondicionamiento, energía / batería / combustible, posición, kilometraje): un comando solo se crea si la API **ya ha devuelto** el dato correspondiente para este vehículo.
+- **Antes de la primera lectura correcta**, estos comandos se crean según la motorización (eléctrica, híbrida, térmica), como antes.
+- **Un dato que aparece más tarde** (suscripción activada, actualización del vehículo) crea su comando automáticamente en la siguiente actualización.
+- **Un dato que deja de devolverse nunca elimina** el comando ni su historial: sus escenarios permanecen intactos.
+- **Equipos existentes**: la actualización del plugin no les quita ningún comando.
+- **Comandos de control remoto** (despertar, carga, bloqueo...): no afectados, su creación no depende de estos datos.
+
+Para entender por qué no existe un comando, abra la página del equipo y consulte el campo de solo lectura **Bloques de datos detectados** (bajo «Motorización»). Enumera los bloques que la API ya ha devuelto para este vehículo: `energy`, `precondition`, `doors`, `alarm`, `lighting`, `battery12v`, `position`, `odometer`. Permanece **vacío mientras no se haya producido ninguna actualización**. Un bloque ausente de la lista significa que la API nunca lo ha devuelto: el comando correspondiente no se crea.
 
 ## Supervisión: recibir un aviso ante una pérdida de conexión
 
@@ -352,6 +374,9 @@ mención «degradación transitoria en curso»: el estado sigue en `OK`, pero ha
   vuelva a intentarlo cuando el demonio se haya reconectado.
 - Un incidente de red durante la renovación del token de control remoto **ya no fuerza una
   reactivación**: el token se conserva y se reintenta la renovación.
+- `remote_status` en `EXPIRED` puede **resolverse solo en menos de 1 h** cuando hay una renovación
+  automática programada (demonio en marcha): no hace falta intervenir de inmediato, salvo que el
+  estado persista o que la alerta pida una acción.
 - La opción nativa de Jeedom **«Retardo máximo permitido entre 2 mensajes»** del equipo **ya no se
   activa**: los estados se reescriben regularmente. Utilice `last_sync_age` en su lugar.
 

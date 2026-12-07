@@ -196,10 +196,13 @@ compte » de la page de configuration). Cette connexion se fait de préférence 
 L'état passe à « Connecté au compte ». Vous pouvez vérifier le bon fonctionnement à tout moment via
 le bouton **Tester la connexion** de la page du plugin (`Plugins → Objets connectés → Stellantis
 Cars`), qui affiche le nombre de véhicules trouvés sur le compte. Le plugin gère ensuite seul le
-rafraîchissement du jeton d'accès ; vous n'aurez à refaire cette procédure que si la connexion est
-révoquée (un message signale alors qu'une reconnexion est nécessaire, sur la page du plugin et dans
-les messages Jeedom), après un changement de marque ou d'identifiants, ou après un vidage complet du
-cache Jeedom.
+rafraîchissement du jeton d'accès. Votre session est **conservée en base de données (chiffrée)** : elle
+survit au redémarrage de la box, y compris après une coupure de courant, et au vidage du cache Jeedom.
+Vous n'aurez à refaire cette procédure que si la connexion est révoquée côté constructeur, après un
+changement de marque ou d'identifiants, ou après la **restauration d'une ancienne sauvegarde Jeedom**
+(la session qu'elle contient peut ne plus être valable). Dans ces cas, un message signale qu'une
+reconnexion est nécessaire, sur la page du plugin et dans les messages Jeedom ; il porte un lien
+**« Ouvrir la configuration du plugin »**.
 
 ## Pilotage à distance — activation OTP
 
@@ -231,7 +234,8 @@ L'état affiché passe à « Activé ».
 Le jeton distant a une durée de vie technique très courte (**~15 minutes**). Le plugin le **renouvelle
 automatiquement et silencieusement à chaque passage du cron**, par un simple rafraîchissement — **sans
 code OTP ni SMS** — tant que cette chaîne de renouvellement fonctionne : vous ne devriez normalement
-**jamais avoir à intervenir vous-même**.
+**jamais avoir à intervenir vous-même**. Ce jeton est aussi **entretenu quand le démon est arrêté**
+(environ toutes les 8 h, sans code OTP), pour être prêt au redémarrage.
 
 Si ce rafraîchissement est **refusé** (jeton de renouvellement distant révoqué ou expiré — cela peut
 arriver plusieurs fois par jour, par exemple si vous utilisez aussi l'application mobile), le plugin
@@ -239,6 +243,11 @@ arriver plusieurs fois par jour, par exemple si vous utilisez aussi l'applicatio
 **3 fois par 24 h**, espacées d'au moins une heure, pour laisser de la marge sur le quota de 6 codes.
 Si le serveur OTP refuse l'appareil, ce renouvellement automatique s'arrête pour ne pas risquer un
 blocage du compte, et l'état passe à « Expiré — renouvellement nécessaire ».
+
+Ce renouvellement automatique par code (sans SMS) n'a lieu que **démon lancé**. L'alerte « jeton de
+pilotage à distance expiré » n'apparaît que si le renouvellement automatique a **échoué ou n'est plus
+possible**. Démon arrêté, **aucune alerte** n'est émise : le renouvellement se fera au redémarrage du
+démon. Le message d'alerte porte un lien **« Ouvrir la configuration du plugin »**.
 
 Dans ce cas, cliquez sur **Renouveler le jeton distant** : il réutilise l'appareil OTP enregistré,
 **sans nouveau SMS**, et **consomme 1 unité du quota de 6 codes / 24 h**. Ne refaites l'activation
@@ -282,6 +291,31 @@ Secret) : vider la seule marque ne suffit pas si une paire d'identifiants y est 
 - **Supervision scénarisable** : trois commandes d'état (connexion au compte, pilotage à distance,
   âge de la dernière synchronisation) pour être prévenu d'une perte de connexion (cf. section
   suivante).
+
+### Quelles commandes sont créées pour mon véhicule ?
+
+Deux véhicules n'ont pas la même liste de commandes, et c'est normal : elle dépend de ce que l'API
+renvoie réellement pour **votre** véhicule.
+
+- **Informations de base** (portes verrouillées, état du préconditionnement, énergie / batterie /
+  carburant, position, kilométrage) : une commande n'est créée que si l'API a **déjà renvoyé** la
+  donnée correspondante pour ce véhicule.
+- **Avant la toute première lecture réussie**, ces commandes sont créées d'après la motorisation
+  (électrique, hybride, thermique), comme avant.
+- **Une donnée qui apparaît plus tard** (abonnement activé, mise à jour du véhicule) crée sa commande
+  automatiquement au rafraîchissement suivant.
+- **Une donnée qui cesse d'être renvoyée ne supprime jamais** la commande ni son historique : vos
+  scénarios restent intacts.
+- **Équipements existants** : la mise à jour du plugin ne leur retire aucune commande.
+- **Commandes de pilotage à distance** (réveil, charge, verrouillage…) : non concernées, leur création
+  ne dépend pas de ces données.
+
+Pour comprendre pourquoi une commande n'existe pas, ouvrez la page de l'équipement et consultez le
+champ en lecture seule **Blocs de données détectés** (sous « Motorisation »). Il liste les blocs que
+l'API a déjà renvoyés pour ce véhicule : `energy`, `precondition`, `doors`, `alarm`, `lighting`,
+`battery12v`, `position`, `odometer`. Il reste **vide tant qu'aucun rafraîchissement n'a eu lieu**. Un
+bloc absent de la liste signifie que l'API ne l'a jamais renvoyé : la commande correspondante n'est donc
+pas créée.
 
 ## Supervision : être prévenu d'une perte de connexion
 
@@ -348,6 +382,9 @@ La page **Santé** de Jeedom affiche les mêmes codes. Pendant la période de gr
   Santé, puis réessayez une fois le démon reconnecté.
 - Un incident réseau pendant le renouvellement du jeton de pilotage à distance **ne force plus de
   réactivation** : le jeton est conservé et le renouvellement est retenté.
+- `remote_status` à `EXPIRED` peut **se résorber seul en moins d'1 h** quand un renouvellement
+  automatique est programmé (démon lancé) : inutile d'intervenir tout de suite, sauf si l'état persiste
+  ou si l'alerte demande une action.
 - L'option native Jeedom **« Délai max autorisé entre 2 messages »** de l'équipement **ne se déclenche
   plus** : les états sont réécrits régulièrement. Utilisez `last_sync_age` à la place.
 

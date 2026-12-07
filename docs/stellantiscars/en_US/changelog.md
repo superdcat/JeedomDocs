@@ -18,6 +18,10 @@
 - Fix: the remote control token now renews itself without SMS (at most 3 times a day) when it is revoked, and the OTP device no longer gets out of sync after a failure or a backup restore
 - Added: no more need to extract or enter the Client ID and Client Secret: choose your account's brand and country, then log in; these fields remain available, optional, under « Advanced settings (optional) », and a dedicated message is shown if the manufacturer rejects the credentials. <!-- UC65 -->
 - Documentation: configuration documentation revised: brand and country are enough, OAuth credentials become optional (automatic or manual extraction as a fallback). <!-- UC65 -->
+- Fix: the account connection now survives box restarts and power cuts as well as a Jeedom cache flush, the remote control token is no longer lost on a transient error and is kept alive even when the daemon is stopped, and reconnection messages offer an « Open the plugin configuration » link. <!-- UC64 -->
+- Documentation: documentation on account connection, remote control and supervision updated: session kept across restarts, token maintenance with the daemon stopped, alert only if automatic renewal fails. <!-- UC64 -->
+- Added: a vehicle's basic information (doors, preconditioning, energy, position, mileage) is no longer created when the API never returns the matching data for that vehicle, and a new "Detected data blocks" field on the equipment page shows what the API has already returned; data that stops being returned never deletes a command or its history. <!-- UC55 -->
+- Documentation: new "Which commands are created for my vehicle?" section explaining why the list of commands varies from one vehicle to another and how to read the "Detected data blocks" field. <!-- UC55 -->
 
 # 12/05/2026
 

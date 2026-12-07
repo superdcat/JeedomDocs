@@ -18,6 +18,10 @@
 - Correctif : le jeton de pilotage à distance se renouvelle tout seul sans SMS (3 fois par jour au plus) quand il est révoqué, et l'appareil OTP n'est plus désynchronisé après un échec ou une restauration de sauvegarde
 - Ajout : plus besoin d'extraire ni de saisir le Client ID et le Client Secret : choisissez la marque et le pays de votre compte puis connectez-vous ; ces champs restent disponibles, facultatifs, dans « Paramètres avancés (facultatif) », et un message dédié s'affiche si le constructeur refuse les identifiants. <!-- UC65 -->
 - Documentation : documentation de la configuration revue : la marque et le pays suffisent, les identifiants OAuth deviennent facultatifs (extraction automatique ou manuelle en secours). <!-- UC65 -->
+- Correctif : la connexion au compte survit désormais aux redémarrages et coupures de courant de la box ainsi qu'au vidage du cache Jeedom, le jeton de pilotage à distance n'est plus perdu sur une erreur passagère et reste entretenu même démon arrêté, et les messages de reconnexion proposent un lien « Ouvrir la configuration du plugin ». <!-- UC64 -->
+- Documentation : documentation de la connexion au compte, du pilotage à distance et de la supervision mise à jour : session conservée au redémarrage, entretien du jeton démon arrêté, alerte seulement si le renouvellement automatique échoue. <!-- UC64 -->
+- Ajout : les informations de base d'un véhicule (portes, préconditionnement, énergie, position, kilométrage) ne sont plus créées quand l'API ne renvoie jamais la donnée correspondante pour ce véhicule, et un nouveau champ « Blocs de données détectés » sur la page de l'équipement indique ce que l'API a déjà renvoyé ; une donnée qui cesse d'être renvoyée ne supprime jamais une commande ni son historique. <!-- UC55 -->
+- Documentation : nouvelle section « Quelles commandes sont créées pour mon véhicule ? » expliquant pourquoi la liste des commandes varie d'un véhicule à l'autre et comment lire le champ « Blocs de données détectés ». <!-- UC55 -->
 
 # 05/12/2026
 

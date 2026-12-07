@@ -18,6 +18,10 @@
 - Corrección: el token de control remoto se renueva solo sin SMS (como máximo 3 veces al día) cuando se revoca, y el dispositivo OTP ya no se desincroniza tras un fallo o una restauración de copia de seguridad
 - Añadido: ya no es necesario extraer ni introducir el Client ID y el Client Secret: elija la marca y el país de su cuenta y conéctese; estos campos siguen disponibles, opcionales, en « Parámetros avanzados (opcional) », y se muestra un mensaje específico si el fabricante rechaza las credenciales. <!-- UC65 -->
 - Documentación: documentación de la configuración revisada: la marca y el país bastan, las credenciales OAuth pasan a ser opcionales (extracción automática o manual como alternativa). <!-- UC65 -->
+- Corrección: la conexión con la cuenta sobrevive ahora a los reinicios y cortes de corriente de la box y al vaciado de la caché de Jeedom, el token de control remoto ya no se pierde ante un error transitorio y se mantiene incluso con el demonio detenido, y los mensajes de reconexión ofrecen un enlace « Abrir la configuración del plugin ». <!-- UC64 -->
+- Documentación: documentación sobre la conexión con la cuenta, el control remoto y la supervisión actualizada: sesión conservada tras reiniciar, mantenimiento del token con el demonio detenido, alerta solo si falla la renovación automática. <!-- UC64 -->
+- Añadido: la información básica de un vehículo (puertas, preacondicionamiento, energía, posición, kilometraje) ya no se crea cuando la API nunca devuelve el dato correspondiente para ese vehículo, y un nuevo campo «Bloques de datos detectados» en la página del equipo muestra lo que la API ya ha devuelto; un dato que deja de devolverse nunca elimina un comando ni su historial. <!-- UC55 -->
+- Documentación: nueva sección «¿Qué comandos se crean para mi vehículo?» que explica por qué la lista de comandos varía de un vehículo a otro y cómo leer el campo «Bloques de datos detectados». <!-- UC55 -->
 
 # 05/12/2026
 

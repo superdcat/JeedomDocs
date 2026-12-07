@@ -190,9 +190,12 @@ that has developer tools**:
 The status changes to "Connected to account". You can check that it works at any time using the
 **Test connection** button on the plugin page (`Plugins → Connected devices → Stellantis
 Cars`), which displays the number of vehicles found on the account. The plugin then manages the
-access token refresh on its own; you will only need to repeat this procedure if the connection is
-revoked (a message then reports that a reconnection is required, on the plugin page and in Jeedom
-messages), after a change of brand or credentials, or after a full Jeedom cache clear.
+access token refresh. Your session is **kept in the database (encrypted)**: it survives a reboot of
+the box, including after a power cut, and a Jeedom cache clear. You will only need to repeat this
+procedure if the connection is revoked on the manufacturer side, after a change of brand or
+credentials, or after **restoring an old Jeedom backup** (the session it contains may no longer be
+valid). In these cases, a message reports that a reconnection is required, on the plugin page and in
+Jeedom messages; it carries a link **"Open the plugin configuration"**.
 
 ## Remote control — OTP activation
 
@@ -222,7 +225,8 @@ The displayed status changes to "Activated".
 The remote token has a very short technical lifetime (**~15 minutes**). The plugin **renews it
 automatically and silently on every cron pass**, through a simple refresh — **without any OTP code
 or SMS** — as long as this renewal chain keeps working: under normal circumstances you should
-**never have to intervene yourself**.
+**never have to intervene yourself**. This token is also **maintained while the daemon is stopped**
+(about every 8 h, without an OTP code), so that it is ready when the daemon restarts.
 
 If this refresh is **refused** (remote refresh token revoked or expired — this can happen several
 times a day, for example if you also use the mobile app), the plugin **generates an OTP code itself**
@@ -230,6 +234,11 @@ from the device already registered, **without SMS**: at most **3 times per 24 h*
 apart, to leave room in the 6 codes quota. If the OTP server rejects the device, this automatic
 renewal stops so as not to risk locking the account, and the status changes to "Expired — renewal
 required".
+
+This automatic code-based renewal (without SMS) only takes place **while the daemon is running**. The
+"remote control token expired" alert only appears if the automatic renewal has **failed or is no
+longer possible**. While the daemon is stopped, **no alert** is issued: the renewal will happen when
+the daemon restarts. The alert message carries a link **"Open the plugin configuration"**.
 
 In that case, click **Renew the remote token**: it reuses the registered OTP device, **without a new
 SMS**, and **consumes 1 unit of the 6 codes / 24 h quota**. Only redo the full 3-step activation if
@@ -270,6 +279,19 @@ Secret): emptying the brand alone is not enough if a pair of credentials is stil
 
 - **Scriptable monitoring**: three status commands (account connection, remote control,
   age of the last synchronization) to be notified of a lost connection (see next section).
+
+### Which commands are created for my vehicle?
+
+Two vehicles do not have the same list of commands, and that is normal: it depends on what the API actually returns for **your** vehicle.
+
+- **Basic information** (doors locked, preconditioning state, energy / battery / fuel, position, mileage): a command is only created if the API has **already returned** the matching data for this vehicle.
+- **Before the very first successful read**, these commands are created according to the powertrain (electric, hybrid, combustion), as before.
+- **Data that appears later** (subscription activated, vehicle update) creates its command automatically at the next refresh.
+- **Data that stops being returned never deletes** the command or its history: your scenarios stay intact.
+- **Existing devices**: updating the plugin removes no command from them.
+- **Remote control commands** (wake-up, charge, lock...): not affected, their creation does not depend on this data.
+
+To understand why a command does not exist, open the device page and check the read-only field **Detected data blocks** (under "Powertrain"). It lists the blocks the API has already returned for this vehicle: `energy`, `precondition`, `doors`, `alarm`, `lighting`, `battery12v`, `position`, `odometer`. It stays **empty until a refresh has taken place**. A block missing from the list means the API has never returned it: the matching command is therefore not created.
 
 ## Monitoring: getting notified of a lost connection
 
@@ -336,6 +358,9 @@ Jeedom's **Health** page displays the same codes. During the grace period, it ad
   retry once the daemon has reconnected.
 - A network incident during the renewal of the remote control token **no longer forces a
   reactivation**: the token is kept and the renewal is retried.
+- `remote_status` at `EXPIRED` may **resolve by itself in under 1 h** when an automatic renewal is
+  scheduled (daemon running): no need to intervene right away, unless the status persists or the alert
+  asks for an action.
 - Jeedom's native **"Maximum allowed delay between 2 messages"** option of the equipment **no longer
   triggers**: the statuses are rewritten regularly. Use `last_sync_age` instead.
 

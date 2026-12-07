@@ -18,6 +18,10 @@
 - Korrektur: das Fernsteuerungs-Token erneuert sich bei Widerruf selbst ohne SMS (höchstens 3-mal pro Tag), und das OTP-Gerät gerät nach einem Fehler oder einer Wiederherstellung nicht mehr aus der Synchronisation
 - Neu: Client ID und Client Secret müssen nicht mehr extrahiert oder eingegeben werden: Marke und Land des Kontos wählen und anmelden; die Felder bleiben optional unter « Erweiterte Einstellungen (optional) » verfügbar, und eine eigene Meldung erscheint, wenn der Hersteller die Zugangsdaten ablehnt. <!-- UC65 -->
 - Dokumentation: Dokumentation der Konfiguration überarbeitet: Marke und Land genügen, die OAuth-Zugangsdaten sind optional (automatische oder manuelle Extraktion als Ausweichlösung). <!-- UC65 -->
+- Korrektur: Die Kontoverbindung übersteht jetzt Neustarts und Stromausfälle der Box sowie das Leeren des Jeedom-Caches, das Fernsteuerungs-Token geht bei einem vorübergehenden Fehler nicht mehr verloren und wird auch bei gestopptem Daemon gepflegt, und die Meldungen zur erneuten Anmeldung bieten einen Link « Plugin-Konfiguration öffnen ». <!-- UC64 -->
+- Dokumentation: Dokumentation zu Kontoverbindung, Fernsteuerung und Überwachung aktualisiert: Sitzung bleibt bei Neustarts erhalten, Token-Pflege bei gestopptem Daemon, Meldung nur bei fehlgeschlagener automatischer Erneuerung. <!-- UC64 -->
+- Neu: Die Basisinformationen eines Fahrzeugs (Türen, Vorklimatisierung, Energie, Position, Kilometerstand) werden nicht mehr angelegt, wenn die API die entsprechenden Daten für dieses Fahrzeug nie liefert, und ein neues Feld „Erkannte Datenblöcke“ auf der Geräteseite zeigt, was die API bereits geliefert hat; Daten, die nicht mehr geliefert werden, löschen nie einen Befehl oder seinen Verlauf. <!-- UC55 -->
+- Dokumentation: Neuer Abschnitt „Welche Befehle werden für mein Fahrzeug angelegt?“, der erklärt, warum die Befehlsliste von Fahrzeug zu Fahrzeug variiert und wie das Feld „Erkannte Datenblöcke“ zu lesen ist. <!-- UC55 -->
 
 # 05.12.2026
 
