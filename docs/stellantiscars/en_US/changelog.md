@@ -15,6 +15,9 @@
 - Change: a remote control command is now refused immediately, with an explicit message, when the MQTT daemon is stopped, blocked or reconnecting (instead of being sent into the void), and a network outage while renewing the remote control token no longer forces you to reactivate remote control. <!-- UC79 -->
 - Documentation: new documentation section on supervision: being notified of a lost connection. <!-- UC79 -->
 - Fix: restoring an authentication backup no longer logs the account out (the current session is kept instead of being replaced by the stale one from the backup); « Renew remote token » now reports the real cause of a failure (quota, OTP server, dependencies) and no longer deletes the OTP device, which used to force spending an activation SMS.
+- Fix: the remote control token now renews itself without SMS (at most 3 times a day) when it is revoked, and the OTP device no longer gets out of sync after a failure or a backup restore
+- Added: no more need to extract or enter the Client ID and Client Secret: choose your account's brand and country, then log in; these fields remain available, optional, under « Advanced settings (optional) », and a dedicated message is shown if the manufacturer rejects the credentials. <!-- UC65 -->
+- Documentation: configuration documentation revised: brand and country are enough, OAuth credentials become optional (automatic or manual extraction as a fallback). <!-- UC65 -->
 
 # 12/05/2026
 

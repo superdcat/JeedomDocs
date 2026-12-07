@@ -15,6 +15,9 @@
 - Évolution : une commande de pilotage à distance est désormais refusée immédiatement, avec un message explicite, quand le démon MQTT est arrêté, bloqué ou en reconnexion (au lieu d'être envoyée dans le vide), et une coupure réseau pendant le renouvellement du jeton de pilotage à distance n'oblige plus à réactiver le pilotage. <!-- UC79 -->
 - Documentation : nouvelle section de documentation « Supervision : être prévenu d'une perte de connexion ». <!-- UC79 -->
 - Correctif : restaurer une sauvegarde d'authentification ne déconnecte plus le compte (la session en cours est conservée au lieu d'être remplacée par celle, périmée, de la sauvegarde) ; « Renouveler le jeton distant » indique désormais la vraie cause d'un échec (quota, serveur OTP, dépendances) et n'efface plus l'appareil OTP, ce qui évitait de consommer un SMS d'activation.
+- Correctif : le jeton de pilotage à distance se renouvelle tout seul sans SMS (3 fois par jour au plus) quand il est révoqué, et l'appareil OTP n'est plus désynchronisé après un échec ou une restauration de sauvegarde
+- Ajout : plus besoin d'extraire ni de saisir le Client ID et le Client Secret : choisissez la marque et le pays de votre compte puis connectez-vous ; ces champs restent disponibles, facultatifs, dans « Paramètres avancés (facultatif) », et un message dédié s'affiche si le constructeur refuse les identifiants. <!-- UC65 -->
+- Documentation : documentation de la configuration revue : la marque et le pays suffisent, les identifiants OAuth deviennent facultatifs (extraction automatique ou manuelle en secours). <!-- UC65 -->
 
 # 05/12/2026
 

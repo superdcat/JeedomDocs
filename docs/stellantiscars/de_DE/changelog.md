@@ -15,6 +15,9 @@
 - Weiterentwicklung: Ein Fernsteuerungsbefehl wird jetzt sofort mit einer eindeutigen Meldung abgelehnt, wenn der MQTT-Daemon gestoppt, blockiert oder in der Wiederverbindung ist (statt ins Leere gesendet zu werden), und ein Netzwerkausfall während der Erneuerung des Fernsteuerungs-Tokens erfordert keine erneute Aktivierung der Fernsteuerung mehr. <!-- UC79 -->
 - Dokumentation: Neuer Dokumentationsabschnitt zur Überwachung: Benachrichtigung bei Verbindungsverlust. <!-- UC79 -->
 - Korrektur: Das Wiederherstellen einer Authentifizierungssicherung meldet das Konto nicht mehr ab (die laufende Sitzung bleibt erhalten, statt durch die veraltete aus der Sicherung ersetzt zu werden); „Fern-Token erneuern“ nennt nun die tatsächliche Fehlerursache (Kontingent, OTP-Server, Abhängigkeiten) und löscht das OTP-Gerät nicht mehr, was zuvor eine Aktivierungs-SMS kostete.
+- Korrektur: das Fernsteuerungs-Token erneuert sich bei Widerruf selbst ohne SMS (höchstens 3-mal pro Tag), und das OTP-Gerät gerät nach einem Fehler oder einer Wiederherstellung nicht mehr aus der Synchronisation
+- Neu: Client ID und Client Secret müssen nicht mehr extrahiert oder eingegeben werden: Marke und Land des Kontos wählen und anmelden; die Felder bleiben optional unter « Erweiterte Einstellungen (optional) » verfügbar, und eine eigene Meldung erscheint, wenn der Hersteller die Zugangsdaten ablehnt. <!-- UC65 -->
+- Dokumentation: Dokumentation der Konfiguration überarbeitet: Marke und Land genügen, die OAuth-Zugangsdaten sind optional (automatische oder manuelle Extraktion als Ausweichlösung). <!-- UC65 -->
 
 # 05.12.2026
 

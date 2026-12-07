@@ -30,38 +30,72 @@ Consecuencias que debe conocer antes de activar el plugin:
   condiciones de uso de su cuenta de marca.
 - El plugin se proporciona **sin ninguna garantía**, de conformidad con la licencia **GPL-3** que lo
   rige.
-- La extracción de sus credenciales (Client ID / Client Secret) — ya sea automática o manual — se
-  realiza bajo su exclusiva responsabilidad.
+- Para cada marca, el plugin incluye los **identificadores OAuth (Client ID / Client Secret) de las
+  aplicaciones móviles oficiales**. Stellantis no se los proporciona: su uso, al igual que la extracción
+  o la introducción de los suyos (automática o manual), se realiza **bajo su exclusiva
+  responsabilidad**. El fabricante puede modificarlos en cualquier momento (véase «Identificadores
+  OAuth»).
 
 ## Configuración del plugin
 
 Vaya a `Plugins → Gestión de plugins → Stellantis Cars → Configuración`. Los parámetros del
-fieldset «Cuenta principal (control remoto)» son comunes a todos los vehículos de esta cuenta:
+fieldset «Cuenta principal (control remoto)» son comunes a todos los vehículos de esta cuenta.
+**Solo la marca y el país son necesarios**: el Client ID y el Client Secret son opcionales.
 
 | Campo | Descripción |
 |---|---|
-| **Marca** | La marca de sus vehículos (Peugeot, Citroën, DS, Opel o Vauxhall). Determina el servidor de autenticación y el dominio utilizados — elija la marca correspondiente a la aplicación móvil de la que provienen sus credenciales. |
-| **Client ID** | Identificador OAuth2 de la aplicación móvil. Se rellena automáticamente con **Extraer automáticamente**, o se introduce manualmente (véase «Obtener las credenciales» a continuación). |
-| **Client Secret** | Secreto OAuth2 asociado, obtenido de la misma manera. Se **almacena cifrado** en Jeedom y nunca aparece en los registros. |
-| **País** | Código de país de 2 letras (p. ej. `fr`), utilizado para construir la URL de redirección por defecto y para la extracción automática. |
+| **Marca** | La marca de sus vehículos (Peugeot, Citroën, DS, Opel o Vauxhall). **Obligatoria**: la lista empieza en «Elija su marca». Determina el servidor de autenticación, el dominio y los identificadores integrados utilizados. |
+| **País** | Código de país de 2 letras (p. ej. `fr`). Sirve para construir la URL de redirección por defecto, para elegir los identificadores integrados adecuados a su país y para la extracción automática. |
 | **URL de redirección** | `redirect_uri` OAuth2 de la aplicación móvil (p. ej. `mymap://oauth2redirect/fr`). Déjelo vacío para usar el valor por defecto de la marca. |
+| **Client ID** y **Client Secret** (opcionales) | En la zona plegable **«Parámetros avanzados (opcional)»**. Déjelos vacíos en condiciones normales: el plugin usa los identificadores integrados. Véase «Identificadores OAuth» a continuación. El secreto se **almacena cifrado** en Jeedom y nunca aparece en los registros. |
 
-Mientras el Client ID y el Client Secret no estén rellenados, la página muestra un aviso «Plugin no
-configurado» y las demás funciones del plugin permanecen inactivas.
+Bajo «Parámetros avanzados», una línea indica los identificadores en uso: «Identificadores utilizados:
+integrados en el plugin», «personalizados (introducidos o extraídos)» o «ninguno».
 
-## Obtener las credenciales (Client ID / Client Secret)
+Mientras no se elija ninguna marca, la página muestra un aviso «Plugin no configurado» y las demás
+funciones del plugin permanecen inactivas. Elija la marca y guarde.
+
+## Identificadores OAuth (Client ID / Client Secret)
 
 Las credenciales **no** son distribuidas por Stellantis: están incrustadas en el APK de la aplicación
 móvil de cada marca (en un archivo interno `parameters.json`, bajo las claves `cvsClientId` y
-`cvsSecret`), y dependen de la **marca** y del **país** de su cuenta. Hay dos métodos para
-obtenerlas; son totalmente independientes entre sí.
+`cvsSecret`), y dependen de la **marca** y del **país** de su cuenta. El plugin incluye los de las
+aplicaciones oficiales: **en la mayoría de los casos, no tiene que hacer nada**. Los métodos 2 y 3
+solo sirven si el fabricante los cambia.
 
-### Método 1 (recomendado, con un clic): extracción automática en Jeedom
+### Método 1 (por defecto): nada que hacer, identificadores integrados
+
+Elija la **marca** y el **país**, guarde y pase a «Conexión de la cuenta»: el plugin usa los
+identificadores integrados de la marca (y del país) elegidos. Deje vacíos los campos **Client ID** y
+**Client Secret**.
+
+- **Una entrada completa sigue siendo prioritaria.** Si ambos campos están rellenados (entrada manual
+  o extracción), el plugin usa su par, nunca una mezcla con el par integrado.
+- **Para volver a los identificadores integrados, vacíe AMBOS campos.** Rellene **ambos o ninguno**:
+  vaciar un solo campo no tiene el efecto deseado (el plugin usa entonces el par integrado) y provoca
+  una **reconexión** a su cuenta.
+- **Instalación existente: no cambie nada.** Sus identificadores ya guardados siguen utilizándose. No
+  vacíe sus campos «para dejarlo limpio»: si sus valores difieren de los identificadores integrados,
+  tendrá que volver a conectarse a la cuenta y, en la cuenta principal, **reactivar el control remoto
+  por SMS** (que consume la cuota de por vida, véase «Control remoto»).
+- **¿Cuándo intervenir?** Solo si el fabricante ha modificado sus identificadores. Dos señales:
+  - un mensaje **«identificadores OAuth … rechazados por el fabricante (invalid_client)»** (página del
+    plugin, centro de mensajes, página de Salud);
+  - la **página de inicio de sesión de la marca** (paso 2 de «Conexión de la cuenta») muestra un error
+    del tipo «cliente desconocido».
+
+  En ese caso, actualice el plugin (una nueva versión puede incluir nuevos identificadores); si no,
+  use el método 2 y luego el método 3.
+- **Es inútil extraer mientras la conexión funcione.**
+
+### Método 2 (si se rechazan los identificadores integrados): extracción automática en Jeedom
 
 El propio plugin puede descargar la aplicación móvil de su marca y extraer las credenciales, sin
-necesidad de instalar ninguna herramienta externa:
+necesidad de instalar ninguna herramienta externa. El botón se encuentra en la zona plegable
+**«Parámetros avanzados (opcional)»**:
 
-1. En la configuración del plugin, seleccione la **Marca** e introduzca el **País** (p. ej. `fr`).
+1. En la configuración del plugin, seleccione la **Marca** e introduzca el **País** (p. ej. `fr`) y
+   luego despliegue **Parámetros avanzados (opcional)**.
 2. Haga clic en el botón **Extraer automáticamente**.
 3. Confirme el aviso mostrado («Esta API no es oficial. ¿Continuar?»): comienza la descarga de la
    aplicación (~100 MB), alojada en un repositorio comunitario de terceros.
@@ -72,13 +106,13 @@ necesidad de instalar ninguna herramienta externa:
 > propia caja Jeedom**: reutiliza el intérprete **Python 3** ya instalado para el demonio de control
 > remoto, y descarga directamente en la caja el archivo de la aplicación móvil (**~100 MB**). En una
 > **Raspberry Pi con tarjeta SD** (donde conviene ahorrar espacio y escrituras) — o **en caso de
-> fallo** — prefiera el **Método 2** siguiente, que debe realizarse en un ordenador.
+> fallo** — prefiera el **Método 3** siguiente, que debe realizarse en un ordenador.
 
 El campo avanzado **URL de la aplicación móvil (avanzado)** (`apk_url`) permite indicar otra URL de
 archivo `.apk.bz2` si el repositorio comunitario por defecto no está disponible o se ha trasladado;
 déjelo vacío en el caso general.
 
-### Método 2 (alternativa): extracción manual en un ordenador
+### Método 3 (alternativa): extracción manual en un ordenador
 
 Este método obtiene **únicamente** el Client ID y el Client Secret, en una máquina de su elección con
 **Python 3.11 o más reciente** (normalmente su PC); la conexión a su cuenta se realizará después en
@@ -103,8 +137,8 @@ print("Client Secret =", p.client_secret)
 PY
 ```
 
-Copie los dos valores mostrados en la configuración del plugin y seleccione la marca correspondiente al
-APK utilizado.
+Copie los dos valores mostrados en los campos **Client ID** y **Client Secret** de «Parámetros
+avanzados (opcional)» y seleccione la marca correspondiente al APK utilizado.
 
 APK por marca (repositorio [flobz/psa_apk](https://github.com/flobz/psa_apk), que archiva versiones
 que se sabe que funcionan):
@@ -153,6 +187,14 @@ navegador que disponga de herramientas de desarrollo**:
    > **requiere una nueva conexión**, regenere la URL (paso 1) y pegue la nueva URL rápidamente. Un
    > mensaje que mencione el *realm* significa que la **marca seleccionada no corresponde a la
    > cuenta**.
+   >
+   > Si el mensaje indica **identificadores OAuth rechazados por el fabricante (`invalid_client`)**, no
+   > se trata de un código caducado: los identificadores utilizados (integrados o personalizados) ya no
+   > se aceptan. Regenerar la URL no cambiará nada. Siga «Identificadores OAuth»: actualice el plugin o
+   > use **Extraer automáticamente** (método 2); si había introducido sus propios identificadores,
+   > compruébelos o vacíe ambos campos para usar los integrados. Del mismo modo, si la **página de
+   > inicio de sesión de la marca** (paso 2) muestra un error «cliente desconocido», hay que revisar los
+   > identificadores de la misma manera.
 
 El estado pasa a «Conectado a la cuenta». Puede comprobar en cualquier momento su correcto
 funcionamiento mediante el botón **Probar la conexión** de la página del plugin (`Plugins → Objetos
@@ -195,12 +237,19 @@ automática y silenciosa en cada paso del cron**, mediante una simple renovació
 SMS** — mientras esta cadena de renovación siga funcionando: normalmente **nunca debería tener que
 intervenir usted mismo**.
 
-Si esta renovación automática **falla de forma persistente** (token de renovación remoto no válido o
-revocado), el estado pasa a «Caducado — renovación necesaria». Solo en ese caso, haga clic en el
-botón **Renovar el token remoto**: reutiliza el dispositivo OTP ya registrado, **sin nuevo SMS**, pero
-genera un nuevo código OTP y **por tanto consume 1 unidad de la cuota estricta de 6 códigos / 24 h**
-mencionada anteriormente — use este botón solo cuando el estado lo indique realmente. Repita la
-activación completa en 3 pasos únicamente si esta renovación también falla.
+Si esta actualización es **rechazada** (token de renovación remoto revocado o caducado — puede ocurrir
+varias veces al día, por ejemplo si también usa la aplicación móvil), el plugin **genera él mismo un
+código OTP** con el dispositivo ya registrado, **sin SMS**: como máximo **3 veces cada 24 h**, con al
+menos una hora de separación, para dejar margen en la cuota de 6 códigos. Si el servidor OTP rechaza
+el dispositivo, esta renovación automática se detiene para no arriesgar un bloqueo de la cuenta, y el
+estado pasa a «Caducado — renovación necesaria».
+
+En ese caso, haga clic en **Renovar el token remoto**: reutiliza el dispositivo OTP registrado, **sin
+nuevo SMS**, y **consume 1 unidad de la cuota de 6 códigos / 24 h**. Repita la activación completa en
+3 pasos solo si esta renovación también falla, y **haga enseguida una nueva copia de seguridad**: el
+dispositivo OTP cambia con cada código generado, por lo que una copia ya no puede repararlo en cuanto
+se ha generado un código después de ella. Además, la restauración nunca sobrescribe el dispositivo
+actual: el de la copia solo se prueba si marca la casilla de reactivación del control remoto.
 
 > El control remoto (OTP, comandos) solo está disponible en la **cuenta principal** (la primera
 > cuenta configurada) — las cuentas secundarias (sección siguiente) permanecen de solo lectura.
@@ -208,9 +257,14 @@ activación completa en 3 pasos únicamente si esta renovación también falla.
 ## Cuentas secundarias (multi-marca, solo lectura)
 
 Puede vincular hasta dos cuentas/marcas adicionales (secciones plegables «Cuenta secundaria 2»/«Cuenta
-secundaria 3», visibles una vez configurada la cuenta principal): el mismo procedimiento de obtención
-de credenciales y de conexión que el anterior, pero estas cuentas permanecen de **solo lectura**
-(únicamente telemetría) — no hay activación OTP ni comando remoto disponible en ellas.
+secundaria 3», visibles una vez configurada la cuenta principal): elija la **marca**, guarde y
+realice después la conexión descrita anteriormente — **la marca y la conexión bastan**, se usan los
+identificadores integrados (los «Parámetros avanzados (opcional)» funcionan como en la cuenta
+principal). Estas cuentas permanecen de **solo lectura** (únicamente telemetría) — no hay activación
+OTP ni comando remoto disponible en ellas.
+
+Para **desactivar** una cuenta secundaria, vacíe su **marca Y sus identificadores** (Client ID y Client
+Secret): vaciar solo la marca no basta si todavía hay un par de identificadores introducido.
 
 ## Funciones disponibles
 

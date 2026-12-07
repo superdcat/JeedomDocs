@@ -15,6 +15,9 @@
 - Evolución: un comando de control remoto se rechaza ahora de inmediato, con un mensaje explícito, cuando el demonio MQTT está detenido, bloqueado o reconectándose (en lugar de enviarse al vacío), y un corte de red durante la renovación del token de control remoto ya no obliga a reactivar el control remoto. <!-- UC79 -->
 - Documentación: nueva sección de documentación sobre supervisión: recibir un aviso cuando se pierde la conexión. <!-- UC79 -->
 - Corrección: restaurar una copia de seguridad de autenticación ya no desconecta la cuenta (se conserva la sesión actual en lugar de sustituirla por la caducada de la copia); «Renovar el token remoto» indica ahora la causa real de un fallo (cuota, servidor OTP, dependencias) y ya no borra el dispositivo OTP, lo que obligaba a gastar un SMS de activación.
+- Corrección: el token de control remoto se renueva solo sin SMS (como máximo 3 veces al día) cuando se revoca, y el dispositivo OTP ya no se desincroniza tras un fallo o una restauración de copia de seguridad
+- Añadido: ya no es necesario extraer ni introducir el Client ID y el Client Secret: elija la marca y el país de su cuenta y conéctese; estos campos siguen disponibles, opcionales, en « Parámetros avanzados (opcional) », y se muestra un mensaje específico si el fabricante rechaza las credenciales. <!-- UC65 -->
+- Documentación: documentación de la configuración revisada: la marca y el país bastan, las credenciales OAuth pasan a ser opcionales (extracción automática o manual como alternativa). <!-- UC65 -->
 
 # 05/12/2026
 

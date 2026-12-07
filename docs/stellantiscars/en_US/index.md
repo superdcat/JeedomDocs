@@ -27,38 +27,70 @@ Consequences to be aware of before activating the plugin:
   to verify that this use remains compatible with the terms of service (ToS) of your brand account.
 - The plugin is provided **with no warranty whatsoever**, in accordance with the **GPL-3** license
   that governs it.
-- Extracting your credentials (Client ID / Client Secret) — whether automatically or manually — is
-  done at your own sole responsibility.
+- For each brand, the plugin embeds the **OAuth credentials (Client ID / Client Secret) taken from the
+  official mobile applications**. These credentials are not provided to you by Stellantis: using them,
+  like extracting or entering your own (automatically or manually), is done **at your own sole
+  responsibility**. The manufacturer may change them at any time (see "OAuth credentials").
 
 ## Plugin configuration
 
 Go to `Plugins → Plugin management → Stellantis Cars → Configuration`. The settings in the
-"Primary account (remote control)" fieldset are shared by all vehicles on this account:
+"Primary account (remote control)" fieldset are shared by all vehicles on this account.
+**Only the brand and the country are required**: the Client ID and the Client Secret are optional.
 
 | Field | Description |
 |---|---|
-| **Brand** | The brand of your vehicles (Peugeot, Citroën, DS, Opel or Vauxhall). It determines the authentication server and domain used — choose the brand matching the mobile application your credentials come from. |
-| **Client ID** | OAuth2 identifier of the mobile application. Filled in automatically by **Extract automatically**, or entered manually (see "Getting the credentials" below). |
-| **Client Secret** | Associated OAuth2 secret, obtained the same way. It is **stored encrypted** in Jeedom and never appears in the logs. |
-| **Country** | 2-letter country code (e.g. `fr`), used to build the default redirect URL and for automatic extraction. |
+| **Brand** | The brand of your vehicles (Peugeot, Citroën, DS, Opel or Vauxhall). **Required**: the list starts on "Choose your brand". It determines the authentication server, the domain and the built-in credentials used. |
+| **Country** | 2-letter country code (e.g. `fr`). It is used to build the default redirect URL, to pick the built-in credentials suited to your country, and for automatic extraction. |
 | **Redirect URL** | OAuth2 `redirect_uri` of the mobile application (e.g. `mymap://oauth2redirect/fr`). Leave empty to use the brand's default value. |
+| **Client ID** and **Client Secret** (optional) | In the collapsible area **"Advanced settings (optional)"**. Leave them empty under normal circumstances: the plugin uses the built-in credentials. See "OAuth credentials" below. The secret is **stored encrypted** in Jeedom and never appears in the logs. |
 
-As long as the Client ID and Client Secret are not filled in, the page displays a "Plugin not
-configured" banner and the other plugin functions remain inactive.
+Under "Advanced settings", a line shows the credentials in use: "Credentials in use: built into the
+plugin", "custom (entered or extracted)" or "none".
 
-## Getting the credentials (Client ID / Client Secret)
+As long as no brand is chosen, the page displays a "Plugin not configured" banner and the other
+plugin functions remain inactive. Choose the brand then save.
+
+## OAuth credentials (Client ID / Client Secret)
 
 The credentials are **not** distributed by Stellantis: they are embedded in each brand's mobile
 application APK (inside an internal `parameters.json` file, under the keys `cvsClientId` and
-`cvsSecret`), and depend on the **brand** and **country** of your account. Two methods let you
-retrieve them; they are entirely independent of each other.
+`cvsSecret`), and depend on the **brand** and **country** of your account. The plugin embeds those of
+the official applications: **in most cases, you have nothing to do**. Methods 2 and 3 are only
+needed if the manufacturer changes them.
 
-### Method 1 (recommended, one click): automatic extraction in Jeedom
+### Method 1 (default): nothing to do, built-in credentials
+
+Choose the **brand** and the **country**, save, then move on to "Connecting your account": the plugin
+uses the built-in credentials of the chosen brand (and country). Leave the **Client ID** and
+**Client Secret** fields empty.
+
+- **A complete entry still takes priority.** If both fields are filled in (manual entry or
+  extraction), the plugin uses your pair, never a mix with the built-in pair.
+- **To go back to the built-in credentials, empty BOTH fields.** Fill in **both or neither**:
+  emptying only one field does not have the intended effect (the plugin then uses the built-in
+  pair) and triggers a **reconnection** to your account.
+- **Existing installation: change nothing.** Your already saved credentials keep being used. Do not
+  empty your fields "to tidy up": if your values differ from the built-in credentials, you will have
+  to reconnect to the account and, on the primary account, **reactivate remote control by SMS**
+  (which consumes the lifetime quota, see "Remote control").
+- **When to act?** Only if the manufacturer has changed its credentials. Two signs:
+  - a message **"OAuth credentials … rejected by the manufacturer (invalid_client)"** (plugin page,
+    message center, Health page);
+  - the **brand's login page** (step 2 of "Connecting your account") displaying an error such as
+    "unknown client".
+
+  In that case, update the plugin (a new version may embed new credentials), otherwise use method 2,
+  then method 3.
+- **No need to extract as long as the connection works.**
+
+### Method 2 (if the built-in credentials are rejected): automatic extraction in Jeedom
 
 The plugin can download your brand's mobile application and extract the credentials itself, with no
-external tool to install:
+external tool to install. The button is in the collapsible area **"Advanced settings (optional)"**:
 
-1. In the plugin configuration, select the **Brand** and enter the **Country** (e.g. `fr`).
+1. In the plugin configuration, select the **Brand** and enter the **Country** (e.g. `fr`), then
+   expand **Advanced settings (optional)**.
 2. Click the **Extract automatically** button.
 3. Confirm the warning shown ("This API is not official. Continue?"): the download of the
    application (~100 MB) starts, hosted on a third-party community repository.
@@ -69,13 +101,13 @@ external tool to install:
 > Jeedom box itself**: it reuses the **Python 3** interpreter already installed for the remote
 > control daemon, and downloads the mobile application archive (**~100 MB**) directly onto the box.
 > On a **Raspberry Pi with an SD card** (where it is better to spare storage space and write cycles)
-> — or **if it fails** — prefer **Method 2** below, carried out on a computer.
+> — or **if it fails** — prefer **Method 3** below, carried out on a computer.
 
 The advanced field **Mobile app URL (advanced)** (`apk_url`) lets you specify a different
 `.apk.bz2` archive URL if the default community repository is unavailable or has moved; leave it
 empty in the general case.
 
-### Method 2 (fallback): manual extraction on a computer
+### Method 3 (fallback): manual extraction on a computer
 
 This method retrieves **only** the Client ID and Client Secret, on a machine of your choice with
 **Python 3.11 or newer** (typically your PC); the connection to your account will then happen in
@@ -100,8 +132,8 @@ print("Client Secret =", p.client_secret)
 PY
 ```
 
-Copy the two displayed values into the plugin configuration, and select the brand matching the APK
-used.
+Copy the two displayed values into the **Client ID** and **Client Secret** fields of "Advanced
+settings (optional)", and select the brand matching the APK used.
 
 APK per brand (repository [flobz/psa_apk](https://github.com/flobz/psa_apk), which archives versions
 known to work):
@@ -147,6 +179,13 @@ that has developer tools**:
    > If a message reports a **rejected code (invalid, expired or already used)** or that a **new
    > connection is required**, regenerate the URL (step 1) and paste the new URL quickly. A message
    > mentioning the *realm* means the **selected brand does not match the account**.
+   >
+   > If the message reports **OAuth credentials rejected by the manufacturer (`invalid_client`)**, this
+   > is not an expired code: the credentials in use (built-in or custom) are no longer accepted.
+   > Regenerating the URL will not change anything. Follow "OAuth credentials": update the plugin, or
+   > use **Extract automatically** (method 2); if you had entered your own credentials, check them or
+   > empty both fields to use the built-in ones. Likewise, if the **brand's login page** (step 2)
+   > displays an "unknown client" error, the credentials need to be reviewed the same way.
 
 The status changes to "Connected to account". You can check that it works at any time using the
 **Test connection** button on the plugin page (`Plugins → Connected devices → Stellantis
@@ -185,12 +224,19 @@ automatically and silently on every cron pass**, through a simple refresh — **
 or SMS** — as long as this renewal chain keeps working: under normal circumstances you should
 **never have to intervene yourself**.
 
-If this automatic renewal **fails persistently** (invalid or revoked remote refresh token), the
-status changes to "Expired — renewal required". Only in this case, click the **Renew the remote
-token** button: it reuses the OTP device already registered, **without a new SMS**, but generates a
-new OTP code and therefore **consumes 1 unit of the strict 6 codes / 24 h quota** mentioned above —
-only use this button when the status actually indicates it. Only redo the full 3-step activation if
-this renewal also fails.
+If this refresh is **refused** (remote refresh token revoked or expired — this can happen several
+times a day, for example if you also use the mobile app), the plugin **generates an OTP code itself**
+from the device already registered, **without SMS**: at most **3 times per 24 h**, at least one hour
+apart, to leave room in the 6 codes quota. If the OTP server rejects the device, this automatic
+renewal stops so as not to risk locking the account, and the status changes to "Expired — renewal
+required".
+
+In that case, click **Renew the remote token**: it reuses the registered OTP device, **without a new
+SMS**, and **consumes 1 unit of the 6 codes / 24 h quota**. Only redo the full 3-step activation if
+this renewal also fails, then **make a new backup right away**: the OTP device changes with every
+generated code, so a backup can no longer repair it once a code has been generated after it. A
+restore never overwrites the current device anyway: the one from the backup is only tried if you
+check the remote control reactivation box.
 
 > Remote control (OTP, commands) is only available on the **primary account** (the first account
 > configured) — secondary accounts (next section) remain read-only.
@@ -198,9 +244,14 @@ this renewal also fails.
 ## Secondary accounts (multi-brand, read-only)
 
 You can link up to two additional accounts/brands (collapsible sections "Secondary account 2" /
-"Secondary account 3", visible once the primary account is configured): the same procedure for
-obtaining credentials and connecting as above applies, but these accounts remain **read-only**
-(telemetry only) — no OTP activation or remote command is available on them.
+"Secondary account 3", visible once the primary account is configured): choose the **brand**, save,
+then connect as described above — **the brand and the connection are enough**, the built-in
+credentials are used (the "Advanced settings (optional)" work as for the primary account). These
+accounts remain **read-only** (telemetry only) — no OTP activation or remote command is available on
+them.
+
+To **disable** a secondary account, empty its **brand AND its credentials** (Client ID and Client
+Secret): emptying the brand alone is not enough if a pair of credentials is still entered.
 
 ## Available features
 

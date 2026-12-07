@@ -32,38 +32,72 @@ Folgen, die Sie kennen sollten, bevor Sie das Plugin aktivieren:
   Nutzungsbedingungen (AGB) Ihres Markenkontos vereinbar ist.
 - Das Plugin wird **ohne jegliche Garantie** bereitgestellt, gemäß der **GPL-3**-Lizenz, unter der
   es steht.
-- Die Extraktion Ihrer Zugangsdaten (Client-ID / Client-Secret) — ob automatisch oder manuell —
-  erfolgt in Ihrer alleinigen Verantwortung.
+- Das Plugin enthält für jede Marke die **OAuth-Zugangsdaten (Client-ID / Client-Secret) der
+  offiziellen mobilen Apps**. Diese Zugangsdaten werden Ihnen nicht von Stellantis bereitgestellt: Ihre
+  Verwendung, ebenso wie die Extraktion oder Eingabe Ihrer eigenen (automatisch oder manuell), erfolgt
+  **in Ihrer alleinigen Verantwortung**. Der Hersteller kann sie jederzeit ändern (siehe „OAuth-Zugangsdaten").
 
 ## Plugin-Konfiguration
 
 Gehen Sie zu `Plugins → Plugin-Verwaltung → Stellantis Cars → Konfiguration`. Die Einstellungen im
-Fieldset „Hauptkonto (Fernsteuerung)" gelten für alle Fahrzeuge dieses Kontos:
+Fieldset „Hauptkonto (Fernsteuerung)" gelten für alle Fahrzeuge dieses Kontos.
+**Nur Marke und Land sind erforderlich**: Client-ID und Client-Secret sind optional.
 
 | Feld | Beschreibung |
 |---|---|
-| **Marke** | Die Marke Ihrer Fahrzeuge (Peugeot, Citroën, DS, Opel oder Vauxhall). Sie bestimmt den verwendeten Authentifizierungsserver und die Domain — wählen Sie die Marke, die zur mobilen App passt, aus der Ihre Anmeldedaten stammen. |
-| **Client-ID** | OAuth2-Kennung der mobilen App. Wird automatisch durch **Automatisch extrahieren** ausgefüllt oder manuell eingegeben (siehe „Anmeldedaten beschaffen" unten). |
-| **Client-Secret** | Zugehöriges OAuth2-Secret, auf dieselbe Weise beschafft. Es wird in Jeedom **verschlüsselt gespeichert** und erscheint niemals in den Logs. |
-| **Land** | Zweistelliger Ländercode (z. B. `fr`), der zur Erstellung der Standard-Weiterleitungs-URL und für die automatische Extraktion verwendet wird. |
+| **Marke** | Die Marke Ihrer Fahrzeuge (Peugeot, Citroën, DS, Opel oder Vauxhall). **Erforderlich**: Die Liste beginnt mit „Wählen Sie Ihre Marke". Sie bestimmt den verwendeten Authentifizierungsserver, die Domain und die integrierten Zugangsdaten. |
+| **Land** | Zweistelliger Ländercode (z. B. `fr`). Er dient zur Erstellung der Standard-Weiterleitungs-URL, zur Auswahl der zu Ihrem Land passenden integrierten Zugangsdaten und für die automatische Extraktion. |
 | **Weiterleitungs-URL** | OAuth2 `redirect_uri` der mobilen App (z. B. `mymap://oauth2redirect/fr`). Leer lassen, um den Standardwert der Marke zu verwenden. |
+| **Client-ID** und **Client-Secret** (optional) | Im einklappbaren Bereich **„Erweiterte Einstellungen (optional)"**. Lassen Sie sie normalerweise leer: Das Plugin verwendet die integrierten Zugangsdaten. Siehe „OAuth-Zugangsdaten" unten. Das Secret wird in Jeedom **verschlüsselt gespeichert** und erscheint niemals in den Logs. |
 
-Solange Client-ID und Client-Secret nicht ausgefüllt sind, zeigt die Seite ein Banner
-„Plugin nicht konfiguriert" an, und die übrigen Funktionen des Plugins bleiben inaktiv.
+Unter „Erweiterte Einstellungen" zeigt eine Zeile die verwendeten Zugangsdaten an: „Verwendete
+Zugangsdaten: im Plugin integriert", „benutzerdefiniert (eingegeben oder extrahiert)" oder „keine".
 
-## Anmeldedaten beschaffen (Client ID / Client Secret)
+Solange keine Marke gewählt ist, zeigt die Seite ein Banner „Plugin nicht konfiguriert" an, und die
+übrigen Funktionen des Plugins bleiben inaktiv. Wählen Sie die Marke und speichern Sie.
+
+## OAuth-Zugangsdaten (Client ID / Client Secret)
 
 Die Anmeldedaten werden **nicht** von Stellantis herausgegeben: Sie sind in der APK der mobilen App
 jeder Marke eingebettet (in einer internen Datei `parameters.json`, unter den Schlüsseln `cvsClientId`
-und `cvsSecret`) und hängen von der **Marke** und dem **Land** Ihres Kontos ab. Zwei Methoden
-ermöglichen es, sie zu beschaffen; sie sind vollständig unabhängig voneinander.
+und `cvsSecret`) und hängen von der **Marke** und dem **Land** Ihres Kontos ab. Das Plugin enthält
+die der offiziellen Apps: **In den meisten Fällen müssen Sie nichts tun**. Die Methoden 2 und 3 sind
+nur nötig, wenn der Hersteller sie ändert.
 
-### Methode 1 (empfohlen, mit einem Klick): automatische Extraktion in Jeedom
+### Methode 1 (Standard): nichts zu tun, integrierte Zugangsdaten
+
+Wählen Sie die **Marke** und das **Land**, speichern Sie und fahren Sie mit „Kontoverbindung" fort: Das
+Plugin verwendet die integrierten Zugangsdaten der gewählten Marke (und des Landes). Lassen Sie die
+Felder **Client-ID** und **Client-Secret** leer.
+
+- **Eine vollständige Eingabe hat weiterhin Vorrang.** Sind beide Felder ausgefüllt (manuelle Eingabe
+  oder Extraktion), verwendet das Plugin Ihr Paar, niemals eine Mischung mit dem integrierten Paar.
+- **Um zu den integrierten Zugangsdaten zurückzukehren, leeren Sie BEIDE Felder.** Füllen Sie **beide
+  oder keines** aus: Nur ein Feld zu leeren hat nicht die gewünschte Wirkung (das Plugin verwendet dann
+  das integrierte Paar) und löst eine **erneute Verbindung** mit Ihrem Konto aus.
+- **Bestehende Installation: ändern Sie nichts.** Ihre bereits gespeicherten Zugangsdaten werden
+  weiterverwendet. Leeren Sie Ihre Felder nicht „zum Aufräumen": Weichen Ihre Werte von den
+  integrierten Zugangsdaten ab, müssen Sie sich erneut mit dem Konto verbinden und beim Hauptkonto die
+  **Fernsteuerung per SMS erneut aktivieren** (was das Lebenszeit-Kontingent verbraucht, siehe
+  „Fernsteuerung").
+- **Wann eingreifen?** Nur wenn der Hersteller seine Zugangsdaten geändert hat. Zwei Anzeichen:
+  - eine Meldung **„OAuth-Zugangsdaten … vom Hersteller abgelehnt (invalid_client)"** (Plugin-Seite,
+    Meldungscenter, Gesundheitsseite);
+  - die **Anmeldeseite der Marke** (Schritt 2 von „Kontoverbindung") zeigt einen Fehler wie
+    „unbekannter Client".
+
+  Aktualisieren Sie in diesem Fall das Plugin (eine neue Version kann neue Zugangsdaten enthalten),
+  verwenden Sie andernfalls Methode 2 und danach Methode 3.
+- **Eine Extraktion ist unnötig, solange die Verbindung funktioniert.**
+
+### Methode 2 (wenn die integrierten Zugangsdaten abgelehnt werden): automatische Extraktion in Jeedom
 
 Das Plugin kann die mobile App Ihrer Marke selbst herunterladen und daraus die Anmeldedaten
-extrahieren, ohne dass ein externes Tool installiert werden muss:
+extrahieren, ohne dass ein externes Tool installiert werden muss. Die Schaltfläche befindet sich im
+einklappbaren Bereich **„Erweiterte Einstellungen (optional)"**:
 
-1. Wählen Sie in der Plugin-Konfiguration die **Marke** aus und geben Sie das **Land** ein (z. B. `fr`).
+1. Wählen Sie in der Plugin-Konfiguration die **Marke** aus und geben Sie das **Land** ein (z. B. `fr`)
+   und klappen Sie dann **Erweiterte Einstellungen (optional)** auf.
 2. Klicken Sie auf die Schaltfläche **Automatisch extrahieren**.
 3. Bestätigen Sie die angezeigte Warnung („Diese API ist nicht offiziell. Fortfahren?"): Der
    Download der Anwendung (~100 MB) beginnt, gehostet auf einem Community-Repository eines
@@ -76,13 +110,13 @@ extrahieren, ohne dass ein externes Tool installiert werden muss:
 > installierten **Python-3**-Interpreter und lädt das Archiv der mobilen App (**~100 MB**) direkt auf
 > die Box herunter. Bei einem **Raspberry Pi mit SD-Karte** (bei dem Speicherplatz und Schreibzugriffe
 > geschont werden sollten) — oder **bei einem Fehlschlag** — bevorzugen Sie die untenstehende
-> **Methode 2**, die auf einem Computer durchzuführen ist.
+> **Methode 3**, die auf einem Computer durchzuführen ist.
 
 Das erweiterte Feld **URL der mobilen App (erweitert)** (`apk_url`) ermöglicht die Angabe einer
 anderen `.apk.bz2`-Archiv-URL, falls das Standard-Community-Repository nicht verfügbar ist oder
 verschoben wurde; lassen Sie es im Normalfall leer.
 
-### Methode 2 (Rückfalloption): manuelle Extraktion auf einem Computer
+### Methode 3 (Rückfalloption): manuelle Extraktion auf einem Computer
 
 Diese Methode ruft **ausschließlich** die Client-ID und das Client-Secret ab, auf einem Rechner Ihrer
 Wahl mit **Python 3.11 oder neuer** (typischerweise Ihr PC); die Verbindung mit Ihrem Konto erfolgt
@@ -108,8 +142,8 @@ print("Client Secret =", p.client_secret)
 PY
 ```
 
-Übertragen Sie die beiden angezeigten Werte in die Plugin-Konfiguration und wählen Sie die Marke, die
-zur verwendeten APK passt.
+Übertragen Sie die beiden angezeigten Werte in die Felder **Client-ID** und **Client-Secret** unter
+„Erweiterte Einstellungen (optional)" und wählen Sie die Marke, die zur verwendeten APK passt.
 
 APK je Marke (Repository [flobz/psa_apk](https://github.com/flobz/psa_apk), das bekanntermaßen
 funktionierende Versionen archiviert):
@@ -160,6 +194,15 @@ mit einem Browser, der über Entwicklertools verfügt**:
    > verwendet)** oder dass eine **neue Verbindung erforderlich** ist, generieren Sie die URL neu
    > (Schritt 1) und fügen Sie die neue URL schnell ein. Eine Meldung mit dem Begriff *Realm* bedeutet,
    > dass die **gewählte Marke nicht zum Konto passt**.
+   >
+   > Meldet die Nachricht **vom Hersteller abgelehnte OAuth-Zugangsdaten (`invalid_client`)**, handelt es
+   > sich nicht um einen abgelaufenen Code: Die verwendeten Zugangsdaten (integrierte oder
+   > benutzerdefinierte) werden nicht mehr akzeptiert. Die URL neu zu generieren ändert nichts. Folgen
+   > Sie „OAuth-Zugangsdaten": Aktualisieren Sie das Plugin oder verwenden Sie **Automatisch
+   > extrahieren** (Methode 2); falls Sie eigene Zugangsdaten eingegeben hatten, prüfen Sie sie oder
+   > leeren Sie beide Felder, um die integrierten zu verwenden. Ebenso sind die Zugangsdaten zu
+   > überprüfen, wenn die **Anmeldeseite der Marke** (Schritt 2) einen Fehler „unbekannter Client"
+   > anzeigt.
 
 Der Status wechselt zu „Mit Konto verbunden". Sie können die korrekte Funktion jederzeit über die
 Schaltfläche **Verbindung testen** auf der Plugin-Seite (`Plugins → Vernetzte Objekte → Stellantis
@@ -201,13 +244,20 @@ es automatisch und unbemerkt bei jedem Cron-Durchlauf**, durch eine einfache Akt
 OTP-Code oder SMS** — solange diese Erneuerungskette funktioniert: Normalerweise müssen Sie
 **niemals selbst eingreifen**.
 
-Wenn diese automatische Erneuerung **dauerhaft fehlschlägt** (ungültiges oder widerrufenes
-Remote-Refresh-Token), wechselt der Status zu „Abgelaufen — Erneuerung erforderlich". Nur in diesem
-Fall klicken Sie auf die Schaltfläche **Remote-Token erneuern**: Sie verwendet das bereits
-registrierte OTP-Gerät erneut, **ohne neue SMS**, generiert jedoch einen neuen OTP-Code und
-**verbraucht somit 1 Einheit des oben genannten strengen Kontingents von 6 Codes / 24 Std.** —
-verwenden Sie diese Schaltfläche nur, wenn der Status dies tatsächlich anzeigt. Führen Sie die
-vollständige 3-Schritte-Aktivierung nur erneut durch, wenn auch diese Erneuerung fehlschlägt.
+Wird diese Aktualisierung **abgelehnt** (Remote-Refresh-Token widerrufen oder abgelaufen — das kann
+mehrmals am Tag vorkommen, etwa wenn Sie auch die mobile App nutzen), **erzeugt das Plugin selbst einen
+OTP-Code** mit dem bereits registrierten Gerät, **ohne SMS**: höchstens **3-mal pro 24 Std.**, im
+Abstand von mindestens einer Stunde, damit vom Kontingent von 6 Codes genug übrig bleibt. Lehnt der
+OTP-Server das Gerät ab, wird diese automatische Erneuerung beendet, um keine Kontosperre zu riskieren,
+und der Status wechselt zu „Abgelaufen — Erneuerung erforderlich".
+
+Klicken Sie in diesem Fall auf **Remote-Token erneuern**: Die Schaltfläche verwendet das registrierte
+OTP-Gerät, **ohne neue SMS**, und **verbraucht 1 Einheit des Kontingents von 6 Codes / 24 Std.**.
+Führen Sie die vollständige 3-Schritte-Aktivierung nur durch, wenn auch diese Erneuerung fehlschlägt,
+und **erstellen Sie danach sofort eine neue Sicherung**: Das OTP-Gerät ändert sich mit jedem erzeugten
+Code, daher kann eine Sicherung es nicht mehr reparieren, sobald danach ein Code erzeugt wurde. Eine
+Wiederherstellung überschreibt das aktuelle Gerät ohnehin nie: Das Gerät aus der Sicherung wird nur
+ausprobiert, wenn Sie die Reaktivierung der Fernsteuerung ankreuzen.
 
 > Die Fernsteuerung (OTP, Befehle) ist nur beim **Hauptkonto** (dem zuerst konfigurierten Konto)
 > verfügbar — Zweitkonten (nächster Abschnitt) bleiben schreibgeschützt.
@@ -215,9 +265,14 @@ vollständige 3-Schritte-Aktivierung nur erneut durch, wenn auch diese Erneuerun
 ## Zweitkonten (Mehrmarken, nur Lesezugriff)
 
 Sie können bis zu zwei zusätzliche Konten/Marken verknüpfen (einklappbare Abschnitte „Zweitkonto 2"/
-„Zweitkonto 3", sichtbar sobald das Hauptkonto konfiguriert ist): Es gilt dasselbe Verfahren zur
-Beschaffung der Anmeldedaten und zur Verbindung wie oben, doch diese Konten bleiben **schreibgeschützt**
-(nur Telemetrie) — keine OTP-Aktivierung oder Fernbefehl ist dort verfügbar.
+„Zweitkonto 3", sichtbar sobald das Hauptkonto konfiguriert ist): Wählen Sie die **Marke**,
+speichern Sie und verbinden Sie sich dann wie oben beschrieben — **Marke und Verbindung genügen**, es
+werden die integrierten Zugangsdaten verwendet (die „Erweiterten Einstellungen (optional)" funktionieren
+wie beim Hauptkonto). Diese Konten bleiben **schreibgeschützt** (nur Telemetrie) — keine
+OTP-Aktivierung oder Fernbefehl ist dort verfügbar.
+
+Um ein Zweitkonto zu **deaktivieren**, leeren Sie seine **Marke UND seine Zugangsdaten** (Client-ID und
+Client-Secret): Nur die Marke zu leeren genügt nicht, wenn noch ein Zugangsdaten-Paar eingetragen ist.
 
 ## Verfügbare Funktionen
 
