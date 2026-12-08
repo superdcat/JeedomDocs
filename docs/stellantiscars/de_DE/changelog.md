@@ -27,6 +27,9 @@
 - Weiterentwicklung: in den Debug-Logs zeigt jede Abfrage die von der API gelieferten Ladewerte (Status, Kabel, Restzeit, Ladeleistung, Modus), um die Fehlersuche zu erleichtern.
 - Korrektur: die Titel und Texte der einklappbaren Bereiche auf der Plugin-Seite sind im hellen Design wieder lesbar.
 - Weiterentwicklung: Heimbereich: Ohne im Plugin eingegebene Koordinaten werden die von Jeedom (Einstellungen > System > Konfiguration) verwendet; ein Kontrollkästchen erlaubt den Verzicht darauf.
+- Neu: Die Anmeldung beim Konto erfordert keine Browser-Konsole mehr: Nach der Anmeldung auf der Website der Marke genügt es, die Adresse der Seite „Diese Website ist nicht erreichbar“ zu kopieren und in das Plugin einzufügen; die bisherige Methode bleibt über einen Link verfügbar. <!-- UC68 -->
+- Dokumentation: Dokumentation der Kontoanmeldung neu geschrieben: Kopieren der vom Browser angezeigten Adresse, mit der Konsolen-Methode als Ausweichlösung. <!-- UC68 -->
+- Korrektur: adaptives automatisches Wecken: Während eines Ladevorgangs wird standardmäßig höchstens alle 30 Min. geweckt (statt 5), damit das Fahrzeug nicht dutzende Male pro Nacht geweckt wird.
 
 # 07.12.2026
 

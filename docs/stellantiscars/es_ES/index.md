@@ -38,6 +38,8 @@ Consecuencias que debe conocer antes de activar el plugin:
 
 ## Configuración del plugin
 
+![Página de configuración del plugin, los tres pasos completados](../images/config-3-cartes.png)
+
 Vaya a `Plugins → Gestión de plugins → Stellantis Cars → Configuración`. La página es un **asistente
 guiado**: una barra de progreso en la parte superior indica dónde se encuentra y a continuación se
 suceden tres tarjetas. **Solo la marca y el país son necesarios** para empezar: los identificadores
@@ -63,16 +65,20 @@ se escribe bajo la insignia, por ejemplo identificadores rechazados).
 | **País** | Código de país de 2 letras (p. ej. `fr`). Sirve para construir la URL de retorno por defecto y para elegir los identificadores integrados. |
 | **1. Preparar la conexión** | Genera el enlace de conexión. Guarde primero la configuración. |
 | **2. Abrir …** | Abre la página de inicio de sesión de su marca en una pestaña nueva (en gris mientras no se haya usado el botón 1). La URL de retorno esperada se muestra debajo. |
-| **3. Código o URL de retorno** | Zona donde pegar la dirección de la página de error que aparece tras la conexión (recomendado), o solo el código. |
-| **4. Validar la conexión** | Intercambia el código por el acceso a su cuenta. |
+| **3. Código o URL de retorno** | Zona donde pegar la dirección de la barra de direcciones que aparece tras la conexión (recomendado), o solo el código. Con el método por defecto, la conexión se valida sola en cuanto pega la dirección. |
+| **4. Validar la conexión** | Intercambia el código por el acceso a su cuenta. Útil si la validación automática no se ha activado. |
+| **Método con la consola del navegador** / **Volver al método sin consola** | Enlace discreto bajo el botón 4: alterna entre el método por defecto (barra de direcciones) y el método antiguo (consola del navegador). Solo aparece si ambos métodos son posibles para su cuenta. |
 
 El procedimiento completo se describe en «Conexión de la cuenta». Bajo el botón 4, la ayuda **«¿No
 encuentra la URL de retorno?»** detalla qué copiar según su navegador.
 
+Por defecto, la página le guía en tres indicaciones: iniciar sesión, ignorar la página «No se puede acceder a este sitio» que aparece a continuación (es normal), y copiar la dirección completa de la barra de direcciones (empieza por `http://localhost/?code=`) y pegarla en el campo 3.
+
+> Este recorrido es **reciente**: aún no se ha verificado en todas las marcas y todos los países. Si falla, utilice el enlace «Método con la consola del navegador» (véase «Conexión de la cuenta»).
+
 #### Esquemas de URL de retorno por marca
 
-Tras la conexión, la dirección de la página de error empieza por el *esquema* de su marca. La página
-lo muestra (campo «URL de retorno esperada», parámetro «Scheme de retorno»).
+Esta tabla solo concierne al **método con la consola del navegador** (o a una cuenta que no puede usar el método por defecto). En ese caso, la dirección de la página de error empieza por el *scheme* de su marca. Lo muestra la página (campo «URL de retorno esperada», parámetro «Scheme de retorno»).
 
 | Marca | Dirección de retorno por defecto (ejemplo `fr`) |
 |---|---|
@@ -90,6 +96,8 @@ muestra la lista de vehículos («(desactivado)» para un dispositivo desactivad
 recarga: si se crean nuevos dispositivos, recárguela para verlos.
 
 ### Tarjeta 3 — Active los comandos remotos
+
+![Tarjeta 3: activación del control remoto](../images/otp-activation.png)
 
 Esta tarjeta desbloquea el control remoto (despertar, carga, bloqueo…). Requiere una activación única
 por SMS con el PIN de su aplicación móvil, detallada en «Control remoto». Insignias: **Activo**,
@@ -120,8 +128,8 @@ Bajo las tarjetas, tres secciones están **plegadas por defecto**; su título re
 
 - **Credenciales OAuth** (bloque «Identificadores OAuth»): Client ID, Client Secret, botón **Extraer
   automáticamente** (véase «Identificadores OAuth»). Nada que rellenar en condiciones normales.
-- **Servidores y direcciones**: **URL de redirección** (vacío = valor por defecto de la marca, en
-  gris), **URL de la aplicación móvil (avanzado)**, **Host del broker MQTT (avanzado)** y **Puerto del
+- **Servidores y direcciones**: **URL de redirección**. **Déjela vacía (recomendado)**: el plugin utiliza entonces `http://localhost` (conexión sin consola) cuando la marca lo acepta, o si no la dirección de la aplicación móvil de la marca (en gris). Una dirección introducida aquí se utiliza tal cual, **con el método de la consola del navegador**: desactiva el método por defecto.
+  **URL de la aplicación móvil (avanzado)**, **Host del broker MQTT (avanzado)** y **Puerto del
   demonio (avanzado)**. Déjelos vacíos salvo necesidad concreta.
 - **Parámetros técnicos (solo lectura)**: URL de la API, URL de autorización, URL del token, Realm,
   Scheme de retorno, Scope y **Customer ID**. Siguen la marca elegida. El Customer ID se muestra
@@ -239,24 +247,67 @@ que se sabe que funcionan):
 ## Conexión de la cuenta
 
 Una vez guardados la marca y el país, conecte el plugin a su cuenta (**tarjeta 1 — «Conecte su
-cuenta»** de la página de configuración). Esta conexión se realiza preferentemente desde un
-**ordenador con un navegador que disponga de herramientas de desarrollo**:
+cuenta»** de la página de configuración). El método por defecto **no requiere ninguna herramienta de
+desarrollo**: todo se hace con la **barra de direcciones** de su navegador.
+
+### Método por defecto: copiar la barra de direcciones
 
 1. Haga clic en **1. Preparar la conexión** y luego en **2. Abrir …** (el botón está en gris mientras
-   no se haya usado el 1): la página de inicio de sesión de su marca se abre en una pestaña nueva. La
-   **URL de retorno esperada** se muestra bajo los botones.
+   no se haya usado el 1): la página de inicio de sesión de su marca se abre en una pestaña nueva.
 2. Inicie sesión con las credenciales de la aplicación móvil de su marca (correo + contraseña).
    > ⚠️ Las cuentas PSA limitan la **contraseña a 16 caracteres**: si la suya es más larga, la
    > conexión puede fallar en el sitio de la marca.
-3. Tras iniciar sesión, el navegador intenta abrir la aplicación móvil (dirección que empieza por el
-   *esquema* de su marca, véase la tabla «Esquemas de URL de retorno por marca») y muestra una
-   **página de error: es normal**, el navegador no sabe abrir este tipo de dirección. Copie la
-   dirección completa de esta página (contiene `code=`).
-4. Péguela en el campo **3. Código o URL de retorno** (en su defecto, pegue solo el `code`, 36
-   caracteres) y luego haga clic en **4. Validar la conexión** **sin esperar**: el código solo es
-   válido unos instantes y es de un solo uso.
+3. El navegador muestra a continuación una página **«No se puede acceder a este sitio»** (o «localhost
+   no ha enviado ningún dato»): **es normal**, no la cierre. Lo que importa es su dirección.
+4. Copie la **dirección completa de la barra de direcciones**. Se parece a
+   `http://localhost/?code=…&state=…` (valores de ejemplo, los suyos son largos).
+5. Péguela en el campo **3. Código o URL de retorno**. La conexión se **valida sola** en cuanto la
+   dirección pegada contiene `code=` y `state=`. Si no ocurre nada, haga clic en **4. Validar la
+   conexión**. Hágalo **sin esperar**: el código solo es válido unos instantes y es de un solo uso.
 
-**¿No encuentra la URL de retorno?** Despliegue la ayuda del mismo nombre bajo el botón 4:
+Esta página de error no envía nada a Internet: la dirección permanece en su navegador. El código que
+contiene es inutilizable por sí solo: también hace falta una clave guardada por Jeedom. Péguelo de
+todos modos rápidamente, y solo en su Jeedom.
+
+**Cuentas afectadas.** El método por defecto se aplica a las cuentas Peugeot, Citroën, DS, Opel y
+Vauxhall que utilizan los identificadores integrados (o identificadores introducidos idénticos a
+ellos). No se aplica en tres casos, en los que el recorrido sigue siendo el de la consola del
+navegador:
+
+- una cuenta **Peugeot en uno de los países de la variante**: Brasil (`br`), Chile (`cl`), Lituania
+  (`lt`), Letonia (`lv`), Malasia (`my`), Nueva Zelanda (`nz`), Perú (`pe`), Filipinas (`ph`), Polonia
+  (`pl`), Portugal (`pt`), La Reunión (`re`), Rumanía (`ro`), Rusia (`ru`), Suecia (`se`), Singapur
+  (`sg`), Eslovenia (`si`), Eslovaquia (`sk`), Tailandia (`th`), Túnez (`tn`), Turquía (`tr`), Taiwán
+  (`tw`), Ucrania (`ua`), Uruguay (`uy`), Sudáfrica (`za`);
+- un campo **URL de redirección** rellenado en los parámetros avanzados (déjelo vacío);
+- **identificadores personalizados** que el plugin no reconoce.
+
+**Cuentas secundarias.** Mismo funcionamiento, cuenta por cuenta: cada cuenta tiene su propia
+tarjeta «Conexión» y su propio enlace de cambio de método.
+
+### Método con la consola del navegador (alternativa)
+
+Haga clic en **Método con la consola del navegador** (bajo el botón 4) y vuelva a empezar desde el
+botón 1. Úselo si:
+
+- la página mostrada tras la conexión **no muestra `code=`** en la barra de direcciones;
+- la página de inicio de sesión de la marca indica un error **`redirect_uri_mismatch`** (la marca ya
+  no acepta `http://localhost`);
+- hay un **servidor web en funcionamiento en su ordenador** (se muestra la página `localhost` en lugar
+  del error, o la barra de direcciones se modifica);
+- la validación se rechaza varias veces con un código sin embargo reciente.
+
+El recorrido es entonces:
+
+1. Botones 1 y 2, y luego inicio de sesión (como arriba).
+2. El navegador intenta abrir la aplicación móvil (dirección que empieza por el *scheme* de su marca,
+   véase la tabla «Esquemas de URL de retorno por marca») y muestra una **página de error: es
+   normal**. Copie la dirección completa de esta página (contiene `code=`).
+3. Péguela en el campo **3. Código o URL de retorno** (en su defecto, pegue solo el `code`, 36
+   caracteres) y luego haga clic en **4. Validar la conexión** **sin esperar**.
+
+Para encontrar esta dirección: despliegue la ayuda **«¿No encuentra la URL de retorno?»** bajo el
+botón 4.
 
 - **Firefox**: copie la dirección completa que aparece en la barra de direcciones de la página de
   error.
@@ -264,12 +315,21 @@ cuenta»** de la página de configuración). Esta conexión se realiza preferent
   desarrollo (tecla **F12**) **antes** de iniciar sesión, elija la pestaña **Red** y marque
   **Conservar registro**. Inicie sesión y localice la última solicitud con error: su dirección
   contiene `code=`.
-- **Página de error**: es normal, su dirección contiene precisamente el código que necesita el plugin.
 - **En su defecto**: pegue solo el valor del parámetro `code` (36 caracteres).
 
+Para volver al método por defecto, haga clic en **Volver al método sin consola**.
+
+### Mensajes de error en la conexión
+
 > Si un mensaje indica un **código rechazado (inválido, caducado o ya utilizado)** o que es necesaria
-> una **nueva conexión**, vuelva a lanzar los botones 1 y 2 y pegue rápidamente la nueva URL. Un
-> mensaje que mencione el *realm* significa que la **marca elegida no corresponde a la cuenta**.
+> una **nueva conexión**, vuelva a hacer clic en los botones 1 y 2, inicie sesión de nuevo y pegue
+> rápidamente la nueva dirección. Si se repite con el método por defecto, utilice el método con la
+> consola del navegador. Un mensaje que mencione el *realm* significa que la **marca elegida no
+> corresponde a la cuenta**.
+>
+> Si el mensaje dice que **la dirección pegada no contiene un código de autorización** («la conexión
+> se canceló o fue rechazada»), la conexión no se completó en el sitio de la marca: haga clic en
+> «1. Preparar la conexión» para volver a empezar.
 >
 > Si el mensaje indica **credenciales OAuth rechazadas por el fabricante (`invalid_client`)**, no se
 > trata de un código caducado: las credenciales utilizadas (integradas o personalizadas) ya no son
@@ -396,7 +456,13 @@ Secret): vaciar solo la marca no basta si todavía hay un par de identificadores
   antigüedad de la última sincronización) para recibir un aviso ante una pérdida de conexión (véase
   la sección siguiente).
 
+![Panel «Mis vehículos»](../images/panneau-mes-vehicules.png)
+
 ### Tarjeta del vehículo (dashboard y móvil)
+
+![Ficha del vehículo en el dashboard](../images/tuile-dashboard.png) ![Ficha del vehículo en móvil](../images/tuile-mobile.png)
+
+![Página del equipo: opciones de la ficha y del despertar automático](../images/equipement-page.png)
 
 En el dashboard y en la aplicación móvil, cada vehículo se muestra como una **tarjeta** propia del
 plugin, en lugar de la lista de comandos habitual de Jeedom. Reúne:
@@ -444,7 +510,7 @@ reloj fijo.
   el umbral se **duplica** (2 h, 4 h, como máximo 6 h, o el valor introducido si es mayor). Vuelve a
   su valor base en cuanto el vehículo circula o se carga. Un vehículo aparcado pasa así de unos
   24 despertares al día a unos 4.
-- **Con carga activa**: como máximo **cada 5 min**. Un vehículo enchufado cuya carga ha terminado se
+- **Con carga activa**: como máximo **cada 30 min** por defecto (ajustable, mínimo 5). Un vehículo enchufado cuya carga ha terminado se
   trata como si estuviera parado.
 - **Mínimo de la batería de 12 V**: ningún despertar automático por debajo de este nivel. Un único
   mensaje le avisa; el despertar automático **se reanuda solo** cuando la batería sube 5 puntos por
@@ -455,7 +521,7 @@ reloj fijo.
 
 | Campo | Por defecto | Función |
 |---|---|---|
-| Umbral de despertar en carga (min) | 5 | Antigüedad máxima de los datos durante una carga activa (mínimo 5). Sin efecto en un vehículo térmico. |
+| Umbral de despertar en carga (min) | 30 | Antigüedad máxima de los datos durante una carga activa (mínimo 5). Sin efecto en un vehículo térmico. |
 | Umbral de despertar en parada (min) | 60 | Antigüedad de los datos a partir de la cual se despierta un vehículo parado (base de la duplicación). |
 | Mínimo de la batería de 12 V (%) | 60 | Nivel por debajo del cual se suspende el despertar automático. |
 
@@ -467,6 +533,8 @@ gran parte de esta cuota y **hacer que se rechace temporalmente un comando manua
 intentarlo unos minutos más tarde.
 
 ### ¿Qué comandos se crean para mi vehículo?
+
+![Pestaña Comandos de un vehículo](../images/equipement-commandes.png)
 
 Dos vehículos no tienen la misma lista de comandos, y es normal: depende de lo que la API devuelva realmente para **su** vehículo.
 

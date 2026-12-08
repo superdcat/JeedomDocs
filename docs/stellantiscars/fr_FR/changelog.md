@@ -27,6 +27,9 @@
 - Évolution : en logs Debug, chaque relevé indique les valeurs de charge renvoyées par l'API (statut, câble, temps restant, puissance, mode), pour faciliter le diagnostic.
 - Correctif : les titres et textes des zones repliables de la page du plugin sont de nouveau lisibles en thème clair.
 - Évolution : zone domicile : sans coordonnées saisies dans le plugin, celles de Jeedom (Réglages > Système > Configuration) sont utilisées ; une case permet de s'en passer.
+- Ajout : la connexion au compte ne demande plus la console du navigateur : après la connexion sur le site de la marque, il suffit de copier l'adresse de la page « Ce site est inaccessible » et de la coller dans le plugin ; l'ancienne méthode reste disponible par un lien. <!-- UC68 -->
+- Documentation : documentation de la connexion au compte réécrite autour de la copie de l'adresse affichée par le navigateur, avec la méthode de la console en repli. <!-- UC68 -->
+- Correctif : réveil automatique adaptatif : pendant une charge, réveil au plus toutes les 30 min par défaut (au lieu de 5), pour ne pas solliciter le véhicule des dizaines de fois par nuit.
 
 # 07/12/2026
 

@@ -34,6 +34,8 @@ Consequences to be aware of before activating the plugin:
 
 ## Plugin configuration
 
+![Plugin configuration page, all three steps completed](../images/config-3-cartes.png)
+
 Go to `Plugins → Plugin management → Stellantis Cars → Configuration`. The page is a **guided
 wizard**: a progress bar at the top shows where you are, then three cards follow one another.
 **Only the brand and the country are required** to get started: the OAuth credentials are built into
@@ -59,16 +61,20 @@ cause is written under the badge, for example rejected credentials).
 | **Country** | 2-letter country code (e.g. `fr`). It is used to build the default return URL and to pick the built-in credentials. |
 | **1. Prepare the connection** | Generates the login link. Save the configuration first. |
 | **2. Open …** | Opens your brand's login page in a new tab (greyed out until button 1 has been used). The expected return URL is displayed below. |
-| **3. Code or return URL** | Area where you paste the address of the error page displayed after logging in (recommended), or the code alone. |
-| **4. Validate the connection** | Exchanges the code for access to your account. |
+| **3. Code or return URL** | Area where you paste the address from the address bar displayed after logging in (recommended), or the code alone. With the default method, the connection validates itself as soon as you paste the address. |
+| **4. Validate the connection** | Exchanges the code for access to your account. Useful if automatic validation did not trigger. |
+| **Method with the browser console** / **Back to the method without console** | Discreet link under button 4: it switches between the default method (address bar) and the older method (browser console). It only appears if both methods are possible for your account. |
 
 The full procedure is described in "Connecting your account". Under button 4, the **"I can't find the
 return URL?"** help details what to copy depending on your browser.
 
+By default, the page guides you in three instructions: log in, ignore the "This site can't be reached" page that is displayed next (this is normal), then copy the full address from the address bar (it starts with `http://localhost/?code=`) and paste it into field 3.
+
+> This flow is **recent**: it has not yet been verified on all brands and all countries. If it fails, use the "Method with the browser console" link (see "Connecting your account").
+
 #### Return URL schemes by brand
 
-After logging in, the address of the error page starts with your brand's *scheme*. It is displayed by
-the page ("Expected return URL" field, "Return scheme" setting).
+This table only applies to the **method with the browser console** (or an account that cannot use the default method). In that case, the address of the error page starts with your brand's *scheme*. It is displayed by the page ("Expected return URL" field, "Return scheme" setting).
 
 | Brand | Default return address (`fr` as an example) |
 |---|---|
@@ -86,6 +92,8 @@ found. The badge shows the number of vehicles ("2 vehicle(s)") and the vehicle l
 to see them.
 
 ### Card 3 — Enable remote commands
+
+![Card 3: enabling remote control](../images/otp-activation.png)
 
 This card unlocks remote control (wake-up, charging, locking…). It requires a one-time activation by
 SMS with the PIN of your mobile app, detailed in "Remote control". Badges: **Active**, **Expired**,
@@ -115,7 +123,7 @@ Under the cards, three sections are **collapsed by default**; their title recall
 
 - **OAuth credentials**: Client ID, Client Secret, **Extract automatically** button (see "OAuth
   credentials"). Nothing to fill in under normal circumstances.
-- **Servers and addresses**: **Redirect URL** (empty = the brand's default, shown greyed out),
+- **Servers and addresses**: **Redirect URL**. **Leave it empty (recommended)**: the plugin then uses `http://localhost` (connection without a console) when the brand accepts it, otherwise the address of the brand's mobile app (shown greyed out). An address entered here is used as is, **with the browser console method**: it disables the default method.
   **Mobile app URL (advanced)**, **MQTT broker host (advanced)** and **Daemon port (advanced)**.
   Leave them empty unless you have a specific need.
 - **Technical settings (read-only)**: API URL, Authorization URL, Token URL, Realm, Return scheme,
@@ -234,35 +242,84 @@ known to work):
 ## Connecting your account
 
 Once the brand and the country are saved, connect the plugin to your account (**card 1 — "Connect
-your account"** of the configuration page). This connection is best done from a **computer with a
-browser that has developer tools**:
+your account"** of the configuration page). The default method requires **no developer tools**:
+everything is done with your browser's **address bar**.
+
+### Default method: copy the address bar
 
 1. Click **1. Prepare the connection**, then **2. Open …** (the button is greyed out until 1 has been
-   used): your brand's login page opens in a new tab. The **expected return URL** is displayed under
-   the buttons.
+   used): your brand's login page opens in a new tab.
 2. Log in with the credentials of your brand's mobile application (email + password).
    > ⚠️ PSA accounts limit the **password to 16 characters**: if yours is longer, the login may fail
    > on the brand's website.
-3. After logging in, the browser tries to open the mobile application (address starting with your
-   brand's *scheme*, see the "Return URL schemes by brand" table) and displays an **error page: this
-   is normal**, the browser cannot open this kind of address. Copy the full address of this page (it
-   contains `code=`).
-4. Paste it into the **3. Code or return URL** field (failing that, paste just the `code`, 36
-   characters), then click **4. Validate the connection** **without delay**: the code is valid for
-   only a few moments and is single-use.
+3. The browser then displays a **"This site can't be reached"** page (or "localhost didn't send any
+   data"): **this is normal**, do not close it. What matters is its address.
+4. Copy the **full address from the address bar**. It looks like `http://localhost/?code=…&state=…`
+   (example values, yours are long).
+5. Paste it into the **3. Code or return URL** field. The connection **validates itself** as soon as
+   the pasted address contains `code=` and `state=`. If nothing happens, click **4. Validate the
+   connection**. Do it **without delay**: the code is valid for only a few moments and is single-use.
 
-**I can't find the return URL?** Expand the help of the same name under button 4:
+Nothing is sent over the Internet by this error page: the address stays in your browser. The code it
+contains is unusable on its own: a key kept by Jeedom is also required. Still paste it quickly, and
+only into your Jeedom.
+
+**Accounts concerned.** The default method applies to Peugeot, Citroën, DS, Opel and Vauxhall accounts
+that use the built-in credentials (or entered credentials identical to them). It does not apply in
+three cases, where the flow remains the browser console one:
+
+- a **Peugeot account in one of the variant countries**: Brazil (`br`), Chile (`cl`), Lithuania
+  (`lt`), Latvia (`lv`), Malaysia (`my`), New Zealand (`nz`), Peru (`pe`), Philippines (`ph`), Poland
+  (`pl`), Portugal (`pt`), Réunion (`re`), Romania (`ro`), Russia (`ru`), Sweden (`se`), Singapore
+  (`sg`), Slovenia (`si`), Slovakia (`sk`), Thailand (`th`), Tunisia (`tn`), Turkey (`tr`), Taiwan
+  (`tw`), Ukraine (`ua`), Uruguay (`uy`), South Africa (`za`);
+- a **Redirect URL** field filled in the advanced settings (leave it empty);
+- **custom credentials** that the plugin does not recognize.
+
+**Secondary accounts.** Same behavior, account by account: each account has its own "Connection" card
+and its own switch link.
+
+### Method with the browser console (fallback)
+
+Click **Method with the browser console** (under button 4), then start again from button 1. Use it
+if:
+
+- the page displayed after logging in **does not show `code=`** in the address bar;
+- the brand's login page reports a **`redirect_uri_mismatch`** error (the brand no longer accepts
+  `http://localhost`);
+- a **web server is running on your computer** (the `localhost` page is displayed instead of the
+  error, or the address bar is modified);
+- validation is refused several times with a code that is nevertheless recent.
+
+The flow is then:
+
+1. Buttons 1 and 2, then log in (as above).
+2. The browser tries to open the mobile application (address starting with your brand's *scheme*, see
+   the "Return URL schemes by brand" table) and displays an **error page: this is normal**. Copy the
+   full address of this page (it contains `code=`).
+3. Paste it into the **3. Code or return URL** field (failing that, paste just the `code`, 36
+   characters), then click **4. Validate the connection** **without delay**.
+
+To find this address: expand the **"I can't find the return URL?"** help under button 4.
 
 - **Firefox**: copy the full address shown in the address bar of the error page.
 - **Chrome and Edge**: if the address bar goes back to the previous page, open the developer tools
   (**F12** key) **before** logging in, choose the **Network** tab and tick **Preserve log**. Log in,
   then find the last failed request: its address contains `code=`.
-- **Error page**: it is normal, its address contains precisely the code the plugin needs.
 - **Failing that**: paste only the value of the `code` parameter (36 characters).
 
+To go back to the default method, click **Back to the method without console**.
+
+### Connection error messages
+
 > If a message reports a **rejected code (invalid, expired or already used)** or that a **new
-> connection is required**, restart buttons 1 and 2 and paste the new URL quickly. A message
-> mentioning the *realm* means the **selected brand does not match the account**.
+> connection is required**, click buttons 1 and 2 again, log in again and paste the new address
+> quickly. If this keeps happening with the default method, use the method with the browser console. A
+> message mentioning the *realm* means the **selected brand does not match the account**.
+>
+> If the message says that **the pasted address does not contain an authorization code** ("the
+> connection was cancelled or refused"), the connection did not complete on the brand's site: click
+> "1. Prepare the connection" to start over.
 >
 > If the message reports **OAuth credentials rejected by the manufacturer (`invalid_client`)**, this
 > is not an expired code: the credentials in use (built-in or custom) are no longer accepted.
@@ -381,7 +438,13 @@ Secret): emptying the brand alone is not enough if a pair of credentials is stil
 - **Scriptable monitoring**: three status commands (account connection, remote control,
   age of the last synchronization) to be notified of a lost connection (see next section).
 
+!["My vehicles" panel](../images/panneau-mes-vehicules.png)
+
 ### Vehicle tile (dashboard and mobile)
+
+![Vehicle tile on the dashboard](../images/tuile-dashboard.png) ![Vehicle tile on mobile](../images/tuile-mobile.png)
+
+![Equipment page: tile and automatic wake-up options](../images/equipement-page.png)
 
 On the dashboard and the mobile app, each vehicle is shown as a plugin-specific **tile** instead of
 the usual Jeedom command list. It brings together:
@@ -426,7 +489,7 @@ data has not been updated for a while**, rather than on a fixed clock.
   the threshold **doubles** (2 h, 4 h, at most 6 h, or the entered value if it is higher). It returns
   to its base value as soon as the vehicle drives or charges. A parked vehicle thus goes from about
   24 wake-ups per day to about 4.
-- **During an active charge**: at most **every 5 min**. A plugged-in vehicle whose charge is finished
+- **During an active charge**: at most **every 30 min** by default (adjustable, minimum 5). A plugged-in vehicle whose charge is finished
   is treated as at rest.
 - **12 V battery floor**: no automatic wake-up below this level. A single message notifies you;
   automatic wake-up **resumes on its own** once the battery rises 5 points above the floor (after a
@@ -437,7 +500,7 @@ data has not been updated for a while**, rather than on a fixed clock.
 
 | Field | Default | Role |
 |---|---|---|
-| Wake-up threshold while charging (min) | 5 | Maximum data age during an active charge (minimum 5). No effect on a combustion-engine vehicle. |
+| Wake-up threshold while charging (min) | 30 | Maximum data age during an active charge (minimum 5). No effect on a combustion-engine vehicle. |
 | Wake-up threshold at rest (min) | 60 | Data age beyond which a vehicle at rest is woken up (base of the doubling). |
 | 12 V battery floor (%) | 60 | Level below which automatic wake-up is suspended. |
 
@@ -448,6 +511,8 @@ wake-ups of the same vehicle**. During an active charge, automatic wake-up can u
 this quota and **temporarily cause a manual command to be refused**: try again a few minutes later.
 
 ### Which commands are created for my vehicle?
+
+![Commands tab of a vehicle](../images/equipement-commandes.png)
 
 Two vehicles do not have the same list of commands, and that is normal: it depends on what the API actually returns for **your** vehicle.
 

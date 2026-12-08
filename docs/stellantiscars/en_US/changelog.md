@@ -27,6 +27,9 @@
 - Change: in Debug logs, each poll shows the charging values returned by the API (status, cable, remaining time, rate, mode), to ease troubleshooting.
 - Fix: the titles and texts of the collapsible areas on the plugin page are readable again in the light theme.
 - Change: home zone: when no coordinates are entered in the plugin, Jeedom's (Settings > System > Configuration) are used; a checkbox lets you opt out.
+- Added: signing in to your account no longer requires the browser console: after logging in on the brand's website, just copy the address of the "This site can't be reached" page and paste it into the plugin; the previous method remains available through a link. <!-- UC68 -->
+- Documentation: account sign-in documentation rewritten around copying the address shown by the browser, with the console method as a fallback. <!-- UC68 -->
+- Fix: adaptive automatic wake-up: while charging, wake-ups now happen at most every 30 min by default (instead of 5), so the vehicle is not woken dozens of times per night.
 
 # 12/07/2026
 

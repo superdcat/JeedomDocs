@@ -39,6 +39,8 @@ Folgen, die Sie kennen sollten, bevor Sie das Plugin aktivieren:
 
 ## Plugin-Konfiguration
 
+![Konfigurationsseite des Plugins, alle drei Schritte abgeschlossen](../images/config-3-cartes.png)
+
 Gehen Sie zu `Plugins → Plugin-Verwaltung → Stellantis Cars → Konfiguration`. Die Seite ist ein
 **geführter Assistent**: Eine Fortschrittsleiste oben zeigt, wo Sie stehen, danach folgen drei Karten
 nacheinander. **Zum Start sind nur Marke und Land erforderlich**: Die OAuth-Zugangsdaten sind im Plugin
@@ -64,16 +66,20 @@ Verbindung; die Ursache steht unter dem Badge, z. B. abgelehnte Zugangsdaten).
 | **Land** | Ländercode mit 2 Buchstaben (z. B. `fr`). Er dient zum Erstellen der Standard-Rückgabe-URL und zur Auswahl der integrierten Zugangsdaten. |
 | **1. Verbindung vorbereiten** | Erzeugt den Anmeldelink. Speichern Sie zuerst die Konfiguration. |
 | **2. … öffnen** | Öffnet die Anmeldeseite Ihrer Marke in einem neuen Tab (ausgegraut, solange Schaltfläche 1 nicht verwendet wurde). Die erwartete Rückgabe-URL wird darunter angezeigt. |
-| **3. Code oder Rückgabe-URL** | Feld zum Einfügen der Adresse der nach der Anmeldung angezeigten Fehlerseite (empfohlen) oder des Codes allein. |
-| **4. Verbindung bestätigen** | Tauscht den Code gegen den Zugriff auf Ihr Konto. |
+| **3. Code oder Rückgabe-URL** | Feld zum Einfügen der Adresse aus der Adressleiste, die nach der Anmeldung angezeigt wird (empfohlen), oder des Codes allein. Mit der Standardmethode bestätigt sich die Verbindung von selbst, sobald Sie die Adresse einfügen. |
+| **4. Verbindung bestätigen** | Tauscht den Code gegen den Zugriff auf Ihr Konto. Nützlich, falls die automatische Bestätigung nicht ausgelöst wurde. |
+| **Methode mit der Browserkonsole** / **Zurück zur Methode ohne Konsole** | Dezenter Link unter Schaltfläche 4: Er wechselt zwischen der Standardmethode (Adressleiste) und der älteren Methode (Browserkonsole). Er erscheint nur, wenn beide Methoden für Ihr Konto möglich sind. |
 
 Das vollständige Verfahren ist unter „Kontoverbindung" beschrieben. Unter Schaltfläche 4 erläutert die
 Hilfe **„Sie finden die Rückgabe-URL nicht?"**, was je nach Browser zu kopieren ist.
 
+Standardmäßig führt die Seite Sie in drei Schritten: anmelden, die anschließend angezeigte Seite „Diese Website ist nicht erreichbar“ ignorieren (das ist normal), dann die vollständige Adresse aus der Adressleiste kopieren (sie beginnt mit `http://localhost/?code=`) und in Feld 3 einfügen.
+
+> Dieser Ablauf ist **neu**: Er wurde noch nicht für alle Marken und Länder überprüft. Schlägt er fehl, verwenden Sie den Link „Methode mit der Browserkonsole“ (siehe „Kontoverbindung“).
+
 #### Rückgabe-URL-Schemas je Marke
 
-Nach der Anmeldung beginnt die Adresse der Fehlerseite mit dem *Schema* Ihrer Marke. Es wird von der
-Seite angezeigt (Feld „Erwartete Rückgabe-URL", Einstellung „Rückgabe-Schema").
+Diese Tabelle betrifft nur die **Methode mit der Browserkonsole** (oder ein Konto, das die Standardmethode nicht nutzen kann). In diesem Fall beginnt die Adresse der Fehlerseite mit dem *Schema* Ihrer Marke. Es wird von der Seite angezeigt (Feld „Erwartete Rückgabe-URL“, Einstellung „Rückgabe-Schema“).
 
 | Marke | Standard-Rückgabeadresse (Beispiel `fr`) |
 |---|---|
@@ -91,6 +97,8 @@ wird die Fahrzeugliste angezeigt („(deaktiviert)" bei einem deaktivierten Ger�
 neu geladen: Wenn neue Geräte erstellt werden, laden Sie sie neu, um sie zu sehen.
 
 ### Karte 3 — Aktivieren Sie die Fernbefehle
+
+![Karte 3: Aktivierung der Fernsteuerung](../images/otp-activation.png)
 
 Diese Karte schaltet die Fernsteuerung frei (Aufwecken, Laden, Verriegeln …). Sie erfordert eine
 einmalige Aktivierung per SMS mit der PIN Ihrer mobilen App, beschrieben unter „Fernsteuerung".
@@ -121,7 +129,7 @@ Unter den Karten sind drei Bereiche **standardmäßig eingeklappt**; ihr Titel n
 
 - **OAuth-Zugangsdaten**: Client-ID, Client-Secret, Schaltfläche **Automatisch extrahieren** (siehe
   „OAuth-Zugangsdaten"). Im Normalfall ist nichts einzutragen.
-- **Server und Adressen**: **Weiterleitungs-URL** (leer = Standard der Marke, ausgegraut angezeigt),
+- **Server und Adressen**: **Weiterleitungs-URL**. **Lassen Sie sie leer (empfohlen)**: Das Plugin verwendet dann `http://localhost` (Verbindung ohne Konsole), sofern die Marke dies akzeptiert, andernfalls die Adresse der mobilen App der Marke (ausgegraut angezeigt). Eine hier eingegebene Adresse wird unverändert verwendet, **mit der Methode der Browserkonsole**: Sie deaktiviert die Standardmethode.
   **URL der mobilen App (erweitert)**, **MQTT-Broker-Host (erweitert)** und **Daemon-Port
   (erweitert)**. Lassen Sie sie leer, außer bei konkretem Bedarf.
 - **Technische Einstellungen (schreibgeschützt)**: API-URL, Autorisierungs-URL, Token-URL, Realm,
@@ -249,37 +257,91 @@ Befehlszeile ist daher im Normalfall vorzuziehen.
 ## Kontoverbindung
 
 Sobald Marke und Land gespeichert sind, verbinden Sie das Plugin mit Ihrem Konto (**Karte 1 —
-„Verbinden Sie Ihr Konto"** der Konfigurationsseite). Diese Verbindung erfolgt am besten von einem
-**Computer mit einem Browser, der über Entwicklertools verfügt**:
+„Verbinden Sie Ihr Konto"** der Konfigurationsseite). Die Standardmethode erfordert **keine
+Entwicklertools**: Alles geschieht mit der **Adressleiste** Ihres Browsers.
+
+### Standardmethode: Adressleiste kopieren
 
 1. Klicken Sie auf **1. Verbindung vorbereiten** und dann auf **2. … öffnen** (die Schaltfläche ist
    ausgegraut, solange 1 nicht verwendet wurde): Die Anmeldeseite Ihrer Marke öffnet sich in einem
-   neuen Tab. Die **erwartete Rückgabe-URL** wird unter den Schaltflächen angezeigt.
+   neuen Tab.
 2. Melden Sie sich mit den Anmeldedaten der mobilen App Ihrer Marke an (E-Mail + Passwort).
    > ⚠️ PSA-Konten begrenzen das **Passwort auf 16 Zeichen**: Ist Ihres länger, kann die Anmeldung
    > auf der Website der Marke fehlschlagen.
-3. Nach der Anmeldung versucht der Browser, die mobile App zu öffnen (Adresse beginnt mit dem
-   *Schema* Ihrer Marke, siehe Tabelle „Rückgabe-URL-Schemas je Marke") und zeigt eine
-   **Fehlerseite an: Das ist normal**, der Browser kann diese Art von Adresse nicht öffnen. Kopieren
-   Sie die vollständige Adresse dieser Seite (sie enthält `code=`).
-4. Fügen Sie sie in das Feld **3. Code oder Rückgabe-URL** ein (ersatzweise nur den `code`, 36
-   Zeichen) und klicken Sie dann **sofort** auf **4. Verbindung bestätigen**: Der Code ist nur wenige
-   Augenblicke gültig und nur einmal verwendbar.
+3. Der Browser zeigt anschließend eine Seite **„Diese Website ist nicht erreichbar“** (oder
+   „localhost hat nicht geantwortet“) an: **Das ist normal**, schließen Sie sie nicht. Entscheidend ist
+   ihre Adresse.
+4. Kopieren Sie die **vollständige Adresse aus der Adressleiste**. Sie sieht etwa so aus:
+   `http://localhost/?code=…&state=…` (Beispielwerte, Ihre sind lang).
+5. Fügen Sie sie in das Feld **3. Code oder Rückgabe-URL** ein. Die Verbindung **bestätigt sich von
+   selbst**, sobald die eingefügte Adresse `code=` und `state=` enthält. Passiert nichts, klicken Sie
+   auf **4. Verbindung bestätigen**. Tun Sie dies **sofort**: Der Code ist nur wenige Augenblicke
+   gültig und nur einmal verwendbar.
 
-**Sie finden die Rückgabe-URL nicht?** Klappen Sie die gleichnamige Hilfe unter Schaltfläche 4 auf:
+Über diese Fehlerseite wird nichts ins Internet gesendet: Die Adresse bleibt in Ihrem Browser. Der
+darin enthaltene Code ist allein nicht verwendbar: Es wird auch ein von Jeedom aufbewahrter Schlüssel
+benötigt. Fügen Sie ihn trotzdem rasch ein, und nur in Ihr Jeedom.
+
+**Betroffene Konten.** Die Standardmethode gilt für Peugeot-, Citroën-, DS-, Opel- und
+Vauxhall-Konten, die die integrierten Zugangsdaten verwenden (oder eingegebene Zugangsdaten, die mit
+ihnen identisch sind). Sie gilt nicht in drei Fällen, in denen der Ablauf über die Browserkonsole
+bleibt:
+
+- ein **Peugeot-Konto in einem der Länder der Variante**: Brasilien (`br`), Chile (`cl`), Litauen
+  (`lt`), Lettland (`lv`), Malaysia (`my`), Neuseeland (`nz`), Peru (`pe`), Philippinen (`ph`), Polen
+  (`pl`), Portugal (`pt`), Réunion (`re`), Rumänien (`ro`), Russland (`ru`), Schweden (`se`),
+  Singapur (`sg`), Slowenien (`si`), Slowakei (`sk`), Thailand (`th`), Tunesien (`tn`), Türkei
+  (`tr`), Taiwan (`tw`), Ukraine (`ua`), Uruguay (`uy`), Südafrika (`za`);
+- ein in den erweiterten Einstellungen ausgefülltes Feld **Weiterleitungs-URL** (lassen Sie es leer);
+- **benutzerdefinierte Zugangsdaten**, die das Plugin nicht erkennt.
+
+**Zweitkonten.** Gleiche Funktionsweise, Konto für Konto: Jedes Konto hat seine eigene Karte
+„Verbindung“ und seinen eigenen Umschaltlink.
+
+### Methode mit der Browserkonsole (Rückfalloption)
+
+Klicken Sie auf **Methode mit der Browserkonsole** (unter Schaltfläche 4) und beginnen Sie dann
+erneut bei Schaltfläche 1. Verwenden Sie sie, wenn:
+
+- die nach der Anmeldung angezeigte Seite **`code=` nicht** in der Adressleiste **zeigt**;
+- die Anmeldeseite der Marke einen Fehler **`redirect_uri_mismatch`** meldet (die Marke akzeptiert
+  `http://localhost` nicht mehr);
+- auf Ihrem Computer ein **Webserver läuft** (statt des Fehlers wird die Seite `localhost` angezeigt
+  oder die Adressleiste wird verändert);
+- die Bestätigung trotz eines aktuellen Codes mehrfach abgelehnt wird.
+
+Der Ablauf ist dann:
+
+1. Schaltflächen 1 und 2, dann Anmeldung (wie oben).
+2. Der Browser versucht, die mobile App zu öffnen (Adresse beginnt mit dem *Schema* Ihrer Marke, siehe
+   Tabelle „Rückgabe-URL-Schemas je Marke“) und zeigt eine **Fehlerseite an: Das ist normal**.
+   Kopieren Sie die vollständige Adresse dieser Seite (sie enthält `code=`).
+3. Fügen Sie sie in das Feld **3. Code oder Rückgabe-URL** ein (ersatzweise nur den `code`, 36
+   Zeichen) und klicken Sie dann **sofort** auf **4. Verbindung bestätigen**.
+
+Um diese Adresse zu finden: Klappen Sie die Hilfe **„Sie finden die Rückgabe-URL nicht?“** unter
+Schaltfläche 4 auf.
 
 - **Firefox**: Kopieren Sie die vollständige Adresse aus der Adressleiste der Fehlerseite.
 - **Chrome und Edge**: Springt die Adressleiste auf die vorherige Seite zurück, öffnen Sie **vor** der
   Anmeldung die Entwicklertools (Taste **F12**), wählen Sie den Tab **Netzwerk** und aktivieren Sie
   **Log beibehalten**. Melden Sie sich an und suchen Sie dann die letzte fehlerhafte Anfrage: Ihre
   Adresse enthält `code=`.
-- **Fehlerseite**: Sie ist normal, ihre Adresse enthält genau den Code, den das Plugin benötigt.
 - **Ersatzweise**: Fügen Sie nur den Wert des Parameters `code` ein (36 Zeichen).
 
+Um zur Standardmethode zurückzukehren, klicken Sie auf **Zurück zur Methode ohne Konsole**.
+
+### Fehlermeldungen bei der Verbindung
+
 > Meldet eine Meldung einen **abgelehnten Code (ungültig, abgelaufen oder bereits verwendet)** oder
-> dass eine **neue Verbindung erforderlich** ist, starten Sie die Schaltflächen 1 und 2 neu und fügen
-> Sie die neue URL schnell ein. Eine Meldung, die den *Realm* erwähnt, bedeutet, dass die **gewählte
-> Marke nicht zum Konto passt**.
+> dass eine **neue Verbindung erforderlich** ist, klicken Sie erneut auf die Schaltflächen 1 und 2,
+> melden Sie sich erneut an und fügen Sie die neue Adresse rasch ein. Wiederholt sich dies mit der
+> Standardmethode, verwenden Sie die Methode mit der Browserkonsole. Eine Meldung, die den *Realm*
+> erwähnt, bedeutet, dass die **gewählte Marke nicht zum Konto passt**.
+>
+> Meldet die Meldung, dass **die eingefügte Adresse keinen Autorisierungscode enthält** („die
+> Verbindung wurde abgebrochen oder abgelehnt“), ist die Verbindung auf der Seite der Marke nicht
+> zustande gekommen: Klicken Sie auf „1. Verbindung vorbereiten“, um neu zu beginnen.
 >
 > Meldet die Meldung **vom Hersteller abgelehnte OAuth-Zugangsdaten (`invalid_client`)**, handelt es
 > sich nicht um einen abgelaufenen Code: Die verwendeten Zugangsdaten (integriert oder
@@ -408,7 +470,13 @@ Client-Secret): Nur die Marke zu leeren genügt nicht, wenn noch ein Zugangsdate
   letzten Synchronisierung), um bei Verbindungsverlust benachrichtigt zu werden (siehe nächster
   Abschnitt).
 
+![Panel „Meine Fahrzeuge“](../images/panneau-mes-vehicules.png)
+
 ### Fahrzeugkachel (Dashboard und Mobil)
+
+![Fahrzeugkachel im Dashboard](../images/tuile-dashboard.png) ![Fahrzeugkachel auf dem Mobilgerät](../images/tuile-mobile.png)
+
+![Geräteseite: Optionen der Kachel und des automatischen Weckens](../images/equipement-page.png)
 
 Auf dem Dashboard und in der mobilen App wird jedes Fahrzeug als pluginspezifische **Kachel**
 dargestellt, anstelle der üblichen Jeedom-Befehlsliste. Sie vereint:
@@ -456,7 +524,7 @@ nach einem festen Takt.
   Ladevorgang **verdoppelt** sich die Schwelle (2 h, 4 h, höchstens 6 h oder der eingegebene Wert,
   falls er höher ist). Sie kehrt auf ihren Basiswert zurück, sobald das Fahrzeug fährt oder lädt. Ein
   geparktes Fahrzeug kommt so von etwa 24 Weckvorgängen pro Tag auf etwa 4.
-- **Bei aktivem Ladevorgang**: höchstens **alle 5 Min.** Ein angeschlossenes Fahrzeug, dessen
+- **Bei aktivem Ladevorgang**: standardmäßig höchstens **alle 30 Min.** (einstellbar, mindestens 5) Ein angeschlossenes Fahrzeug, dessen
   Ladevorgang beendet ist, wird wie im Stillstand behandelt.
 - **Untergrenze der 12-V-Batterie**: Unter diesem Wert erfolgt kein automatisches Wecken. Eine
   einmalige Meldung informiert Sie; das automatische Wecken **setzt von selbst wieder ein**, sobald
@@ -468,7 +536,7 @@ nach einem festen Takt.
 
 | Feld | Standard | Funktion |
 |---|---|---|
-| Weckschwelle beim Laden (Min.) | 5 | Maximales Alter der Daten während eines aktiven Ladevorgangs (mindestens 5). Ohne Wirkung bei einem Verbrennerfahrzeug. |
+| Weckschwelle beim Laden (Min.) | 30 | Maximales Alter der Daten während eines aktiven Ladevorgangs (mindestens 5). Ohne Wirkung bei einem Verbrennerfahrzeug. |
 | Weckschwelle im Stillstand (Min.) | 60 | Alter der Daten, ab dem ein stehendes Fahrzeug geweckt wird (Basis der Verdopplung). |
 | Untergrenze 12-V-Batterie (%) | 60 | Wert, unter dem das automatische Wecken ausgesetzt wird. |
 
@@ -480,6 +548,8 @@ automatische Wecken einen großen Teil dieses Kontingents verbrauchen und **eine
 vorübergehend ablehnen lassen**: Versuchen Sie es einige Minuten später erneut.
 
 ### Welche Befehle werden für mein Fahrzeug erstellt?
+
+![Registerkarte Befehle eines Fahrzeugs](../images/equipement-commandes.png)
 
 Zwei Fahrzeuge haben nicht dieselbe Befehlsliste, und das ist normal: Sie hängt davon ab, was die API tatsächlich für **Ihr** Fahrzeug zurückgibt.
 
