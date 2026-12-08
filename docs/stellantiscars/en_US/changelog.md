@@ -13,6 +13,7 @@
 
 - Change: continued internal reorganisation of the plugin code, now arranged by feature, with no change in behaviour. <!-- UC94 -->
 - Fix: vehicle tile: the charging state shows "Not charging" instead of "Unplugged" when the car is plugged in but not charging (power cut, load shedding).
+- Fix: trips: the last trip (distance, duration, start, end) is now recorded on vehicles that do not report their instantaneous speed (e.g. Opel Corsa Electric): detection then relies on the ignition state. <!-- UC33 -->
 
 # 12/08/2026
 

@@ -13,6 +13,7 @@
 
 - Evolución: continuación de la reorganización interna del código del plugin, ahora organizado por funcionalidad, sin cambios de funcionamiento. <!-- UC94 -->
 - Corrección: mosaico del vehículo: el estado de carga muestra «Sin cargar» en lugar de «Desconectado» cuando el coche está enchufado pero no carga (corte de corriente, deslastre).
+- Corrección: trayectos: el último trayecto (distancia, duración, salida, llegada) se registra ahora en los vehículos que no transmiten su velocidad instantánea (p. ej. Opel Corsa eléctrico): la detección se basa entonces en el contacto. <!-- UC33 -->
 
 # 08/12/2026
 

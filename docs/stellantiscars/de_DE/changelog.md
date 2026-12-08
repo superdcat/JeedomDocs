@@ -13,6 +13,7 @@
 
 - Weiterentwicklung: Fortsetzung der internen Neuorganisation des Plugin-Codes, jetzt nach Funktionen gegliedert, ohne Änderung der Funktionsweise. <!-- UC94 -->
 - Korrektur: Fahrzeugkachel: Der Ladezustand zeigt „Lädt nicht“ statt „Nicht angesteckt“, wenn das Auto angesteckt ist, aber nicht lädt (Strom abgeschaltet, Lastabwurf).
+- Korrektur: Fahrten: Die letzte Fahrt (Strecke, Dauer, Start, Ziel) wird jetzt auch bei Fahrzeugen erfasst, die ihre momentane Geschwindigkeit nicht melden (z. B. Opel Corsa Electric): Die Erkennung stützt sich dann auf die Zündung. <!-- UC33 -->
 
 # 08.12.2026
 
