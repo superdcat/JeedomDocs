@@ -14,6 +14,7 @@
 - Évolution : suite de la réorganisation interne du code du plugin, désormais rangé par fonctionnalité, sans changement de fonctionnement. <!-- UC94 -->
 - Correctif : tuile du véhicule : l'état de charge affiche « Pas en charge » au lieu de « Débranché » quand la voiture est branchée mais ne charge pas (prise coupée, délestage).
 - Correctif : trajets : le dernier trajet (distance, durée, départ, arrivée) est désormais enregistré sur les véhicules qui ne transmettent pas leur vitesse instantanée (ex. Opel Corsa électrique) : la détection s'appuie alors sur le contact. <!-- UC33 -->
+- Correctif : panneau « Mes véhicules » : nom du véhicule lisible en thème sombre ; suppression du bandeau d'information sur OpenStreetMap. <!-- UC32 -->
 
 # 08/12/2026
 
