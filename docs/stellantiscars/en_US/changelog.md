@@ -35,6 +35,8 @@
 - Documentation: plugin description on the Market updated (remote control, tile, panel, multi-account).
 - Documentation: placeholder « forum » and « video » links removed from the plugin page.
 - Documentation: link to the Jeedom forum topic added to the plugin page.
+- Change: configuration page: the connection steps and getting the URL from the console are merged into a single list at the top of the account card.
+- Change: configuration page: the login step now mentions the consent page (“Continue”) instead of an error page.
 
 # 12/07/2026
 

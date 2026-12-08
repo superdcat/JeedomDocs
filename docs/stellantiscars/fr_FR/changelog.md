@@ -35,6 +35,8 @@
 - Documentation : description du plugin sur le Market mise à jour (pilotage à distance, tuile, panneau, multi-comptes).
 - Documentation : liens « forum » et « vidéo » factices retirés de la fiche du plugin.
 - Documentation : lien vers le sujet du forum Jeedom ajouté à la fiche du plugin.
+- Évolution : page de configuration : les consignes de connexion et la récupération de l'URL dans la console sont réunies en une seule liste, en haut de la carte du compte.
+- Évolution : page de configuration : la consigne de connexion mentionne la page de consentement (« Continuer ») au lieu d'une page d'erreur.
 
 # 07/12/2026
 

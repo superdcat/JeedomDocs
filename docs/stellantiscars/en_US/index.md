@@ -64,8 +64,8 @@ cause is written under the badge, for example rejected credentials).
 | **3. Code or return URL** | Area where you paste the address of the error page displayed after logging in (recommended), or the code alone. |
 | **4. Validate the connection** | Exchanges the code for access to your account. |
 
-The full procedure is described in "Connecting your account". Under button 4, the **"I can't find the
-return URL?"** help details what to copy depending on your browser.
+The full procedure is described in "Connecting your account". At the top of the card, the
+steps to follow also summarise how to get this URL from the browser console.
 
 #### Return URL schemes by brand
 
@@ -267,7 +267,7 @@ browser that has developer tools**:
 The browser cannot open the `my…://oauth2redirect/…?code=…` address the brand's site sends you back to:
 the page does not change, or shows an error, and the address is not displayed. You can find it in the
 **Network** tab of the developer tools. A summary of this procedure is shown on the configuration page,
-under button 4.
+at the top of the account card.
 
 **Chrome, Edge (and Chromium-based browsers)**
 
@@ -275,12 +275,17 @@ under button 4.
    log in yet.**
 2. In that tab, press **F12** (or right-click › **Inspect**), then choose the **Network** tab. Tick
    **Preserve log**.
-3. Log in as usual (e-mail, password).
+3. Log in as usual (e-mail, password), then click **Continue** if a consent page is displayed.
 4. In the **Filter** field of the Network tab, type `oauth2redirect`. One line remains, in red
    (failed): its name starts with your brand's *scheme* (for example `mymopsdk://…`).
 5. Right-click that line › **Copy** › **Copy URL**.
 6. Go back to Jeedom, paste into the **3. Code or return URL** field and **immediately** click
    **4. Validate the connection**.
+
+![Getting the return URL from the Chrome Network tab](images/recuperation-url.png)
+
+*Markers: 1 Network tab, 2 Preserve log, 3 `oauth2redirect` filter, 4 “Continue” button of the consent
+page, 5 failed line, 6 and 7 right-click › Copy › Copy URL.*
 
 **Firefox**
 

@@ -65,8 +65,8 @@ cause est écrite sous le badge, par exemple des identifiants refusés).
 | **3. Code ou URL de retour** | Zone où coller l'adresse de la page d'erreur affichée après la connexion (recommandé), ou le code seul. |
 | **4. Valider la connexion** | Échange le code contre l'accès à votre compte. |
 
-La procédure complète est décrite dans « Connexion au compte ». Sous le bouton 4, l'aide **« Je ne
-trouve pas l'URL de retour ? »** détaille quoi copier selon votre navigateur.
+La procédure complète est décrite dans « Connexion au compte ». En haut de la carte, les
+étapes à suivre résument aussi comment récupérer cette URL dans la console du navigateur.
 
 #### Schemes d'URL de retour par marque
 
@@ -272,7 +272,7 @@ compte »** de la page de configuration). Cette connexion se fait de préférenc
 Le navigateur ne sait pas ouvrir l'adresse `my…://oauth2redirect/…?code=…` vers laquelle le site de la
 marque vous renvoie : la page ne change pas, ou affiche une erreur, et l'adresse n'apparaît pas. On la
 retrouve dans l'onglet **Réseau** des outils de développement. Résumé de cette procédure sur la page de
-configuration, sous le bouton 4.
+configuration, en haut de la carte du compte.
 
 **Chrome, Edge (et navigateurs basés sur Chromium)**
 
@@ -280,12 +280,18 @@ configuration, sous le bouton 4.
    nouvel onglet. **Ne vous connectez pas encore.**
 2. Dans cet onglet, appuyez sur **F12** (ou clic droit › **Inspecter**), puis choisissez l'onglet
    **Réseau** (*Network*). Cochez **Conserver le journal** (*Preserve log*).
-3. Connectez-vous normalement (e-mail, mot de passe).
+3. Connectez-vous normalement (e-mail, mot de passe), puis cliquez sur **Continuer** si une page de
+   consentement s'affiche.
 4. Dans le champ **Filtre** de l'onglet Réseau, tapez `oauth2redirect`. Il reste une ligne, en rouge
    (échec) : son nom commence par le *scheme* de votre marque (par exemple `mymopsdk://…`).
 5. Clic droit sur cette ligne › **Copier** › **Copier l'URL** (*Copy › Copy URL*).
 6. Revenez sur Jeedom, collez dans le champ **3. Code ou URL de retour** et cliquez **aussitôt** sur
    **4. Valider la connexion**.
+
+![Récupération de l'URL de retour dans l'onglet Réseau de Chrome](images/recuperation-url.png)
+
+*Repères : 1 onglet Réseau, 2 Conserver le journal, 3 filtre `oauth2redirect`, 4 bouton « Continuer »
+de la page de consentement, 5 ligne en erreur, 6 et 7 clic droit › Copier › Copier l'URL.*
 
 **Firefox**
 

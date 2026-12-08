@@ -35,6 +35,8 @@
 - Documentación: descripción del plugin en el Market actualizada (control remoto, mosaico, panel, varias cuentas).
 - Documentación: enlaces provisionales «foro» y «vídeo» eliminados de la ficha del plugin.
 - Documentación: enlace al tema del foro de Jeedom añadido a la ficha del plugin.
+- Evolución: página de configuración: los pasos de conexión y la obtención de la URL en la consola se reúnen en una sola lista, en la parte superior de la tarjeta de la cuenta.
+- Evolución: página de configuración: el paso de inicio de sesión menciona ahora la página de consentimiento («Continuar») en lugar de una página de error.
 
 # 07/12/2026
 

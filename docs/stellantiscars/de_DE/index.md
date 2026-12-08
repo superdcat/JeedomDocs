@@ -69,8 +69,8 @@ Verbindung; die Ursache steht unter dem Badge, z. B. abgelehnte Zugangsdaten).
 | **3. Code oder Rückgabe-URL** | Feld zum Einfügen der Adresse der nach der Anmeldung angezeigten Fehlerseite (empfohlen) oder des Codes allein. |
 | **4. Verbindung bestätigen** | Tauscht den Code gegen den Zugriff auf Ihr Konto. |
 
-Das vollständige Verfahren ist unter „Kontoverbindung" beschrieben. Unter Schaltfläche 4 erläutert die
-Hilfe **„Sie finden die Rückgabe-URL nicht?"**, was je nach Browser zu kopieren ist.
+Das vollständige Verfahren ist unter „Kontoverbindung" beschrieben. Oben auf der Karte fassen die
+Schritte auch zusammen, wie Sie diese URL in der Browserkonsole abrufen.
 
 #### Rückgabe-URL-Schemas je Marke
 
@@ -282,7 +282,7 @@ Sobald Marke und Land gespeichert sind, verbinden Sie das Plugin mit Ihrem Konto
 Der Browser kann die Adresse `my…://oauth2redirect/…?code=…`, auf die die Website der Marke Sie
 zurückleitet, nicht öffnen: Die Seite ändert sich nicht oder zeigt einen Fehler, und die Adresse wird
 nicht angezeigt. Sie finden sie im Tab **Netzwerk** der Entwicklertools. Eine Kurzfassung steht auf der
-Konfigurationsseite unter Schaltfläche 4.
+Konfigurationsseite oben auf der Kontokarte.
 
 **Chrome, Edge (und Chromium-basierte Browser)**
 
@@ -290,12 +290,18 @@ Konfigurationsseite unter Schaltfläche 4.
    in einem neuen Tab. **Melden Sie sich noch nicht an.**
 2. Drücken Sie in diesem Tab **F12** (oder Rechtsklick › **Untersuchen**) und wählen Sie den Tab
    **Netzwerk**. Aktivieren Sie **Log beibehalten** (*Preserve log*).
-3. Melden Sie sich wie gewohnt an (E-Mail, Passwort).
+3. Melden Sie sich wie gewohnt an (E-Mail, Passwort) und klicken Sie dann auf **Weiter**, falls eine
+   Einwilligungsseite angezeigt wird.
 4. Geben Sie im Feld **Filter** des Netzwerk-Tabs `oauth2redirect` ein. Es bleibt eine rote Zeile
    (fehlgeschlagen): Ihr Name beginnt mit dem *Schema* Ihrer Marke (z. B. `mymopsdk://…`).
 5. Rechtsklick auf diese Zeile › **Kopieren** › **URL kopieren**.
 6. Kehren Sie zu Jeedom zurück, fügen Sie sie in das Feld **3. Code oder Rückgabe-URL** ein und klicken
    Sie **sofort** auf **4. Verbindung bestätigen**.
+
+![Abrufen der Rückgabe-URL im Netzwerk-Tab von Chrome](images/recuperation-url.png)
+
+*Markierungen: 1 Tab Netzwerk, 2 Log beibehalten, 3 Filter `oauth2redirect`, 4 Schaltfläche „Weiter“
+der Einwilligungsseite, 5 fehlerhafte Zeile, 6 und 7 Rechtsklick › Kopieren › URL kopieren.*
 
 **Firefox**
 

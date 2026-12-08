@@ -35,6 +35,8 @@
 - Dokumentation: Plugin-Beschreibung im Market aktualisiert (Fernsteuerung, Kachel, Panel, mehrere Konten).
 - Dokumentation: Platzhalter-Links „Forum“ und „Video“ von der Plugin-Seite entfernt.
 - Dokumentation: Link zum Thema im Jeedom-Forum zur Plugin-Seite hinzugefügt.
+- Weiterentwicklung: Konfigurationsseite: Die Verbindungsschritte und das Abrufen der URL in der Konsole sind in einer einzigen Liste oben auf der Kontokarte zusammengefasst.
+- Weiterentwicklung: Konfigurationsseite: Der Anmeldeschritt erwähnt nun die Einwilligungsseite („Weiter“) statt einer Fehlerseite.
 
 # 07.12.2026
 
