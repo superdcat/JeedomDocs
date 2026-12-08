@@ -24,6 +24,7 @@
 - Documentation : nouvelle section sur le réveil automatique adaptatif (seuils, plancher batterie 12 V, cas où aucun réveil n'est tenté). <!-- UC78 -->
 - Évolution : réorganisation interne du code du plugin, sans changement de fonctionnement. <!-- UC91 -->
 - Correctif : la carte (widget, tuile du véhicule et panneau « Mes véhicules ») s'affiche enfin : son script était bloqué par la sécurité du serveur web de Jeedom.
+- Évolution : en logs Debug, chaque relevé indique les valeurs de charge renvoyées par l'API (statut, câble, temps restant, puissance, mode), pour faciliter le diagnostic.
 
 # 07/12/2026
 

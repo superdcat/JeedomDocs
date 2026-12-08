@@ -24,6 +24,7 @@
 - Documentation: new section on adaptive automatic wake-up (thresholds, 12 V battery floor, cases where no wake-up is attempted). <!-- UC78 -->
 - Change: internal reorganisation of the plugin code, with no change in behaviour. <!-- UC91 -->
 - Fix: the map (widget, vehicle tile and "My vehicles" panel) is finally displayed: its script was blocked by Jeedom's web server security.
+- Change: in Debug logs, each poll shows the charging values returned by the API (status, cable, remaining time, rate, mode), to ease troubleshooting.
 
 # 12/07/2026
 

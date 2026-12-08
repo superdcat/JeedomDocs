@@ -24,6 +24,7 @@
 - Documentación: nueva sección sobre el despertar automático adaptativo (umbrales, umbral de batería de 12 V, casos en los que no se intenta despertar). <!-- UC78 -->
 - Evolución: reorganización interna del código del plugin, sin cambios de funcionamiento. <!-- UC91 -->
 - Corrección: el mapa (widget, ficha del vehículo y panel «Mis vehículos») por fin se muestra: su script estaba bloqueado por la seguridad del servidor web de Jeedom.
+- Evolución: en los logs Debug, cada consulta muestra los valores de carga devueltos por la API (estado, cable, tiempo restante, potencia, modo), para facilitar el diagnóstico.
 
 # 07/12/2026
 
