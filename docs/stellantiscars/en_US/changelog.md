@@ -37,6 +37,13 @@
 - Documentation: link to the Jeedom forum topic added to the plugin page.
 - Change: configuration page: the connection steps and getting the URL from the console are merged into a single list at the top of the account card.
 - Change: configuration page: the login step now mentions the consent page (“Continue”) instead of an error page.
+- Change: vehicle tile: default width increased to 400 px on the dashboard, to show more information without scrolling. A manually set width is kept.
+- Documentation: new troubleshooting note for when the daemon does not start because its port (55009 by default) is already used by another plugin.
+- Fix: horn and lights: a manufacturer refusal "service not available for this vehicle" is now shown as such, instead of "session renewed, please retry" followed by a useless token renewal.
+- Fix: vehicle tile: the failure message of a command no longer shows HTML code, only the cause of the failure.
+- Fix: charging: the charging rate is 0 when not charging (the API returned a value while driving) and "Schedule 00:00" is no longer shown when no charge is scheduled.
+- Added: the plugin detects which remote functions the manufacturer refuses for each vehicle (horn, lights, locking, charging, preconditioning) and removes their buttons; the equipment page shows their status and lets you discover them or show them all again. <!-- UC93 -->
+- Documentation: new “Remote functions” section: automatic learning, discovery and re-display of functions. <!-- UC93 -->
 
 # 12/07/2026
 

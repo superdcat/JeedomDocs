@@ -37,6 +37,13 @@
 - Documentación: enlace al tema del foro de Jeedom añadido a la ficha del plugin.
 - Evolución: página de configuración: los pasos de conexión y la obtención de la URL en la consola se reúnen en una sola lista, en la parte superior de la tarjeta de la cuenta.
 - Evolución: página de configuración: el paso de inicio de sesión menciona ahora la página de consentimiento («Continuar») en lugar de una página de error.
+- Evolución: mosaico del vehículo: ancho por defecto aumentado a 400 px en el dashboard, para mostrar más información sin desplazarse. Se conserva un ancho ajustado manualmente.
+- Documentación: nueva nota de solución de problemas cuando el demonio no arranca porque su puerto (55009 por defecto) ya lo usa otro plugin.
+- Corrección: claxon y luces: un rechazo del fabricante «servicio no disponible para este vehículo» se muestra ahora como tal, en lugar de «sesión renovada, vuelva a intentarlo» seguido de una renovación inútil del token.
+- Corrección: mosaico del vehículo: el mensaje de error de un comando ya no muestra código HTML, solo la causa del error.
+- Corrección: carga: la velocidad de carga vale 0 fuera de la carga (la API devolvía un valor durante los trayectos) y ya no se muestra «Programación 00:00» cuando no hay ninguna carga programada.
+- Añadido: el plugin detecta qué funciones a distancia rechaza el fabricante para cada vehículo (claxon, luces, bloqueo, carga, preacondicionamiento) y quita sus botones; la página del equipo muestra su estado y permite descubrirlas o volver a mostrarlas todas. <!-- UC93 -->
+- Documentación: nueva sección «Funciones a distancia»: aprendizaje automático, descubrimiento y nueva visualización de las funciones. <!-- UC93 -->
 
 # 07/12/2026
 

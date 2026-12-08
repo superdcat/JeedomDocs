@@ -37,6 +37,13 @@
 - Dokumentation: Link zum Thema im Jeedom-Forum zur Plugin-Seite hinzugefügt.
 - Weiterentwicklung: Konfigurationsseite: Die Verbindungsschritte und das Abrufen der URL in der Konsole sind in einer einzigen Liste oben auf der Kontokarte zusammengefasst.
 - Weiterentwicklung: Konfigurationsseite: Der Anmeldeschritt erwähnt nun die Einwilligungsseite („Weiter“) statt einer Fehlerseite.
+- Weiterentwicklung: Fahrzeugkachel: Standardbreite im Dashboard auf 400 px erhöht, damit mehr Informationen ohne Scrollen sichtbar sind. Eine manuell eingestellte Breite bleibt erhalten.
+- Dokumentation: neuer Hinweis zur Fehlerbehebung, wenn der Daemon nicht startet, weil sein Port (standardmäßig 55009) bereits von einem anderen Plugin belegt ist.
+- Korrektur: Hupe und Licht: Eine Ablehnung des Herstellers „Dienst für dieses Fahrzeug nicht verfügbar“ wird jetzt als solche angezeigt, statt „Sitzung erneuert, bitte erneut versuchen“ mit einer unnötigen Token-Erneuerung.
+- Korrektur: Fahrzeugkachel: Die Fehlermeldung eines Befehls zeigt keinen HTML-Code mehr, nur noch die Fehlerursache.
+- Korrektur: Laden: Die Ladegeschwindigkeit ist außerhalb eines Ladevorgangs 0 (die API lieferte während der Fahrt einen Wert) und „Programmierung 00:00“ wird nicht mehr angezeigt, wenn kein Laden programmiert ist.
+- Neu: Das Plugin erkennt, welche Fernfunktionen der Hersteller für jedes Fahrzeug verweigert (Hupe, Licht, Verriegelung, Laden, Vorklimatisierung), und entfernt deren Schaltflächen; die Geräteseite zeigt ihren Status an und bietet an, sie zu erkennen oder alle wieder anzuzeigen. <!-- UC93 -->
+- Dokumentation: Neuer Abschnitt „Fernfunktionen“: automatisches Lernen, Erkennung und erneute Anzeige der Funktionen. <!-- UC93 -->
 
 # 07.12.2026
 

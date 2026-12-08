@@ -136,6 +136,13 @@ Under the cards, three sections are **collapsed by default**; their title recall
   successful restoration, the page reloads by itself. The **Export diagnostics** button is described in
   "Asking for help".
 
+> **The daemon does not start: port already in use.** The daemon listens on a local port, **55009** by
+> default. If another plugin already uses this port, the daemon of the plugin that starts second stops
+> immediately: its status stays **NOK** and the `stellantiscarsd` log contains "Erreur fatale" followed
+> by "Address already in use". Enter a free port in **Daemon port (advanced)** (for example 55019),
+> save, then restart the daemon. Remote control does not work while the daemon is stopped; reading
+> data does not depend on it.
+
 ## OAuth credentials (Client ID / Client Secret)
 
 The credentials are **not** distributed by Stellantis: they are embedded in each brand's mobile
@@ -402,6 +409,10 @@ Secret): emptying the brand alone is not enough if a pair of credentials is stil
   outside temperature, alarm status (if your vehicle reports this information).
 - **Remote commands** (primary account, after OTP activation): wake-up, starting/stopping charging
   and schedule programming, climate preconditioning, locking/unlocking, horn, lights.
+  Depending on the model or subscription, Stellantis may not enable some services (often the horn and
+  lights): the command is then refused and the last command shows "service not available for this
+  vehicle". The plugin remembers this refusal and removes the function from the tile and the
+  dashboard (see [Remote functions](#remote-functions)).
 - **Position map**: on the dashboard and the mobile app, the "Position" command is shown as a small
   OpenStreetMap map with a marker, updated with each new position, and a "View on map" link to the
   full map. Without a known position (never received, or privacy mode), the map is replaced by
@@ -467,6 +478,61 @@ Known limitations:
   later).
 - When leaving privacy mode, the mini-map reappears at the next position change or after a page
   reload.
+
+### Remote functions
+
+Not every vehicle opens the same remote services (often the horn and the lights).
+For each vehicle, the plugin keeps a status per function: **available**, **unavailable** or
+**unknown** (initial state).
+
+**Automatic learning**:
+
+- The manufacturer refuses a command because the "service is not open": the function becomes
+  **unavailable**.
+- A command is accepted: the function becomes **available**.
+- Any other failure (quota, network, daemon stopped, vehicle not responding...) **changes nothing**.
+- As long as a function is **unknown**, its buttons stay displayed.
+
+**Effect of an unavailable function**:
+
+- Its buttons are **removed from the tile**.
+- Its commands are **hidden from the dashboard**, but **never deleted**: they remain usable
+  in scenarios and visible in the Commands tab.
+- Its execution is refused with the message "Function not available for this vehicle...", **without
+  sending anything to the vehicle or using any quota**.
+
+**"Remote functions" section** (device page, Equipment tab): it shows the status of each function
+and offers three buttons.
+
+| Button | Effect |
+|---|---|
+| Discover functions | Tests the vehicle without waiting for you to use the commands (see below). |
+| Show all functions again | Resets **all** functions to "unknown" and shows again the commands hidden by the plugin. No call to the vehicle. |
+| Refresh | Reads the status of the functions again. |
+
+**Discover functions**:
+
+- A **confirmation** is requested: during discovery, the vehicle may **honk, flash its lights and
+  lock itself**.
+- Only the **horn**, the **lights** and **locking** are tested. Unlocking, charging and
+  climate preconditioning are **never** tested: they are learned through use.
+- **Each probe counts toward the account's command quota** (5 per 20 minutes).
+- A function marked **"not tested (quota)"** was not tried: account quota reached, or minimum
+  delay between two commands of the same type. Run the discovery again later.
+- Results arrive **within a few seconds**: click **Refresh**.
+
+**Conditions**:
+
+- **Primary account only**: a secondary (read-only) account cannot start the discovery.
+- If the **daemon is stopped** or **remote control is not active** (OTP activation), the buttons are
+  disabled and the reason is displayed. After starting the daemon, **reload the page**.
+
+**Two tips**:
+
+- After a discovery, click **Refresh before saving** the device: otherwise the displayed Commands
+  tab may show again a command that the plugin has just hidden on the dashboard.
+- A command that you **hid manually** in the Commands tab stays hidden: the plugin respects your
+  choice.
 
 ### Adaptive automatic wake-up
 

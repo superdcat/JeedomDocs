@@ -144,6 +144,14 @@ Unter den Karten sind drei Bereiche **standardmäßig eingeklappt**; ihr Titel n
   Wiederherstellung lädt sich die Seite von selbst neu. Die Schaltfläche **Diagnose exportieren** wird
   unter „Hilfe anfordern“ beschrieben.
 
+> **Der Daemon startet nicht: Port bereits belegt.** Der Daemon lauscht auf einem lokalen Port,
+> standardmäßig **55009**. Belegt ein anderes Plugin diesen Port bereits, beendet sich der Daemon des
+> Plugins, das als zweites startet, sofort: Sein Status bleibt **NOK** und das Log `stellantiscarsd`
+> enthält „Erreur fatale“ gefolgt von „Address already in use“. Geben Sie dann unter
+> **Daemon-Port (erweitert)** einen freien Port ein (zum Beispiel 55019), speichern Sie und starten Sie
+> den Daemon neu. Die Fernsteuerung funktioniert nicht, solange der Daemon gestoppt ist; das Auslesen
+> der Daten hängt nicht von ihm ab.
+
 ## OAuth-Zugangsdaten (Client ID / Client Secret)
 
 Die Anmeldedaten werden **nicht** von Stellantis herausgegeben: Sie sind in der APK der mobilen App
@@ -429,6 +437,10 @@ Client-Secret): Nur die Marke zu leeren genügt nicht, wenn noch ein Zugangsdate
   übermittelt).
 - **Fernbefehle** (Hauptkonto, nach OTP-Aktivierung): Aufwecken, Starten/Stoppen des Ladevorgangs und
   Zeitplanprogrammierung, Klima-Vorklimatisierung, Ver-/Entriegeln, Hupen, Licht.
+  Je nach Modell oder Abonnement schaltet Stellantis manche Dienste nicht frei (oft Hupe und Licht):
+  Der Befehl wird dann abgelehnt und der letzte Befehl zeigt „Dienst für dieses Fahrzeug nicht
+  verfügbar“. Das Plugin merkt sich diese Ablehnung und entfernt die Funktion von der Kachel und aus dem
+  Dashboard (siehe [Fernfunktionen](#fernfunktionen)).
 - **Positionskarte**: Im Dashboard und in der mobilen App wird der Befehl „Position" als kleine
   OpenStreetMap-Karte mit Markierung angezeigt, bei jeder neuen Position aktualisiert, mit einem Link
   „Auf der Karte ansehen" zur vollständigen Karte. Ohne bekannte Position (nie empfangen oder
@@ -497,6 +509,61 @@ Bekannte Einschränkungen:
   Jeedom 4.5 oder höher).
 - Beim Verlassen des Privatsphäre-Modus erscheint die Minikarte erst bei der nächsten
   Positionsänderung oder nach einem Neuladen der Seite wieder.
+
+### Fernfunktionen
+
+Nicht jedes Fahrzeug schaltet dieselben Fernfunktionen frei (oft Hupe und Licht).
+Das Plugin führt für jedes Fahrzeug einen Status pro Funktion: **verfügbar**, **nicht verfügbar** oder
+**unbekannt** (Ausgangszustand).
+
+**Automatisches Lernen**:
+
+- Der Hersteller lehnt einen Befehl ab, weil der „Dienst nicht freigeschaltet“ ist: Die Funktion wird
+  **nicht verfügbar**.
+- Ein Befehl wird akzeptiert: Die Funktion wird **verfügbar**.
+- Jeder andere Fehler (Kontingent, Netzwerk, gestoppter Dämon, Fahrzeug antwortet nicht …) **ändert nichts**.
+- Solange eine Funktion **unbekannt** ist, bleiben ihre Schaltflächen sichtbar.
+
+**Auswirkung einer nicht verfügbaren Funktion**:
+
+- Ihre Schaltflächen werden **von der Kachel entfernt**.
+- Ihre Befehle werden **im Dashboard ausgeblendet**, aber **nie gelöscht**: Sie bleiben in Szenarien
+  nutzbar und im Reiter Befehle sichtbar.
+- Ihre Ausführung wird mit der Meldung „Funktion für dieses Fahrzeug nicht verfügbar …“ abgelehnt, **ohne
+  etwas an das Fahrzeug zu senden und ohne Kontingent zu verbrauchen**.
+
+**Abschnitt „Fernfunktionen“** (Geräteseite, Reiter Gerät): Er zeigt den Status jeder Funktion an
+und bietet drei Schaltflächen.
+
+| Schaltfläche | Wirkung |
+|---|---|
+| Funktionen erkennen | Testet das Fahrzeug, ohne dass Sie die Befehle verwenden müssen (siehe unten). |
+| Alle Funktionen wieder anzeigen | Setzt **alle** Funktionen auf „unbekannt“ zurück und zeigt die vom Plugin ausgeblendeten Befehle wieder an. Kein Aufruf des Fahrzeugs. |
+| Aktualisieren | Liest den Status der Funktionen erneut. |
+
+**Funktionen erkennen**:
+
+- Es wird eine **Bestätigung** verlangt: Während der Erkennung kann das Fahrzeug **hupen, die Lichter
+  blinken lassen und sich verriegeln**.
+- Getestet werden nur **Hupe**, **Licht** und **Verriegelung**. Entriegeln, Laden und
+  Vorklimatisierung werden **nie** getestet: Sie werden im Laufe der Nutzung gelernt.
+- **Jede Sonde zählt zum Befehlskontingent des Kontos** (5 pro 20 Minuten).
+- Eine Funktion mit der Angabe **„nicht getestet (Kontingent)“** wurde nicht ausprobiert: Kontingent des
+  Kontos erreicht oder Mindestabstand zwischen zwei Befehlen derselben Art. Starten Sie die Erkennung später erneut.
+- Die Ergebnisse treffen **innerhalb weniger Sekunden** ein: Klicken Sie auf **Aktualisieren**.
+
+**Voraussetzungen**:
+
+- **Nur Hauptkonto**: Ein Sekundärkonto (nur Lesezugriff) kann die Erkennung nicht starten.
+- Wenn der **Dämon gestoppt** ist oder die **Fernsteuerung nicht aktiv** ist (OTP-Aktivierung), sind die
+  Schaltflächen deaktiviert und der Grund wird angezeigt. Laden Sie die Seite nach dem Start des Dämons **neu**.
+
+**Zwei Tipps**:
+
+- Klicken Sie nach einer Erkennung auf **Aktualisieren, bevor Sie** das Gerät **speichern**: Sonst kann
+  der angezeigte Reiter Befehle einen Befehl wieder anzeigen, den das Plugin gerade im Dashboard ausgeblendet hat.
+- Ein Befehl, den Sie **von Hand ausgeblendet** haben, bleibt im Reiter Befehle ausgeblendet: Das Plugin
+  respektiert Ihre Wahl.
 
 ### Adaptives automatisches Aufwecken
 

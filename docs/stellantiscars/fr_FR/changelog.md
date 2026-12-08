@@ -37,6 +37,13 @@
 - Documentation : lien vers le sujet du forum Jeedom ajouté à la fiche du plugin.
 - Évolution : page de configuration : les consignes de connexion et la récupération de l'URL dans la console sont réunies en une seule liste, en haut de la carte du compte.
 - Évolution : page de configuration : la consigne de connexion mentionne la page de consentement (« Continuer ») au lieu d'une page d'erreur.
+- Évolution : tuile du véhicule : largeur par défaut portée à 400 px sur le dashboard, pour afficher plus d'informations sans défiler. Une largeur réglée à la main est conservée.
+- Documentation : nouvelle note de dépannage quand le démon ne démarre pas parce que son port (55009 par défaut) est déjà utilisé par un autre plugin.
+- Correctif : klaxon et feux : un refus du constructeur « service non disponible pour ce véhicule » est maintenant affiché comme tel, au lieu de « session renouvelée, veuillez réessayer » suivi d'un renouvellement inutile du jeton.
+- Correctif : tuile du véhicule : le message d'échec d'une commande n'affiche plus de code HTML, seulement la cause de l'échec.
+- Correctif : charge : la vitesse de charge vaut 0 hors charge (l'API renvoyait une valeur pendant les trajets) et « Programmation 00:00 » n'est plus affiché quand aucune charge n'est programmée.
+- Ajout : le plugin repère les fonctions à distance que le constructeur refuse pour chaque véhicule (klaxon, feux, verrouillage, charge, préconditionnement) et en retire les boutons ; la page de l'équipement montre leur état et propose de les découvrir ou de toutes les réafficher. <!-- UC93 -->
+- Documentation : nouvelle section « Fonctions à distance » : apprentissage automatique, découverte et réaffichage des fonctions. <!-- UC93 -->
 
 # 07/12/2026
 

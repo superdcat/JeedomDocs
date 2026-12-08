@@ -141,6 +141,13 @@ Bajo las tarjetas, tres secciones están **plegadas por defecto**; su título re
   de contraseña (12 caracteres como mínimo, nunca almacenada). Tras una restauración correcta, la
   página se recarga sola. El botón **Exportar el diagnóstico** se describe en «Pedir ayuda».
 
+> **El demonio no arranca: puerto ya en uso.** El demonio escucha en un puerto local, **55009** por
+> defecto. Si otro plugin ya usa este puerto, el demonio del plugin que arranca en segundo lugar se
+> detiene enseguida: su estado sigue en **NOK** y el log `stellantiscarsd` contiene «Erreur fatale»
+> seguido de «Address already in use». Introduzca entonces un puerto libre en **Puerto del demonio
+> (avanzado)** (por ejemplo 55019), guarde y reinicie el demonio. El control remoto no funciona
+> mientras el demonio está detenido; la lectura de datos no depende de él.
+
 ## Identificadores OAuth (Client ID / Client Secret)
 
 Las credenciales **no** son distribuidas por Stellantis: están incrustadas en el APK de la aplicación
@@ -415,6 +422,10 @@ Secret): vaciar solo la marca no basta si todavía hay un par de identificadores
   proporciona esta información).
 - **Comandos remotos** (cuenta principal, tras la activación OTP): despertar, iniciar/detener la
   carga y programación de horario, preacondicionamiento climático, bloqueo/desbloqueo, claxon, luces.
+  Según el modelo o la suscripción, Stellantis puede no habilitar algunos servicios (a menudo el claxon
+  y las luces): el comando se rechaza y el último comando indica «servicio no disponible para este
+  vehículo». El plugin recuerda este rechazo y retira la función de la tarjeta y del dashboard
+  (véase [Funciones a distancia](#funciones-a-distancia)).
 - **Mapa de posición**: en el dashboard y en la aplicación móvil, el comando «Posición» se muestra como
   un pequeño mapa de OpenStreetMap con un marcador, actualizado con cada nueva posición, y un enlace
   «Ver en el mapa» hacia el mapa completo. Sin posición conocida (nunca recibida, o modo privacidad), el
@@ -484,6 +495,61 @@ Limitaciones conocidas:
   Jeedom 4.5 o superior).
 - Al salir del modo privacidad, el minimapa reaparece en el siguiente cambio de posición o tras
   recargar la página.
+
+### Funciones a distancia
+
+No todos los vehículos abren los mismos servicios a distancia (a menudo el claxon y las luces).
+El plugin mantiene para cada vehículo un estado por función: **disponible**, **no disponible** o
+**desconocido** (estado inicial).
+
+**Aprendizaje automático**:
+
+- El fabricante rechaza un comando porque el «servicio no está abierto»: la función pasa a
+  **no disponible**.
+- Se acepta un comando: la función pasa a **disponible**.
+- Cualquier otro fallo (cuota, red, demonio detenido, vehículo que no responde...) **no cambia nada**.
+- Mientras una función sea **desconocida**, sus botones siguen mostrándose.
+
+**Efecto de una función no disponible**:
+
+- Sus botones se **retiran de la tarjeta**.
+- Sus comandos se **ocultan del dashboard**, pero **nunca se eliminan**: siguen siendo utilizables
+  en escenarios y visibles en la pestaña Comandos.
+- Su ejecución se rechaza con el mensaje «Función no disponible para este vehículo...», **sin enviar
+  nada al vehículo ni consumir cuota**.
+
+**Sección «Funciones a distancia»** (página del equipo, pestaña Equipo): muestra el estado de cada
+función y ofrece tres botones.
+
+| Botón | Efecto |
+|---|---|
+| Descubrir las funciones | Prueba el vehículo sin esperar a que use los comandos (véase más abajo). |
+| Volver a mostrar todas las funciones | Restablece **todas** las funciones a «desconocido» y vuelve a mostrar los comandos ocultados por el plugin. Ninguna llamada al vehículo. |
+| Actualizar | Vuelve a leer el estado de las funciones. |
+
+**Descubrir las funciones**:
+
+- Se pide una **confirmación**: durante el descubrimiento, el vehículo puede **tocar el claxon, hacer
+  parpadear las luces y bloquearse**.
+- Solo se prueban el **claxon**, las **luces** y el **bloqueo**. El desbloqueo, la carga y el
+  preacondicionamiento **nunca** se prueban: se aprenden con el uso.
+- **Cada sonda cuenta en la cuota de comandos de la cuenta** (5 cada 20 minutos).
+- Una función marcada como **«no probada (cuota)»** no se ha intentado: cuota de la cuenta alcanzada, o
+  plazo mínimo entre dos comandos del mismo tipo. Vuelva a lanzar el descubrimiento más tarde.
+- Los resultados llegan **en unos segundos**: haga clic en **Actualizar**.
+
+**Condiciones**:
+
+- **Solo la cuenta principal**: una cuenta secundaria (solo lectura) no puede lanzar el descubrimiento.
+- Si el **demonio está detenido** o el **control remoto no está activo** (activación OTP), los botones
+  están desactivados y se muestra el motivo. Tras iniciar el demonio, **recargue la página**.
+
+**Dos consejos**:
+
+- Tras un descubrimiento, haga clic en **Actualizar antes de guardar** el equipo: de lo contrario, la
+  pestaña Comandos mostrada puede volver a mostrar un comando que el plugin acaba de ocultar en el dashboard.
+- Un comando que haya **ocultado a mano** en la pestaña Comandos sigue oculto: el plugin respeta su
+  elección.
 
 ### Despertar automático adaptativo
 

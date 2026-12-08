@@ -137,6 +137,13 @@ Sous les cartes, trois sections sont **repliées par défaut** ; leur titre rapp
   jamais stockée). Après une restauration réussie, la page se recharge d'elle-même. Le bouton
   **Exporter le diagnostic** est décrit dans « Demander de l'aide ».
 
+> **Le démon ne démarre pas : port déjà utilisé.** Le démon écoute sur un port local, **55009** par
+> défaut. Si un autre plugin utilise déjà ce port, le démon du plugin qui démarre en second s'arrête
+> aussitôt : son statut reste **NOK** et le log `stellantiscarsd` contient « Erreur fatale » suivie de
+> « Address already in use ». Saisissez alors un port libre dans **Port du démon (avancé)** (par
+> exemple 55019), sauvegardez, puis redémarrez le démon. Le pilotage à distance ne fonctionne pas tant
+> que le démon est arrêté ; la lecture des données, elle, n'en dépend pas.
+
 ## Identifiants OAuth (Client ID / Client Secret)
 
 Les identifiants ne sont **pas** distribués par Stellantis : ils sont embarqués dans l'APK de
@@ -415,6 +422,10 @@ Secret) : vider la seule marque ne suffit pas si une paire d'identifiants y est 
 - **Commandes à distance** (compte principal, après activation OTP) : réveil, démarrage/arrêt de la
   charge et programmation d'horaire, préconditionnement climatique, verrouillage/déverrouillage,
   klaxon, feux.
+  Selon le modèle ou l'abonnement, Stellantis peut ne pas ouvrir certains services (souvent le klaxon
+  et les feux) : la commande est alors refusée et la dernière commande indique « service non
+  disponible pour ce véhicule ». Le plugin retient ce refus et retire la fonction de la tuile et du
+  dashboard (cf. [Fonctions à distance](#fonctions-à-distance)).
 - **Carte de position** : sur le dashboard et l'application mobile, la commande « Position » s'affiche
   en petite carte OpenStreetMap avec un marqueur, mise à jour à chaque nouvelle position, et un lien
   « Voir sur la carte » vers la carte complète. Sans position connue (jamais reçue, ou mode vie privée),
@@ -481,6 +492,62 @@ Limites connues :
   Jeedom 4.5 ou plus).
 - À la sortie du mode vie privée, la mini-carte réapparaît au prochain changement de position ou
   après un rechargement de la page.
+
+### Fonctions à distance
+
+Tous les véhicules n'ouvrent pas les mêmes services à distance (souvent le klaxon et les feux).
+Le plugin tient pour chaque véhicule un état par fonction : **disponible**, **indisponible** ou
+**inconnu** (état de départ).
+
+**Apprentissage automatique** :
+
+- Le constructeur refuse une commande parce que le « service n'est pas ouvert » : la fonction passe à
+  **indisponible**.
+- Une commande est acceptée : la fonction passe à **disponible**.
+- Tout autre échec (quota, réseau, démon arrêté, véhicule qui ne répond pas…) **ne change rien**.
+- Tant qu'une fonction est **inconnue**, ses boutons restent affichés.
+
+**Effet d'une fonction indisponible** :
+
+- Ses boutons sont **retirés de la tuile**.
+- Ses commandes sont **masquées du dashboard**, mais **jamais supprimées** : elles restent utilisables
+  en scénario et visibles dans l'onglet Commandes.
+- Son exécution est refusée avec le message « Fonction non disponible pour ce véhicule… », **sans rien
+  envoyer au véhicule ni consommer de quota**.
+
+**Section « Fonctions à distance »** (page de l'équipement, onglet Équipement) : elle affiche l'état de
+chaque fonction et propose trois boutons.
+
+| Bouton | Effet |
+|---|---|
+| Découvrir les fonctions | Teste le véhicule sans attendre que vous utilisiez les commandes (voir ci-dessous). |
+| Réafficher toutes les fonctions | Remet **toutes** les fonctions à « inconnu » et réaffiche les commandes masquées par le plugin. Aucun appel au véhicule. |
+| Actualiser | Relit l'état des fonctions. |
+
+**Découvrir les fonctions** :
+
+- Une **confirmation** est demandée : pendant la découverte, le véhicule peut **klaxonner, faire
+  clignoter ses feux et se verrouiller**.
+- Seuls le **klaxon**, les **feux** et le **verrouillage** sont testés. Le déverrouillage, la charge et
+  le préconditionnement ne le sont **jamais** : ils sont appris au fil de l'usage.
+- **Chaque sonde compte dans le quota de commandes du compte** (5 par 20 minutes).
+- Une fonction marquée **« non testée (quota) »** n'a pas été essayée : quota du compte atteint, ou
+  délai minimal entre deux commandes du même type. Relancez la découverte plus tard.
+- Les résultats arrivent **en quelques secondes** : cliquez sur **Actualiser**.
+
+**Conditions** :
+
+- **Compte principal uniquement** : un compte secondaire (lecture seule) ne peut pas lancer la
+  découverte.
+- Si le **démon est arrêté** ou si le **pilotage à distance n'est pas actif** (activation OTP), les
+  boutons sont désactivés et la raison est affichée. Après avoir démarré le démon, **rechargez la page**.
+
+**Deux conseils** :
+
+- Après une découverte, cliquez sur **Actualiser avant de sauvegarder** l'équipement : sinon l'onglet
+  Commandes affiché peut réafficher une commande que le plugin vient de masquer sur le dashboard.
+- Une commande que vous avez **masquée à la main** dans l'onglet Commandes reste masquée : le plugin
+  respecte votre choix.
 
 ### Réveil automatique adaptatif
 
