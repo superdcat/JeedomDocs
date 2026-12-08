@@ -116,8 +116,8 @@ Under the cards, three sections are **collapsed by default**; their title recall
 - **OAuth credentials**: Client ID, Client Secret, **Extract automatically** button (see "OAuth
   credentials"). Nothing to fill in under normal circumstances.
 - **Servers and addresses**: **Redirect URL** (empty = the brand's default, shown greyed out),
-  **Mobile app URL (advanced)**, **MQTT broker host (advanced)**, **Daemon port (advanced)** and
-  **Map tile service URL (optional)**. Leave them empty unless you have a specific need.
+  **Mobile app URL (advanced)**, **MQTT broker host (advanced)** and **Daemon port (advanced)**.
+  Leave them empty unless you have a specific need.
 - **Technical settings (read-only)**: API URL, Authorization URL, Token URL, Realm, Return scheme,
   Scope and **Customer ID**. They follow the chosen brand. The Customer ID is displayed **truncated**
   (start and end only): that is enough to check it was obtained. It is retrieved automatically when
@@ -125,7 +125,8 @@ Under the cards, three sections are **collapsed by default**; their title recall
 - **Troubleshooting**: **Test connection** checks access to your account without creating a device and
   displays the result. A **Backup & restoration of authentication** block lets you export then restore
   your connection in a file encrypted with a passphrase (12 characters minimum, never stored). After a
-  successful restoration, the page reloads by itself.
+  successful restoration, the page reloads by itself. The **Export diagnostics** button is described in
+  "Asking for help".
 
 ## OAuth credentials (Client ID / Client Secret)
 
@@ -355,8 +356,17 @@ Secret): emptying the brand alone is not enough if a pair of credentials is stil
   outside temperature, alarm status (if your vehicle reports this information).
 - **Remote commands** (primary account, after OTP activation): wake-up, starting/stopping charging
   and schedule programming, climate preconditioning, locking/unlocking, horn, lights.
+- **Position map**: on the dashboard and the mobile app, the "Position" command is shown as a small
+  OpenStreetMap map with a marker, updated with each new position, and a "View on map" link to the
+  full map. Without a known position (never received, or privacy mode), the map is replaced by
+  "Position not available".
 - **"My vehicles" map panel**: overview of your vehicles' position, accessible from Jeedom's home
-  menu. Each card is titled with the vehicle name, preceded by the Jeedom object it belongs to.
+  menu. Each card is titled with the vehicle name, preceded by the Jeedom object it belongs to; the map
+  can be dragged and zoomed with its buttons.
+- **About the maps**: map backgrounds are loaded by your browser from the OpenStreetMap France
+  servers, with no key or account. The device displaying Jeedom therefore needs Internet access, and
+  these servers receive the displayed area. If your installation blocks external images, only the
+  coordinates and the "View on map" link remain displayed.
 - **Vehicle photo**: each vehicle is illustrated, in the device list and at the top of its
   configuration page (Device tab), by the photo of its model when the API provides it, otherwise by a
   badge in its brand colors. It is updated at each "Synchronize vehicles" (the new photo appears when
@@ -370,6 +380,72 @@ Secret): emptying the brand alone is not enough if a pair of credentials is stil
 
 - **Scriptable monitoring**: three status commands (account connection, remote control,
   age of the last synchronization) to be notified of a lost connection (see next section).
+
+### Vehicle tile (dashboard and mobile)
+
+On the dashboard and the mobile app, each vehicle is shown as a plugin-specific **tile** instead of
+the usual Jeedom command list. It brings together:
+
+- **Battery or fuel gauge** with the range (two gauges for a hybrid).
+- **Status sentence** with the data freshness, and a **connection status** icon in the header.
+- **Photo** of the vehicle and **mini-map** of its last position, with a link to the full map. The
+  mini-map is absent when no position is known or in privacy mode.
+- **Row of round buttons**: wake-up, charge, preconditioning, lock (toggle button), horn, lights. A
+  toggle whose state is unknown is greyed out. **Unlocking asks for confirmation** ("Unlock the
+  vehicle?"). A line shows the **result of the last command**.
+- **Sections** Charging, Climate, Vehicle and Maintenance. Maintenance is highlighted when a service
+  is approaching or an alert is active.
+
+On a **secondary account** (read-only), the tile has no buttons.
+
+**Per-vehicle options** (equipment page, Equipment tab):
+
+| Option | Effect |
+|---|---|
+| Hide the photo on the tile | Removes the photo from the tile. |
+| Hide the mini-map on the tile | Removes the mini-map from the tile. |
+| Use the standard Jeedom widget | Goes back to Jeedom's generic rendering (one line per command). |
+
+In all cases, **all commands remain visible on the equipment page and usable in scenarios**: the tile
+is only a display.
+
+Known limitations:
+
+- On Jeedom 4.2 to 4.4, the tile photo is the plugin icon (the model photo requires Jeedom 4.5 or
+  later).
+- When leaving privacy mode, the mini-map reappears at the next position change or after a page
+  reload.
+
+### Adaptive automatic wake-up
+
+Option on the device page (Equipment tab), **disabled by default**, reserved for the **main account**
+and requiring **OTP activation** (remote control). The plugin then wakes the vehicle **only when its
+data has not been updated for a while**, rather than on a fixed clock.
+
+- **At rest**: wake-up after **1 h** without an update. After each wake-up with no trip or charge,
+  the threshold **doubles** (2 h, 4 h, at most 6 h, or the entered value if it is higher). It returns
+  to its base value as soon as the vehicle drives or charges. A parked vehicle thus goes from about
+  24 wake-ups per day to about 4.
+- **During an active charge**: at most **every 5 min**. A plugged-in vehicle whose charge is finished
+  is treated as at rest.
+- **12 V battery floor**: no automatic wake-up below this level. A single message notifies you;
+  automatic wake-up **resumes on its own** once the battery rises 5 points above the floor (after a
+  trip or a charge). No effect if the vehicle does not report its 12 V battery level. **Manual
+  wake-up is always possible**.
+- **No automatic wake-up** in privacy mode, when synchronization has been failing for more than 3 h,
+  or when remote control (OTP / daemon) is unavailable.
+
+| Field | Default | Role |
+|---|---|---|
+| Wake-up threshold while charging (min) | 5 | Maximum data age during an active charge (minimum 5). No effect on a combustion-engine vehicle. |
+| Wake-up threshold at rest (min) | 60 | Data age beyond which a vehicle at rest is woken up (base of the doubling). |
+| 12 V battery floor (%) | 60 | Level below which automatic wake-up is suspended. |
+
+Leave a field empty for the default.
+
+The anti-ban quotas are unchanged: **5 wake-ups per 20 min and per account**, **5 min between two
+wake-ups of the same vehicle**. During an active charge, automatic wake-up can use a large part of
+this quota and **temporarily cause a manual command to be refused**: try again a few minutes later.
 
 ### Which commands are created for my vehicle?
 
@@ -427,6 +503,28 @@ publishes a "Synchronization failure" alert in the **message center**. It is not
 mode**, if **automatic refresh is disabled** for the vehicle, or if you set a **custom rate**. It is
 **cleared automatically** once synchronization resumes.
 
+### Command left without vehicle confirmation
+
+After a remote command (**manual wake-up**, **charging**, **charge scheduling**, **preconditioning**,
+**lock / unlock**), the vehicle must confirm the result. If **no final confirmation** arrives within about
+**5 minutes**, the "Last command result" command displays:
+
+`Without vehicle confirmation (command sent at HH:MM)`
+
+instead of staying indefinitely on "Accepted by the vehicle".
+
+- **This is not necessarily a fault.** A vehicle in deep sleep sometimes ignores commands; the manufacturer's
+  official app behaves the same way.
+- **What to do?** Wake the vehicle ("Wake up" command), then **send the command again**.
+- **Nothing is ever resent automatically**: only an action on your part restarts a command.
+- **Late confirmation**: if the vehicle answers afterwards, its **final** response (success or failure) **replaces** the displayed result.
+- **Help message**: a message appears in the message center at the **start** of a series of commands
+  without confirmation. It is **not repeated** as long as no command has succeeded, and **at most once per
+  24 h**. It **disappears** as soon as a command succeeds.
+- **Health page**: the "Last command" line turns **red**, with advice.
+- **Not monitored**: the **horn** and the **lights** (no response tracking), as well as the **automatic
+  wake-up**. No "without confirmation" result is displayed for them.
+
 ### Scenario trigger examples
 
 - Account connection lost: `#[Object][Vehicle][Account connection status]# != "OK"`
@@ -458,8 +556,30 @@ Jeedom's **Health** page displays the same codes. During the grace period, it ad
 ### Monitoring limits
 
 - The thresholds (1 h grace, 3 h for the alert) may be adjustable in a future version.
+- The **5-minute** delay before "Without vehicle confirmation" is a starting value, which may be adjusted
+  in a future version.
 - After a **Jeedom cache flush**, `last_sync_age` stays frozen until the next successful
   synchronization.
+
+## Asking for help
+
+To get help on the forum or on GitHub, attach a **diagnostic**: an anonymized text file produced by the plugin. Follow these steps in order.
+
+1. **Set the plugin log to Debug**: plugin page (Plugins → Plugin management → Stellantis Cars), "Logs" frame, Debug level, then Save. Then **restart the daemon**: it only reads its log level at startup.
+2. **Reproduce the problem** and **note the time**. If the plugin has just been updated, wait for a refresh (up to 5 minutes): without it, the vehicle's latest response is not yet available in the diagnostic.
+3. **Export right afterwards**: plugin Configuration → **Advanced settings and troubleshooting** → **Troubleshooting** → **Export diagnostics**. Only the **last 400 lines** of the plugin log and the **last 200** of the daemon log are copied: exporting late loses the incident.
+4. **Review the file** before sending it. Masking is automatic but heuristic: it may let through information you consider personal.
+5. **Attach it to your message** with the description of the problem and the **time** noted in step 2.
+6. **Restore the default log level** (Debug mode makes the logs heavier).
+
+| Masked | Kept |
+|---|---|
+| Tokens and secrets, email, phone, Customer ID | States, times, versions |
+| VIN (only the last 4 characters remain) | Error codes |
+| GPS coordinates and home zone | |
+| Vehicle name (replaced by "Vehicle #n") | |
+
+Guarantees: nothing is sent automatically, the plugin calls neither the API nor the vehicle to build the file, and nothing is kept on the server. The button is reserved for the administrator.
 
 ## Limits & best practices
 
@@ -468,7 +588,9 @@ Jeedom's **Health** page displays the same codes. During the grace period, it ad
   therefore be a few minutes old.
 - **12 V battery**: waking up a vehicle (manually or via the adaptive automatic wake-up, disabled by
   default) draws on the 12 V auxiliary battery. Waking it up too often may weaken it; keep the
-  default rate unless you have a real need. The value reported by the plugin for this battery (the
+  default thresholds unless you have a real need. Automatic wake-up only triggers when the data
+  is stale and **never below the 12 V battery floor** (60 % by default, see "Adaptive automatic
+  wake-up"). The value reported by the plugin for this battery (the
   "12 V battery" command) is a charge **percentage**, not a voltage, despite the field name provided
   by the manufacturer's API.
 - **Anti-ban**: the plugin deliberately applies quotas and delays (cooldowns) on API calls and

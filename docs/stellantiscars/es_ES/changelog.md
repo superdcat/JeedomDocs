@@ -9,6 +9,21 @@
 > móviles MyPeugeot / MyCitroën / MyDS / MyOpel / MyVauxhall). Consulte la advertencia al principio de
 > la documentación antes de usarlo.
 
+# 08/12/2026
+
+- Añadido: nuevo botón « Exportar el diagnóstico » (Ajustes avanzados y solución de problemas): descarga un archivo de texto anonimizado, generado sin ninguna llamada a la API ni al vehículo, para revisarlo y adjuntarlo a una solicitud de ayuda. <!-- UC66 -->
+- Documentación: nueva sección « Pedir ayuda »: poner los registros en modo debug, reproducir el problema y después exportar, revisar y adjuntar el diagnóstico. <!-- UC66 -->
+- Corrección: el mapa de posición vuelve a mostrarse: el servicio de mapas que usaba ha desaparecido; ahora lo muestra un mapa interactivo de OpenStreetMap integrado en el plugin (widget, aplicación móvil y panel «Mis vehículos»), actualizado en directo. El número de bastidor (VIN) ya no aparece en claro en los registros de depuración.
+- Corrección: el estado de carga (cargando, cable enchufado, tiempo restante, potencia, modo y hora de carga diferida) vuelve a mostrarse; el plugin leía estos datos en una ubicación que la API ya no utiliza.
+- Añadido: nuevo mosaico del vehículo en el dashboard: indicador de batería o de combustible con autonomía, frase de estado, foto, minimapa de la última posición, botones redondos (carga, preacondicionamiento y bloqueo como conmutadores) y secciones Recarga, Climatización, Vehículo y Mantenimiento; la opción del equipo «Usar el widget estándar de Jeedom» restablece la visualización anterior. <!-- UC56 -->
+- Corrección: los nombres de comando franceses «Nombre d’alertes actives», «État de l’alarme» y «Programmer l’heure de charge (HHMM)» recuperan su apóstrofo. <!-- UC56 -->
+- Documentación: la documentación describe el nuevo mosaico del vehículo y sus opciones de visualización. <!-- UC56 -->
+- Añadido: cuando el vehículo no confirma un comando remoto (despertar, carga, preacondicionamiento, bloqueo) en 5 minutos, « Dernier résultat commande » (último resultado de comando) muestra ahora « Sans confirmation du véhicule » (sin confirmación del vehículo) en lugar de quedarse en « Acceptée », la línea de la página Salud pasa a rojo y un mensaje de ayuda explica qué hacer; nunca se reenvía nada automáticamente. <!-- UC80 -->
+- Documentación: nueva sección « Comando sin confirmación del vehículo » en la parte Supervisión. <!-- UC80 -->
+- Evolución: el despertar automático ya no despierta el vehículo a horas fijas, sino solo cuando sus datos están desactualizados (umbral que crece hasta 6 h en reposo, 5 min durante una carga activa), y se suspende por debajo de un umbral ajustable de batería de 12 V (60 % por defecto). <!-- UC78 -->
+- Documentación: nueva sección sobre el despertar automático adaptativo (umbrales, umbral de batería de 12 V, casos en los que no se intenta despertar). <!-- UC78 -->
+- Evolución: reorganización interna del código del plugin, sin cambios de funcionamiento. <!-- UC91 -->
+
 # 07/12/2026
 
 - Añadido: tres nuevos comandos de información ocultos por vehículo (« État connexion compte » – estado de la conexión de la cuenta, « État pilotage à distance » – estado del control remoto, « Âge dernière synchronisation » – antigüedad de la última sincronización) permiten lanzar un escenario (correo, notificación…) cuando se pierde la conexión con la cuenta o el control remoto, o cuando los datos dejan de actualizarse; aparece una alerta en el centro de mensajes tras 3 h sin sincronización, y la página Salud muestra los mismos estados. <!-- UC79 -->

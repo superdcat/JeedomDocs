@@ -9,6 +9,21 @@
 > applications mobiles MyPeugeot / MyCitroën / MyDS / MyOpel / MyVauxhall). Consultez l'avertissement
 > en tête de la documentation avant utilisation.
 
+# 08/12/2026
+
+- Ajout : nouveau bouton « Exporter le diagnostic » (Paramètres avancés et dépannage) : il télécharge un fichier texte anonymisé, produit sans aucun appel à l'API ni au véhicule, à relire puis joindre à une demande d'aide. <!-- UC66 -->
+- Documentation : nouvelle section « Demander de l'aide » : passer les logs en debug, reproduire le problème, puis exporter, relire et joindre le diagnostic. <!-- UC66 -->
+- Correctif : la carte de position s'affiche de nouveau : le service de carte utilisé a disparu, elle est désormais affichée par une carte interactive OpenStreetMap intégrée au plugin (widget, application mobile et panneau « Mes véhicules »), mise à jour en direct. Le numéro de série (VIN) n'apparaît plus en clair dans les logs de débogage.
+- Correctif : l'état de charge (en charge, câble branché, temps restant, puissance, mode et heure de charge différée) s'affiche de nouveau ; le plugin lisait ces informations à un emplacement que l'API n'utilise plus.
+- Ajout : nouvelle tuile du véhicule au dashboard : jauge de batterie ou de carburant avec autonomie, phrase d'état, photo, mini-carte de la dernière position, boutons ronds (charge, préconditionnement et verrouillage en bascule) et sections Recharge, Climatisation, Véhicule et Entretien ; l'option « Utiliser le widget standard Jeedom » de l'équipement rétablit l'ancien affichage. <!-- UC56 -->
+- Correctif : les noms de commande « Nombre d’alertes actives », « État de l’alarme » et « Programmer l’heure de charge (HHMM) » retrouvent leur apostrophe. <!-- UC56 -->
+- Documentation : la documentation décrit la nouvelle tuile du véhicule et ses options d'affichage. <!-- UC56 -->
+- Ajout : quand le véhicule ne confirme pas une commande à distance (réveil, charge, préconditionnement, verrouillage) dans les 5 minutes, « Dernier résultat commande » affiche « Sans confirmation du véhicule » au lieu de rester sur « Acceptée », la ligne de la page Santé passe au rouge et un message d'aide explique quoi faire ; rien n'est jamais renvoyé automatiquement. <!-- UC80 -->
+- Documentation : nouvelle section « Commande restée sans confirmation du véhicule » dans la partie Supervision. <!-- UC80 -->
+- Évolution : le réveil automatique ne réveille plus le véhicule à heure fixe mais seulement quand ses données sont périmées (seuil qui s'allonge jusqu'à 6 h à l'arrêt, 5 min en charge active), et il se suspend sous un plancher de batterie 12 V réglable (60 % par défaut). <!-- UC78 -->
+- Documentation : nouvelle section sur le réveil automatique adaptatif (seuils, plancher batterie 12 V, cas où aucun réveil n'est tenté). <!-- UC78 -->
+- Évolution : réorganisation interne du code du plugin, sans changement de fonctionnement. <!-- UC91 -->
+
 # 07/12/2026
 
 - Ajout : trois nouvelles informations masquées par véhicule (« État connexion compte », « État pilotage à distance », « Âge dernière synchronisation ») permettent de déclencher un scénario (mail, notification…) quand la connexion au compte ou le pilotage à distance est perdu, ou quand les données ne se mettent plus à jour ; une alerte apparaît dans le centre de messages après 3 h sans synchronisation, et la page Santé affiche les mêmes états. <!-- UC79 -->

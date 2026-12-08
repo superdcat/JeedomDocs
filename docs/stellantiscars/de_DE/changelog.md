@@ -9,6 +9,21 @@
 > (die der mobilen Apps MyPeugeot / MyCitroën / MyDS / MyOpel / MyVauxhall). Lesen Sie vor der Nutzung
 > den Hinweis am Anfang der Dokumentation.
 
+# 08.12.2026
+
+- Neu: Neue Schaltfläche « Diagnose exportieren » (Erweiterte Einstellungen und Fehlerbehebung): Sie lädt eine anonymisierte Textdatei herunter, die ohne Aufruf der API oder des Fahrzeugs erstellt wird und nach dem Durchlesen einer Hilfeanfrage beigefügt werden kann. <!-- UC66 -->
+- Dokumentation: Neuer Abschnitt « Hilfe anfordern »: Protokolle auf Debug stellen, das Problem reproduzieren, dann die Diagnose exportieren, durchlesen und beifügen. <!-- UC66 -->
+- Korrektur: die Positionskarte wird wieder angezeigt: Der genutzte Kartendienst existiert nicht mehr, sie wird nun von einer im Plugin integrierten interaktiven OpenStreetMap-Karte dargestellt (Widget, mobile App und Panel „Meine Fahrzeuge"), live aktualisiert. Die Fahrzeug-Identifizierungsnummer (VIN) erscheint in den Debug-Logs nicht mehr im Klartext.
+- Korrektur: Der Ladezustand (Laden, Kabel eingesteckt, Restzeit, Ladeleistung, Modus und Uhrzeit des verzögerten Ladens) wird wieder angezeigt; das Plugin las diese Daten an einer Stelle, die die API nicht mehr verwendet.
+- Neu: Neue Fahrzeugkachel im Dashboard: Batterie- oder Kraftstoffanzeige mit Reichweite, Statussatz, Foto, Minikarte der letzten Position, runde Schaltflächen (Laden, Vorklimatisierung und Verriegelung als Umschalter) und die Abschnitte Laden, Klimatisierung, Fahrzeug und Wartung; die Geräteoption „Standard-Jeedom-Widget verwenden“ stellt die bisherige Anzeige wieder her. <!-- UC56 -->
+- Korrektur: Die französischen Befehlsnamen „Nombre d’alertes actives“, „État de l’alarme“ und „Programmer l’heure de charge (HHMM)“ erhalten ihren Apostroph zurück. <!-- UC56 -->
+- Dokumentation: Die Dokumentation beschreibt die neue Fahrzeugkachel und ihre Anzeigeoptionen. <!-- UC56 -->
+- Neu: bestätigt das Fahrzeug einen Fernbefehl (Aufwecken, Laden, Vorklimatisierung, Verriegelung) nicht innerhalb von 5 Minuten, zeigt « Dernier résultat commande » (letztes Befehlsergebnis) nun « Sans confirmation du véhicule » (keine Bestätigung des Fahrzeugs) statt dauerhaft « Acceptée », die Zeile auf der Integritätsseite wird rot und eine Hilfemeldung erklärt das weitere Vorgehen; es wird nie etwas automatisch erneut gesendet. <!-- UC80 -->
+- Dokumentation: neuer Abschnitt « Befehl ohne Bestätigung des Fahrzeugs » im Teil Überwachung. <!-- UC80 -->
+- Weiterentwicklung: Das automatische Wecken weckt das Fahrzeug nicht mehr nach festem Zeitplan, sondern nur, wenn seine Daten veraltet sind (Schwelle wächst im Stand bis auf 6 h, 5 min bei aktivem Laden), und es pausiert unterhalb einer einstellbaren 12-V-Batterieschwelle (standardmäßig 60 %). <!-- UC78 -->
+- Dokumentation: neuer Abschnitt zum adaptiven automatischen Wecken (Schwellen, 12-V-Batterieschwelle, Fälle ohne Weckversuch). <!-- UC78 -->
+- Weiterentwicklung: Interne Neuorganisation des Plugin-Codes, ohne Änderung der Funktionsweise. <!-- UC91 -->
+
 # 07.12.2026
 
 - Neu: Drei neue ausgeblendete Info-Befehle pro Fahrzeug (« État connexion compte » – Kontoverbindung, « État pilotage à distance » – Fernsteuerung, « Âge dernière synchronisation » – Alter der letzten Synchronisierung) ermöglichen es, ein Szenario (E-Mail, Benachrichtigung…) auszulösen, wenn die Kontoverbindung oder die Fernsteuerung verloren geht oder die Daten nicht mehr aktualisiert werden; nach 3 h ohne Synchronisierung erscheint eine Meldung im Nachrichtencenter, und die Integritätsseite zeigt dieselben Zustände an. <!-- UC79 -->

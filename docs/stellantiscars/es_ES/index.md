@@ -121,9 +121,8 @@ Bajo las tarjetas, tres secciones están **plegadas por defecto**; su título re
 - **Credenciales OAuth** (bloque «Identificadores OAuth»): Client ID, Client Secret, botón **Extraer
   automáticamente** (véase «Identificadores OAuth»). Nada que rellenar en condiciones normales.
 - **Servidores y direcciones**: **URL de redirección** (vacío = valor por defecto de la marca, en
-  gris), **URL de la aplicación móvil (avanzado)**, **Host del broker MQTT (avanzado)**, **Puerto del
-  demonio (avanzado)** y **URL del servicio de teselas del mapa (opcional)**. Déjelos vacíos salvo
-  necesidad concreta.
+  gris), **URL de la aplicación móvil (avanzado)**, **Host del broker MQTT (avanzado)** y **Puerto del
+  demonio (avanzado)**. Déjelos vacíos salvo necesidad concreta.
 - **Parámetros técnicos (solo lectura)**: URL de la API, URL de autorización, URL del token, Realm,
   Scheme de retorno, Scope y **Customer ID**. Siguen la marca elegida. El Customer ID se muestra
   **truncado** (solo el principio y el final): basta para comprobar que se ha obtenido. Se recupera
@@ -132,7 +131,7 @@ Bajo las tarjetas, tres secciones están **plegadas por defecto**; su título re
   dispositivo y muestra el resultado. Un bloque **Copia de seguridad y restauración de la
   autenticación** permite exportar y luego restaurar su conexión en un archivo cifrado con una frase
   de contraseña (12 caracteres como mínimo, nunca almacenada). Tras una restauración correcta, la
-  página se recarga sola.
+  página se recarga sola. El botón **Exportar el diagnóstico** se describe en «Pedir ayuda».
 
 ## Identificadores OAuth (Client ID / Client Secret)
 
@@ -370,9 +369,17 @@ Secret): vaciar solo la marca no basta si todavía hay un par de identificadores
   proporciona esta información).
 - **Comandos remotos** (cuenta principal, tras la activación OTP): despertar, iniciar/detener la
   carga y programación de horario, preacondicionamiento climático, bloqueo/desbloqueo, claxon, luces.
+- **Mapa de posición**: en el dashboard y en la aplicación móvil, el comando «Posición» se muestra como
+  un pequeño mapa de OpenStreetMap con un marcador, actualizado con cada nueva posición, y un enlace
+  «Ver en el mapa» hacia el mapa completo. Sin posición conocida (nunca recibida, o modo privacidad), el
+  mapa se sustituye por «Posición no disponible».
 - **Panel de mapa «Mis vehículos»**: vista general de la posición de sus vehículos, accesible desde el
   menú de inicio de Jeedom. Cada tarjeta lleva el nombre del vehículo, precedido del objeto Jeedom al
-  que está asociado.
+  que está asociado; el mapa se puede desplazar y ampliar con sus botones.
+- **Sobre los mapas**: los fondos de mapa los carga su navegador desde los servidores de OpenStreetMap
+  Francia, sin clave ni cuenta. El dispositivo que muestra Jeedom necesita por tanto acceso a Internet,
+  y esos servidores reciben la zona mostrada. Si su instalación bloquea las imágenes externas, solo
+  quedan visibles las coordenadas y el enlace «Ver en el mapa».
 - **Foto del vehículo**: cada vehículo se ilustra, en la lista de dispositivos y en la parte superior
   de su página de configuración (pestaña Dispositivo), con la foto de su modelo cuando la API la
   proporciona, y si no con una insignia con los colores de su marca. Se actualiza en cada
@@ -388,6 +395,76 @@ Secret): vaciar solo la marca no basta si todavía hay un par de identificadores
 - **Supervisión con escenarios**: tres comandos de estado (conexión a la cuenta, control remoto,
   antigüedad de la última sincronización) para recibir un aviso ante una pérdida de conexión (véase
   la sección siguiente).
+
+### Tarjeta del vehículo (dashboard y móvil)
+
+En el dashboard y en la aplicación móvil, cada vehículo se muestra como una **tarjeta** propia del
+plugin, en lugar de la lista de comandos habitual de Jeedom. Reúne:
+
+- **Indicador de batería o de combustible** con la autonomía (dos indicadores para un híbrido).
+- **Frase de estado** con la frescura del dato, y un pictograma de **estado de conexión** en la
+  cabecera.
+- **Foto** del vehículo y **minimapa** de su última posición, con un enlace al mapa completo. El
+  minimapa no aparece cuando no se conoce ninguna posición o en modo privacidad.
+- **Fila de botones redondos**: despertar, carga, preacondicionamiento, bloqueo (botón de
+  alternancia), claxon, luces. Un botón de alternancia con estado desconocido aparece en gris. **El
+  desbloqueo pide confirmación** («¿Desbloquear el vehículo?»). Una línea muestra el **resultado del
+  último comando**.
+- **Secciones** Recarga, Climatización, Vehículo y Mantenimiento. Mantenimiento se resalta cuando se
+  acerca una revisión o hay una alerta activa.
+
+En una **cuenta secundaria** (solo lectura), la tarjeta no tiene botones.
+
+**Opciones por vehículo** (página del equipo, pestaña Equipo):
+
+| Opción | Efecto |
+|---|---|
+| Ocultar la foto en la tarjeta | Quita la foto de la tarjeta. |
+| Ocultar el minimapa en la tarjeta | Quita el minimapa de la tarjeta. |
+| Usar el widget estándar de Jeedom | Vuelve al aspecto genérico de Jeedom (una línea por comando). |
+
+En todos los casos, **todos los comandos siguen visibles en la página del equipo y utilizables en
+escenarios**: la tarjeta es solo una visualización.
+
+Limitaciones conocidas:
+
+- En Jeedom 4.2 a 4.4, la foto de la tarjeta es el icono del plugin (la foto del modelo requiere
+  Jeedom 4.5 o superior).
+- Al salir del modo privacidad, el minimapa reaparece en el siguiente cambio de posición o tras
+  recargar la página.
+
+### Despertar automático adaptativo
+
+Opción de la página del equipo (pestaña Equipo), **desactivada por defecto**, reservada a la **cuenta
+principal** y que requiere la **activación del OTP** (control remoto). El plugin despierta entonces el
+vehículo **solo cuando sus datos no se han actualizado desde hace cierto tiempo**, y ya no según un
+reloj fijo.
+
+- **Parado**: despertar tras **1 h** sin actualización. Tras cada despertar sin trayecto ni carga,
+  el umbral se **duplica** (2 h, 4 h, como máximo 6 h, o el valor introducido si es mayor). Vuelve a
+  su valor base en cuanto el vehículo circula o se carga. Un vehículo aparcado pasa así de unos
+  24 despertares al día a unos 4.
+- **Con carga activa**: como máximo **cada 5 min**. Un vehículo enchufado cuya carga ha terminado se
+  trata como si estuviera parado.
+- **Mínimo de la batería de 12 V**: ningún despertar automático por debajo de este nivel. Un único
+  mensaje le avisa; el despertar automático **se reanuda solo** cuando la batería sube 5 puntos por
+  encima del mínimo (tras un trayecto o una carga). Sin efecto si el vehículo no informa del nivel de
+  su batería de 12 V. El **despertar manual siempre sigue siendo posible**.
+- **Ningún despertar automático** en modo privacidad, cuando la sincronización lleva fallando más de
+  3 h, ni cuando el control remoto (OTP / demonio) no está disponible.
+
+| Campo | Por defecto | Función |
+|---|---|---|
+| Umbral de despertar en carga (min) | 5 | Antigüedad máxima de los datos durante una carga activa (mínimo 5). Sin efecto en un vehículo térmico. |
+| Umbral de despertar en parada (min) | 60 | Antigüedad de los datos a partir de la cual se despierta un vehículo parado (base de la duplicación). |
+| Mínimo de la batería de 12 V (%) | 60 | Nivel por debajo del cual se suspende el despertar automático. |
+
+Deje un campo vacío para usar el valor por defecto.
+
+Las cuotas anti-bloqueo no cambian: **5 despertares por 20 min y por cuenta**, **5 min entre dos
+despertares de un mismo vehículo**. Durante una carga activa, el despertar automático puede consumir
+gran parte de esta cuota y **hacer que se rechace temporalmente un comando manual**: vuelva a
+intentarlo unos minutos más tarde.
 
 ### ¿Qué comandos se crean para mi vehículo?
 
@@ -445,6 +522,28 @@ Si ninguna sincronización ha tenido éxito en **3 horas** mientras la conexión
 en **modo privacy**, si la **actualización automática está desactivada** para el vehículo o si ha
 configurado una **cadencia personalizada**. Se **retira automáticamente** al reanudarse.
 
+### Comando sin confirmación del vehículo
+
+Tras un comando remoto (**despertar manual**, **carga**, **programación de carga**, **preacondicionamiento**,
+**bloqueo / desbloqueo**), el vehículo debe confirmar el resultado. Si **no llega ninguna confirmación
+final** en unos **5 minutos**, el comando «Último resultado del comando» muestra:
+
+`Sin confirmación del vehículo (comando enviado a las HH:MM)`
+
+en lugar de quedarse indefinidamente en «Aceptado por el vehículo».
+
+- **No es necesariamente una avería.** Un vehículo en reposo profundo a veces ignora comandos; la aplicación
+  oficial del fabricante se comporta igual.
+- **¿Qué hacer?** Despierte el vehículo (comando «Despertar») y **vuelva a enviar el comando**.
+- **Nunca se reenvía nada automáticamente**: solo una acción suya relanza un comando.
+- **Confirmación tardía**: si el vehículo responde después, su respuesta **final** (éxito o fallo) **sustituye** el resultado mostrado.
+- **Mensaje de ayuda**: aparece un mensaje en el centro de mensajes al **inicio** de una serie de comandos
+  sin confirmación. **No se repite** mientras ningún comando haya tenido éxito, y **como máximo una vez cada
+  24 h**. **Desaparece** en cuanto un comando tiene éxito.
+- **Página Salud**: la línea «Último comando» pasa a **rojo**, con un consejo.
+- **No supervisados**: la **bocina** y las **luces** (sin seguimiento de respuesta), así como el **despertar
+  automático**. No se muestra ningún resultado «sin confirmación» para ellos.
+
 ### Ejemplos de disparadores de escenario
 
 - Pérdida de conexión a la cuenta: `#[Objeto][Vehículo][Estado conexión cuenta]# != "OK"`
@@ -476,8 +575,30 @@ mención «degradación transitoria en curso»: el estado sigue en `OK`, pero ha
 ### Límites de la supervisión
 
 - Los umbrales (1 h de gracia, 3 h para la alerta) podrán ajustarse en una versión futura.
+- El plazo de **5 minutos** antes de «Sin confirmación del vehículo» es un valor inicial, que podrá
+  ajustarse en una versión futura.
 - Tras un **vaciado de la caché de Jeedom**, `last_sync_age` permanece congelado hasta la próxima
   sincronización correcta.
+
+## Pedir ayuda
+
+Para que puedan ayudarle en el foro o en GitHub, adjunte un **diagnóstico**: un archivo de texto anonimizado generado por el plugin. Siga estos pasos en orden.
+
+1. **Ponga el log del plugin en Debug**: página del plugin (Plugins → Gestión de plugins → Stellantis Cars), recuadro «Logs», nivel Debug, y luego Guardar. Después **reinicie el demonio**: solo lee su nivel de log al arrancar.
+2. **Reproduzca el problema** y **anote la hora**. Si el plugin acaba de actualizarse, espere a una actualización (hasta 5 minutos): sin ella, la última respuesta del vehículo aún no está disponible en el diagnóstico.
+3. **Exporte justo después**: Configuración del plugin → **Parámetros avanzados y solución de problemas** → **Solución de problemas** → **Exportar el diagnóstico**. Solo se copian las **últimas 400 líneas** del log del plugin y las **últimas 200** del demonio: exportar tarde hace perder el incidente.
+4. **Revise el archivo** antes de enviarlo. El enmascarado es automático pero heurístico: puede dejar pasar información que usted considere personal.
+5. **Adjúntelo a su mensaje** con la descripción del problema y la **hora** anotada en el paso 2.
+6. **Restablezca el nivel de log por defecto** (el modo Debug sobrecarga los logs).
+
+| Enmascarado | Conservado |
+|---|---|
+| Tokens y secretos, correo electrónico, teléfono, Customer ID | Estados, horarios, versiones |
+| VIN (solo permanecen los 4 últimos caracteres) | Códigos de error |
+| Coordenadas GPS y zona de casa | |
+| Nombre del vehículo (sustituido por «Vehículo #n») | |
+
+Garantías: no se envía nada automáticamente, el plugin no llama ni a la API ni al vehículo para construir el archivo, y no se conserva nada en el servidor. El botón está reservado al administrador.
 
 ## Límites y buenas prácticas
 
@@ -486,7 +607,9 @@ mención «degradación transitoria en curso»: el estado sigue en `OK`, pero ha
   información mostrada puede, por tanto, tener unos minutos de retraso.
 - **Batería de 12 V**: despertar un vehículo (manualmente o mediante el despertar automático
   adaptativo, desactivado por defecto) consume la batería auxiliar de 12 V. Un despertar demasiado
-  frecuente puede debilitarla; mantenga la cadencia por defecto salvo necesidad real. El valor que el
+  frecuente puede debilitarla; mantenga los umbrales por defecto salvo necesidad real. El despertar automático solo se activa si
+  los datos están obsoletos y **nunca por debajo del mínimo de la batería de 12 V** (60 % por
+  defecto, véase «Despertar automático adaptativo»). El valor que el
   plugin obtiene para esta batería (comando «Batería de 12 V») es un **porcentaje** de carga, y no
   una tensión, a pesar del nombre del campo proporcionado por la API del fabricante.
 - **Protección anti-bloqueo**: el plugin aplica deliberadamente cuotas y demoras (cooldowns) en las

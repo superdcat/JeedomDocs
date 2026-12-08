@@ -122,8 +122,8 @@ Unter den Karten sind drei Bereiche **standardmäßig eingeklappt**; ihr Titel n
 - **OAuth-Zugangsdaten**: Client-ID, Client-Secret, Schaltfläche **Automatisch extrahieren** (siehe
   „OAuth-Zugangsdaten"). Im Normalfall ist nichts einzutragen.
 - **Server und Adressen**: **Weiterleitungs-URL** (leer = Standard der Marke, ausgegraut angezeigt),
-  **URL der mobilen App (erweitert)**, **MQTT-Broker-Host (erweitert)**, **Daemon-Port (erweitert)** und
-  **URL des Karten-Kacheldienstes (optional)**. Lassen Sie sie leer, außer bei konkretem Bedarf.
+  **URL der mobilen App (erweitert)**, **MQTT-Broker-Host (erweitert)** und **Daemon-Port
+  (erweitert)**. Lassen Sie sie leer, außer bei konkretem Bedarf.
 - **Technische Einstellungen (schreibgeschützt)**: API-URL, Autorisierungs-URL, Token-URL, Realm,
   Rückgabe-Schema, Scope und **Customer-ID**. Sie folgen der gewählten Marke. Die Customer-ID wird
   **gekürzt** angezeigt (nur Anfang und Ende): Das genügt, um zu prüfen, dass sie erhalten wurde. Sie
@@ -133,7 +133,8 @@ Unter den Karten sind drei Bereiche **standardmäßig eingeklappt**; ihr Titel n
   erstellen, und zeigt das Ergebnis an. Ein Block **Sicherung & Wiederherstellung der
   Authentifizierung** erlaubt es, Ihre Verbindung in eine mit einer Passphrase verschlüsselte Datei
   zu exportieren und wiederherzustellen (mindestens 12 Zeichen, nie gespeichert). Nach erfolgreicher
-  Wiederherstellung lädt sich die Seite von selbst neu.
+  Wiederherstellung lädt sich die Seite von selbst neu. Die Schaltfläche **Diagnose exportieren** wird
+  unter „Hilfe anfordern“ beschrieben.
 
 ## OAuth-Zugangsdaten (Client ID / Client Secret)
 
@@ -381,9 +382,17 @@ Client-Secret): Nur die Marke zu leeren genügt nicht, wenn noch ein Zugangsdate
   übermittelt).
 - **Fernbefehle** (Hauptkonto, nach OTP-Aktivierung): Aufwecken, Starten/Stoppen des Ladevorgangs und
   Zeitplanprogrammierung, Klima-Vorklimatisierung, Ver-/Entriegeln, Hupen, Licht.
+- **Positionskarte**: Im Dashboard und in der mobilen App wird der Befehl „Position" als kleine
+  OpenStreetMap-Karte mit Markierung angezeigt, bei jeder neuen Position aktualisiert, mit einem Link
+  „Auf der Karte ansehen" zur vollständigen Karte. Ohne bekannte Position (nie empfangen oder
+  Privatsphäre-Modus) wird die Karte durch „Position nicht verfügbar" ersetzt.
 - **Kartenpanel „Meine Fahrzeuge"**: Überblick über die Position Ihrer Fahrzeuge, zugänglich über das
   Startmenü von Jeedom. Jede Karte trägt den Fahrzeugnamen, darüber das Jeedom-Objekt, dem es
-  zugeordnet ist.
+  zugeordnet ist; die Karte lässt sich verschieben und über ihre Schaltflächen zoomen.
+- **Gut zu wissen über die Karten**: Die Kartenhintergründe lädt Ihr Browser von den Servern von
+  OpenStreetMap France, ohne Schlüssel oder Konto. Das Gerät, das Jeedom anzeigt, braucht daher
+  Internetzugang, und diese Server erhalten den angezeigten Bereich. Blockiert Ihre Installation
+  externe Bilder, bleiben nur die Koordinaten und der Link „Auf der Karte ansehen" sichtbar.
 - **Fahrzeugfoto**: Jedes Fahrzeug wird in der Geräteliste und oben auf seiner Konfigurationsseite
   (Tab Gerät) durch das Foto seines Modells dargestellt, sofern die API es liefert, andernfalls durch
   ein Abzeichen in den Farben seiner Marke. Es wird bei jedem „Fahrzeuge synchronisieren"
@@ -398,6 +407,77 @@ Client-Secret): Nur die Marke zu leeren genügt nicht, wenn noch ein Zugangsdate
 - **Szenariofähige Überwachung**: drei Statusbefehle (Kontoverbindung, Fernsteuerung, Alter der
   letzten Synchronisierung), um bei Verbindungsverlust benachrichtigt zu werden (siehe nächster
   Abschnitt).
+
+### Fahrzeugkachel (Dashboard und Mobil)
+
+Auf dem Dashboard und in der mobilen App wird jedes Fahrzeug als pluginspezifische **Kachel**
+dargestellt, anstelle der üblichen Jeedom-Befehlsliste. Sie vereint:
+
+- **Batterie- oder Kraftstoffanzeige** mit der Reichweite (zwei Anzeigen bei einem Hybrid).
+- **Statussatz** mit der Aktualität der Daten und ein Symbol für den **Verbindungsstatus** in der
+  Kopfzeile.
+- **Foto** des Fahrzeugs und **Minikarte** der letzten Position, mit einem Link zur vollständigen
+  Karte. Die Minikarte fehlt, wenn keine Position bekannt ist oder im Privatsphäre-Modus.
+- **Reihe runder Schaltflächen**: Aufwecken, Laden, Vorklimatisierung, Verriegelung
+  (Umschaltknopf), Hupe, Licht. Ein Umschalter mit unbekanntem Zustand ist ausgegraut. **Das
+  Entriegeln verlangt eine Bestätigung** („Fahrzeug entriegeln?"). Eine Zeile zeigt das **Ergebnis
+  des letzten Befehls**.
+- **Abschnitte** Laden, Klimatisierung, Fahrzeug und Wartung. Wartung wird hervorgehoben, wenn eine
+  Inspektion ansteht oder eine Warnung aktiv ist.
+
+Bei einem **Zweitkonto** (nur Lesen) hat die Kachel keine Schaltflächen.
+
+**Optionen pro Fahrzeug** (Geräteseite, Reiter Gerät):
+
+| Option | Wirkung |
+|---|---|
+| Foto auf der Kachel ausblenden | Entfernt das Foto von der Kachel. |
+| Minikarte auf der Kachel ausblenden | Entfernt die Minikarte von der Kachel. |
+| Standard-Jeedom-Widget verwenden | Kehrt zur generischen Darstellung von Jeedom zurück (eine Zeile pro Befehl). |
+
+In jedem Fall **bleiben alle Befehle auf der Geräteseite sichtbar und in Szenarien nutzbar**: Die
+Kachel ist nur eine Anzeige.
+
+Bekannte Einschränkungen:
+
+- Unter Jeedom 4.2 bis 4.4 ist das Foto der Kachel das Plugin-Symbol (das Modellfoto erfordert
+  Jeedom 4.5 oder höher).
+- Beim Verlassen des Privatsphäre-Modus erscheint die Minikarte erst bei der nächsten
+  Positionsänderung oder nach einem Neuladen der Seite wieder.
+
+### Adaptives automatisches Aufwecken
+
+Option auf der Geräteseite (Reiter Gerät), **standardmäßig deaktiviert**, dem **Hauptkonto**
+vorbehalten und mit erforderlicher **OTP-Aktivierung** (Fernsteuerung). Das Plugin weckt das Fahrzeug
+dann **nur, wenn seine Daten seit einer gewissen Zeit nicht mehr aktualisiert wurden**, und nicht mehr
+nach einem festen Takt.
+
+- **Im Stillstand**: Wecken nach **1 h** ohne Aktualisierung. Nach jedem Wecken ohne Fahrt oder
+  Ladevorgang **verdoppelt** sich die Schwelle (2 h, 4 h, höchstens 6 h oder der eingegebene Wert,
+  falls er höher ist). Sie kehrt auf ihren Basiswert zurück, sobald das Fahrzeug fährt oder lädt. Ein
+  geparktes Fahrzeug kommt so von etwa 24 Weckvorgängen pro Tag auf etwa 4.
+- **Bei aktivem Ladevorgang**: höchstens **alle 5 Min.** Ein angeschlossenes Fahrzeug, dessen
+  Ladevorgang beendet ist, wird wie im Stillstand behandelt.
+- **Untergrenze der 12-V-Batterie**: Unter diesem Wert erfolgt kein automatisches Wecken. Eine
+  einmalige Meldung informiert Sie; das automatische Wecken **setzt von selbst wieder ein**, sobald
+  die Batterie 5 Punkte über der Untergrenze liegt (nach einer Fahrt oder einem Ladevorgang). Ohne
+  Wirkung, wenn das Fahrzeug den Stand seiner 12-V-Batterie nicht meldet. Das **manuelle Wecken
+  bleibt immer möglich**.
+- **Kein automatisches Wecken** im Privatsphäre-Modus, wenn die Synchronisierung seit mehr als 3 h
+  gestört ist oder wenn die Fernsteuerung (OTP / Daemon) nicht verfügbar ist.
+
+| Feld | Standard | Funktion |
+|---|---|---|
+| Weckschwelle beim Laden (Min.) | 5 | Maximales Alter der Daten während eines aktiven Ladevorgangs (mindestens 5). Ohne Wirkung bei einem Verbrennerfahrzeug. |
+| Weckschwelle im Stillstand (Min.) | 60 | Alter der Daten, ab dem ein stehendes Fahrzeug geweckt wird (Basis der Verdopplung). |
+| Untergrenze 12-V-Batterie (%) | 60 | Wert, unter dem das automatische Wecken ausgesetzt wird. |
+
+Lassen Sie ein Feld leer, um den Standardwert zu verwenden.
+
+Die Anti-Ban-Kontingente bleiben unverändert: **5 Weckvorgänge pro 20 Min. und pro Konto**, **5 Min.
+zwischen zwei Weckvorgängen desselben Fahrzeugs**. Während eines aktiven Ladevorgangs kann das
+automatische Wecken einen großen Teil dieses Kontingents verbrauchen und **einen manuellen Befehl
+vorübergehend ablehnen lassen**: Versuchen Sie es einige Minuten später erneut.
 
 ### Welche Befehle werden für mein Fahrzeug erstellt?
 
@@ -458,6 +538,28 @@ nicht im **Privacy-Modus** ausgegeben, wenn die **automatische Aktualisierung** 
 **deaktiviert** ist oder wenn Sie eine **benutzerdefinierte Taktung** eingestellt haben. Sie wird bei
 Wiederaufnahme **automatisch aufgehoben**.
 
+### Befehl ohne Bestätigung des Fahrzeugs
+
+Nach einem Fernbefehl (**manuelles Aufwecken**, **Laden**, **Ladeplanung**, **Vorklimatisierung**,
+**Verriegeln / Entriegeln**) muss das Fahrzeug das Ergebnis bestätigen. Trifft **keine endgültige
+Bestätigung** innerhalb von etwa **5 Minuten** ein, zeigt der Befehl „Letztes Befehlsergebnis“ an:
+
+`Ohne Bestätigung des Fahrzeugs (Befehl gesendet um HH:MM)`
+
+statt dauerhaft auf „Vom Fahrzeug akzeptiert“ zu bleiben.
+
+- **Das ist nicht unbedingt eine Störung.** Ein Fahrzeug im Tiefschlaf ignoriert manchmal Befehle; die
+  offizielle App des Herstellers verhält sich genauso.
+- **Was tun?** Wecken Sie das Fahrzeug auf (Befehl „Aufwecken“) und **senden Sie den Befehl erneut**.
+- **Es wird nie automatisch erneut gesendet**: Nur eine Aktion Ihrerseits startet einen Befehl neu.
+- **Verspätete Bestätigung**: Antwortet das Fahrzeug nachträglich, **ersetzt** seine **endgültige** Antwort (Erfolg oder Fehler) das angezeigte Ergebnis.
+- **Hilfemeldung**: Im Meldungszentrum erscheint zu **Beginn** einer Serie von Befehlen ohne Bestätigung
+  eine Meldung. Sie wird **nicht wiederholt**, solange kein Befehl erfolgreich war, und **höchstens einmal
+  pro 24 h**. Sie **verschwindet**, sobald ein Befehl erfolgreich ist.
+- **Gesundheitsseite**: Die Zeile „Letzter Befehl“ wird **rot**, mit einem Hinweis.
+- **Nicht überwacht**: **Hupe** und **Licht** (keine Antwortverfolgung) sowie das **automatische
+  Aufwecken**. Für sie wird kein Ergebnis „ohne Bestätigung“ angezeigt.
+
 ### Beispiele für Szenario-Auslöser
 
 - Verlust der Kontoverbindung: `#[Objekt][Fahrzeug][Status Kontoverbindung]# != "OK"`
@@ -491,8 +593,30 @@ besteht.
 ### Grenzen der Überwachung
 
 - Die Schwellen (1 h Karenz, 3 h für die Warnung) können in einer zukünftigen Version anpassbar werden.
+- Die Frist von **5 Minuten** vor „Ohne Bestätigung des Fahrzeugs“ ist ein Startwert, der in einer
+  zukünftigen Version angepasst werden kann.
 - Nach einem **Leeren des Jeedom-Caches** bleibt `last_sync_age` bis zur nächsten erfolgreichen
   Synchronisierung eingefroren.
+
+## Hilfe anfordern
+
+Damit Ihnen im Forum oder auf GitHub geholfen werden kann, fügen Sie eine **Diagnose** bei: eine anonymisierte Textdatei, die das Plugin erzeugt. Gehen Sie in dieser Reihenfolge vor.
+
+1. **Setzen Sie das Plugin-Log auf Debug**: Plugin-Seite (Plugins → Plugin-Verwaltung → Stellantis Cars), Rahmen „Logs“, Stufe Debug, dann Speichern. Danach **starten Sie den Dämon neu**: Er liest seine Log-Stufe nur beim Start.
+2. **Reproduzieren Sie das Problem** und **notieren Sie die Uhrzeit**. Wurde das Plugin gerade aktualisiert, warten Sie eine Aktualisierung ab (bis zu 5 Minuten): Ohne sie liegt die letzte Antwort des Fahrzeugs in der Diagnose noch nicht vor.
+3. **Exportieren Sie unmittelbar danach**: Plugin-Konfiguration → **Erweiterte Einstellungen und Fehlerbehebung** → **Fehlerbehebung** → **Diagnose exportieren**. Nur die **letzten 400 Zeilen** des Plugin-Logs und die **letzten 200** des Dämons werden kopiert: Wer spät exportiert, verliert den Vorfall.
+4. **Prüfen Sie die Datei**, bevor Sie sie weitergeben. Die Maskierung erfolgt automatisch, ist aber heuristisch: Sie kann Informationen durchlassen, die Sie als persönlich ansehen.
+5. **Fügen Sie sie Ihrer Nachricht bei**, zusammen mit der Beschreibung des Problems und der in Schritt 2 notierten **Uhrzeit**.
+6. **Stellen Sie die Standard-Log-Stufe wieder her** (der Debug-Modus bläht die Logs auf).
+
+| Maskiert | Beibehalten |
+|---|---|
+| Token und Geheimnisse, E-Mail, Telefon, Customer ID | Zustände, Zeiten, Versionen |
+| VIN (nur die letzten 4 Zeichen bleiben) | Fehlercodes |
+| GPS-Koordinaten und Heimatzone | |
+| Fahrzeugname (ersetzt durch „Fahrzeug #n“) | |
+
+Garantien: Nichts wird automatisch gesendet, das Plugin ruft zur Erstellung der Datei weder die API noch das Fahrzeug auf, und nichts wird auf dem Server aufbewahrt. Die Schaltfläche ist dem Administrator vorbehalten.
 
 ## Grenzen & bewährte Praktiken
 
@@ -501,7 +625,9 @@ besteht.
   angezeigten Informationen können daher einige Minuten alt sein.
 - **12-V-Batterie**: Das Aufwecken eines Fahrzeugs (manuell oder über das standardmäßig deaktivierte
   adaptive automatische Aufwecken) beansprucht die 12-V-Bordbatterie. Zu häufiges Aufwecken kann sie
-  schwächen; belassen Sie die Standardhäufigkeit, sofern kein echter Bedarf besteht. Der vom Plugin
+  schwächen; belassen Sie die Standardschwellen, sofern kein echter Bedarf besteht. Das automatische Wecken
+  erfolgt nur bei veralteten Daten und **nie unter der Untergrenze der 12-V-Batterie** (standardmäßig
+  60 %, siehe „Adaptives automatisches Aufwecken"). Der vom Plugin
   für diese Batterie gemeldete Wert (Befehl „12-V-Batterie") ist ein **Ladeprozentsatz** und keine
   Spannung, trotz des von der Hersteller-API vergebenen Feldnamens.
 - **Schutz vor Sperrung**: Das Plugin wendet bewusst Kontingente und Verzögerungen (Cooldowns) auf

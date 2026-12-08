@@ -117,8 +117,8 @@ Sous les cartes, trois sections sont **repliées par défaut** ; leur titre rapp
 - **Identifiants OAuth** : Client ID, Client Secret, bouton **Extraire automatiquement** (voir
   « Identifiants OAuth »). Rien à renseigner en temps normal.
 - **Serveurs et adresses** : **URL de redirection** (vide = défaut de la marque, affiché en grisé),
-  **URL de l'application mobile (avancé)**, **Hôte du broker MQTT (avancé)**, **Port du démon (avancé)**
-  et **URL du service de tuiles carte (optionnel)**. Laissez-les vides sauf besoin précis.
+  **URL de l'application mobile (avancé)**, **Hôte du broker MQTT (avancé)** et **Port du démon
+  (avancé)**. Laissez-les vides sauf besoin précis.
 - **Paramètres techniques (lecture seule)** : URL de l'API, URL d'autorisation, URL du jeton (token),
   Realm, Scheme de retour, Scope et **Customer ID**. Ils suivent la marque choisie. Le Customer ID est
   affiché **tronqué** (début et fin seulement) : il suffit à vérifier qu'il a été obtenu. Il est récupéré
@@ -126,7 +126,8 @@ Sous les cartes, trois sections sont **repliées par défaut** ; leur titre rapp
 - **Dépannage** : **Tester la connexion** vérifie l'accès à votre compte sans créer d'équipement et
   affiche le résultat. Un bloc **Sauvegarde & restauration de l'authentification** permet d'exporter
   puis de restaurer votre connexion dans un fichier chiffré par une passphrase (12 caractères minimum,
-  jamais stockée). Après une restauration réussie, la page se recharge d'elle-même.
+  jamais stockée). Après une restauration réussie, la page se recharge d'elle-même. Le bouton
+  **Exporter le diagnostic** est décrit dans « Demander de l'aide ».
 
 ## Identifiants OAuth (Client ID / Client Secret)
 
@@ -367,9 +368,17 @@ Secret) : vider la seule marque ne suffit pas si une paire d'identifiants y est 
 - **Commandes à distance** (compte principal, après activation OTP) : réveil, démarrage/arrêt de la
   charge et programmation d'horaire, préconditionnement climatique, verrouillage/déverrouillage,
   klaxon, feux.
+- **Carte de position** : sur le dashboard et l'application mobile, la commande « Position » s'affiche
+  en petite carte OpenStreetMap avec un marqueur, mise à jour à chaque nouvelle position, et un lien
+  « Voir sur la carte » vers la carte complète. Sans position connue (jamais reçue, ou mode vie privée),
+  la carte laisse place à « Position non disponible ».
 - **Panneau carte « Mes véhicules »** : vue d'ensemble de la position de vos véhicules, accessible
   depuis le menu d'accueil de Jeedom. Chaque carte est titrée du nom du véhicule, précédé de l'objet
-  Jeedom auquel il est rattaché.
+  Jeedom auquel il est rattaché ; on peut la déplacer et zoomer avec les boutons.
+- **À savoir sur les cartes** : les fonds de carte sont chargés par votre navigateur depuis les serveurs
+  d'OpenStreetMap France, sans clé ni compte. L'appareil qui affiche Jeedom doit donc avoir accès à
+  Internet, et ces serveurs reçoivent la zone affichée. Si votre installation bloque les images
+  externes, seuls les coordonnées et le lien « Voir sur la carte » restent affichés.
 - **Photo du véhicule** : chaque véhicule est illustré, dans la liste des équipements et en tête de sa
   page de configuration (onglet Équipement), par la photo de son modèle quand l'API la fournit, sinon
   par un badge aux couleurs de sa marque. Elle est mise à jour à chaque « Synchroniser les véhicules »
@@ -383,6 +392,75 @@ Secret) : vider la seule marque ne suffit pas si une paire d'identifiants y est 
 - **Supervision scénarisable** : trois commandes d'état (connexion au compte, pilotage à distance,
   âge de la dernière synchronisation) pour être prévenu d'une perte de connexion (cf. section
   suivante).
+
+### Tuile du véhicule (dashboard et mobile)
+
+Sur le dashboard et l'application mobile, chaque véhicule s'affiche sous forme d'une **tuile** propre
+au plugin, à la place de la liste de commandes habituelle de Jeedom. Elle regroupe :
+
+- **Jauge de batterie ou de carburant** avec l'autonomie (deux jauges pour un hybride).
+- **Phrase d'état** avec la fraîcheur de la donnée, et un pictogramme d'**état de connexion** dans
+  l'en-tête.
+- **Photo** du véhicule et **mini-carte** de sa dernière position, avec un lien vers la carte
+  complète. La mini-carte est absente quand aucune position n'est connue ou en mode vie privée.
+- **Rangée de boutons ronds** : réveil, charge, préconditionnement, verrouillage (bouton à bascule),
+  klaxon, feux. Une bascule dont l'état est inconnu est grisée. Le **déverrouillage demande une
+  confirmation**. Une ligne affiche le **résultat de la dernière commande**.
+- **Sections** Recharge, Climatisation, Véhicule et Entretien. Entretien est mis en évidence quand une
+  révision approche ou qu'une alerte est active.
+
+Sur un **compte secondaire** (lecture seule), la tuile n'a aucun bouton.
+
+**Options par véhicule** (page de l'équipement, onglet Équipement) :
+
+| Option | Effet |
+|---|---|
+| Masquer la photo sur la tuile | Retire la photo de la tuile. |
+| Masquer la mini-carte sur la tuile | Retire la mini-carte de la tuile. |
+| Utiliser le widget standard Jeedom | Revient au rendu générique de Jeedom (une ligne par commande). |
+
+Dans tous les cas, **toutes les commandes restent visibles sur la page de l'équipement et utilisables
+en scénario** : la tuile n'est qu'un affichage.
+
+Limites connues :
+
+- Sur Jeedom 4.2 à 4.4, la photo de la tuile est l'icône du plugin (la photo du modèle demande
+  Jeedom 4.5 ou plus).
+- À la sortie du mode vie privée, la mini-carte réapparaît au prochain changement de position ou
+  après un rechargement de la page.
+
+### Réveil automatique adaptatif
+
+Option de la page de l'équipement (onglet Équipement), **désactivée par défaut**, réservée au **compte
+principal** et qui exige l'**activation OTP** (pilotage à distance). Le plugin réveille alors le
+véhicule **seulement quand ses données ne se sont plus mises à jour depuis un certain temps**, et non
+plus sur une horloge fixe.
+
+- **À l'arrêt** : réveil après **1 h** sans mise à jour. Après chaque réveil sans trajet ni charge,
+  le seuil **double** (2 h, 4 h, au plus 6 h, ou la valeur saisie si elle est plus élevée). Il revient
+  à sa valeur de base dès que le véhicule roule ou charge. Un véhicule garé passe ainsi d'environ
+  24 réveils par jour à environ 4.
+- **En charge active** : au plus **toutes les 5 min**. Un véhicule branché dont la charge est terminée
+  est traité comme à l'arrêt.
+- **Plancher batterie 12 V** : aucun réveil automatique sous ce niveau. Un message unique vous prévient ;
+  le réveil automatique **reprend seul** quand la batterie remonte de 5 points au-dessus du plancher
+  (après un trajet ou une charge). Sans effet si le véhicule ne remonte pas le niveau de sa batterie
+  12 V. Le **réveil manuel reste toujours possible**.
+- **Aucun réveil automatique** en mode privacy, quand la synchronisation est en panne depuis plus de
+  3 h, ni quand le pilotage à distance (OTP / démon) est indisponible.
+
+| Champ | Défaut | Rôle |
+|---|---|---|
+| Seuil de réveil en charge (min) | 5 | Âge maximal des données pendant une charge active (minimum 5). Sans effet sur un véhicule thermique. |
+| Seuil de réveil à l'arrêt (min) | 60 | Âge des données au-delà duquel un véhicule à l'arrêt est réveillé (base du doublement). |
+| Plancher batterie 12 V (%) | 60 | Niveau sous lequel le réveil automatique est suspendu. |
+
+Laissez un champ vide pour le défaut.
+
+Les quotas anti-ban restent inchangés : **5 réveils par 20 min et par compte**, **5 min entre deux
+réveils d'un même véhicule**. Pendant une charge active, le réveil automatique peut consommer une
+grande partie de ce quota et **faire refuser temporairement une commande manuelle** : réessayez
+quelques minutes plus tard.
 
 ### Quelles commandes sont créées pour mon véhicule ?
 
@@ -452,6 +530,29 @@ plugin publie une alerte « Synchronisation en panne » dans le **centre de mess
 émise en **mode privacy**, si le **rafraîchissement automatique est désactivé** pour le véhicule ou si
 vous avez réglé une **cadence personnalisée**. Elle est **levée automatiquement** à la reprise.
 
+### Commande restée sans confirmation du véhicule
+
+Après une commande à distance (**réveil manuel**, **charge**, **programmation de charge**,
+**préconditionnement**, **verrouillage / déverrouillage**), le véhicule doit confirmer le résultat. Si
+**aucune confirmation finale** n'arrive en environ **5 minutes**, la commande « Dernier résultat
+commande » affiche :
+
+`Sans confirmation du véhicule (commande envoyée à HH:MM)`
+
+au lieu de rester indéfiniment sur « Acceptée ».
+
+- **Ce n'est pas forcément une panne.** Un véhicule en veille profonde ignore parfois des commandes ; l'application
+  officielle du constructeur présente le même comportement.
+- **Que faire ?** Réveillez le véhicule (commande « Réveiller »), puis **renvoyez la commande**.
+- **Rien n'est jamais renvoyé automatiquement** : seule une action de votre part relance une commande.
+- **Confirmation tardive** : si le véhicule répond après coup, sa réponse **finale** (succès ou échec) **remplace** le résultat affiché.
+- **Message d'aide** : un message apparaît dans le centre de messages au **début** d'une série de commandes
+  sans confirmation. Il n'est **pas répété** tant qu'aucune commande n'a abouti, et **au plus une fois par
+  24 h**. Il **disparaît** dès qu'une commande réussit.
+- **Page Santé** : la ligne « Dernière commande » passe au **rouge**, avec un conseil.
+- **Non surveillés** : le **klaxon** et les **feux** (pas de suivi de réponse), ainsi que le **réveil
+  automatique**. Aucun résultat « sans confirmation » n'est affiché pour eux.
+
 ### Exemples de déclencheurs de scénario
 
 - Perte de connexion au compte : `#[Objet][Véhicule][État connexion compte]# != "OK"`
@@ -483,8 +584,38 @@ La page **Santé** de Jeedom affiche les mêmes codes. Pendant la période de gr
 ### Limites de la supervision
 
 - Les seuils (1 h de grâce, 3 h pour l'alerte) peuvent être ajustés dans une version future.
+- Le délai de **5 minutes** avant « Sans confirmation du véhicule » est une valeur de départ, susceptible
+  d'être ajustée dans une version future.
 - Après un **vidage du cache Jeedom**, `last_sync_age` reste figé jusqu'à la prochaine synchronisation
   réussie.
+
+## Demander de l'aide
+
+Pour qu'on puisse vous aider sur le forum ou sur GitHub, joignez un **diagnostic** : un fichier texte
+anonymisé produit par le plugin. Suivez ces étapes dans l'ordre.
+
+1. **Passez le log du plugin en Debug** : page du plugin (Plugins → Gestion des plugins →
+   Stellantis Cars), cadre « Logs », niveau Debug, puis Sauvegarder. Puis **redémarrez le démon** : il ne lit son niveau de log qu'à son démarrage.
+2. **Reproduisez le problème** et **notez l'heure**. Si le plugin vient d'être mis à jour, attendez un
+   rafraîchissement (jusqu'à 5 minutes) : sans lui, la dernière réponse du véhicule n'est pas encore
+   disponible dans le diagnostic.
+3. **Exportez juste après** : Configuration du plugin → **Paramètres avancés et dépannage** →
+   **Dépannage** → **Exporter le diagnostic**. Seules les **400 dernières lignes** du log du plugin et
+   les **200 dernières** du démon sont recopiées : exporter tard fait perdre l'incident.
+4. **Relisez le fichier** avant de le transmettre. Le masquage est automatique mais heuristique : il peut
+   laisser passer une information que vous jugez personnelle.
+5. **Joignez-le à votre message** avec la description du problème et l'**heure** notée à l'étape 2.
+6. **Remettez le niveau de log par défaut** (le mode Debug alourdit les journaux).
+
+| Masqué | Conservé |
+|---|---|
+| Jetons et secrets, e-mail, téléphone, Customer ID | États, horaires, versions |
+| VIN (seuls les 4 derniers caractères restent) | Codes d'erreur |
+| Coordonnées GPS et zone domicile | |
+| Nom du véhicule (remplacé par « Véhicule #n ») | |
+
+Garanties : rien n'est envoyé automatiquement, le plugin n'appelle ni l'API ni le véhicule pour
+construire le fichier, et rien n'est conservé sur le serveur. Le bouton est réservé à l'administrateur.
 
 ## Limites & bonnes pratiques
 
@@ -493,7 +624,9 @@ La page **Santé** de Jeedom affiche les mêmes codes. Pendant la période de gr
   informations affichées peuvent donc avoir quelques minutes de retard.
 - **Batterie 12 V** : réveiller un véhicule (manuellement ou via le réveil automatique adaptatif,
   désactivé par défaut) sollicite la batterie de servitude 12 V. Un réveil trop fréquent peut la
-  fragiliser ; laissez la cadence par défaut sauf besoin réel. La valeur remontée par le plugin pour
+  fragiliser ; laissez les seuils par défaut sauf besoin réel. Le réveil automatique ne se déclenche
+  que si les données sont périmées et **jamais sous le plancher de batterie 12 V** (60 % par défaut,
+  voir « Réveil automatique adaptatif »). La valeur remontée par le plugin pour
   cette batterie (commande « Batterie 12 V ») est un **pourcentage** de charge, et non une tension,
   malgré le nom du champ fourni par l'API du constructeur.
 - **Anti-ban** : le plugin applique volontairement des quotas et délais (cooldowns) sur les appels à

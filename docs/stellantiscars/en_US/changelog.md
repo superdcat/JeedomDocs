@@ -9,6 +9,21 @@
 > MyPeugeot / MyCitroën / MyDS / MyOpel / MyVauxhall mobile apps). Read the warning at the top of the
 > documentation before use.
 
+# 12/08/2026
+
+- Added: new « Export diagnostics » button (Advanced settings and troubleshooting): it downloads an anonymised text file, built without any call to the API or the vehicle, to review and then attach to a support request. <!-- UC66 -->
+- Documentation: new « Asking for help » section: switch logs to debug, reproduce the problem, then export, review and attach the diagnostics file. <!-- UC66 -->
+- Fix: the position map is displayed again: the map service it relied on has disappeared, it is now shown by an interactive OpenStreetMap map built into the plugin (widget, mobile app and "My vehicles" panel), updated live. The vehicle identification number (VIN) no longer appears in clear text in debug logs.
+- Fix: the charging state (charging, cable plugged in, remaining time, rate, mode and delayed charge time) is displayed again; the plugin was reading this data from a location the API no longer uses.
+- Added: new vehicle tile on the dashboard: battery or fuel gauge with range, status sentence, photo, mini-map of the last position, round buttons (charging, preconditioning and locking as toggles) and Charging, Air conditioning, Vehicle and Maintenance sections; the equipment option "Use the standard Jeedom widget" restores the previous display. <!-- UC56 -->
+- Fix: the French command names "Nombre d’alertes actives", "État de l’alarme" and "Programmer l’heure de charge (HHMM)" get their apostrophe back. <!-- UC56 -->
+- Documentation: the documentation describes the new vehicle tile and its display options. <!-- UC56 -->
+- Added: when the vehicle does not confirm a remote command (wake-up, charging, preconditioning, locking) within 5 minutes, « Dernier résultat commande » (last command result) now shows « Sans confirmation du véhicule » (no confirmation from the vehicle) instead of staying on « Acceptée », the Health page line turns red and a help message explains what to do; nothing is ever resent automatically. <!-- UC80 -->
+- Documentation: new « Command left without confirmation from the vehicle » section in the Supervision part. <!-- UC80 -->
+- Change: automatic wake-up no longer wakes the vehicle on a fixed schedule but only when its data is stale (threshold growing up to 6 h when parked, 5 min while actively charging), and it pauses below an adjustable 12 V battery floor (60% by default). <!-- UC78 -->
+- Documentation: new section on adaptive automatic wake-up (thresholds, 12 V battery floor, cases where no wake-up is attempted). <!-- UC78 -->
+- Change: internal reorganisation of the plugin code, with no change in behaviour. <!-- UC91 -->
+
 # 12/07/2026
 
 - Added: three new hidden info commands per vehicle (« État connexion compte » – account connection state, « État pilotage à distance » – remote control state, « Âge dernière synchronisation » – last synchronisation age) let a scenario (email, notification…) trigger when the account connection or remote control is lost, or when data stops updating; an alert appears in the message centre after 3 h without synchronisation, and the Health page shows the same states. <!-- UC79 -->
