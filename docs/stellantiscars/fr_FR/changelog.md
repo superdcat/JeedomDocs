@@ -34,6 +34,7 @@
 - Correctif : connexion du compte : retour à l'adresse de retour de l'application (la méthode par « localhost » est bloquée par le site de connexion) ; la page de configuration résume comment récupérer l'URL dans la console du navigateur, avec un lien vers la procédure détaillée.
 - Documentation : description du plugin sur le Market mise à jour (pilotage à distance, tuile, panneau, multi-comptes).
 - Documentation : liens « forum » et « vidéo » factices retirés de la fiche du plugin.
+- Documentation : lien vers le sujet du forum Jeedom ajouté à la fiche du plugin.
 
 # 07/12/2026
 

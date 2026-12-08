@@ -34,6 +34,7 @@
 - Corrección: conexión de la cuenta: vuelta a la dirección de retorno de la aplicación (el método «localhost» está bloqueado por el sitio de conexión); la página de configuración resume cómo obtener la URL en la consola del navegador, con un enlace al procedimiento detallado.
 - Documentación: descripción del plugin en el Market actualizada (control remoto, mosaico, panel, varias cuentas).
 - Documentación: enlaces provisionales «foro» y «vídeo» eliminados de la ficha del plugin.
+- Documentación: enlace al tema del foro de Jeedom añadido a la ficha del plugin.
 
 # 07/12/2026
 

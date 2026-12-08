@@ -34,6 +34,7 @@
 - Korrektur: Kontoverbindung: zurück zur Rückgabeadresse der App (die „localhost“-Methode wird von der Anmeldeseite blockiert); die Konfigurationsseite fasst zusammen, wie man die URL über die Browserkonsole abruft, mit Link zur ausführlichen Anleitung.
 - Dokumentation: Plugin-Beschreibung im Market aktualisiert (Fernsteuerung, Kachel, Panel, mehrere Konten).
 - Dokumentation: Platzhalter-Links „Forum“ und „Video“ von der Plugin-Seite entfernt.
+- Dokumentation: Link zum Thema im Jeedom-Forum zur Plugin-Seite hinzugefügt.
 
 # 07.12.2026
 

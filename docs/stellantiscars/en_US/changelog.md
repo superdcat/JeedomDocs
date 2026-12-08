@@ -34,6 +34,7 @@
 - Fix: account connection: back to the app's return address (the "localhost" method is blocked by the login site); the configuration page summarises how to get the URL from the browser console, with a link to the detailed procedure.
 - Documentation: plugin description on the Market updated (remote control, tile, panel, multi-account).
 - Documentation: placeholder « forum » and « video » links removed from the plugin page.
+- Documentation: link to the Jeedom forum topic added to the plugin page.
 
 # 12/07/2026
 
