@@ -34,7 +34,7 @@ Consequences to be aware of before activating the plugin:
 
 ## Plugin configuration
 
-![Plugin configuration page, all three steps completed](../images/config-3-cartes.png)
+![Plugin configuration page, all three steps completed](images/config-3-cartes.png)
 
 Go to `Plugins → Plugin management → Stellantis Cars → Configuration`. The page is a **guided
 wizard**: a progress bar at the top shows where you are, then three cards follow one another.
@@ -89,7 +89,7 @@ to see them.
 
 ### Card 3 — Enable remote commands
 
-![Card 3: enabling remote control](../images/otp-activation.png)
+![Card 3: enabling remote control](images/otp-activation.png)
 
 This card unlocks remote control (wake-up, charging, locking…). It requires a one-time activation by
 SMS with the PIN of your mobile app, detailed in "Remote control". Badges: **Active**, **Expired**,
@@ -117,9 +117,9 @@ Under the cards, three sections are **collapsed by default**; their title recall
 
 #### Advanced settings and troubleshooting
 
-!["Advanced settings and troubleshooting" section expanded](../images/parametres-avances.png)
+!["Advanced settings and troubleshooting" section expanded](images/parametres-avances.png)
 
-![Authentication backup and restore](../images/parametres-avances-sauvegarde.png)
+![Authentication backup and restore](images/parametres-avances-sauvegarde.png)
 
 - **OAuth credentials**: Client ID, Client Secret, **Extract automatically** button (see "OAuth
   credentials"). Nothing to fill in under normal circumstances.
@@ -422,13 +422,13 @@ Secret): emptying the brand alone is not enough if a pair of credentials is stil
 - **Scriptable monitoring**: three status commands (account connection, remote control,
   age of the last synchronization) to be notified of a lost connection (see next section).
 
-!["My vehicles" panel](../images/panneau-mes-vehicules.png)
+!["My vehicles" panel](images/panneau-mes-vehicules.png)
 
 ### Vehicle tile (dashboard and mobile)
 
-![Vehicle tile on the dashboard](../images/tuile-dashboard.png) ![Vehicle tile on mobile](../images/tuile-mobile.png)
+![Vehicle tile on the dashboard](images/tuile-dashboard.png) ![Vehicle tile on mobile](images/tuile-mobile.png)
 
-![Equipment page: tile and automatic wake-up options](../images/equipement-page.png)
+![Equipment page: tile and automatic wake-up options](images/equipement-page.png)
 
 On the dashboard and the mobile app, each vehicle is shown as a plugin-specific **tile** instead of
 the usual Jeedom command list. It brings together:
@@ -496,7 +496,7 @@ this quota and **temporarily cause a manual command to be refused**: try again a
 
 ### Which commands are created for my vehicle?
 
-![Commands tab of a vehicle](../images/equipement-commandes.png)
+![Commands tab of a vehicle](images/equipement-commandes.png)
 
 Two vehicles do not have the same list of commands, and that is normal: it depends on what the API actually returns for **your** vehicle.
 
@@ -586,7 +586,7 @@ which only change during an incident.
 
 ### Health page
 
-![Jeedom Health page, plugin row](../images/sante.png)
+![Jeedom Health page, plugin row](images/sante.png)
 
 Jeedom's **Health** page displays the same codes. During the grace period, it adds the mention
 "transient degradation in progress": the status stays `OK`, but an incident is ongoing.

@@ -35,7 +35,7 @@ Conséquences à connaître avant d'activer le plugin :
 
 ## Configuration du plugin
 
-![Page de configuration du plugin, les trois étapes validées](../images/config-3-cartes.png)
+![Page de configuration du plugin, les trois étapes validées](images/config-3-cartes.png)
 
 Rendez-vous dans `Plugins → Gestion des plugins → Stellantis Cars → Configuration`. La page est un
 **assistant guidé** : une frise en haut indique où vous en êtes, puis trois cartes se suivent.
@@ -90,7 +90,7 @@ nouveaux équipements sont créés, rechargez-la pour les voir.
 
 ### Carte 3 — Activez les commandes à distance
 
-![Carte 3 : activation du pilotage à distance](../images/otp-activation.png)
+![Carte 3 : activation du pilotage à distance](images/otp-activation.png)
 
 Cette carte débloque le pilotage (réveil, charge, verrouillage…). Elle demande une activation unique par
 SMS avec le code PIN de votre application mobile, détaillée dans « Pilotage à distance ». Badges :
@@ -118,9 +118,9 @@ Sous les cartes, trois sections sont **repliées par défaut** ; leur titre rapp
 
 #### Paramètres avancés et dépannage
 
-![Section « Paramètres avancés et dépannage » dépliée](../images/parametres-avances.png)
+![Section « Paramètres avancés et dépannage » dépliée](images/parametres-avances.png)
 
-![Sauvegarde et restauration de l'authentification](../images/parametres-avances-sauvegarde.png)
+![Sauvegarde et restauration de l'authentification](images/parametres-avances-sauvegarde.png)
 
 - **Identifiants OAuth** : Client ID, Client Secret, bouton **Extraire automatiquement** (voir
   « Identifiants OAuth »). Rien à renseigner en temps normal.
@@ -434,13 +434,13 @@ Secret) : vider la seule marque ne suffit pas si une paire d'identifiants y est 
   âge de la dernière synchronisation) pour être prévenu d'une perte de connexion (cf. section
   suivante).
 
-![Panneau « Mes véhicules »](../images/panneau-mes-vehicules.png)
+![Panneau « Mes véhicules »](images/panneau-mes-vehicules.png)
 
 ### Tuile du véhicule (dashboard et mobile)
 
-![Tuile du véhicule sur le dashboard](../images/tuile-dashboard.png) ![Tuile du véhicule sur mobile](../images/tuile-mobile.png)
+![Tuile du véhicule sur le dashboard](images/tuile-dashboard.png) ![Tuile du véhicule sur mobile](images/tuile-mobile.png)
 
-![Page de l'équipement : options de la tuile et du réveil automatique](../images/equipement-page.png)
+![Page de l'équipement : options de la tuile et du réveil automatique](images/equipement-page.png)
 
 Sur le dashboard et l'application mobile, chaque véhicule s'affiche sous forme d'une **tuile** propre
 au plugin, à la place de la liste de commandes habituelle de Jeedom. Elle regroupe :
@@ -511,7 +511,7 @@ quelques minutes plus tard.
 
 ### Quelles commandes sont créées pour mon véhicule ?
 
-![Onglet Commandes d'un véhicule](../images/equipement-commandes.png)
+![Onglet Commandes d'un véhicule](images/equipement-commandes.png)
 
 Deux véhicules n'ont pas la même liste de commandes, et c'est normal : elle dépend de ce que l'API
 renvoie réellement pour **votre** véhicule.
@@ -614,7 +614,7 @@ répétition du scénario sur « ne pas répéter », ou utilisez plutôt les é
 
 ### Page Santé
 
-![Page Santé de Jeedom, ligne du plugin](../images/sante.png)
+![Page Santé de Jeedom, ligne du plugin](images/sante.png)
 
 La page **Santé** de Jeedom affiche les mêmes codes. Pendant la période de grâce, elle ajoute la mention
 « dégradation transitoire en cours » : l'état reste `OK`, mais un incident est en cours.

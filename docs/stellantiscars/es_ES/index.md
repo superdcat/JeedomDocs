@@ -38,7 +38,7 @@ Consecuencias que debe conocer antes de activar el plugin:
 
 ## Configuración del plugin
 
-![Página de configuración del plugin, los tres pasos completados](../images/config-3-cartes.png)
+![Página de configuración del plugin, los tres pasos completados](images/config-3-cartes.png)
 
 Vaya a `Plugins → Gestión de plugins → Stellantis Cars → Configuración`. La página es un **asistente
 guiado**: una barra de progreso en la parte superior indica dónde se encuentra y a continuación se
@@ -93,7 +93,7 @@ recarga: si se crean nuevos dispositivos, recárguela para verlos.
 
 ### Tarjeta 3 — Active los comandos remotos
 
-![Tarjeta 3: activación del control remoto](../images/otp-activation.png)
+![Tarjeta 3: activación del control remoto](images/otp-activation.png)
 
 Esta tarjeta desbloquea el control remoto (despertar, carga, bloqueo…). Requiere una activación única
 por SMS con el PIN de su aplicación móvil, detallada en «Control remoto». Insignias: **Activo**,
@@ -122,9 +122,9 @@ Bajo las tarjetas, tres secciones están **plegadas por defecto**; su título re
 
 #### Parámetros avanzados y solución de problemas
 
-![Sección «Parámetros avanzados y solución de problemas» desplegada](../images/parametres-avances.png)
+![Sección «Parámetros avanzados y solución de problemas» desplegada](images/parametres-avances.png)
 
-![Copia de seguridad y restauración de la autenticación](../images/parametres-avances-sauvegarde.png)
+![Copia de seguridad y restauración de la autenticación](images/parametres-avances-sauvegarde.png)
 
 - **Credenciales OAuth** (bloque «Identificadores OAuth»): Client ID, Client Secret, botón **Extraer
   automáticamente** (véase «Identificadores OAuth»). Nada que rellenar en condiciones normales.
@@ -436,13 +436,13 @@ Secret): vaciar solo la marca no basta si todavía hay un par de identificadores
   antigüedad de la última sincronización) para recibir un aviso ante una pérdida de conexión (véase
   la sección siguiente).
 
-![Panel «Mis vehículos»](../images/panneau-mes-vehicules.png)
+![Panel «Mis vehículos»](images/panneau-mes-vehicules.png)
 
 ### Tarjeta del vehículo (dashboard y móvil)
 
-![Ficha del vehículo en el dashboard](../images/tuile-dashboard.png) ![Ficha del vehículo en móvil](../images/tuile-mobile.png)
+![Ficha del vehículo en el dashboard](images/tuile-dashboard.png) ![Ficha del vehículo en móvil](images/tuile-mobile.png)
 
-![Página del equipo: opciones de la ficha y del despertar automático](../images/equipement-page.png)
+![Página del equipo: opciones de la ficha y del despertar automático](images/equipement-page.png)
 
 En el dashboard y en la aplicación móvil, cada vehículo se muestra como una **tarjeta** propia del
 plugin, en lugar de la lista de comandos habitual de Jeedom. Reúne:
@@ -514,7 +514,7 @@ intentarlo unos minutos más tarde.
 
 ### ¿Qué comandos se crean para mi vehículo?
 
-![Pestaña Comandos de un vehículo](../images/equipement-commandes.png)
+![Pestaña Comandos de un vehículo](images/equipement-commandes.png)
 
 Dos vehículos no tienen la misma lista de comandos, y es normal: depende de lo que la API devuelva realmente para **su** vehículo.
 
@@ -604,7 +604,7 @@ repetición del escenario en «no repetir», o utilice mejor los estados `connec
 
 ### Página Salud
 
-![Página Salud de Jeedom, fila del plugin](../images/sante.png)
+![Página Salud de Jeedom, fila del plugin](images/sante.png)
 
 La página **Salud** de Jeedom muestra los mismos códigos. Durante el periodo de gracia, añade la
 mención «degradación transitoria en curso»: el estado sigue en `OK`, pero hay un incidente en curso.

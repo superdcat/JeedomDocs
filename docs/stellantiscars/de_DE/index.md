@@ -39,7 +39,7 @@ Folgen, die Sie kennen sollten, bevor Sie das Plugin aktivieren:
 
 ## Plugin-Konfiguration
 
-![Konfigurationsseite des Plugins, alle drei Schritte abgeschlossen](../images/config-3-cartes.png)
+![Konfigurationsseite des Plugins, alle drei Schritte abgeschlossen](images/config-3-cartes.png)
 
 Gehen Sie zu `Plugins → Plugin-Verwaltung → Stellantis Cars → Konfiguration`. Die Seite ist ein
 **geführter Assistent**: Eine Fortschrittsleiste oben zeigt, wo Sie stehen, danach folgen drei Karten
@@ -94,7 +94,7 @@ neu geladen: Wenn neue Geräte erstellt werden, laden Sie sie neu, um sie zu seh
 
 ### Karte 3 — Aktivieren Sie die Fernbefehle
 
-![Karte 3: Aktivierung der Fernsteuerung](../images/otp-activation.png)
+![Karte 3: Aktivierung der Fernsteuerung](images/otp-activation.png)
 
 Diese Karte schaltet die Fernsteuerung frei (Aufwecken, Laden, Verriegeln …). Sie erfordert eine
 einmalige Aktivierung per SMS mit der PIN Ihrer mobilen App, beschrieben unter „Fernsteuerung".
@@ -123,9 +123,9 @@ Unter den Karten sind drei Bereiche **standardmäßig eingeklappt**; ihr Titel n
 
 #### Erweiterte Einstellungen und Fehlerbehebung
 
-![Aufgeklappter Bereich „Erweiterte Einstellungen und Fehlerbehebung“](../images/parametres-avances.png)
+![Aufgeklappter Bereich „Erweiterte Einstellungen und Fehlerbehebung“](images/parametres-avances.png)
 
-![Sicherung und Wiederherstellung der Authentifizierung](../images/parametres-avances-sauvegarde.png)
+![Sicherung und Wiederherstellung der Authentifizierung](images/parametres-avances-sauvegarde.png)
 
 - **OAuth-Zugangsdaten**: Client-ID, Client-Secret, Schaltfläche **Automatisch extrahieren** (siehe
   „OAuth-Zugangsdaten"). Im Normalfall ist nichts einzutragen.
@@ -449,13 +449,13 @@ Client-Secret): Nur die Marke zu leeren genügt nicht, wenn noch ein Zugangsdate
   letzten Synchronisierung), um bei Verbindungsverlust benachrichtigt zu werden (siehe nächster
   Abschnitt).
 
-![Panel „Meine Fahrzeuge“](../images/panneau-mes-vehicules.png)
+![Panel „Meine Fahrzeuge“](images/panneau-mes-vehicules.png)
 
 ### Fahrzeugkachel (Dashboard und Mobil)
 
-![Fahrzeugkachel im Dashboard](../images/tuile-dashboard.png) ![Fahrzeugkachel auf dem Mobilgerät](../images/tuile-mobile.png)
+![Fahrzeugkachel im Dashboard](images/tuile-dashboard.png) ![Fahrzeugkachel auf dem Mobilgerät](images/tuile-mobile.png)
 
-![Geräteseite: Optionen der Kachel und des automatischen Weckens](../images/equipement-page.png)
+![Geräteseite: Optionen der Kachel und des automatischen Weckens](images/equipement-page.png)
 
 Auf dem Dashboard und in der mobilen App wird jedes Fahrzeug als pluginspezifische **Kachel**
 dargestellt, anstelle der üblichen Jeedom-Befehlsliste. Sie vereint:
@@ -528,7 +528,7 @@ vorübergehend ablehnen lassen**: Versuchen Sie es einige Minuten später erneut
 
 ### Welche Befehle werden für mein Fahrzeug erstellt?
 
-![Registerkarte Befehle eines Fahrzeugs](../images/equipement-commandes.png)
+![Registerkarte Befehle eines Fahrzeugs](images/equipement-commandes.png)
 
 Zwei Fahrzeuge haben nicht dieselbe Befehlsliste, und das ist normal: Sie hängt davon ab, was die API tatsächlich für **Ihr** Fahrzeug zurückgibt.
 
@@ -621,7 +621,7 @@ Status `connection_status` / `remote_status`, die sich nur bei einer Störung ä
 
 ### Gesundheitsseite
 
-![Jeedom-Gesundheitsseite, Zeile des Plugins](../images/sante.png)
+![Jeedom-Gesundheitsseite, Zeile des Plugins](images/sante.png)
 
 Die Seite **Gesundheit** von Jeedom zeigt dieselben Codes an. Während der Karenzzeit fügt sie den
 Hinweis „vorübergehende Beeinträchtigung läuft" hinzu: Der Status bleibt `OK`, aber eine Störung
