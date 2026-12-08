@@ -9,6 +9,11 @@
 > (die der mobilen Apps MyPeugeot / MyCitroën / MyDS / MyOpel / MyVauxhall). Lesen Sie vor der Nutzung
 > den Hinweis am Anfang der Dokumentation.
 
+# 09.12.2026
+
+- Weiterentwicklung: Fortsetzung der internen Neuorganisation des Plugin-Codes, jetzt nach Funktionen gegliedert, ohne Änderung der Funktionsweise. <!-- UC94 -->
+- Korrektur: Fahrzeugkachel: Der Ladezustand zeigt „Lädt nicht“ statt „Nicht angesteckt“, wenn das Auto angesteckt ist, aber nicht lädt (Strom abgeschaltet, Lastabwurf).
+
 # 08.12.2026
 
 - Neu: Neue Schaltfläche « Diagnose exportieren » (Erweiterte Einstellungen und Fehlerbehebung): Sie lädt eine anonymisierte Textdatei herunter, die ohne Aufruf der API oder des Fahrzeugs erstellt wird und nach dem Durchlesen einer Hilfeanfrage beigefügt werden kann. <!-- UC66 -->
@@ -44,6 +49,7 @@
 - Korrektur: Laden: Die Ladegeschwindigkeit ist außerhalb eines Ladevorgangs 0 (die API lieferte während der Fahrt einen Wert) und „Programmierung 00:00“ wird nicht mehr angezeigt, wenn kein Laden programmiert ist.
 - Neu: Das Plugin erkennt, welche Fernfunktionen der Hersteller für jedes Fahrzeug verweigert (Hupe, Licht, Verriegelung, Laden, Vorklimatisierung), und entfernt deren Schaltflächen; die Geräteseite zeigt ihren Status an und bietet an, sie zu erkennen oder alle wieder anzuzeigen. <!-- UC93 -->
 - Dokumentation: Neuer Abschnitt „Fernfunktionen“: automatisches Lernen, Erkennung und erneute Anzeige der Funktionen. <!-- UC93 -->
+- Korrektur: Unbestätigter Befehl: Eine verspätete Antwort des Fahrzeugs (Erfolg oder Fehler) entfernt die Hilfemeldung, sodass nur noch eine Meldung angezeigt wird. <!-- UC80 -->
 
 # 07.12.2026
 

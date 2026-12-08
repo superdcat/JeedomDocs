@@ -9,6 +9,11 @@
 > móviles MyPeugeot / MyCitroën / MyDS / MyOpel / MyVauxhall). Consulte la advertencia al principio de
 > la documentación antes de usarlo.
 
+# 09/12/2026
+
+- Evolución: continuación de la reorganización interna del código del plugin, ahora organizado por funcionalidad, sin cambios de funcionamiento. <!-- UC94 -->
+- Corrección: mosaico del vehículo: el estado de carga muestra «Sin cargar» en lugar de «Desconectado» cuando el coche está enchufado pero no carga (corte de corriente, deslastre).
+
 # 08/12/2026
 
 - Añadido: nuevo botón « Exportar el diagnóstico » (Ajustes avanzados y solución de problemas): descarga un archivo de texto anonimizado, generado sin ninguna llamada a la API ni al vehículo, para revisarlo y adjuntarlo a una solicitud de ayuda. <!-- UC66 -->
@@ -44,6 +49,7 @@
 - Corrección: carga: la velocidad de carga vale 0 fuera de la carga (la API devolvía un valor durante los trayectos) y ya no se muestra «Programación 00:00» cuando no hay ninguna carga programada.
 - Añadido: el plugin detecta qué funciones a distancia rechaza el fabricante para cada vehículo (claxon, luces, bloqueo, carga, preacondicionamiento) y quita sus botones; la página del equipo muestra su estado y permite descubrirlas o volver a mostrarlas todas. <!-- UC93 -->
 - Documentación: nueva sección «Funciones a distancia»: aprendizaje automático, descubrimiento y nueva visualización de las funciones. <!-- UC93 -->
+- Corrección: comando sin confirmación: una respuesta tardía del vehículo (éxito o error) retira el mensaje de ayuda, para mostrar un solo mensaje. <!-- UC80 -->
 
 # 07/12/2026
 

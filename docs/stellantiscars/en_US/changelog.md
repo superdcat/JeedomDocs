@@ -9,6 +9,11 @@
 > MyPeugeot / MyCitroën / MyDS / MyOpel / MyVauxhall mobile apps). Read the warning at the top of the
 > documentation before use.
 
+# 12/09/2026
+
+- Change: continued internal reorganisation of the plugin code, now arranged by feature, with no change in behaviour. <!-- UC94 -->
+- Fix: vehicle tile: the charging state shows "Not charging" instead of "Unplugged" when the car is plugged in but not charging (power cut, load shedding).
+
 # 12/08/2026
 
 - Added: new « Export diagnostics » button (Advanced settings and troubleshooting): it downloads an anonymised text file, built without any call to the API or the vehicle, to review and then attach to a support request. <!-- UC66 -->
@@ -44,6 +49,7 @@
 - Fix: charging: the charging rate is 0 when not charging (the API returned a value while driving) and "Schedule 00:00" is no longer shown when no charge is scheduled.
 - Added: the plugin detects which remote functions the manufacturer refuses for each vehicle (horn, lights, locking, charging, preconditioning) and removes their buttons; the equipment page shows their status and lets you discover them or show them all again. <!-- UC93 -->
 - Documentation: new “Remote functions” section: automatic learning, discovery and re-display of functions. <!-- UC93 -->
+- Fix: command left unconfirmed: a late response from the vehicle (success or failure) removes the help message, so that only one message is shown. <!-- UC80 -->
 
 # 12/07/2026
 
