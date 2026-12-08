@@ -32,6 +32,8 @@
 - Korrektur: adaptives automatisches Wecken: Während eines Ladevorgangs wird standardmäßig höchstens alle 30 Min. geweckt (statt 5), damit das Fahrzeug nicht dutzende Male pro Nacht geweckt wird.
 - Weiterentwicklung: die Entfernung zum Zuhause wird jetzt in Kilometern (eine Dezimalstelle) angegeben; passen Sie Szenarien an, die sie mit einem Wert in Metern verglichen.
 - Korrektur: Kontoverbindung: zurück zur Rückgabeadresse der App (die „localhost“-Methode wird von der Anmeldeseite blockiert); die Konfigurationsseite fasst zusammen, wie man die URL über die Browserkonsole abruft, mit Link zur ausführlichen Anleitung.
+- Dokumentation: Plugin-Beschreibung im Market aktualisiert (Fernsteuerung, Kachel, Panel, mehrere Konten).
+- Dokumentation: Platzhalter-Links „Forum“ und „Video“ von der Plugin-Seite entfernt.
 
 # 07.12.2026
 

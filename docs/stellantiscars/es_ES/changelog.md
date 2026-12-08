@@ -32,6 +32,8 @@
 - Corrección: despertar automático adaptativo: durante una carga, el despertar se produce como máximo cada 30 min por defecto (en lugar de 5), para no despertar el vehículo decenas de veces por noche.
 - Evolución: la distancia al domicilio se expresa ahora en kilómetros (un decimal); recuerde adaptar los escenarios que la comparaban con un valor en metros.
 - Corrección: conexión de la cuenta: vuelta a la dirección de retorno de la aplicación (el método «localhost» está bloqueado por el sitio de conexión); la página de configuración resume cómo obtener la URL en la consola del navegador, con un enlace al procedimiento detallado.
+- Documentación: descripción del plugin en el Market actualizada (control remoto, mosaico, panel, varias cuentas).
+- Documentación: enlaces provisionales «foro» y «vídeo» eliminados de la ficha del plugin.
 
 # 07/12/2026
 

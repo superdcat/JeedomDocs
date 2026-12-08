@@ -32,6 +32,8 @@
 - Correctif : réveil automatique adaptatif : pendant une charge, réveil au plus toutes les 30 min par défaut (au lieu de 5), pour ne pas solliciter le véhicule des dizaines de fois par nuit.
 - Évolution : la distance au domicile est désormais exprimée en kilomètres (une décimale) ; pensez à adapter les scénarios qui la comparaient à une valeur en mètres.
 - Correctif : connexion du compte : retour à l'adresse de retour de l'application (la méthode par « localhost » est bloquée par le site de connexion) ; la page de configuration résume comment récupérer l'URL dans la console du navigateur, avec un lien vers la procédure détaillée.
+- Documentation : description du plugin sur le Market mise à jour (pilotage à distance, tuile, panneau, multi-comptes).
+- Documentation : liens « forum » et « vidéo » factices retirés de la fiche du plugin.
 
 # 07/12/2026
 

@@ -32,6 +32,8 @@
 - Fix: adaptive automatic wake-up: while charging, wake-ups now happen at most every 30 min by default (instead of 5), so the vehicle is not woken dozens of times per night.
 - Change: the distance to home is now expressed in kilometres (one decimal); remember to update scenarios that compared it with a value in metres.
 - Fix: account connection: back to the app's return address (the "localhost" method is blocked by the login site); the configuration page summarises how to get the URL from the browser console, with a link to the detailed procedure.
+- Documentation: plugin description on the Market updated (remote control, tile, panel, multi-account).
+- Documentation: placeholder « forum » and « video » links removed from the plugin page.
 
 # 12/07/2026
 
