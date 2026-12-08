@@ -25,6 +25,8 @@
 - Evolución: reorganización interna del código del plugin, sin cambios de funcionamiento. <!-- UC91 -->
 - Corrección: el mapa (widget, ficha del vehículo y panel «Mis vehículos») por fin se muestra: su script estaba bloqueado por la seguridad del servidor web de Jeedom.
 - Evolución: en los logs Debug, cada consulta muestra los valores de carga devueltos por la API (estado, cable, tiempo restante, potencia, modo), para facilitar el diagnóstico.
+- Corrección: los títulos y textos de las zonas plegables de la página del plugin vuelven a ser legibles con el tema claro.
+- Evolución: zona de casa: si no se introducen coordenadas en el plugin, se usan las de Jeedom (Ajustes > Sistema > Configuración); una casilla permite prescindir de ellas.
 
 # 07/12/2026
 

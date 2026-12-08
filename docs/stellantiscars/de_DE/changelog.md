@@ -25,6 +25,8 @@
 - Weiterentwicklung: Interne Neuorganisation des Plugin-Codes, ohne Änderung der Funktionsweise. <!-- UC91 -->
 - Korrektur: die Karte (Widget, Fahrzeugkachel und Panel „Meine Fahrzeuge“) wird endlich angezeigt: ihr Skript wurde von der Sicherheit des Jeedom-Webservers blockiert.
 - Weiterentwicklung: in den Debug-Logs zeigt jede Abfrage die von der API gelieferten Ladewerte (Status, Kabel, Restzeit, Ladeleistung, Modus), um die Fehlersuche zu erleichtern.
+- Korrektur: die Titel und Texte der einklappbaren Bereiche auf der Plugin-Seite sind im hellen Design wieder lesbar.
+- Weiterentwicklung: Heimbereich: Ohne im Plugin eingegebene Koordinaten werden die von Jeedom (Einstellungen > System > Konfiguration) verwendet; ein Kontrollkästchen erlaubt den Verzicht darauf.
 
 # 07.12.2026
 

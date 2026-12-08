@@ -108,7 +108,7 @@ Under the cards, three sections are **collapsed by default**; their title recall
 | Section | Content |
 |---|---|
 | **Secondary accounts** | Summary: "none" or "N account(s) configured". See "Secondary accounts". Visible once the primary account is configured; otherwise the page asks you to configure it first (then to reload the page). |
-| **Options** | **Home zone (geofencing)**: latitude, longitude and radius in metres (150 m by default). The summary says "Home zone: set" or "not set". Leave empty to disable. |
+| **Options** | **Home zone (geofencing)**: latitude, longitude and radius in metres (150 m by default). The summary says "Home zone: set" or "not set". When left empty, Jeedom's coordinates (Settings > System > Configuration > Information) are used; tick "Do not use Jeedom's coordinates" to disable. |
 | **Advanced settings and troubleshooting** | See below. The title recalls the credentials in use: "built into the plugin", "custom (entered or extracted)" or "none". |
 
 #### Advanced settings and troubleshooting

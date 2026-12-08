@@ -25,6 +25,8 @@
 - Change: internal reorganisation of the plugin code, with no change in behaviour. <!-- UC91 -->
 - Fix: the map (widget, vehicle tile and "My vehicles" panel) is finally displayed: its script was blocked by Jeedom's web server security.
 - Change: in Debug logs, each poll shows the charging values returned by the API (status, cable, remaining time, rate, mode), to ease troubleshooting.
+- Fix: the titles and texts of the collapsible areas on the plugin page are readable again in the light theme.
+- Change: home zone: when no coordinates are entered in the plugin, Jeedom's (Settings > System > Configuration) are used; a checkbox lets you opt out.
 
 # 12/07/2026
 

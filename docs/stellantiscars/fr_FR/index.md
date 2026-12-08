@@ -109,7 +109,7 @@ Sous les cartes, trois sections sont **repliées par défaut** ; leur titre rapp
 | Section | Contenu |
 |---|---|
 | **Comptes secondaires** | Résumé : « aucun » ou « N compte(s) configuré(s) ». Voir « Comptes secondaires ». Visible une fois le compte principal configuré ; sinon la page demande de le configurer d'abord (puis de recharger la page). |
-| **Options** | **Zone domicile (geofencing)** : latitude, longitude et rayon en mètres (150 m par défaut). Le résumé indique « Zone domicile : définie » ou « non définie ». Laissez vide pour désactiver. |
+| **Options** | **Zone domicile (geofencing)** : latitude, longitude et rayon en mètres (150 m par défaut). Le résumé indique « Zone domicile : définie » ou « non définie ». Laissées vides, ce sont les coordonnées de Jeedom (Réglages > Système > Configuration > Informations) qui servent ; cochez « Ne pas utiliser les coordonnées de Jeedom » pour désactiver. |
 | **Paramètres avancés et dépannage** | Voir ci-dessous. Le titre rappelle les identifiants en service : « intégrés au plugin », « personnalisés (saisis ou extraits) » ou « aucun ». |
 
 #### Paramètres avancés et dépannage

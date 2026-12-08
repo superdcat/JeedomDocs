@@ -114,7 +114,7 @@ Unter den Karten sind drei Bereiche **standardmäßig eingeklappt**; ihr Titel n
 | Bereich | Inhalt |
 |---|---|
 | **Zweitkonten** | Zusammenfassung: „keine" oder „N Konto/Konten konfiguriert". Siehe „Zweitkonten". Sichtbar, sobald das Hauptkonto konfiguriert ist; andernfalls bittet die Seite, es zuerst zu konfigurieren (und die Seite dann neu zu laden). |
-| **Optionen** | **Zuhause-Zone (Geofencing)**: Breitengrad, Längengrad und Radius in Metern (standardmäßig 150 m). Die Zusammenfassung zeigt „Heimatzone: festgelegt" oder „nicht festgelegt". Zum Deaktivieren leer lassen. |
+| **Optionen** | **Zuhause-Zone (Geofencing)**: Breitengrad, Längengrad und Radius in Metern (standardmäßig 150 m). Die Zusammenfassung zeigt „Heimatzone: festgelegt" oder „nicht festgelegt". Leer gelassen, werden die Koordinaten von Jeedom (Einstellungen > System > Konfiguration > Informationen) verwendet; „Koordinaten von Jeedom nicht verwenden“ ankreuzen, um zu deaktivieren. |
 | **Erweiterte Einstellungen und Fehlerbehebung** | Siehe unten. Der Titel nennt die verwendeten Zugangsdaten: „im Plugin integriert", „benutzerdefiniert (eingegeben oder extrahiert)" oder „keine". |
 
 #### Erweiterte Einstellungen und Fehlerbehebung

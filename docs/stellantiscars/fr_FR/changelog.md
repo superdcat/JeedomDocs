@@ -25,6 +25,8 @@
 - Évolution : réorganisation interne du code du plugin, sans changement de fonctionnement. <!-- UC91 -->
 - Correctif : la carte (widget, tuile du véhicule et panneau « Mes véhicules ») s'affiche enfin : son script était bloqué par la sécurité du serveur web de Jeedom.
 - Évolution : en logs Debug, chaque relevé indique les valeurs de charge renvoyées par l'API (statut, câble, temps restant, puissance, mode), pour faciliter le diagnostic.
+- Correctif : les titres et textes des zones repliables de la page du plugin sont de nouveau lisibles en thème clair.
+- Évolution : zone domicile : sans coordonnées saisies dans le plugin, celles de Jeedom (Réglages > Système > Configuration) sont utilisées ; une case permet de s'en passer.
 
 # 07/12/2026
 

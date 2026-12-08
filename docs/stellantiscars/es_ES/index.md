@@ -113,7 +113,7 @@ Bajo las tarjetas, tres secciones están **plegadas por defecto**; su título re
 | Sección | Contenido |
 |---|---|
 | **Cuentas secundarias** | Resumen: «ninguno» o «N cuenta(s) configurada(s)». Véase «Cuentas secundarias». Visible una vez configurada la cuenta principal; si no, la página pide configurarla primero (y luego recargar la página). |
-| **Opciones** | **Zona del domicilio (geofencing)**: latitud, longitud y radio en metros (150 m por defecto). El resumen indica «Zona de domicilio: definida» o «no definida». Déjelo vacío para desactivar. |
+| **Opciones** | **Zona del domicilio (geofencing)**: latitud, longitud y radio en metros (150 m por defecto). El resumen indica «Zona de domicilio: definida» o «no definida». Si se dejan vacías, se usan las coordenadas de Jeedom (Ajustes > Sistema > Configuración > Información); marque «No usar las coordenadas de Jeedom» para desactivar. |
 | **Parámetros avanzados y solución de problemas** | Véase más abajo. El título recuerda los identificadores en uso: «integrados en el plugin», «personalizados (introducidos o extraídos)» o «ninguno». |
 
 #### Parámetros avanzados y solución de problemas
