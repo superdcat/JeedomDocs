@@ -30,6 +30,8 @@
 - Ajout : la connexion au compte ne demande plus la console du navigateur : après la connexion sur le site de la marque, il suffit de copier l'adresse de la page « Ce site est inaccessible » et de la coller dans le plugin ; l'ancienne méthode reste disponible par un lien. <!-- UC68 -->
 - Documentation : documentation de la connexion au compte réécrite autour de la copie de l'adresse affichée par le navigateur, avec la méthode de la console en repli. <!-- UC68 -->
 - Correctif : réveil automatique adaptatif : pendant une charge, réveil au plus toutes les 30 min par défaut (au lieu de 5), pour ne pas solliciter le véhicule des dizaines de fois par nuit.
+- Évolution : la distance au domicile est désormais exprimée en kilomètres (une décimale) ; pensez à adapter les scénarios qui la comparaient à une valeur en mètres.
+- Correctif : connexion du compte : retour à l'adresse de retour de l'application (la méthode par « localhost » est bloquée par le site de connexion) ; la page de configuration résume comment récupérer l'URL dans la console du navigateur, avec un lien vers la procédure détaillée.
 
 # 07/12/2026
 

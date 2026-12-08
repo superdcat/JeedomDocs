@@ -65,20 +65,16 @@ se escribe bajo la insignia, por ejemplo identificadores rechazados).
 | **País** | Código de país de 2 letras (p. ej. `fr`). Sirve para construir la URL de retorno por defecto y para elegir los identificadores integrados. |
 | **1. Preparar la conexión** | Genera el enlace de conexión. Guarde primero la configuración. |
 | **2. Abrir …** | Abre la página de inicio de sesión de su marca en una pestaña nueva (en gris mientras no se haya usado el botón 1). La URL de retorno esperada se muestra debajo. |
-| **3. Código o URL de retorno** | Zona donde pegar la dirección de la barra de direcciones que aparece tras la conexión (recomendado), o solo el código. Con el método por defecto, la conexión se valida sola en cuanto pega la dirección. |
-| **4. Validar la conexión** | Intercambia el código por el acceso a su cuenta. Útil si la validación automática no se ha activado. |
-| **Método con la consola del navegador** / **Volver al método sin consola** | Enlace discreto bajo el botón 4: alterna entre el método por defecto (barra de direcciones) y el método antiguo (consola del navegador). Solo aparece si ambos métodos son posibles para su cuenta. |
+| **3. Código o URL de retorno** | Zona donde pegar la dirección de la página de error que aparece tras la conexión (recomendado), o solo el código. |
+| **4. Validar la conexión** | Intercambia el código por el acceso a su cuenta. |
 
 El procedimiento completo se describe en «Conexión de la cuenta». Bajo el botón 4, la ayuda **«¿No
 encuentra la URL de retorno?»** detalla qué copiar según su navegador.
 
-Por defecto, la página le guía en tres indicaciones: iniciar sesión, ignorar la página «No se puede acceder a este sitio» que aparece a continuación (es normal), y copiar la dirección completa de la barra de direcciones (empieza por `http://localhost/?code=`) y pegarla en el campo 3.
-
-> Este recorrido es **reciente**: aún no se ha verificado en todas las marcas y todos los países. Si falla, utilice el enlace «Método con la consola del navegador» (véase «Conexión de la cuenta»).
-
 #### Esquemas de URL de retorno por marca
 
-Esta tabla solo concierne al **método con la consola del navegador** (o a una cuenta que no puede usar el método por defecto). En ese caso, la dirección de la página de error empieza por el *scheme* de su marca. Lo muestra la página (campo «URL de retorno esperada», parámetro «Scheme de retorno»).
+Tras la conexión, la dirección de la página de error empieza por el *esquema* de su marca. La página
+lo muestra (campo «URL de retorno esperada», parámetro «Scheme de retorno»).
 
 | Marca | Dirección de retorno por defecto (ejemplo `fr`) |
 |---|---|
@@ -126,10 +122,14 @@ Bajo las tarjetas, tres secciones están **plegadas por defecto**; su título re
 
 #### Parámetros avanzados y solución de problemas
 
+![Sección «Parámetros avanzados y solución de problemas» desplegada](../images/parametres-avances.png)
+
+![Copia de seguridad y restauración de la autenticación](../images/parametres-avances-sauvegarde.png)
+
 - **Credenciales OAuth** (bloque «Identificadores OAuth»): Client ID, Client Secret, botón **Extraer
   automáticamente** (véase «Identificadores OAuth»). Nada que rellenar en condiciones normales.
-- **Servidores y direcciones**: **URL de redirección**. **Déjela vacía (recomendado)**: el plugin utiliza entonces `http://localhost` (conexión sin consola) cuando la marca lo acepta, o si no la dirección de la aplicación móvil de la marca (en gris). Una dirección introducida aquí se utiliza tal cual, **con el método de la consola del navegador**: desactiva el método por defecto.
-  **URL de la aplicación móvil (avanzado)**, **Host del broker MQTT (avanzado)** y **Puerto del
+- **Servidores y direcciones**: **URL de redirección** (vacío = valor por defecto de la marca, en
+  gris), **URL de la aplicación móvil (avanzado)**, **Host del broker MQTT (avanzado)** y **Puerto del
   demonio (avanzado)**. Déjelos vacíos salvo necesidad concreta.
 - **Parámetros técnicos (solo lectura)**: URL de la API, URL de autorización, URL del token, Realm,
   Scheme de retorno, Scope y **Customer ID**. Siguen la marca elegida. El Customer ID se muestra
@@ -247,89 +247,69 @@ que se sabe que funcionan):
 ## Conexión de la cuenta
 
 Una vez guardados la marca y el país, conecte el plugin a su cuenta (**tarjeta 1 — «Conecte su
-cuenta»** de la página de configuración). El método por defecto **no requiere ninguna herramienta de
-desarrollo**: todo se hace con la **barra de direcciones** de su navegador.
-
-### Método por defecto: copiar la barra de direcciones
+cuenta»** de la página de configuración). Esta conexión se realiza preferentemente desde un
+**ordenador con un navegador que disponga de herramientas de desarrollo**:
 
 1. Haga clic en **1. Preparar la conexión** y luego en **2. Abrir …** (el botón está en gris mientras
-   no se haya usado el 1): la página de inicio de sesión de su marca se abre en una pestaña nueva.
+   no se haya usado el 1): la página de inicio de sesión de su marca se abre en una pestaña nueva. La
+   **URL de retorno esperada** se muestra bajo los botones.
 2. Inicie sesión con las credenciales de la aplicación móvil de su marca (correo + contraseña).
    > ⚠️ Las cuentas PSA limitan la **contraseña a 16 caracteres**: si la suya es más larga, la
    > conexión puede fallar en el sitio de la marca.
-3. El navegador muestra a continuación una página **«No se puede acceder a este sitio»** (o «localhost
-   no ha enviado ningún dato»): **es normal**, no la cierre. Lo que importa es su dirección.
-4. Copie la **dirección completa de la barra de direcciones**. Se parece a
-   `http://localhost/?code=…&state=…` (valores de ejemplo, los suyos son largos).
-5. Péguela en el campo **3. Código o URL de retorno**. La conexión se **valida sola** en cuanto la
-   dirección pegada contiene `code=` y `state=`. Si no ocurre nada, haga clic en **4. Validar la
-   conexión**. Hágalo **sin esperar**: el código solo es válido unos instantes y es de un solo uso.
+3. Tras iniciar sesión, el navegador intenta abrir la aplicación móvil (dirección que empieza por el
+   *esquema* de su marca, véase la tabla «Esquemas de URL de retorno por marca») y muestra una
+   **página de error: es normal**, el navegador no sabe abrir este tipo de dirección. Su dirección
+   (que contiene `code=`) no se muestra: obténgala en las herramientas de desarrollo, véase
+   «Obtener la URL de retorno en la consola» más abajo.
+4. Péguela en el campo **3. Código o URL de retorno** (en su defecto, pegue solo el `code`, 36
+   caracteres) y luego haga clic en **4. Validar la conexión** **sin esperar**: el código solo es
+   válido unos instantes y es de un solo uso.
 
-Esta página de error no envía nada a Internet: la dirección permanece en su navegador. El código que
-contiene es inutilizable por sí solo: también hace falta una clave guardada por Jeedom. Péguelo de
-todos modos rápidamente, y solo en su Jeedom.
+<a id="url-retour-console"></a>
 
-**Cuentas afectadas.** El método por defecto se aplica a las cuentas Peugeot, Citroën, DS, Opel y
-Vauxhall que utilizan los identificadores integrados (o identificadores introducidos idénticos a
-ellos). No se aplica en tres casos, en los que el recorrido sigue siendo el de la consola del
-navegador:
+### Obtener la URL de retorno en la consola
 
-- una cuenta **Peugeot en uno de los países de la variante**: Brasil (`br`), Chile (`cl`), Lituania
-  (`lt`), Letonia (`lv`), Malasia (`my`), Nueva Zelanda (`nz`), Perú (`pe`), Filipinas (`ph`), Polonia
-  (`pl`), Portugal (`pt`), La Reunión (`re`), Rumanía (`ro`), Rusia (`ru`), Suecia (`se`), Singapur
-  (`sg`), Eslovenia (`si`), Eslovaquia (`sk`), Tailandia (`th`), Túnez (`tn`), Turquía (`tr`), Taiwán
-  (`tw`), Ucrania (`ua`), Uruguay (`uy`), Sudáfrica (`za`);
-- un campo **URL de redirección** rellenado en los parámetros avanzados (déjelo vacío);
-- **identificadores personalizados** que el plugin no reconoce.
+El navegador no sabe abrir la dirección `my…://oauth2redirect/…?code=…` a la que le redirige el sitio de
+la marca: la página no cambia, o muestra un error, y la dirección no aparece. Se encuentra en la pestaña
+**Red** de las herramientas de desarrollo. Hay un resumen de este procedimiento en la página de
+configuración, bajo el botón 4.
 
-**Cuentas secundarias.** Mismo funcionamiento, cuenta por cuenta: cada cuenta tiene su propia
-tarjeta «Conexión» y su propio enlace de cambio de método.
+**Chrome, Edge (y navegadores basados en Chromium)**
 
-### Método con la consola del navegador (alternativa)
+1. Haga clic en **1. Preparar la conexión** y luego en **2. Abrir …**: la página de conexión se abre en
+   una pestaña nueva. **No inicie sesión todavía.**
+2. En esa pestaña, pulse **F12** (o clic derecho › **Inspeccionar**) y elija la pestaña **Red**
+   (*Network*). Marque **Conservar registro** (*Preserve log*).
+3. Inicie sesión con normalidad (correo, contraseña).
+4. En el campo **Filtro** de la pestaña Red, escriba `oauth2redirect`. Queda una línea en rojo
+   (fallida): su nombre empieza por el *esquema* de su marca (por ejemplo `mymopsdk://…`).
+5. Clic derecho en esa línea › **Copiar** › **Copiar URL**.
+6. Vuelva a Jeedom, péguela en el campo **3. Código o URL de retorno** y haga clic **enseguida** en
+   **4. Validar la conexión**.
 
-Haga clic en **Método con la consola del navegador** (bajo el botón 4) y vuelva a empezar desde el
-botón 1. Úselo si:
+**Firefox**
 
-- la página mostrada tras la conexión **no muestra `code=`** en la barra de direcciones;
-- la página de inicio de sesión de la marca indica un error **`redirect_uri_mismatch`** (la marca ya
-  no acepta `http://localhost`);
-- hay un **servidor web en funcionamiento en su ordenador** (se muestra la página `localhost` en lugar
-  del error, o la barra de direcciones se modifica);
-- la validación se rechaza varias veces con un código sin embargo reciente.
+1. Mismo inicio: botones 1 y 2, luego **F12** en la pestaña de conexión, pestaña **Red**.
+2. En la rueda dentada de la pestaña Red, marque **Conservar registros** (*Persist Logs*).
+3. Inicie sesión, filtre por `oauth2redirect` y luego clic derecho en la línea › **Copiar valor** ›
+   **Copiar URL**.
+4. Péguela en Jeedom y valide enseguida.
 
-El recorrido es entonces:
+**¿No aparece nada con el filtro?** Filtre por `authorize` y seleccione la **última** línea con estado
+**302**. En **Encabezados** › **Encabezados de respuesta**, el valor de **Location** es la URL de
+retorno: cópielo entero.
 
-1. Botones 1 y 2, y luego inicio de sesión (como arriba).
-2. El navegador intenta abrir la aplicación móvil (dirección que empieza por el *scheme* de su marca,
-   véase la tabla «Esquemas de URL de retorno por marca») y muestra una **página de error: es
-   normal**. Copie la dirección completa de esta página (contiene `code=`).
-3. Péguela en el campo **3. Código o URL de retorno** (en su defecto, pegue solo el `code`, 36
-   caracteres) y luego haga clic en **4. Validar la conexión** **sin esperar**.
+**A tener en cuenta**
 
-Para encontrar esta dirección: despliegue la ayuda **«¿No encuentra la URL de retorno?»** bajo el
-botón 4.
-
-- **Firefox**: copie la dirección completa que aparece en la barra de direcciones de la página de
-  error.
-- **Chrome y Edge**: si la barra de direcciones vuelve a la página anterior, abra las herramientas de
-  desarrollo (tecla **F12**) **antes** de iniciar sesión, elija la pestaña **Red** y marque
-  **Conservar registro**. Inicie sesión y localice la última solicitud con error: su dirección
-  contiene `code=`.
-- **En su defecto**: pegue solo el valor del parámetro `code` (36 caracteres).
-
-Para volver al método por defecto, haga clic en **Volver al método sin consola**.
-
-### Mensajes de error en la conexión
+- El código es **de un solo uso y caduca en pocos minutos**: péguelo y valide enseguida. Si se rechaza
+  («código no válido o caducado»), vuelva a empezar desde el botón 1.
+- También puede pegar solo el valor del parámetro `code` (36 caracteres), pero es preferible la URL
+  completa.
+- En el móvil no hay herramientas de desarrollo: haga este paso desde un ordenador.
 
 > Si un mensaje indica un **código rechazado (inválido, caducado o ya utilizado)** o que es necesaria
-> una **nueva conexión**, vuelva a hacer clic en los botones 1 y 2, inicie sesión de nuevo y pegue
-> rápidamente la nueva dirección. Si se repite con el método por defecto, utilice el método con la
-> consola del navegador. Un mensaje que mencione el *realm* significa que la **marca elegida no
-> corresponde a la cuenta**.
->
-> Si el mensaje dice que **la dirección pegada no contiene un código de autorización** («la conexión
-> se canceló o fue rechazada»), la conexión no se completó en el sitio de la marca: haga clic en
-> «1. Preparar la conexión» para volver a empezar.
+> una **nueva conexión**, vuelva a lanzar los botones 1 y 2 y pegue rápidamente la nueva URL. Un
+> mensaje que mencione el *realm* significa que la **marca elegida no corresponde a la cuenta**.
 >
 > Si el mensaje indica **credenciales OAuth rechazadas por el fabricante (`invalid_client`)**, no se
 > trata de un código caducado: las credenciales utilizadas (integradas o personalizadas) ya no son
@@ -446,7 +426,7 @@ Secret): vaciar solo la marca no basta si todavía hay un par de identificadores
   «Sincronizar los vehículos» (la nueva foto aparece al volver a abrir el vehículo). Una imagen
   colocada manualmente nunca se sustituye. Se requiere Jeedom 4.5 o superior: de lo contrario, se
   muestra el icono del plugin.
-- **Geofencing / zona del domicilio**: detección «en casa» / distancia al domicilio, a partir de una
+- **Geofencing / zona del domicilio**: detección «en casa» / distancia al domicilio (en km), a partir de una
   única zona del domicilio configurada para el hogar.
 - **Alertas del vehículo**: notificación genérica de las alertas del fabricante (neumáticos, AdBlue,
   lavaparabrisas, testigos…) en forma de comandos utilizables en escenarios.
@@ -623,6 +603,8 @@ repetición del escenario en «no repetir», o utilice mejor los estados `connec
 `remote_status`, que solo cambian durante un incidente.
 
 ### Página Salud
+
+![Página Salud de Jeedom, fila del plugin](../images/sante.png)
 
 La página **Salud** de Jeedom muestra los mismos códigos. Durante el periodo de gracia, añade la
 mención «degradación transitoria en curso»: el estado sigue en `OK`, pero hay un incidente en curso.

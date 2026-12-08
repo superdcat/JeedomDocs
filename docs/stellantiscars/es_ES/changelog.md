@@ -30,6 +30,8 @@
 - Añadido: la conexión a la cuenta ya no requiere la consola del navegador: tras iniciar sesión en el sitio de la marca, basta con copiar la dirección de la página «No se puede acceder a este sitio» y pegarla en el plugin; el método anterior sigue disponible mediante un enlace. <!-- UC68 -->
 - Documentación: documentación de la conexión a la cuenta reescrita en torno a copiar la dirección que muestra el navegador, con el método de la consola como alternativa. <!-- UC68 -->
 - Corrección: despertar automático adaptativo: durante una carga, el despertar se produce como máximo cada 30 min por defecto (en lugar de 5), para no despertar el vehículo decenas de veces por noche.
+- Evolución: la distancia al domicilio se expresa ahora en kilómetros (un decimal); recuerde adaptar los escenarios que la comparaban con un valor en metros.
+- Corrección: conexión de la cuenta: vuelta a la dirección de retorno de la aplicación (el método «localhost» está bloqueado por el sitio de conexión); la página de configuración resume cómo obtener la URL en la consola del navegador, con un enlace al procedimiento detallado.
 
 # 07/12/2026
 

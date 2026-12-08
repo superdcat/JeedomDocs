@@ -30,6 +30,8 @@
 - Added: signing in to your account no longer requires the browser console: after logging in on the brand's website, just copy the address of the "This site can't be reached" page and paste it into the plugin; the previous method remains available through a link. <!-- UC68 -->
 - Documentation: account sign-in documentation rewritten around copying the address shown by the browser, with the console method as a fallback. <!-- UC68 -->
 - Fix: adaptive automatic wake-up: while charging, wake-ups now happen at most every 30 min by default (instead of 5), so the vehicle is not woken dozens of times per night.
+- Change: the distance to home is now expressed in kilometres (one decimal); remember to update scenarios that compared it with a value in metres.
+- Fix: account connection: back to the app's return address (the "localhost" method is blocked by the login site); the configuration page summarises how to get the URL from the browser console, with a link to the detailed procedure.
 
 # 12/07/2026
 

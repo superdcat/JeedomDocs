@@ -66,20 +66,16 @@ Verbindung; die Ursache steht unter dem Badge, z. B. abgelehnte Zugangsdaten).
 | **Land** | Ländercode mit 2 Buchstaben (z. B. `fr`). Er dient zum Erstellen der Standard-Rückgabe-URL und zur Auswahl der integrierten Zugangsdaten. |
 | **1. Verbindung vorbereiten** | Erzeugt den Anmeldelink. Speichern Sie zuerst die Konfiguration. |
 | **2. … öffnen** | Öffnet die Anmeldeseite Ihrer Marke in einem neuen Tab (ausgegraut, solange Schaltfläche 1 nicht verwendet wurde). Die erwartete Rückgabe-URL wird darunter angezeigt. |
-| **3. Code oder Rückgabe-URL** | Feld zum Einfügen der Adresse aus der Adressleiste, die nach der Anmeldung angezeigt wird (empfohlen), oder des Codes allein. Mit der Standardmethode bestätigt sich die Verbindung von selbst, sobald Sie die Adresse einfügen. |
-| **4. Verbindung bestätigen** | Tauscht den Code gegen den Zugriff auf Ihr Konto. Nützlich, falls die automatische Bestätigung nicht ausgelöst wurde. |
-| **Methode mit der Browserkonsole** / **Zurück zur Methode ohne Konsole** | Dezenter Link unter Schaltfläche 4: Er wechselt zwischen der Standardmethode (Adressleiste) und der älteren Methode (Browserkonsole). Er erscheint nur, wenn beide Methoden für Ihr Konto möglich sind. |
+| **3. Code oder Rückgabe-URL** | Feld zum Einfügen der Adresse der nach der Anmeldung angezeigten Fehlerseite (empfohlen) oder des Codes allein. |
+| **4. Verbindung bestätigen** | Tauscht den Code gegen den Zugriff auf Ihr Konto. |
 
 Das vollständige Verfahren ist unter „Kontoverbindung" beschrieben. Unter Schaltfläche 4 erläutert die
 Hilfe **„Sie finden die Rückgabe-URL nicht?"**, was je nach Browser zu kopieren ist.
 
-Standardmäßig führt die Seite Sie in drei Schritten: anmelden, die anschließend angezeigte Seite „Diese Website ist nicht erreichbar“ ignorieren (das ist normal), dann die vollständige Adresse aus der Adressleiste kopieren (sie beginnt mit `http://localhost/?code=`) und in Feld 3 einfügen.
-
-> Dieser Ablauf ist **neu**: Er wurde noch nicht für alle Marken und Länder überprüft. Schlägt er fehl, verwenden Sie den Link „Methode mit der Browserkonsole“ (siehe „Kontoverbindung“).
-
 #### Rückgabe-URL-Schemas je Marke
 
-Diese Tabelle betrifft nur die **Methode mit der Browserkonsole** (oder ein Konto, das die Standardmethode nicht nutzen kann). In diesem Fall beginnt die Adresse der Fehlerseite mit dem *Schema* Ihrer Marke. Es wird von der Seite angezeigt (Feld „Erwartete Rückgabe-URL“, Einstellung „Rückgabe-Schema“).
+Nach der Anmeldung beginnt die Adresse der Fehlerseite mit dem *Schema* Ihrer Marke. Es wird von der
+Seite angezeigt (Feld „Erwartete Rückgabe-URL", Einstellung „Rückgabe-Schema").
 
 | Marke | Standard-Rückgabeadresse (Beispiel `fr`) |
 |---|---|
@@ -127,9 +123,13 @@ Unter den Karten sind drei Bereiche **standardmäßig eingeklappt**; ihr Titel n
 
 #### Erweiterte Einstellungen und Fehlerbehebung
 
+![Aufgeklappter Bereich „Erweiterte Einstellungen und Fehlerbehebung“](../images/parametres-avances.png)
+
+![Sicherung und Wiederherstellung der Authentifizierung](../images/parametres-avances-sauvegarde.png)
+
 - **OAuth-Zugangsdaten**: Client-ID, Client-Secret, Schaltfläche **Automatisch extrahieren** (siehe
   „OAuth-Zugangsdaten"). Im Normalfall ist nichts einzutragen.
-- **Server und Adressen**: **Weiterleitungs-URL**. **Lassen Sie sie leer (empfohlen)**: Das Plugin verwendet dann `http://localhost` (Verbindung ohne Konsole), sofern die Marke dies akzeptiert, andernfalls die Adresse der mobilen App der Marke (ausgegraut angezeigt). Eine hier eingegebene Adresse wird unverändert verwendet, **mit der Methode der Browserkonsole**: Sie deaktiviert die Standardmethode.
+- **Server und Adressen**: **Weiterleitungs-URL** (leer = Standard der Marke, ausgegraut angezeigt),
   **URL der mobilen App (erweitert)**, **MQTT-Broker-Host (erweitert)** und **Daemon-Port
   (erweitert)**. Lassen Sie sie leer, außer bei konkretem Bedarf.
 - **Technische Einstellungen (schreibgeschützt)**: API-URL, Autorisierungs-URL, Token-URL, Realm,
@@ -257,91 +257,70 @@ Befehlszeile ist daher im Normalfall vorzuziehen.
 ## Kontoverbindung
 
 Sobald Marke und Land gespeichert sind, verbinden Sie das Plugin mit Ihrem Konto (**Karte 1 —
-„Verbinden Sie Ihr Konto"** der Konfigurationsseite). Die Standardmethode erfordert **keine
-Entwicklertools**: Alles geschieht mit der **Adressleiste** Ihres Browsers.
-
-### Standardmethode: Adressleiste kopieren
+„Verbinden Sie Ihr Konto"** der Konfigurationsseite). Diese Verbindung erfolgt am besten von einem
+**Computer mit einem Browser, der über Entwicklertools verfügt**:
 
 1. Klicken Sie auf **1. Verbindung vorbereiten** und dann auf **2. … öffnen** (die Schaltfläche ist
    ausgegraut, solange 1 nicht verwendet wurde): Die Anmeldeseite Ihrer Marke öffnet sich in einem
-   neuen Tab.
+   neuen Tab. Die **erwartete Rückgabe-URL** wird unter den Schaltflächen angezeigt.
 2. Melden Sie sich mit den Anmeldedaten der mobilen App Ihrer Marke an (E-Mail + Passwort).
    > ⚠️ PSA-Konten begrenzen das **Passwort auf 16 Zeichen**: Ist Ihres länger, kann die Anmeldung
    > auf der Website der Marke fehlschlagen.
-3. Der Browser zeigt anschließend eine Seite **„Diese Website ist nicht erreichbar“** (oder
-   „localhost hat nicht geantwortet“) an: **Das ist normal**, schließen Sie sie nicht. Entscheidend ist
-   ihre Adresse.
-4. Kopieren Sie die **vollständige Adresse aus der Adressleiste**. Sie sieht etwa so aus:
-   `http://localhost/?code=…&state=…` (Beispielwerte, Ihre sind lang).
-5. Fügen Sie sie in das Feld **3. Code oder Rückgabe-URL** ein. Die Verbindung **bestätigt sich von
-   selbst**, sobald die eingefügte Adresse `code=` und `state=` enthält. Passiert nichts, klicken Sie
-   auf **4. Verbindung bestätigen**. Tun Sie dies **sofort**: Der Code ist nur wenige Augenblicke
-   gültig und nur einmal verwendbar.
+3. Nach der Anmeldung versucht der Browser, die mobile App zu öffnen (Adresse beginnt mit dem
+   *Schema* Ihrer Marke, siehe Tabelle „Rückgabe-URL-Schemas je Marke") und zeigt eine
+   **Fehlerseite an: Das ist normal**, der Browser kann diese Art von Adresse nicht öffnen. Ihre Adresse
+   (sie enthält `code=`) wird nicht angezeigt: Holen Sie sie aus den Entwicklertools, siehe
+   „Rückgabe-URL über die Konsole abrufen“ weiter unten.
+4. Fügen Sie sie in das Feld **3. Code oder Rückgabe-URL** ein (ersatzweise nur den `code`, 36
+   Zeichen) und klicken Sie dann **sofort** auf **4. Verbindung bestätigen**: Der Code ist nur wenige
+   Augenblicke gültig und nur einmal verwendbar.
 
-Über diese Fehlerseite wird nichts ins Internet gesendet: Die Adresse bleibt in Ihrem Browser. Der
-darin enthaltene Code ist allein nicht verwendbar: Es wird auch ein von Jeedom aufbewahrter Schlüssel
-benötigt. Fügen Sie ihn trotzdem rasch ein, und nur in Ihr Jeedom.
+<a id="url-retour-console"></a>
 
-**Betroffene Konten.** Die Standardmethode gilt für Peugeot-, Citroën-, DS-, Opel- und
-Vauxhall-Konten, die die integrierten Zugangsdaten verwenden (oder eingegebene Zugangsdaten, die mit
-ihnen identisch sind). Sie gilt nicht in drei Fällen, in denen der Ablauf über die Browserkonsole
-bleibt:
+### Rückgabe-URL über die Konsole abrufen
 
-- ein **Peugeot-Konto in einem der Länder der Variante**: Brasilien (`br`), Chile (`cl`), Litauen
-  (`lt`), Lettland (`lv`), Malaysia (`my`), Neuseeland (`nz`), Peru (`pe`), Philippinen (`ph`), Polen
-  (`pl`), Portugal (`pt`), Réunion (`re`), Rumänien (`ro`), Russland (`ru`), Schweden (`se`),
-  Singapur (`sg`), Slowenien (`si`), Slowakei (`sk`), Thailand (`th`), Tunesien (`tn`), Türkei
-  (`tr`), Taiwan (`tw`), Ukraine (`ua`), Uruguay (`uy`), Südafrika (`za`);
-- ein in den erweiterten Einstellungen ausgefülltes Feld **Weiterleitungs-URL** (lassen Sie es leer);
-- **benutzerdefinierte Zugangsdaten**, die das Plugin nicht erkennt.
+Der Browser kann die Adresse `my…://oauth2redirect/…?code=…`, auf die die Website der Marke Sie
+zurückleitet, nicht öffnen: Die Seite ändert sich nicht oder zeigt einen Fehler, und die Adresse wird
+nicht angezeigt. Sie finden sie im Tab **Netzwerk** der Entwicklertools. Eine Kurzfassung steht auf der
+Konfigurationsseite unter Schaltfläche 4.
 
-**Zweitkonten.** Gleiche Funktionsweise, Konto für Konto: Jedes Konto hat seine eigene Karte
-„Verbindung“ und seinen eigenen Umschaltlink.
+**Chrome, Edge (und Chromium-basierte Browser)**
 
-### Methode mit der Browserkonsole (Rückfalloption)
+1. Klicken Sie auf **1. Verbindung vorbereiten** und dann **2. Öffnen …**: Die Anmeldeseite öffnet sich
+   in einem neuen Tab. **Melden Sie sich noch nicht an.**
+2. Drücken Sie in diesem Tab **F12** (oder Rechtsklick › **Untersuchen**) und wählen Sie den Tab
+   **Netzwerk**. Aktivieren Sie **Log beibehalten** (*Preserve log*).
+3. Melden Sie sich wie gewohnt an (E-Mail, Passwort).
+4. Geben Sie im Feld **Filter** des Netzwerk-Tabs `oauth2redirect` ein. Es bleibt eine rote Zeile
+   (fehlgeschlagen): Ihr Name beginnt mit dem *Schema* Ihrer Marke (z. B. `mymopsdk://…`).
+5. Rechtsklick auf diese Zeile › **Kopieren** › **URL kopieren**.
+6. Kehren Sie zu Jeedom zurück, fügen Sie sie in das Feld **3. Code oder Rückgabe-URL** ein und klicken
+   Sie **sofort** auf **4. Verbindung bestätigen**.
 
-Klicken Sie auf **Methode mit der Browserkonsole** (unter Schaltfläche 4) und beginnen Sie dann
-erneut bei Schaltfläche 1. Verwenden Sie sie, wenn:
+**Firefox**
 
-- die nach der Anmeldung angezeigte Seite **`code=` nicht** in der Adressleiste **zeigt**;
-- die Anmeldeseite der Marke einen Fehler **`redirect_uri_mismatch`** meldet (die Marke akzeptiert
-  `http://localhost` nicht mehr);
-- auf Ihrem Computer ein **Webserver läuft** (statt des Fehlers wird die Seite `localhost` angezeigt
-  oder die Adressleiste wird verändert);
-- die Bestätigung trotz eines aktuellen Codes mehrfach abgelehnt wird.
+1. Gleicher Beginn: Schaltflächen 1 und 2, dann **F12** im Anmelde-Tab, Tab **Netzwerk**.
+2. Aktivieren Sie im Zahnradmenü des Netzwerk-Tabs **Logs nicht leeren** (*Persist Logs*).
+3. Melden Sie sich an, filtern Sie nach `oauth2redirect`, dann Rechtsklick auf die Zeile › **Wert
+   kopieren** › **URL kopieren**.
+4. In Jeedom einfügen und sofort bestätigen.
 
-Der Ablauf ist dann:
+**Mit dem Filter erscheint nichts?** Filtern Sie nach `authorize` und wählen Sie die **letzte** Zeile mit
+Status **302**. Unter **Header** › **Antwort-Header** ist der Wert von **Location** die Rückgabe-URL:
+Kopieren Sie ihn vollständig.
 
-1. Schaltflächen 1 und 2, dann Anmeldung (wie oben).
-2. Der Browser versucht, die mobile App zu öffnen (Adresse beginnt mit dem *Schema* Ihrer Marke, siehe
-   Tabelle „Rückgabe-URL-Schemas je Marke“) und zeigt eine **Fehlerseite an: Das ist normal**.
-   Kopieren Sie die vollständige Adresse dieser Seite (sie enthält `code=`).
-3. Fügen Sie sie in das Feld **3. Code oder Rückgabe-URL** ein (ersatzweise nur den `code`, 36
-   Zeichen) und klicken Sie dann **sofort** auf **4. Verbindung bestätigen**.
+**Gut zu wissen**
 
-Um diese Adresse zu finden: Klappen Sie die Hilfe **„Sie finden die Rückgabe-URL nicht?“** unter
-Schaltfläche 4 auf.
-
-- **Firefox**: Kopieren Sie die vollständige Adresse aus der Adressleiste der Fehlerseite.
-- **Chrome und Edge**: Springt die Adressleiste auf die vorherige Seite zurück, öffnen Sie **vor** der
-  Anmeldung die Entwicklertools (Taste **F12**), wählen Sie den Tab **Netzwerk** und aktivieren Sie
-  **Log beibehalten**. Melden Sie sich an und suchen Sie dann die letzte fehlerhafte Anfrage: Ihre
-  Adresse enthält `code=`.
-- **Ersatzweise**: Fügen Sie nur den Wert des Parameters `code` ein (36 Zeichen).
-
-Um zur Standardmethode zurückzukehren, klicken Sie auf **Zurück zur Methode ohne Konsole**.
-
-### Fehlermeldungen bei der Verbindung
+- Der Code ist **nur einmal verwendbar und läuft nach wenigen Minuten ab**: sofort einfügen und
+  bestätigen. Bei Ablehnung („ungültiger oder abgelaufener Code“) bei Schaltfläche 1 neu beginnen.
+- Sie können auch nur den Wert des Parameters `code` (36 Zeichen) einfügen, die vollständige URL ist
+  jedoch vorzuziehen.
+- Mobile Browser haben keine Entwicklertools: Führen Sie diesen Schritt an einem Computer aus.
 
 > Meldet eine Meldung einen **abgelehnten Code (ungültig, abgelaufen oder bereits verwendet)** oder
-> dass eine **neue Verbindung erforderlich** ist, klicken Sie erneut auf die Schaltflächen 1 und 2,
-> melden Sie sich erneut an und fügen Sie die neue Adresse rasch ein. Wiederholt sich dies mit der
-> Standardmethode, verwenden Sie die Methode mit der Browserkonsole. Eine Meldung, die den *Realm*
-> erwähnt, bedeutet, dass die **gewählte Marke nicht zum Konto passt**.
->
-> Meldet die Meldung, dass **die eingefügte Adresse keinen Autorisierungscode enthält** („die
-> Verbindung wurde abgebrochen oder abgelehnt“), ist die Verbindung auf der Seite der Marke nicht
-> zustande gekommen: Klicken Sie auf „1. Verbindung vorbereiten“, um neu zu beginnen.
+> dass eine **neue Verbindung erforderlich** ist, starten Sie die Schaltflächen 1 und 2 neu und fügen
+> Sie die neue URL schnell ein. Eine Meldung, die den *Realm* erwähnt, bedeutet, dass die **gewählte
+> Marke nicht zum Konto passt**.
 >
 > Meldet die Meldung **vom Hersteller abgelehnte OAuth-Zugangsdaten (`invalid_client`)**, handelt es
 > sich nicht um einen abgelaufenen Code: Die verwendeten Zugangsdaten (integriert oder
@@ -460,7 +439,7 @@ Client-Secret): Nur die Marke zu leeren genügt nicht, wenn noch ein Zugangsdate
   ein Abzeichen in den Farben seiner Marke. Es wird bei jedem „Fahrzeuge synchronisieren"
   aktualisiert (das neue Foto erscheint beim erneuten Öffnen des Fahrzeugs). Ein manuell gesetztes Bild
   wird nie ersetzt. Jeedom 4.5 oder neuer ist erforderlich: andernfalls wird das Plugin-Symbol angezeigt.
-- **Geofencing / Zuhause-Zone**: Erkennung „zu Hause" / Entfernung zum Zuhause, basierend auf einer
+- **Geofencing / Zuhause-Zone**: Erkennung „zu Hause" / Entfernung zum Zuhause (in km), basierend auf einer
   einzigen, für den Haushalt konfigurierten Zuhause-Zone.
 - **Fahrzeugwarnungen**: generische Meldung von Herstellerwarnungen (Reifen, AdBlue, Scheibenwaschwasser,
   Kontrollleuchten…) als in Szenarien nutzbare Befehle.
@@ -641,6 +620,8 @@ Sie die Wiederholungsoption des Szenarios auf „nicht wiederholen" oder verwend
 Status `connection_status` / `remote_status`, die sich nur bei einer Störung ändern.
 
 ### Gesundheitsseite
+
+![Jeedom-Gesundheitsseite, Zeile des Plugins](../images/sante.png)
 
 Die Seite **Gesundheit** von Jeedom zeigt dieselben Codes an. Während der Karenzzeit fügt sie den
 Hinweis „vorübergehende Beeinträchtigung läuft" hinzu: Der Status bleibt `OK`, aber eine Störung

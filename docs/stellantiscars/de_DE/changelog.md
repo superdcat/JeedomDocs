@@ -30,6 +30,8 @@
 - Neu: Die Anmeldung beim Konto erfordert keine Browser-Konsole mehr: Nach der Anmeldung auf der Website der Marke genügt es, die Adresse der Seite „Diese Website ist nicht erreichbar“ zu kopieren und in das Plugin einzufügen; die bisherige Methode bleibt über einen Link verfügbar. <!-- UC68 -->
 - Dokumentation: Dokumentation der Kontoanmeldung neu geschrieben: Kopieren der vom Browser angezeigten Adresse, mit der Konsolen-Methode als Ausweichlösung. <!-- UC68 -->
 - Korrektur: adaptives automatisches Wecken: Während eines Ladevorgangs wird standardmäßig höchstens alle 30 Min. geweckt (statt 5), damit das Fahrzeug nicht dutzende Male pro Nacht geweckt wird.
+- Weiterentwicklung: die Entfernung zum Zuhause wird jetzt in Kilometern (eine Dezimalstelle) angegeben; passen Sie Szenarien an, die sie mit einem Wert in Metern verglichen.
+- Korrektur: Kontoverbindung: zurück zur Rückgabeadresse der App (die „localhost“-Methode wird von der Anmeldeseite blockiert); die Konfigurationsseite fasst zusammen, wie man die URL über die Browserkonsole abruft, mit Link zur ausführlichen Anleitung.
 
 # 07.12.2026
 
