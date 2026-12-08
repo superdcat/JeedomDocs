@@ -125,6 +125,18 @@ Ces réglages se trouvent aussi sur la page de configuration du **plugin** et va
 
 **Attention : la valeur 0 désactive la limite globale.** C'est alors la seule protection contre quelqu'un qui détient un badge ou un code valide et qui intercale ses essais entre deux présentations valides : à éviter.
 
+<a id="journal-codes-faux"></a>
+#### Option « Écrire les codes faux dans le journal »
+
+Cette option se trouve sur la page de configuration du **plugin**, bloc **Général**. Elle est **décochée par défaut** : un code faux apparaît dans le log, et donc dans le centre de messages, sans sa valeur (« Code faux présenté sur le lecteur : BADGER1 (valeur masquée, visible en mode debug) »).
+
+Cochée, la valeur tapée est ajoutée en fin de ligne : « Code faux présenté sur le lecteur : BADGER1 (code saisi : 1235) ». Pratique pour comprendre pourquoi un clavier refuse un code, mais **à n'activer que le temps d'un diagnostic** :
+
+- le centre de messages est lisible par **tous les utilisateurs** de Jeedom, pas seulement l'administrateur ;
+- un code faux est souvent un vrai code à une faute de frappe près, ou un vrai code précédé d'une touche parasite (`91234` pour `1234`).
+
+Les badges inconnus et les codes valides ne sont jamais écrits, option cochée ou non. La valeur reste aussi masquée quand elle correspond au code d'un équipement **désactivé**, ou quand elle ne diffère d'un vrai code que par des zéros en tête (`42` pour `0042`). Pour voir tout ce qu'un lecteur envoie sans rien garder dans le log, préférez le [mode debug](reference.md#mode-debug).
+
 <a id="controle-ip-origine"></a>
 #### Option « Contrôler l'IP d'origine des lecteurs »
 

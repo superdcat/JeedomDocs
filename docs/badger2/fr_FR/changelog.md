@@ -4,6 +4,10 @@
 >
 >S'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+# 09/12/2026
+
+- Ajout : nouvelle option du plugin « Écrire les codes faux dans le journal » (décochée par défaut) : cochée, la valeur d'un code faux apparaît dans le log et le centre de messages, pour diagnostiquer un clavier. À n'activer que le temps du diagnostic : le centre de messages est lisible par tous les utilisateurs. <!-- UC021 -->
+
 # 21/10/2026
 
 - Ajout : nouvelle option « Contrôler l'IP d'origine des lecteurs » dans la configuration du plugin, activée par défaut : les appels de lecteur relayés par un tunnel ou un reverse proxy (accès distant, cloudflared…) sont refusés ; décochez-la seulement si vos lecteurs passent eux-mêmes par un reverse proxy ou un NAT (un avertissement s'affiche alors). Sur la fiche d'un lecteur, l'« IP autorisée » est désormais l'adresse d'où le lecteur appelle réellement et se corrige à la main ; la nouvelle case « Refuser les appels venant d'une autre IP », décochée par défaut, limite ce lecteur à cette adresse (à réserver aux lecteurs à IP fixe). Sans cette case, vos lecteurs restent acceptés même si leur adresse change, comme avant. <!-- UC101 -->

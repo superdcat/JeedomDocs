@@ -334,7 +334,7 @@ Une fois le nouveau lecteur flashé et annoncé :
 <a id="mode-debug"></a>
 ## Mode debug
 
-Le log du plugin n'écrit plus les badges ni les codes reçus : une présentation inconnue ou un code faux y apparaît sans sa valeur. Pour voir ces valeurs, utilisez le mode debug.
+Le log du plugin n'écrit plus les badges ni les codes reçus : une présentation inconnue ou un code faux y apparaît sans sa valeur. Pour voir ces valeurs, utilisez le mode debug. Seule exception : l'option plugin [« Écrire les codes faux dans le journal »](configuration.md#journal-codes-faux), décochée par défaut, ajoute la valeur d'un code faux à sa ligne de log.
 
 Le mode debug sert à mettre au point un lecteur ou un clavier : il montre, appel par appel, ce que le lecteur envoie au plugin et ce que le plugin en a fait.
 
