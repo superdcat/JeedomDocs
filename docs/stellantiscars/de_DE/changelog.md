@@ -23,6 +23,7 @@
 - Weiterentwicklung: Das automatische Wecken weckt das Fahrzeug nicht mehr nach festem Zeitplan, sondern nur, wenn seine Daten veraltet sind (Schwelle wächst im Stand bis auf 6 h, 5 min bei aktivem Laden), und es pausiert unterhalb einer einstellbaren 12-V-Batterieschwelle (standardmäßig 60 %). <!-- UC78 -->
 - Dokumentation: neuer Abschnitt zum adaptiven automatischen Wecken (Schwellen, 12-V-Batterieschwelle, Fälle ohne Weckversuch). <!-- UC78 -->
 - Weiterentwicklung: Interne Neuorganisation des Plugin-Codes, ohne Änderung der Funktionsweise. <!-- UC91 -->
+- Korrektur: die Karte (Widget, Fahrzeugkachel und Panel „Meine Fahrzeuge“) wird endlich angezeigt: ihr Skript wurde von der Sicherheit des Jeedom-Webservers blockiert.
 
 # 07.12.2026
 

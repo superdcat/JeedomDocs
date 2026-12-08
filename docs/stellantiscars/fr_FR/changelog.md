@@ -23,6 +23,7 @@
 - Évolution : le réveil automatique ne réveille plus le véhicule à heure fixe mais seulement quand ses données sont périmées (seuil qui s'allonge jusqu'à 6 h à l'arrêt, 5 min en charge active), et il se suspend sous un plancher de batterie 12 V réglable (60 % par défaut). <!-- UC78 -->
 - Documentation : nouvelle section sur le réveil automatique adaptatif (seuils, plancher batterie 12 V, cas où aucun réveil n'est tenté). <!-- UC78 -->
 - Évolution : réorganisation interne du code du plugin, sans changement de fonctionnement. <!-- UC91 -->
+- Correctif : la carte (widget, tuile du véhicule et panneau « Mes véhicules ») s'affiche enfin : son script était bloqué par la sécurité du serveur web de Jeedom.
 
 # 07/12/2026
 

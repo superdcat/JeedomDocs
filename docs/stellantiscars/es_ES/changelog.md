@@ -23,6 +23,7 @@
 - Evolución: el despertar automático ya no despierta el vehículo a horas fijas, sino solo cuando sus datos están desactualizados (umbral que crece hasta 6 h en reposo, 5 min durante una carga activa), y se suspende por debajo de un umbral ajustable de batería de 12 V (60 % por defecto). <!-- UC78 -->
 - Documentación: nueva sección sobre el despertar automático adaptativo (umbrales, umbral de batería de 12 V, casos en los que no se intenta despertar). <!-- UC78 -->
 - Evolución: reorganización interna del código del plugin, sin cambios de funcionamiento. <!-- UC91 -->
+- Corrección: el mapa (widget, ficha del vehículo y panel «Mis vehículos») por fin se muestra: su script estaba bloqueado por la seguridad del servidor web de Jeedom.
 
 # 07/12/2026
 
