@@ -19,6 +19,7 @@
 - Correctif : market : le lien « vidéo » factice n'apparaît plus sur la fiche du plugin. <!-- UC82 -->
 - Évolution : tuile du véhicule : l'état de connexion est désormais affiché par deux pictogrammes, l'un pour la lecture des données, l'autre pour le pilotage à distance, barré tant que le pilotage n'est pas activé par SMS.
 - Évolution : tuile du véhicule : le bouton de réveil (réveiller et rafraîchir les données) est désormais à droite du titre, identique au bouton d'actualisation des autres plugins (taille, couleur, position).
+- Correctif : le bouton de réveil rafraîchit d'abord les données sans réveiller la voiture, et ne la réveille que si ces données ont plus de 5 minutes (10 minutes en roulage ou en charge) : plus de réveil inutile d'un véhicule qui roule.
 
 # 08/12/2026
 

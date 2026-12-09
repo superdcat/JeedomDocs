@@ -19,6 +19,7 @@
 - Korrektur: Market: Der Platzhalter-Link „Video“ erscheint nicht mehr auf der Plugin-Seite. <!-- UC82 -->
 - Weiterentwicklung: Fahrzeugkachel: Der Verbindungsstatus wird jetzt mit zwei Symbolen angezeigt, eines für den Datenabruf und eines für die Fernsteuerung, durchgestrichen, solange die Fernsteuerung nicht per SMS aktiviert ist.
 - Weiterentwicklung: Fahrzeugkachel: Die Aufweck-Schaltfläche (aufwecken und Daten aktualisieren) befindet sich jetzt rechts neben dem Titel, identisch mit der Aktualisierungsschaltfläche anderer Plugins (Größe, Farbe, Position).
+- Korrektur: Die Weck-Schaltfläche aktualisiert zuerst die Daten, ohne das Auto zu wecken, und weckt es nur, wenn diese Daten älter als 5 Minuten sind (10 Minuten während der Fahrt oder beim Laden): kein unnötiges Wecken eines fahrenden Fahrzeugs mehr.
 
 # 08.12.2026
 

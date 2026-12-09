@@ -19,6 +19,7 @@
 - Corrección: market: el enlace de «vídeo» de relleno ya no aparece en la ficha del plugin. <!-- UC82 -->
 - Evolución: ficha del vehículo: el estado de conexión se muestra ahora con dos iconos, uno para la lectura de datos y otro para el control remoto, tachado mientras el control remoto no esté activado por SMS.
 - Evolución: ficha del vehículo: el botón de despertar (despertar y actualizar los datos) está ahora a la derecha del título, idéntico al botón de actualización de otros plugins (tamaño, color, posición).
+- Corrección: el botón de despertar actualiza primero los datos sin despertar el coche y solo lo despierta si esos datos tienen más de 5 minutos (10 minutos en marcha o en carga): se acabó despertar sin necesidad un vehículo en marcha.
 
 # 08/12/2026
 
