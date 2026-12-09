@@ -2,6 +2,7 @@
 
 # 09.12.2026
 
+- **1.0.16 — Weiterentwicklung: Panel „Meine Fahrzeuge“**: Abstände auf allen Registerkarten ergänzt (Filterleisten, Zusammenfassungen, Beschriftungen Minimum / Maximum / Veränderung der Registerkarte Batterie, Schaltfläche zur Kosteneingabe).
 - **1.0.15 — Weiterentwicklung: Panel „Meine Fahrzeuge“**: Eine von Hand in der Datenbank korrigierte Adresse (Nachtrag von aus dem Verlauf übernommenen Ladevorgängen und Fahrten) wird in den Registerkarten Ladevorgänge und Fahrten angezeigt.
 - **1.0.14 — Weiterentwicklung: Adressen von Ladevorgängen und Fahrten**: Das Plugin-Protokoll (Stufe Debug) zeigt bei jedem Durchlauf die Anzahl der gefundenen Adressen und der Orte ohne Adresse.
 - **1.0.13 — Korrektur: Fahrzeugkachel**: Das Feld für die geplante Uhrzeit ist breiter, damit die Minuten sichtbar bleiben.

@@ -2,6 +2,7 @@
 
 # 09/12/2026
 
+- **1.0.16 — Évolution : panneau « Mes véhicules »** : marges ajoutées sur tous les onglets (barres de filtres, synthèses, libellés Minimum / Maximum / Variation de l'onglet Batterie, bouton de saisie du coût).
 - **1.0.15 — Évolution : panneau « Mes véhicules »** : une adresse corrigée à la main dans la base (rattrapage des charges et trajets repris de l'historique) s'affiche dans les onglets Charges et Trajets.
 - **1.0.14 — Évolution : adresses des charges et trajets** : le log du plugin (niveau debug) indique à chaque passe le nombre d'adresses trouvées et de lieux sans adresse.
 - **1.0.13 — Correctif : tuile du véhicule** : le champ de l'heure de programmation est élargi pour que les minutes restent visibles.
