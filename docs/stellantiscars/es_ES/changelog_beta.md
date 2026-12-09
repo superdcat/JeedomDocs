@@ -2,6 +2,9 @@
 
 # 09/12/2026
 
+- **1.0.6 — Evolución: mosaico del vehículo**: la velocidad de carga (km de autonomía ganados por hora) se muestra en la sección Recarga durante una carga.
+- **1.0.5 — Documentación**: descripción de las tarifas de carga (horas valle, fuera de casa), del cálculo de los costes y sus límites, de la corrección y el recálculo de los costes y del resumen de la pestaña Cargas. <!-- UC29 -->
+- **1.0.5 — Añadido: coste de las cargas**: tarifa de horas valle con una o dos franjas horarias y tarifa fuera de casa en la configuración del vehículo; en la pestaña Cargas del panel « Mis vehículos », resumen de costes del periodo (total, en casa y fuera de casa, parte en horas valle, precio medio, coste por 100 km), introducción del coste real de una carga y recálculo de los costes estimados. Una carga fuera de casa ya no se estima mientras la tarifa fuera de casa esté vacía <!-- UC29 -->
 - **1.0.4 — Evolución: mosaico del vehículo**: se retira la línea Alarma (la API solo indica que el servicio de alarma está activo, nunca si la alarma está armada) y el modo de carga (Normal o Rápida) se muestra en la sección Recarga.
 - **1.0.3 — Documentación**: descripción de la nueva pestaña Cargas (filtros, agrupaciones y totales, cálculo de las estimaciones, exportación CSV). <!-- UC28 -->
 - **1.0.3 — Añadido: panel « Mis vehículos »**: nueva pestaña Cargas que lista todas las cargas (en casa o fuera de casa, duración, niveles inicial y final, energía y coste estimados) con totales por año, mes o día y exportación CSV; las cargas anteriores se recuperan del historial y los periodos de carga se resaltan en el gráfico Batería. <!-- UC28 -->

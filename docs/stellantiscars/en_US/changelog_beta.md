@@ -2,6 +2,9 @@
 
 # 12/09/2026
 
+- **1.0.6 — Change: vehicle tile**: the charging speed (km of range gained per hour) is shown in the Charging section during a charge.
+- **1.0.5 — Documentation**: description of the charging rates (off-peak, away from home), how costs are calculated and their limits, cost correction and recalculation, and the summary of the Charges tab. <!-- UC29 -->
+- **1.0.5 — Added: charging cost**: off-peak rate with one or two time slots and away-from-home rate in the vehicle configuration; in the Charges tab of the « My vehicles » panel, cost summary for the period (total, home and away, off-peak share, average price, cost per 100 km), entry of the actual cost of a charge and recalculation of estimated costs. A charge away from home is no longer estimated while the away-from-home rate is empty <!-- UC29 -->
 - **1.0.4 — Change: vehicle tile**: the Alarm line is removed (the API only tells that the alarm service is active, never whether the alarm is armed) and the charging mode (Normal or Fast) is shown in the Charging section.
 - **1.0.3 — Documentation**: description of the new Charges tab (filters, groupings and totals, how estimates are calculated, CSV export). <!-- UC28 -->
 - **1.0.3 — Added: « My vehicles » panel**: new Charges tab listing every charging session (at home or away, duration, start and end levels, estimated energy and cost) with totals per year, month or day and a CSV export; past sessions are imported from the history and charging periods are highlighted on the Battery chart. <!-- UC28 -->

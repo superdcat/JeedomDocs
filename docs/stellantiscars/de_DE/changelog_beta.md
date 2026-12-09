@@ -2,6 +2,9 @@
 
 # 09.12.2026
 
+- **1.0.6 — Weiterentwicklung: Fahrzeugkachel**: Die Ladegeschwindigkeit (gewonnene Reichweite in km pro Stunde) wird während eines Ladevorgangs im Abschnitt Laden angezeigt.
+- **1.0.5 — Dokumentation**: Beschreibung der Ladetarife (Nebentarif, unterwegs), der Kostenberechnung und ihrer Grenzen, der Korrektur und Neuberechnung der Kosten sowie der Übersicht im Reiter Ladevorgänge. <!-- UC29 -->
+- **1.0.5 — Neu: Ladekosten**: Nebentarif mit einem oder zwei Zeitfenstern und Tarif unterwegs in der Fahrzeugkonfiguration; im Reiter Ladevorgänge des Panels „Meine Fahrzeuge“ Kostenübersicht des Zeitraums (gesamt, zu Hause und unterwegs, Nebentarif-Anteil, Durchschnittspreis, Kosten pro 100 km), Eingabe der tatsächlichen Kosten eines Ladevorgangs und Neuberechnung der geschätzten Kosten. Ein Ladevorgang unterwegs wird nicht mehr geschätzt, solange der Tarif unterwegs leer ist <!-- UC29 -->
 - **1.0.4 — Weiterentwicklung: Fahrzeugkachel**: Die Zeile Alarm entfällt (die API meldet nur, dass der Alarmdienst aktiv ist, nie ob die Alarmanlage scharf ist), und der Lademodus (Normal oder Schnell) wird im Abschnitt Laden angezeigt.
 - **1.0.3 — Dokumentation**: Beschreibung des neuen Reiters Ladevorgänge (Filter, Gruppierungen und Summen, Berechnung der Schätzwerte, CSV-Export). <!-- UC28 -->
 - **1.0.3 — Neu: Panel „Meine Fahrzeuge“**: neuer Reiter Ladevorgänge, der alle Ladevorgänge auflistet (zu Hause oder unterwegs, Dauer, Ladestand zu Beginn und am Ende, geschätzte Energie und Kosten), mit Summen pro Jahr, Monat oder Tag und CSV-Export; frühere Ladevorgänge werden aus dem Verlauf übernommen und die Ladezeiträume im Batterie-Diagramm hervorgehoben. <!-- UC28 -->

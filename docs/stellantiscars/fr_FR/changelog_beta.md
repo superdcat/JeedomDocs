@@ -2,6 +2,9 @@
 
 # 09/12/2026
 
+- **1.0.6 — Évolution : tuile du véhicule** : la vitesse de charge (km d'autonomie gagnés par heure) s'affiche dans la section Recharge pendant une charge.
+- **1.0.5 — Documentation** : description des tarifs de charge (heures creuses, hors domicile), du calcul des coûts et de ses limites, de la correction et du recalcul des coûts et de la synthèse de l'onglet Charges. <!-- UC29 -->
+- **1.0.5 — Ajout : coût des charges** : tarif heures creuses avec une ou deux plages horaires et tarif hors domicile dans la configuration du véhicule ; dans l'onglet Charges du panneau « Mes véhicules », synthèse des coûts de la période (total, domicile et hors domicile, part en heures creuses, prix moyen, coût aux 100 km), saisie du coût réel d'une charge et recalcul des coûts estimés. Une charge hors domicile n'est plus estimée tant que le tarif hors domicile est vide <!-- UC29 -->
 - **1.0.4 — Évolution : tuile du véhicule** : la ligne Alarme est retirée (l'API indique seulement que le service d'alarme est actif, jamais si l'alarme est armée) et le mode de charge (Normale ou Rapide) s'affiche dans la section Recharge.
 - **1.0.3 — Documentation** : description du nouvel onglet Charges (filtres, regroupements et totaux, calcul des estimations, export CSV). <!-- UC28 -->
 - **1.0.3 — Ajout : panneau « Mes véhicules »** : nouvel onglet Charges qui liste toutes les charges (lieu domicile ou hors domicile, durée, niveaux de début et de fin, énergie et coût estimés) avec des totaux par année, mois ou jour et un export CSV ; les charges passées sont reprises de l'historique et les plages de charge sont surlignées sur le graphique Batterie. <!-- UC28 -->
