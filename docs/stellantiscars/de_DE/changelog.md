@@ -17,6 +17,7 @@
 - Korrektur: Panel „Meine Fahrzeuge“: Fahrzeugname im dunklen Design lesbar; Informationsbanner zu OpenStreetMap entfernt. <!-- UC32 -->
 - Korrektur: Fernbefehle: Lehnt das Fahrzeug einen Befehl ab (Ablehnung „uin.response.ko“, bisher als „Sitzung erneuert, bitte erneut versuchen“ angezeigt), sendet das Plugin ihn innerhalb einer Minute automatisch einmal erneut, wie das Referenzwerkzeug. Bei erneuter Ablehnung wird der Fehler klar angezeigt: „das Fahrzeug hat den Befehl nicht ausgeführt“. <!-- UC18 -->
 - Korrektur: Market: Der Platzhalter-Link „Video“ erscheint nicht mehr auf der Plugin-Seite. <!-- UC82 -->
+- Weiterentwicklung: Fahrzeugkachel: Der Verbindungsstatus wird jetzt mit zwei Symbolen angezeigt, eines für den Datenabruf und eines für die Fernsteuerung, durchgestrichen, solange die Fernsteuerung nicht per SMS aktiviert ist.
 
 # 08.12.2026
 

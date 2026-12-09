@@ -465,8 +465,11 @@ En el dashboard y en la aplicación móvil, cada vehículo se muestra como una *
 plugin, en lugar de la lista de comandos habitual de Jeedom. Reúne:
 
 - **Indicador de batería o de combustible** con la autonomía (dos indicadores para un híbrido).
-- **Frase de estado** con la frescura del dato, y un pictograma de **estado de conexión** en la
-  cabecera.
+- **Frase de estado** con la frescura del dato, y dos pictogramas de **estado de conexión** en la
+  cabecera: la nube con flecha hacia abajo para la **lectura de datos** (cuenta), la nube con flecha hacia
+  arriba para el **control remoto** (comandos). Verde = funciona, naranja = incidencia, rojo = reconexión
+  necesaria; un pictograma **tachado** indica un canal inutilizable (control remoto no activado por SMS,
+  por renovar o reservado a la cuenta principal). Páselo por encima con el ratón para ver el detalle.
 - **Foto** del vehículo y **minimapa** de su última posición, con un enlace al mapa completo. El
   minimapa no aparece cuando no se conoce ninguna posición o en modo privacidad.
 - **Fila de botones redondos**: despertar, carga, preacondicionamiento, bloqueo (botón de

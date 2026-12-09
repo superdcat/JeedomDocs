@@ -479,8 +479,11 @@ Auf dem Dashboard und in der mobilen App wird jedes Fahrzeug als pluginspezifisc
 dargestellt, anstelle der üblichen Jeedom-Befehlsliste. Sie vereint:
 
 - **Batterie- oder Kraftstoffanzeige** mit der Reichweite (zwei Anzeigen bei einem Hybrid).
-- **Statussatz** mit der Aktualität der Daten und ein Symbol für den **Verbindungsstatus** in der
-  Kopfzeile.
+- **Statussatz** mit der Aktualität der Daten und zwei Symbole für den **Verbindungsstatus** in der
+  Kopfzeile: die Wolke mit Pfeil nach unten für den **Datenabruf** (Konto), die Wolke mit Pfeil nach oben
+  für die **Fernsteuerung** (Befehle). Grün = funktioniert, Orange = Störung, Rot = erneute Anmeldung
+  erforderlich; ein **durchgestrichenes** Symbol bedeutet, dass der Kanal nicht nutzbar ist (Fernsteuerung
+  nicht per SMS aktiviert, zu erneuern oder dem Hauptkonto vorbehalten). Für Details mit der Maus darüberfahren.
 - **Foto** des Fahrzeugs und **Minikarte** der letzten Position, mit einem Link zur vollständigen
   Karte. Die Minikarte fehlt, wenn keine Position bekannt ist oder im Privatsphäre-Modus.
 - **Reihe runder Schaltflächen**: Aufwecken, Laden, Vorklimatisierung, Verriegelung

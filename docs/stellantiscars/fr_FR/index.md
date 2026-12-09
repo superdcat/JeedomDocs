@@ -463,8 +463,11 @@ Sur le dashboard et l'application mobile, chaque véhicule s'affiche sous forme 
 au plugin, à la place de la liste de commandes habituelle de Jeedom. Elle regroupe :
 
 - **Jauge de batterie ou de carburant** avec l'autonomie (deux jauges pour un hybride).
-- **Phrase d'état** avec la fraîcheur de la donnée, et un pictogramme d'**état de connexion** dans
-  l'en-tête.
+- **Phrase d'état** avec la fraîcheur de la donnée, et deux pictogrammes d'**état de connexion** dans
+  l'en-tête : le nuage à flèche descendante pour la **lecture des données** (compte), le nuage à flèche
+  montante pour le **pilotage à distance** (commandes). Vert = fonctionne, orange = incident, rouge =
+  reconnexion requise ; un pictogramme **barré** signale un canal inutilisable (pilotage non activé par
+  SMS, à renouveler, ou réservé au compte principal). Survolez-le pour lire le détail.
 - **Photo** du véhicule et **mini-carte** de sa dernière position, avec un lien vers la carte
   complète. La mini-carte est absente quand aucune position n'est connue ou en mode vie privée.
 - **Rangée de boutons ronds** : réveil, charge, préconditionnement, verrouillage (bouton à bascule),

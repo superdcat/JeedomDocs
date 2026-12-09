@@ -17,6 +17,7 @@
 - Corrección: panel «Mis vehículos»: nombre del vehículo legible en el tema oscuro; se elimina el aviso informativo sobre OpenStreetMap. <!-- UC32 -->
 - Corrección: órdenes a distancia: cuando el vehículo rechaza una orden (rechazo «uin.response.ko», hasta ahora mostrado como «Sesión renovada, vuelva a intentarlo»), el plugin la reenvía automáticamente una vez, en menos de un minuto, como hace la herramienta de referencia. Si se rechaza de nuevo, el error se muestra claramente: «el vehículo no ha ejecutado la orden». <!-- UC18 -->
 - Corrección: market: el enlace de «vídeo» de relleno ya no aparece en la ficha del plugin. <!-- UC82 -->
+- Evolución: ficha del vehículo: el estado de conexión se muestra ahora con dos iconos, uno para la lectura de datos y otro para el control remoto, tachado mientras el control remoto no esté activado por SMS.
 
 # 08/12/2026
 

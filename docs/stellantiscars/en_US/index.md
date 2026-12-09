@@ -450,7 +450,11 @@ On the dashboard and the mobile app, each vehicle is shown as a plugin-specific 
 the usual Jeedom command list. It brings together:
 
 - **Battery or fuel gauge** with the range (two gauges for a hybrid).
-- **Status sentence** with the data freshness, and a **connection status** icon in the header.
+- **Status sentence** with the data freshness, and two **connection status** icons in the header: the
+  cloud with a down arrow for **data reading** (account), the cloud with an up arrow for **remote
+  control** (commands). Green = working, orange = incident, red = reconnection required; a **crossed-out**
+  icon means the channel is unusable (remote control not activated by SMS, to be renewed, or reserved for
+  the primary account). Hover over it for details.
 - **Photo** of the vehicle and **mini-map** of its last position, with a link to the full map. The
   mini-map is absent when no position is known or in privacy mode.
 - **Row of round buttons**: wake-up, charge, preconditioning, lock (toggle button), horn, lights. A
