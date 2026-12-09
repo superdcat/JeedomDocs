@@ -21,6 +21,7 @@
 - Évolution : tuile du véhicule : le bouton de réveil (réveiller et rafraîchir les données) est désormais à droite du titre, comme le bouton d'actualisation des autres plugins.
 - Correctif : tuile du véhicule : le bouton de réveil à droite du titre a désormais la même taille que le bouton d'actualisation des autres plugins.
 - Correctif : tuile du véhicule : le bouton de réveil reprend exactement la taille et la couleur du bouton d'actualisation natif de Jeedom.
+- Correctif : tuile du véhicule : le bouton de réveil est aligné à la même hauteur que le bouton d'actualisation des autres plugins.
 
 # 08/12/2026
 

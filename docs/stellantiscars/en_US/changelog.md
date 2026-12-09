@@ -21,6 +21,7 @@
 - Change: vehicle tile: the wake-up button (wake up and refresh data) is now to the right of the title, like the refresh button of other plugins.
 - Fix: vehicle tile: the wake-up button to the right of the title now has the same size as the refresh button of other plugins.
 - Fix: vehicle tile: the wake-up button now uses exactly the size and colour of Jeedom's native refresh button.
+- Fix: vehicle tile: the wake-up button is aligned at the same height as the refresh button of other plugins.
 
 # 12/08/2026
 

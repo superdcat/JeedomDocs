@@ -21,6 +21,7 @@
 - Weiterentwicklung: Fahrzeugkachel: Die Aufweck-Schaltfläche (aufwecken und Daten aktualisieren) befindet sich jetzt rechts neben dem Titel, wie die Aktualisierungsschaltfläche anderer Plugins.
 - Korrektur: Fahrzeugkachel: Die Aufweck-Schaltfläche rechts neben dem Titel hat jetzt dieselbe Größe wie die Aktualisierungsschaltfläche anderer Plugins.
 - Korrektur: Fahrzeugkachel: Die Aufweck-Schaltfläche übernimmt jetzt genau die Größe und Farbe der nativen Aktualisierungsschaltfläche von Jeedom.
+- Korrektur: Fahrzeugkachel: Die Aufweck-Schaltfläche ist auf derselben Höhe ausgerichtet wie die Aktualisierungsschaltfläche anderer Plugins.
 
 # 08.12.2026
 
