@@ -20,6 +20,7 @@
 - Weiterentwicklung: Fahrzeugkachel: Der Verbindungsstatus wird jetzt mit zwei Symbolen angezeigt, eines für den Datenabruf und eines für die Fernsteuerung, durchgestrichen, solange die Fernsteuerung nicht per SMS aktiviert ist.
 - Weiterentwicklung: Fahrzeugkachel: Die Aufweck-Schaltfläche (aufwecken und Daten aktualisieren) befindet sich jetzt rechts neben dem Titel, wie die Aktualisierungsschaltfläche anderer Plugins.
 - Korrektur: Fahrzeugkachel: Die Aufweck-Schaltfläche rechts neben dem Titel hat jetzt dieselbe Größe wie die Aktualisierungsschaltfläche anderer Plugins.
+- Korrektur: Fahrzeugkachel: Die Aufweck-Schaltfläche übernimmt jetzt genau die Größe und Farbe der nativen Aktualisierungsschaltfläche von Jeedom.
 
 # 08.12.2026
 

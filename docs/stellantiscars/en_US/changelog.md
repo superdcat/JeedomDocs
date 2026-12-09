@@ -20,6 +20,7 @@
 - Change: vehicle tile: the connection status is now shown by two icons, one for data reading and one for remote control, crossed out until remote control is activated by SMS.
 - Change: vehicle tile: the wake-up button (wake up and refresh data) is now to the right of the title, like the refresh button of other plugins.
 - Fix: vehicle tile: the wake-up button to the right of the title now has the same size as the refresh button of other plugins.
+- Fix: vehicle tile: the wake-up button now uses exactly the size and colour of Jeedom's native refresh button.
 
 # 12/08/2026
 
