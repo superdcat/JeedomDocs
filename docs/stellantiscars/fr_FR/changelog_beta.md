@@ -2,6 +2,8 @@
 
 # 09/12/2026
 
+- **1.0.15 — Évolution : panneau « Mes véhicules »** : une adresse corrigée à la main dans la base (rattrapage des charges et trajets repris de l'historique) s'affiche dans les onglets Charges et Trajets.
+- **1.0.14 — Évolution : adresses des charges et trajets** : le log du plugin (niveau debug) indique à chaque passe le nombre d'adresses trouvées et de lieux sans adresse.
 - **1.0.13 — Correctif : tuile du véhicule** : le champ de l'heure de programmation est élargi pour que les minutes restent visibles.
 - **1.0.12 — Évolution : panneau « Mes véhicules »** : sans zone domicile définie, l'adresse des charges et des trajets est maintenant toujours recherchée, domicile compris.
 - **1.0.11 — Évolution : panneau « Mes véhicules »** : l'onglet Batterie affiche par défaut la courbe de la batterie 12 V au lieu de l'autonomie (cliquez sur la légende pour afficher l'autonomie).

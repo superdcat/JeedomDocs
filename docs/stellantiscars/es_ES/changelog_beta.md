@@ -2,6 +2,8 @@
 
 # 09/12/2026
 
+- **1.0.15 — Evolución: panel «Mis vehículos»**: una dirección corregida a mano en la base de datos (recuperación de cargas y trayectos tomados del historial) se muestra en las pestañas Cargas y Trayectos.
+- **1.0.14 — Evolución: direcciones de las cargas y trayectos**: el registro del plugin (nivel debug) indica en cada pasada el número de direcciones encontradas y de lugares sin dirección.
 - **1.0.13 — Corrección: mosaico del vehículo**: el campo de la hora de programación es más ancho para que los minutos sigan visibles.
 - **1.0.12 — Evolución: panel «Mis vehículos»**: sin zona de domicilio definida, la dirección de las cargas y los trayectos ahora se busca siempre, domicilio incluido.
 - **1.0.11 — Evolución: panel «Mis vehículos»**: la pestaña Batería muestra por defecto la curva de la batería de 12 V en lugar de la autonomía (haga clic en la leyenda para mostrar la autonomía).

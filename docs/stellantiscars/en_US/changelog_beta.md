@@ -2,6 +2,8 @@
 
 # 12/09/2026
 
+- **1.0.15 — Change: "My vehicles" panel**: an address corrected by hand in the database (catching up charges and trips rebuilt from history) is shown in the Charges and Trips tabs.
+- **1.0.14 — Change: addresses of charges and trips**: the plugin log (debug level) shows, at each pass, the number of addresses found and of places without an address.
 - **1.0.13 — Fix: vehicle tile**: the scheduling time field is wider so that the minutes remain visible.
 - **1.0.12 — Change: "My vehicles" panel**: without a home zone, the address of charges and trips is now always looked up, home included.
 - **1.0.11 — Change: "My vehicles" panel**: the Battery tab shows the 12 V battery curve by default instead of the range (click the legend to show the range).
