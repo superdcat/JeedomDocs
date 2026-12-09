@@ -19,6 +19,7 @@
 - Fix: market: the placeholder "video" link no longer appears on the plugin page. <!-- UC82 -->
 - Change: vehicle tile: the connection status is now shown by two icons, one for data reading and one for remote control, crossed out until remote control is activated by SMS.
 - Change: vehicle tile: the wake-up button (wake up and refresh data) is now to the right of the title, like the refresh button of other plugins.
+- Fix: vehicle tile: the wake-up button to the right of the title now has the same size as the refresh button of other plugins.
 
 # 12/08/2026
 
