@@ -113,7 +113,7 @@ Sous les cartes, trois sections sont **repliées par défaut** ; leur titre rapp
 | Section | Contenu |
 |---|---|
 | **Comptes secondaires** | Résumé : « aucun » ou « N compte(s) configuré(s) ». Voir « Comptes secondaires ». Visible une fois le compte principal configuré ; sinon la page demande de le configurer d'abord (puis de recharger la page). |
-| **Options** | **Zone domicile (geofencing)** : latitude, longitude et rayon en mètres (150 m par défaut). Le résumé indique « Zone domicile : définie » ou « non définie ». Laissées vides, ce sont les coordonnées de Jeedom (Réglages > Système > Configuration > Informations) qui servent ; cochez « Ne pas utiliser les coordonnées de Jeedom » pour désactiver. |
+| **Options** | **Zone domicile (geofencing)** : latitude, longitude et rayon en mètres (150 m par défaut). Le résumé indique « Zone domicile : définie » ou « non définie ». Laissées vides, ce sont les coordonnées de Jeedom (Réglages > Système > Configuration > Informations) qui servent ; cochez « Ne pas utiliser les coordonnées de Jeedom » pour désactiver. **Ne pas afficher le domicile sur le panneau** : masque le picto maison du panneau « Mes véhicules », visible des non-administrateurs. |
 | **Paramètres avancés et dépannage** | Voir ci-dessous. Le titre rappelle les identifiants en service : « intégrés au plugin », « personnalisés (saisis ou extraits) » ou « aucun ». |
 
 #### Paramètres avancés et dépannage
@@ -417,7 +417,8 @@ Secret) : vider la seule marque ne suffit pas si une paire d'identifiants y est 
 
 - **Télémétrie** : batterie/état de charge, autonomie (électrique, carburant, totale), position GPS,
   kilométrage, état des portes/ouvrants (portes, coffre, capot…), pression des pneus (alerte), entretien
-  (échéance de révision), température extérieure, état de l'alarme (si votre véhicule remonte ces
+  (« Prochaine révision » = kilométrage du compteur auquel la faire, et jours restants ; l'alerte « révision
+  proche » se déclenche quand il reste moins que les seuils réglés sur la page de l'équipement), température extérieure, état de l'alarme (si votre véhicule remonte ces
   informations).
 - **Commandes à distance** (compte principal, après activation OTP) : réveil, démarrage/arrêt de la
   charge et programmation d'horaire, préconditionnement climatique, verrouillage/déverrouillage,
@@ -430,9 +431,19 @@ Secret) : vider la seule marque ne suffit pas si une paire d'identifiants y est 
   en petite carte OpenStreetMap avec un marqueur, mise à jour à chaque nouvelle position, et un lien
   « Voir sur la carte » vers la carte complète. Sans position connue (jamais reçue, ou mode vie privée),
   la carte laisse place à « Position non disponible ».
-- **Panneau carte « Mes véhicules »** : vue d'ensemble de la position de vos véhicules, accessible
-  depuis le menu d'accueil de Jeedom. Chaque carte est titrée du nom du véhicule, précédé de l'objet
-  Jeedom auquel il est rattaché ; on peut la déplacer et zoomer avec les boutons.
+- **Panneau carte « Mes véhicules »** : une carte unique, accessible depuis le menu d'accueil de Jeedom,
+  qui réunit tous vos véhicules.
+  - Chaque véhicule a une couleur stable (8 couleurs, répétées au-delà de 8 véhicules). Supprimer un
+    véhicule peut décaler les couleurs des suivants.
+  - Un picto maison marque le domicile : coordonnées de la section Options > Zone domicile, à défaut celles
+    de Jeedom. Cochez « Ne pas afficher le domicile sur le panneau » pour le masquer.
+  - La légende liste les véhicules : un clic centre la carte sur le véhicule et ouvre sa bulle. Un véhicule
+    en mode vie privée ou non localisé est grisé, avec « Position non disponible ».
+  - La carte se cadre automatiquement à l'ouverture ; zoomez à la molette.
+  - La bulle affiche le nom, les coordonnées, l'heure de mise à jour et les liens « Voir sur la carte » et
+    geo: (application de cartographie du téléphone).
+  - Le suivi est en direct : les positions se mettent à jour sans recadrer la carte.
+  - Le panneau est visible des utilisateurs non administrateurs ayant le droit de lecture sur un véhicule.
 - **À savoir sur les cartes** : les fonds de carte sont chargés par votre navigateur depuis les serveurs
   d'OpenStreetMap France, sans clé ni compte. L'appareil qui affiche Jeedom doit donc avoir accès à
   Internet, et ces serveurs reçoivent la zone affichée. Si votre installation bloque les images

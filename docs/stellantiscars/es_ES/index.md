@@ -117,7 +117,7 @@ Bajo las tarjetas, tres secciones están **plegadas por defecto**; su título re
 | Sección | Contenido |
 |---|---|
 | **Cuentas secundarias** | Resumen: «ninguno» o «N cuenta(s) configurada(s)». Véase «Cuentas secundarias». Visible una vez configurada la cuenta principal; si no, la página pide configurarla primero (y luego recargar la página). |
-| **Opciones** | **Zona del domicilio (geofencing)**: latitud, longitud y radio en metros (150 m por defecto). El resumen indica «Zona de domicilio: definida» o «no definida». Si se dejan vacías, se usan las coordenadas de Jeedom (Ajustes > Sistema > Configuración > Información); marque «No usar las coordenadas de Jeedom» para desactivar. |
+| **Opciones** | **Zona del domicilio (geofencing)**: latitud, longitud y radio en metros (150 m por defecto). El resumen indica «Zona de domicilio: definida» o «no definida». Si se dejan vacías, se usan las coordenadas de Jeedom (Ajustes > Sistema > Configuración > Información); marque «No usar las coordenadas de Jeedom» para desactivar. **No mostrar el domicilio en el panel**: oculta el icono de casa del panel «Mis vehículos», visible para los usuarios no administradores. |
 | **Parámetros avanzados y solución de problemas** | Véase más abajo. El título recuerda los identificadores en uso: «integrados en el plugin», «personalizados (introducidos o extraídos)» o «ninguno». |
 
 #### Parámetros avanzados y solución de problemas
@@ -430,9 +430,19 @@ Secret): vaciar solo la marca no basta si todavía hay un par de identificadores
   un pequeño mapa de OpenStreetMap con un marcador, actualizado con cada nueva posición, y un enlace
   «Ver en el mapa» hacia el mapa completo. Sin posición conocida (nunca recibida, o modo privacidad), el
   mapa se sustituye por «Posición no disponible».
-- **Panel de mapa «Mis vehículos»**: vista general de la posición de sus vehículos, accesible desde el
-  menú de inicio de Jeedom. Cada tarjeta lleva el nombre del vehículo, precedido del objeto Jeedom al
-  que está asociado; el mapa se puede desplazar y ampliar con sus botones.
+- **Panel de mapa «Mis vehículos»**: un único mapa, accesible desde el menú de inicio de Jeedom, que
+  reúne todos sus vehículos.
+  - Cada vehículo tiene un color estable (8 colores, repetidos a partir de 8 vehículos). Eliminar un
+    vehículo puede desplazar los colores de los siguientes.
+  - Un icono de casa marca el domicilio: coordenadas de la sección Opciones > Zona de domicilio, o en su
+    defecto las de Jeedom. Marque «No mostrar el domicilio en el panel» para ocultarlo.
+  - La leyenda lista los vehículos: un clic centra el mapa en el vehículo y abre su globo. Un vehículo en
+    modo privacidad o sin localizar aparece en gris, con «Posición no disponible».
+  - El mapa se encuadra automáticamente al abrirse; amplíe con la rueda del ratón.
+  - El globo muestra el nombre, las coordenadas, la hora de actualización y los enlaces «Ver en el mapa»
+    y geo: (aplicación de mapas del teléfono).
+  - El seguimiento es en directo: las posiciones se actualizan sin reencuadrar el mapa.
+  - El panel es visible para los usuarios no administradores con derecho de lectura sobre un vehículo.
 - **Sobre los mapas**: los fondos de mapa los carga su navegador desde los servidores de OpenStreetMap
   Francia, sin clave ni cuenta. El dispositivo que muestra Jeedom necesita por tanto acceso a Internet,
   y esos servidores reciben la zona mostrada. Si su instalación bloquea las imágenes externas, solo

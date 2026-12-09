@@ -118,7 +118,7 @@ Unter den Karten sind drei Bereiche **standardmäßig eingeklappt**; ihr Titel n
 | Bereich | Inhalt |
 |---|---|
 | **Zweitkonten** | Zusammenfassung: „keine" oder „N Konto/Konten konfiguriert". Siehe „Zweitkonten". Sichtbar, sobald das Hauptkonto konfiguriert ist; andernfalls bittet die Seite, es zuerst zu konfigurieren (und die Seite dann neu zu laden). |
-| **Optionen** | **Zuhause-Zone (Geofencing)**: Breitengrad, Längengrad und Radius in Metern (standardmäßig 150 m). Die Zusammenfassung zeigt „Heimatzone: festgelegt" oder „nicht festgelegt". Leer gelassen, werden die Koordinaten von Jeedom (Einstellungen > System > Konfiguration > Informationen) verwendet; „Koordinaten von Jeedom nicht verwenden“ ankreuzen, um zu deaktivieren. |
+| **Optionen** | **Zuhause-Zone (Geofencing)**: Breitengrad, Längengrad und Radius in Metern (standardmäßig 150 m). Die Zusammenfassung zeigt „Heimatzone: festgelegt" oder „nicht festgelegt". Leer gelassen, werden die Koordinaten von Jeedom (Einstellungen > System > Konfiguration > Informationen) verwendet; „Koordinaten von Jeedom nicht verwenden“ ankreuzen, um zu deaktivieren. **Zuhause nicht im Panel anzeigen**: blendet das Haus-Symbol im Panel „Meine Fahrzeuge“ aus, das für Nicht-Administratoren sichtbar ist. |
 | **Erweiterte Einstellungen und Fehlerbehebung** | Siehe unten. Der Titel nennt die verwendeten Zugangsdaten: „im Plugin integriert", „benutzerdefiniert (eingegeben oder extrahiert)" oder „keine". |
 
 #### Erweiterte Einstellungen und Fehlerbehebung
@@ -445,9 +445,20 @@ Client-Secret): Nur die Marke zu leeren genügt nicht, wenn noch ein Zugangsdate
   OpenStreetMap-Karte mit Markierung angezeigt, bei jeder neuen Position aktualisiert, mit einem Link
   „Auf der Karte ansehen" zur vollständigen Karte. Ohne bekannte Position (nie empfangen oder
   Privatsphäre-Modus) wird die Karte durch „Position nicht verfügbar" ersetzt.
-- **Kartenpanel „Meine Fahrzeuge"**: Überblick über die Position Ihrer Fahrzeuge, zugänglich über das
-  Startmenü von Jeedom. Jede Karte trägt den Fahrzeugnamen, darüber das Jeedom-Objekt, dem es
-  zugeordnet ist; die Karte lässt sich verschieben und über ihre Schaltflächen zoomen.
+- **Kartenpanel „Meine Fahrzeuge"**: eine einzige Karte, zugänglich über das Startmenü von Jeedom, die
+  alle Ihre Fahrzeuge vereint.
+  - Jedes Fahrzeug hat eine feste Farbe (8 Farben, ab 8 Fahrzeugen wiederholt). Das Löschen eines
+    Fahrzeugs kann die Farben der folgenden verschieben.
+  - Ein Haus-Symbol markiert das Zuhause: Koordinaten aus dem Abschnitt Optionen > Heimatzone, sonst die
+    von Jeedom. „Zuhause nicht im Panel anzeigen“ ankreuzen, um es auszublenden.
+  - Die Legende listet die Fahrzeuge auf: Ein Klick zentriert die Karte auf das Fahrzeug und öffnet seine
+    Sprechblase. Ein Fahrzeug im Privatsphäre-Modus oder ohne Ortung wird ausgegraut, mit „Position nicht
+    verfügbar“.
+  - Die Karte passt sich beim Öffnen automatisch an; zoomen Sie mit dem Mausrad.
+  - Die Sprechblase zeigt Name, Koordinaten, Zeitpunkt der Aktualisierung und die Links „Auf der Karte
+    ansehen“ und geo: (Karten-App des Telefons).
+  - Die Verfolgung läuft live: Positionen werden aktualisiert, ohne die Karte neu auszurichten.
+  - Das Panel ist für Nicht-Administratoren mit Leserecht auf ein Fahrzeug sichtbar.
 - **Gut zu wissen über die Karten**: Die Kartenhintergründe lädt Ihr Browser von den Servern von
   OpenStreetMap France, ohne Schlüssel oder Konto. Das Gerät, das Jeedom anzeigt, braucht daher
   Internetzugang, und diese Server erhalten den angezeigten Bereich. Blockiert Ihre Installation

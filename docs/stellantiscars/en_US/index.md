@@ -112,7 +112,7 @@ Under the cards, three sections are **collapsed by default**; their title recall
 | Section | Content |
 |---|---|
 | **Secondary accounts** | Summary: "none" or "N account(s) configured". See "Secondary accounts". Visible once the primary account is configured; otherwise the page asks you to configure it first (then to reload the page). |
-| **Options** | **Home zone (geofencing)**: latitude, longitude and radius in metres (150 m by default). The summary says "Home zone: set" or "not set". When left empty, Jeedom's coordinates (Settings > System > Configuration > Information) are used; tick "Do not use Jeedom's coordinates" to disable. |
+| **Options** | **Home zone (geofencing)**: latitude, longitude and radius in metres (150 m by default). The summary says "Home zone: set" or "not set". When left empty, Jeedom's coordinates (Settings > System > Configuration > Information) are used; tick "Do not use Jeedom's coordinates" to disable. **Do not show home on the panel**: hides the house icon on the "My vehicles" panel, visible to non-administrators. |
 | **Advanced settings and troubleshooting** | See below. The title recalls the credentials in use: "built into the plugin", "custom (entered or extracted)" or "none". |
 
 #### Advanced settings and troubleshooting
@@ -417,9 +417,19 @@ Secret): emptying the brand alone is not enough if a pair of credentials is stil
   OpenStreetMap map with a marker, updated with each new position, and a "View on map" link to the
   full map. Without a known position (never received, or privacy mode), the map is replaced by
   "Position not available".
-- **"My vehicles" map panel**: overview of your vehicles' position, accessible from Jeedom's home
-  menu. Each card is titled with the vehicle name, preceded by the Jeedom object it belongs to; the map
-  can be dragged and zoomed with its buttons.
+- **"My vehicles" map panel**: a single map, accessible from Jeedom's home menu, that gathers all your
+  vehicles.
+  - Each vehicle has a stable colour (8 colours, repeated beyond 8 vehicles). Deleting a vehicle may
+    shift the colours of the following ones.
+  - A house icon marks home: coordinates from the Options > Home zone section, otherwise Jeedom's. Tick
+    "Do not show home on the panel" to hide it.
+  - The legend lists the vehicles: a click centres the map on the vehicle and opens its bubble. A vehicle
+    in privacy mode or not located is greyed out, with "Position not available".
+  - The map frames itself automatically on opening; zoom with the mouse wheel.
+  - The bubble shows the name, coordinates, update time and the "View on map" and geo: links (the
+    phone's mapping app).
+  - Tracking is live: positions update without reframing the map.
+  - The panel is visible to non-administrator users who have read access to a vehicle.
 - **About the maps**: map backgrounds are loaded by your browser from the OpenStreetMap France
   servers, with no key or account. The device displaying Jeedom therefore needs Internet access, and
   these servers receive the displayed area. If your installation blocks external images, only the
