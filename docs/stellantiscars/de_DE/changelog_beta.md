@@ -2,6 +2,7 @@
 
 # 09.12.2026
 
+- **Freigabe als Stable 1.1**
 - **1.0.17 — Weiterentwicklung: Panel „Meine Fahrzeuge“**: Die Schaltflächen für Zeitraum und Gruppierung haben Abstand, die Zahlenwerte der Tabellen Ladevorgänge und Fahrten stehen unter ihrer Überschrift; neue Bildschirmfotos der vier Registerkarten in der Dokumentation und im Market.
 - **1.0.16 — Weiterentwicklung: Panel „Meine Fahrzeuge“**: Abstände auf allen Registerkarten ergänzt (Filterleisten, Zusammenfassungen, Beschriftungen Minimum / Maximum / Veränderung der Registerkarte Batterie, Schaltfläche zur Kosteneingabe).
 - **1.0.15 — Weiterentwicklung: Panel „Meine Fahrzeuge“**: Eine von Hand in der Datenbank korrigierte Adresse (Nachtrag von aus dem Verlauf übernommenen Ladevorgängen und Fahrten) wird in den Registerkarten Ladevorgänge und Fahrten angezeigt.
