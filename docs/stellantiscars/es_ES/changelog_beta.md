@@ -2,6 +2,10 @@
 
 # 09/12/2026
 
+- **1.0.9 — Añadido: mosaico del vehículo**: la línea Programación permite elegir la hora de inicio de la carga y cambiar entre carga inmediata y programada; se retira la línea Modo privacidad (la posición sigue oculta en este modo).
+- **1.0.8 — Corrección: mantenimiento**: el valor de revisión es realmente la distancia que queda por recorrer (comprobado circulando); el comando se llama ahora « Revisión en » y la alerta « Revisión próxima » vuelve a comparar esta distancia con el umbral.
+- **1.0.7 — Documentación**: descripción de la nueva pestaña Trayectos (lista, totales, mapa, exportación CSV) y de sus límites: recorrido aproximado, consumo estimado, modo privado, domicilio oculto <!-- UC36 -->
+- **1.0.7 — Añadido: panel «Mis vehículos»**: nueva pestaña Trayectos que lista sus trayectos (lugar de salida → lugar de llegada, distancia, duración, velocidad media, niveles y consumo estimado) con totales por día o por mes, un mapa del trayecto seleccionado con su recorrido aproximado y una exportación CSV; los trayectos anteriores se recuperan del historial <!-- UC36 -->
 - **1.0.6 — Evolución: mosaico del vehículo**: la velocidad de carga (km de autonomía ganados por hora) se muestra en la sección Recarga durante una carga.
 - **1.0.5 — Documentación**: descripción de las tarifas de carga (horas valle, fuera de casa), del cálculo de los costes y sus límites, de la corrección y el recálculo de los costes y del resumen de la pestaña Cargas. <!-- UC29 -->
 - **1.0.5 — Añadido: coste de las cargas**: tarifa de horas valle con una o dos franjas horarias y tarifa fuera de casa en la configuración del vehículo; en la pestaña Cargas del panel « Mis vehículos », resumen de costes del periodo (total, en casa y fuera de casa, parte en horas valle, precio medio, coste por 100 km), introducción del coste real de una carga y recálculo de los costes estimados. Una carga fuera de casa ya no se estima mientras la tarifa fuera de casa esté vacía <!-- UC29 -->

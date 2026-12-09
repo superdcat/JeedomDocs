@@ -2,6 +2,10 @@
 
 # 09.12.2026
 
+- **1.0.9 — Neu: Fahrzeugkachel**: In der Zeile Zeitplan lassen sich die Startzeit des Ladens wählen und zwischen sofortigem und geplantem Laden umschalten; die Zeile Privatsphäre-Modus entfällt (die Position bleibt in diesem Modus verborgen).
+- **1.0.8 — Korrektur: Wartung**: Der Inspektionswert ist tatsächlich die noch zu fahrende Strecke (beim Fahren festgestellt); der Befehl heißt jetzt « Inspektion in », und die Warnung « Inspektion bald fällig » vergleicht wieder diese Strecke mit dem Schwellenwert.
+- **1.0.7 — Dokumentation**: Beschreibung des neuen Reiters Fahrten (Liste, Summen, Karte, CSV-Export) und seiner Grenzen: ungefährer Verlauf, geschätzter Verbrauch, Privatmodus, ausgeblendetes Zuhause <!-- UC36 -->
+- **1.0.7 — Neu: Panel „Meine Fahrzeuge“**: neuer Reiter Fahrten mit der Liste Ihrer Fahrten (Abfahrtsort → Ankunftsort, Strecke, Dauer, Durchschnittsgeschwindigkeit, Füllstände und geschätzter Verbrauch), Summen pro Tag oder Monat, einer Karte der ausgewählten Fahrt mit ihrem ungefähren Verlauf und einem CSV-Export; frühere Fahrten werden aus dem Verlauf übernommen <!-- UC36 -->
 - **1.0.6 — Weiterentwicklung: Fahrzeugkachel**: Die Ladegeschwindigkeit (gewonnene Reichweite in km pro Stunde) wird während eines Ladevorgangs im Abschnitt Laden angezeigt.
 - **1.0.5 — Dokumentation**: Beschreibung der Ladetarife (Nebentarif, unterwegs), der Kostenberechnung und ihrer Grenzen, der Korrektur und Neuberechnung der Kosten sowie der Übersicht im Reiter Ladevorgänge. <!-- UC29 -->
 - **1.0.5 — Neu: Ladekosten**: Nebentarif mit einem oder zwei Zeitfenstern und Tarif unterwegs in der Fahrzeugkonfiguration; im Reiter Ladevorgänge des Panels „Meine Fahrzeuge“ Kostenübersicht des Zeitraums (gesamt, zu Hause und unterwegs, Nebentarif-Anteil, Durchschnittspreis, Kosten pro 100 km), Eingabe der tatsächlichen Kosten eines Ladevorgangs und Neuberechnung der geschätzten Kosten. Ein Ladevorgang unterwegs wird nicht mehr geschätzt, solange der Tarif unterwegs leer ist <!-- UC29 -->

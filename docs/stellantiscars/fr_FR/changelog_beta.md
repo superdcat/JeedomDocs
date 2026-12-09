@@ -2,6 +2,10 @@
 
 # 09/12/2026
 
+- **1.0.9 — Ajout : tuile du véhicule** : la ligne Programmation permet de choisir l'heure de début de charge et de basculer entre charge immédiate et charge programmée ; la ligne Mode vie privée est retirée (la position reste masquée dans ce mode).
+- **1.0.8 — Correctif : entretien** : la valeur de révision est bien la distance restant à parcourir (constatée en roulant) ; la commande s'appelle désormais « Révision dans » et l'alerte « Révision proche » compare de nouveau cette distance au seuil.
+- **1.0.7 — Documentation** : description du nouvel onglet Trajets (liste, totaux, carte, export CSV) et de ses limites : tracé approximatif, consommation estimée, mode vie privée, domicile masqué <!-- UC36 -->
+- **1.0.7 — Ajout : panneau « Mes véhicules »** : nouvel onglet Trajets qui liste vos trajets (lieu de départ → lieu d'arrivée, distance, durée, vitesse moyenne, niveaux et consommation estimée) avec des totaux par jour ou par mois, une carte du trajet sélectionné avec son tracé approximatif et un export CSV ; les trajets passés sont repris de l'historique <!-- UC36 -->
 - **1.0.6 — Évolution : tuile du véhicule** : la vitesse de charge (km d'autonomie gagnés par heure) s'affiche dans la section Recharge pendant une charge.
 - **1.0.5 — Documentation** : description des tarifs de charge (heures creuses, hors domicile), du calcul des coûts et de ses limites, de la correction et du recalcul des coûts et de la synthèse de l'onglet Charges. <!-- UC29 -->
 - **1.0.5 — Ajout : coût des charges** : tarif heures creuses avec une ou deux plages horaires et tarif hors domicile dans la configuration du véhicule ; dans l'onglet Charges du panneau « Mes véhicules », synthèse des coûts de la période (total, domicile et hors domicile, part en heures creuses, prix moyen, coût aux 100 km), saisie du coût réel d'une charge et recalcul des coûts estimés. Une charge hors domicile n'est plus estimée tant que le tarif hors domicile est vide <!-- UC29 -->

@@ -2,6 +2,10 @@
 
 # 12/09/2026
 
+- **1.0.9 — Added: vehicle tile**: the Schedule line lets you choose the charging start time and switch between immediate and scheduled charging; the Privacy mode line is removed (the position stays hidden in this mode).
+- **1.0.8 — Fix: maintenance**: the service value is indeed the distance left to drive (observed while driving); the command is now called « Service in » and the « Service due soon » alert again compares this distance with the threshold.
+- **1.0.7 — Documentation**: description of the new Trips tab (list, totals, map, CSV export) and of its limits: approximate route, estimated consumption, privacy mode, hidden home <!-- UC36 -->
+- **1.0.7 — Added: “My vehicles” panel**: new Trips tab listing your trips (departure place → arrival place, distance, duration, average speed, levels and estimated consumption) with daily or monthly totals, a map of the selected trip with its approximate route and a CSV export; past trips are recovered from the history <!-- UC36 -->
 - **1.0.6 — Change: vehicle tile**: the charging speed (km of range gained per hour) is shown in the Charging section during a charge.
 - **1.0.5 — Documentation**: description of the charging rates (off-peak, away from home), how costs are calculated and their limits, cost correction and recalculation, and the summary of the Charges tab. <!-- UC29 -->
 - **1.0.5 — Added: charging cost**: off-peak rate with one or two time slots and away-from-home rate in the vehicle configuration; in the Charges tab of the « My vehicles » panel, cost summary for the period (total, home and away, off-peak share, average price, cost per 100 km), entry of the actual cost of a charge and recalculation of estimated costs. A charge away from home is no longer estimated while the away-from-home rate is empty <!-- UC29 -->
