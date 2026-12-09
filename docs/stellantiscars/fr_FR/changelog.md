@@ -18,10 +18,7 @@
 - Correctif : commandes à distance : quand le véhicule refuse une commande (refus « uin.response.ko », jusqu'ici affiché « Session renouvelée, veuillez réessayer »), le plugin la renvoie automatiquement une fois, dans la minute, comme le fait l'outil de référence. En cas de second refus, l'échec est affiché clairement : « le véhicule n'a pas exécuté la commande ». <!-- UC18 -->
 - Correctif : market : le lien « vidéo » factice n'apparaît plus sur la fiche du plugin. <!-- UC82 -->
 - Évolution : tuile du véhicule : l'état de connexion est désormais affiché par deux pictogrammes, l'un pour la lecture des données, l'autre pour le pilotage à distance, barré tant que le pilotage n'est pas activé par SMS.
-- Évolution : tuile du véhicule : le bouton de réveil (réveiller et rafraîchir les données) est désormais à droite du titre, comme le bouton d'actualisation des autres plugins.
-- Correctif : tuile du véhicule : le bouton de réveil à droite du titre a désormais la même taille que le bouton d'actualisation des autres plugins.
-- Correctif : tuile du véhicule : le bouton de réveil reprend exactement la taille et la couleur du bouton d'actualisation natif de Jeedom.
-- Correctif : tuile du véhicule : le bouton de réveil est aligné à la même hauteur que le bouton d'actualisation des autres plugins.
+- Évolution : tuile du véhicule : le bouton de réveil (réveiller et rafraîchir les données) est désormais à droite du titre, identique au bouton d'actualisation des autres plugins (taille, couleur, position).
 
 # 08/12/2026
 

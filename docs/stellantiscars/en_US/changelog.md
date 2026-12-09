@@ -18,10 +18,7 @@
 - Fix: remote commands: when the vehicle refuses a command ("uin.response.ko" refusal, until now shown as "Session renewed, please try again"), the plugin automatically resends it once, within a minute, as the reference tool does. If it is refused again, the failure is shown clearly: "the vehicle did not execute the command". <!-- UC18 -->
 - Fix: market: the placeholder "video" link no longer appears on the plugin page. <!-- UC82 -->
 - Change: vehicle tile: the connection status is now shown by two icons, one for data reading and one for remote control, crossed out until remote control is activated by SMS.
-- Change: vehicle tile: the wake-up button (wake up and refresh data) is now to the right of the title, like the refresh button of other plugins.
-- Fix: vehicle tile: the wake-up button to the right of the title now has the same size as the refresh button of other plugins.
-- Fix: vehicle tile: the wake-up button now uses exactly the size and colour of Jeedom's native refresh button.
-- Fix: vehicle tile: the wake-up button is aligned at the same height as the refresh button of other plugins.
+- Change: vehicle tile: the wake-up button (wake up and refresh data) is now to the right of the title, identical to the refresh button of other plugins (size, colour, position).
 
 # 12/08/2026
 
