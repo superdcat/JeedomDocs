@@ -16,6 +16,7 @@
 - Correctif : trajets : le dernier trajet (distance, durée, départ, arrivée) est désormais enregistré sur les véhicules qui ne transmettent pas leur vitesse instantanée (ex. Opel Corsa électrique) : la détection s'appuie alors sur le contact. <!-- UC33 -->
 - Correctif : panneau « Mes véhicules » : nom du véhicule lisible en thème sombre ; suppression du bandeau d'information sur OpenStreetMap. <!-- UC32 -->
 - Correctif : commandes à distance : quand le véhicule refuse une commande (refus « uin.response.ko », jusqu'ici affiché « Session renouvelée, veuillez réessayer »), le plugin la renvoie automatiquement une fois, dans la minute, comme le fait l'outil de référence. En cas de second refus, l'échec est affiché clairement : « le véhicule n'a pas exécuté la commande ». <!-- UC18 -->
+- Correctif : market : le lien « vidéo » factice n'apparaît plus sur la fiche du plugin. <!-- UC82 -->
 
 # 08/12/2026
 

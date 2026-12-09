@@ -16,6 +16,7 @@
 - Korrektur: Fahrten: Die letzte Fahrt (Strecke, Dauer, Start, Ziel) wird jetzt auch bei Fahrzeugen erfasst, die ihre momentane Geschwindigkeit nicht melden (z. B. Opel Corsa Electric): Die Erkennung stützt sich dann auf die Zündung. <!-- UC33 -->
 - Korrektur: Panel „Meine Fahrzeuge“: Fahrzeugname im dunklen Design lesbar; Informationsbanner zu OpenStreetMap entfernt. <!-- UC32 -->
 - Korrektur: Fernbefehle: Lehnt das Fahrzeug einen Befehl ab (Ablehnung „uin.response.ko“, bisher als „Sitzung erneuert, bitte erneut versuchen“ angezeigt), sendet das Plugin ihn innerhalb einer Minute automatisch einmal erneut, wie das Referenzwerkzeug. Bei erneuter Ablehnung wird der Fehler klar angezeigt: „das Fahrzeug hat den Befehl nicht ausgeführt“. <!-- UC18 -->
+- Korrektur: Market: Der Platzhalter-Link „Video“ erscheint nicht mehr auf der Plugin-Seite. <!-- UC82 -->
 
 # 08.12.2026
 

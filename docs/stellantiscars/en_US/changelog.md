@@ -16,6 +16,7 @@
 - Fix: trips: the last trip (distance, duration, start, end) is now recorded on vehicles that do not report their instantaneous speed (e.g. Opel Corsa Electric): detection then relies on the ignition state. <!-- UC33 -->
 - Fix: "My vehicles" panel: vehicle name readable in dark theme; OpenStreetMap information banner removed. <!-- UC32 -->
 - Fix: remote commands: when the vehicle refuses a command ("uin.response.ko" refusal, until now shown as "Session renewed, please try again"), the plugin automatically resends it once, within a minute, as the reference tool does. If it is refused again, the failure is shown clearly: "the vehicle did not execute the command". <!-- UC18 -->
+- Fix: market: the placeholder "video" link no longer appears on the plugin page. <!-- UC82 -->
 
 # 12/08/2026
 

@@ -16,6 +16,7 @@
 - Corrección: trayectos: el último trayecto (distancia, duración, salida, llegada) se registra ahora en los vehículos que no transmiten su velocidad instantánea (p. ej. Opel Corsa eléctrico): la detección se basa entonces en el contacto. <!-- UC33 -->
 - Corrección: panel «Mis vehículos»: nombre del vehículo legible en el tema oscuro; se elimina el aviso informativo sobre OpenStreetMap. <!-- UC32 -->
 - Corrección: órdenes a distancia: cuando el vehículo rechaza una orden (rechazo «uin.response.ko», hasta ahora mostrado como «Sesión renovada, vuelva a intentarlo»), el plugin la reenvía automáticamente una vez, en menos de un minuto, como hace la herramienta de referencia. Si se rechaza de nuevo, el error se muestra claramente: «el vehículo no ha ejecutado la orden». <!-- UC18 -->
+- Corrección: market: el enlace de «vídeo» de relleno ya no aparece en la ficha del plugin. <!-- UC82 -->
 
 # 08/12/2026
 
