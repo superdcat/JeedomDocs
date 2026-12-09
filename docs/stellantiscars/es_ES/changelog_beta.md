@@ -2,6 +2,8 @@
 
 # 09/12/2026
 
+- **1.0.13 — Corrección: mosaico del vehículo**: el campo de la hora de programación es más ancho para que los minutos sigan visibles.
+- **1.0.12 — Evolución: panel «Mis vehículos»**: sin zona de domicilio definida, la dirección de las cargas y los trayectos ahora se busca siempre, domicilio incluido.
 - **1.0.11 — Evolución: panel «Mis vehículos»**: la pestaña Batería muestra por defecto la curva de la batería de 12 V en lugar de la autonomía (haga clic en la leyenda para mostrar la autonomía).
 - **1.0.11 — Añadido: panel «Mis vehículos»**: las pestañas Cargas y Trayectos muestran la dirección de los lugares (calle y ciudad, o solo ciudad), obtenida de OpenStreetMap; su domicilio nunca se envía y una opción de la configuración permite no enviar nada. Las direcciones de las cargas y trayectos pasados aparecen progresivamente.
 - **1.0.11 — Evolución: mosaico del vehículo**: la batería de 12 V sube junto al tiempo restante; la línea Programación ocupa todo el ancho, con la hora y una simple casilla «Programar» (marcada: carga a la hora elegida, desmarcada: carga inmediata); se retira la línea Revisión próxima (el comando sigue disponible para los escenarios).

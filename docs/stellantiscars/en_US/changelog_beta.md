@@ -2,6 +2,8 @@
 
 # 12/09/2026
 
+- **1.0.13 — Fix: vehicle tile**: the scheduling time field is wider so that the minutes remain visible.
+- **1.0.12 — Change: "My vehicles" panel**: without a home zone, the address of charges and trips is now always looked up, home included.
 - **1.0.11 — Change: "My vehicles" panel**: the Battery tab shows the 12 V battery curve by default instead of the range (click the legend to show the range).
 - **1.0.11 — Added: "My vehicles" panel**: the Charges and Trips tabs show the address of places (street and town, or town only), looked up with OpenStreetMap; your home is never sent, and a configuration option lets you send nothing. Addresses of past charges and trips appear gradually.
 - **1.0.11 — Change: vehicle tile**: the 12 V battery moves up next to the remaining time; the Schedule line spans the full width, with the time and a single "Schedule" checkbox (ticked: charge at the chosen time, unticked: charge immediately); the Service due line is removed (the command remains available for scenarios).

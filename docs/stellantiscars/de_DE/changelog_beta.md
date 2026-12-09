@@ -2,6 +2,8 @@
 
 # 09.12.2026
 
+- **1.0.13 — Korrektur: Fahrzeugkachel**: Das Feld für die geplante Uhrzeit ist breiter, damit die Minuten sichtbar bleiben.
+- **1.0.12 — Weiterentwicklung: Panel „Meine Fahrzeuge“**: Ohne Zuhause-Zone wird die Adresse von Ladevorgängen und Fahrten jetzt immer ermittelt, das Zuhause eingeschlossen.
 - **1.0.11 — Weiterentwicklung: Panel „Meine Fahrzeuge“**: Die Registerkarte Batterie zeigt standardmäßig die Kurve der 12-V-Batterie statt der Reichweite (auf die Legende klicken, um die Reichweite anzuzeigen).
 - **1.0.11 — Neu: Panel „Meine Fahrzeuge“**: Die Registerkarten Ladevorgänge und Fahrten zeigen die Adresse der Orte (Straße und Ort, oder nur Ort), ermittelt über OpenStreetMap; Ihr Zuhause wird nie gesendet, und eine Konfigurationsoption verhindert jedes Senden. Die Adressen vergangener Ladevorgänge und Fahrten erscheinen nach und nach.
 - **1.0.11 — Weiterentwicklung: Fahrzeugkachel**: Die 12-V-Batterie rückt neben die Restzeit; die Zeile Zeitplan nimmt die ganze Breite ein, mit der Uhrzeit und einem einfachen Kästchen „Planen“ (aktiviert: Laden zur gewählten Zeit, deaktiviert: sofortiges Laden); die Zeile Inspektion fällig entfällt (der Befehl bleibt für Szenarien verfügbar).

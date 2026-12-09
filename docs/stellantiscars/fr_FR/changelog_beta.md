@@ -2,6 +2,8 @@
 
 # 09/12/2026
 
+- **1.0.13 — Correctif : tuile du véhicule** : le champ de l'heure de programmation est élargi pour que les minutes restent visibles.
+- **1.0.12 — Évolution : panneau « Mes véhicules »** : sans zone domicile définie, l'adresse des charges et des trajets est maintenant toujours recherchée, domicile compris.
 - **1.0.11 — Évolution : panneau « Mes véhicules »** : l'onglet Batterie affiche par défaut la courbe de la batterie 12 V au lieu de l'autonomie (cliquez sur la légende pour afficher l'autonomie).
 - **1.0.11 — Ajout : panneau « Mes véhicules »** : les onglets Charges et Trajets affichent l'adresse des lieux (rue et ville, ou ville seule), trouvée auprès d'OpenStreetMap ; le domicile n'est jamais envoyé, et une option de la configuration permet de ne rien envoyer. Les adresses des charges et trajets passés apparaissent progressivement.
 - **1.0.11 — Évolution : tuile du véhicule** : la batterie 12 V remonte à côté du temps restant ; la ligne Programmation occupe toute la largeur, avec l'heure et une simple case « Programmer » (cochée : charge à l'heure choisie, décochée : charge immédiate) ; la ligne Révision proche est retirée (la commande reste disponible pour les scénarios).
