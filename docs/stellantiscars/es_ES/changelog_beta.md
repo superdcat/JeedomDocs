@@ -2,6 +2,9 @@
 
 # 09/12/2026
 
+- **1.0.4 — Evolución: mosaico del vehículo**: se retira la línea Alarma (la API solo indica que el servicio de alarma está activo, nunca si la alarma está armada) y el modo de carga (Normal o Rápida) se muestra en la sección Recarga.
+- **1.0.3 — Documentación**: descripción de la nueva pestaña Cargas (filtros, agrupaciones y totales, cálculo de las estimaciones, exportación CSV). <!-- UC28 -->
+- **1.0.3 — Añadido: panel « Mis vehículos »**: nueva pestaña Cargas que lista todas las cargas (en casa o fuera de casa, duración, niveles inicial y final, energía y coste estimados) con totales por año, mes o día y exportación CSV; las cargas anteriores se recuperan del historial y los periodos de carga se resaltan en el gráfico Batería. <!-- UC28 -->
 - **1.0.2 — Documentación**: descripción de las pestañas del panel « Mis vehículos » y de la nueva pantalla Batería (periodos, gráfico, zoom, estadísticas). <!-- UC27 -->
 - **1.0.2 — Añadido: panel « Mis vehículos »**: nueva pestaña Batería que traza el nivel de carga (o de combustible) y la autonomía en 24 horas, 7 días, 30 días, 1 año o fechas libres, con zoom, mínimo, máximo y variación, a partir del historial ya registrado por Jeedom. <!-- UC27 -->
 - **1.0.1 — Corrección: panel « Mis vehículos »**: la leyenda del mapa vuelve a ser legible con el tema claro.

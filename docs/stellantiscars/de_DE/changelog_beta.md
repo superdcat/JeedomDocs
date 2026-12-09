@@ -2,6 +2,9 @@
 
 # 09.12.2026
 
+- **1.0.4 — Weiterentwicklung: Fahrzeugkachel**: Die Zeile Alarm entfällt (die API meldet nur, dass der Alarmdienst aktiv ist, nie ob die Alarmanlage scharf ist), und der Lademodus (Normal oder Schnell) wird im Abschnitt Laden angezeigt.
+- **1.0.3 — Dokumentation**: Beschreibung des neuen Reiters Ladevorgänge (Filter, Gruppierungen und Summen, Berechnung der Schätzwerte, CSV-Export). <!-- UC28 -->
+- **1.0.3 — Neu: Panel „Meine Fahrzeuge“**: neuer Reiter Ladevorgänge, der alle Ladevorgänge auflistet (zu Hause oder unterwegs, Dauer, Ladestand zu Beginn und am Ende, geschätzte Energie und Kosten), mit Summen pro Jahr, Monat oder Tag und CSV-Export; frühere Ladevorgänge werden aus dem Verlauf übernommen und die Ladezeiträume im Batterie-Diagramm hervorgehoben. <!-- UC28 -->
 - **1.0.2 — Dokumentation**: Beschreibung der Reiter des Panels „Meine Fahrzeuge“ und des neuen Batterie-Bildschirms (Zeiträume, Diagramm, Zoom, Statistiken). <!-- UC27 -->
 - **1.0.2 — Neu: Panel „Meine Fahrzeuge“**: neuer Reiter Batterie, der Ladestand (bzw. Kraftstoffstand) und Reichweite über 24 Stunden, 7 Tage, 30 Tage, 1 Jahr oder freie Daten darstellt, mit Zoom, Minimum, Maximum und Veränderung, auf Basis des bereits von Jeedom aufgezeichneten Verlaufs. <!-- UC27 -->
 - **1.0.1 — Korrektur: Panel « Meine Fahrzeuge »**: Die Kartenlegende ist im hellen Design wieder lesbar.

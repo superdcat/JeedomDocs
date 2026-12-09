@@ -2,6 +2,9 @@
 
 # 12/09/2026
 
+- **1.0.4 — Change: vehicle tile**: the Alarm line is removed (the API only tells that the alarm service is active, never whether the alarm is armed) and the charging mode (Normal or Fast) is shown in the Charging section.
+- **1.0.3 — Documentation**: description of the new Charges tab (filters, groupings and totals, how estimates are calculated, CSV export). <!-- UC28 -->
+- **1.0.3 — Added: « My vehicles » panel**: new Charges tab listing every charging session (at home or away, duration, start and end levels, estimated energy and cost) with totals per year, month or day and a CSV export; past sessions are imported from the history and charging periods are highlighted on the Battery chart. <!-- UC28 -->
 - **1.0.2 — Documentation**: description of the « My vehicles » panel tabs and of the new Battery screen (periods, chart, zoom, statistics). <!-- UC27 -->
 - **1.0.2 — Added: « My vehicles » panel**: new Battery tab charting the charge level (or fuel level) and range over 24 hours, 7 days, 30 days, 1 year or custom dates, with zoom, minimum, maximum and change, from the history already recorded by Jeedom. <!-- UC27 -->
 - **1.0.1 — Fix: « My vehicles » panel**: the map legend is readable again in the light theme.

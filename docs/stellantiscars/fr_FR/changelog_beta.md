@@ -2,6 +2,9 @@
 
 # 09/12/2026
 
+- **1.0.4 — Évolution : tuile du véhicule** : la ligne Alarme est retirée (l'API indique seulement que le service d'alarme est actif, jamais si l'alarme est armée) et le mode de charge (Normale ou Rapide) s'affiche dans la section Recharge.
+- **1.0.3 — Documentation** : description du nouvel onglet Charges (filtres, regroupements et totaux, calcul des estimations, export CSV). <!-- UC28 -->
+- **1.0.3 — Ajout : panneau « Mes véhicules »** : nouvel onglet Charges qui liste toutes les charges (lieu domicile ou hors domicile, durée, niveaux de début et de fin, énergie et coût estimés) avec des totaux par année, mois ou jour et un export CSV ; les charges passées sont reprises de l'historique et les plages de charge sont surlignées sur le graphique Batterie. <!-- UC28 -->
 - **1.0.2 — Documentation** : description des onglets du panneau « Mes véhicules » et du nouvel écran Batterie (périodes, graphique, zoom, statistiques). <!-- UC27 -->
 - **1.0.2 — Ajout : panneau « Mes véhicules »** : nouvel onglet Batterie qui trace le niveau de charge (ou de carburant) et l'autonomie sur 24 heures, 7 jours, 30 jours, 1 an ou des dates libres, avec zoom, minimum, maximum et variation, à partir de l'historique déjà enregistré par Jeedom. <!-- UC27 -->
 - **1.0.1 — Correctif : panneau « Mes véhicules »** : la légende de la carte est de nouveau lisible en thème clair.
