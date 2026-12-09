@@ -106,7 +106,7 @@ El plugin consulta la nube IMOU periódicamente (cron). Hay dos presupuestos **d
   al acercarse al límite. Los estados «lentos» (tarjeta SD, abono cloud) se actualizan con
   baja frecuencia (una vez por hora) — y el abono cloud solo se consulta si lo ha activado
   (véase «Activar el seguimiento del abono cloud»).
-- **Cuota de DATOS** (volumen de la transmisión en vivo, ~3 GB/mes en el plan gratuito): el plugin proporciona una
+- **Cuota de DATOS** (volumen de la transmisión en vivo, ~2 GB/mes en el plan gratuito): el plugin proporciona una
   **estimación** (tiempo de visualización × tasa de bits configurada `dataBitrateKbps`, comparada con `dataQuotaGo`).
   Es un **indicador informativo**: el valor **real** es el del **portal de desarrolladores IMOU**,
   que es la fuente oficial. La API de IMOU no expone el consumo de datos real.
@@ -134,6 +134,14 @@ comandos de control y recibe metadatos de estado así como imágenes extraídas 
   una desviación de más de 5 minutos hace que IMOU rechace las solicitudes.
 - **Un cambio hecho en la app IMOU no aparece de inmediato** → normal, la actualización es
   periódica (sin notificación en tiempo real).
+- **Ya no se actualiza nada, el log muestra `OP1013` «Call interface times exceed limit (total)»** → el
+  crédito de llamadas de su cuenta IMOU está agotado. El plugin se pone entonces **en pausa** (un intento
+  por hora) en lugar de acumular errores. Compruebe el **saldo (Available Balance)** en la consola de
+  desarrollador de IMOU: si es **negativo**, aunque sea de 0,01 $, IMOU **no concede** los créditos
+  gratuitos del día 1 del mes. **Solución probada**: recargue el saldo (*Recharge* en la consola; **1 $ basta**,
+  se acepta PayPal). Los créditos del mes se **conceden de nuevo de inmediato**: compruebe en *My Resources*
+  que los contadores *Residue* han vuelto (≈ 30 000 llamadas, 2 GB de flujo). El plugin se reanuda solo en
+  menos de una hora.
 
 ## Limitaciones conocidas
 

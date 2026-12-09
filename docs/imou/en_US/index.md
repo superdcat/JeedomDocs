@@ -104,7 +104,7 @@ The plugin periodically polls the IMOU cloud (cron). Two **separate** budgets to
   when approaching the limit. "Slow" states (SD card, cloud subscription) are refreshed at
   low frequency (once per hour) — and cloud subscription is only polled if you have enabled it
   (see "Enabling cloud subscription monitoring").
-- **DATA quota** (live stream volume, ~3 GB/month on the free tier): the plugin provides an
+- **DATA quota** (live stream volume, ~2 GB/month on the free tier): the plugin provides an
   **estimate** (viewing time × configured bitrate `dataBitrateKbps`, compared against `dataQuotaGo`).
   This is an **informational indicator**: the **actual** value is shown in the **IMOU developer portal**,
   which is the authoritative source. The IMOU API does not expose actual data consumption.
@@ -132,6 +132,13 @@ control commands and receives state metadata as well as frames extracted from th
   a drift of more than 5 minutes causes IMOU to reject requests.
 - **A change made in the IMOU app does not appear immediately** → normal, refresh is
   periodic (no real-time notification).
+- **Nothing updates any more, log shows `OP1013` "Call interface times exceed limit (total)"** → your
+  IMOU account's call credit is exhausted. The plugin then **pauses** (one attempt per hour) instead of
+  piling up errors. Check the **Available Balance** in the IMOU developer console: if it is **negative**,
+  even by $0.01, IMOU **does not grant** the free credits on the 1st of the month. **Proven fix**: top
+  up the balance (*Recharge* in the console; **$1 is enough**, PayPal accepted). The month's credits are
+  **granted again immediately**: check in *My Resources* that the *Residue* counters are back (≈ 30,000 calls,
+  2 GB of flow). The plugin resumes on its own within the hour.
 
 ## Known limitations
 

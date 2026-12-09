@@ -107,7 +107,7 @@ Le plugin interroge le cloud IMOU périodiquement (cron). Deux budgets **distinc
   remontée à l'approche du plafond. Les états « lents » (carte SD, abonnement cloud) sont rafraîchis à
   faible fréquence (une fois par heure) — et l'abonnement cloud n'est interrogé que si vous l'avez activé
   (voir « Activer le suivi de l'abonnement cloud »).
-- **Quota de DATA** (volume du flux live, ~3 Go/mois sur le tier gratuit) : le plugin en donne une
+- **Quota de DATA** (volume du flux live, ~2 Go/mois sur le tier gratuit) : le plugin en donne une
   **estimation** (temps de visionnage × débit configuré `dataBitrateKbps`, comparée à `dataQuotaGo`).
   C'est un **indicateur informatif** : la valeur **réelle** est celle du **portail développeur IMOU**, qui
   fait foi. L'API IMOU n'expose pas la consommation data réelle.
@@ -135,6 +135,13 @@ des commandes de pilotage et reçoit des métadonnées d'état ainsi que des ima
   un écart de plus de 5 minutes fait rejeter les requêtes par IMOU.
 - **Un changement fait dans l'app IMOU n'apparaît pas tout de suite** → normal, le rafraîchissement est
   périodique (pas de notification temps réel).
+- **Plus rien ne se met à jour, log `OP1013` « Call interface times exceed limit (total) »** → le crédit
+  d'appels de votre compte IMOU est épuisé. Le plugin se met alors **en pause** (un essai par heure) au lieu
+  d'enchaîner les erreurs. Vérifiez sur la console développeur IMOU le **solde (Available Balance)** : s'il
+  est **négatif**, même de 0,01 $, IMOU **ne réattribue pas** les crédits gratuits du 1er du mois. **Solution
+  éprouvée** : rechargez le solde (*Recharge* sur la console ; **1 $ suffit**, paiement PayPal accepté). Les
+  crédits du mois sont **réattribués aussitôt** : vérifiez dans *My Resources* que les compteurs *Residue*
+  sont revenus (≈ 30 000 appels, 2 Go de flux). Le plugin reprend tout seul dans l'heure, sans rien faire.
 
 ## Limites connues
 

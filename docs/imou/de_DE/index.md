@@ -103,7 +103,7 @@ Das Plugin fragt die IMOU-Cloud periodisch ab (Cron). Zwei **getrennte** Budgets
   bei Annäherung an das Limit ausgegeben. „Langsame" Zustände (SD-Karte, Cloud-Abonnement) werden mit
   niedriger Frequenz aktualisiert (einmal pro Stunde) — und Cloud-Abonnement wird nur abgefragt, wenn Sie es aktiviert haben
   (siehe „Cloud-Abonnement-Überwachung aktivieren").
-- **DATEN-Kontingent** (Live-Stream-Volumen, ~3 GB/Monat beim kostenlosen Tarif): Das Plugin liefert eine
+- **DATEN-Kontingent** (Live-Stream-Volumen, ~2 GB/Monat beim kostenlosen Tarif): Das Plugin liefert eine
   **Schätzung** (Betrachtungszeit × konfigurierte Bitrate `dataBitrateKbps`, verglichen mit `dataQuotaGo`).
   Dies ist ein **informativer Indikator**: Der **tatsächliche** Wert ist im **IMOU-Entwicklerportal** zu finden,
   das maßgeblich ist. Die IMOU-API stellt den tatsächlichen Datenverbrauch nicht bereit.
@@ -131,6 +131,14 @@ Steuerungsbefehle und empfängt Statusmetadaten sowie aus dem Live-Stream extrah
   eine Abweichung von mehr als 5 Minuten führt dazu, dass IMOU-Anfragen abgelehnt werden.
 - **Eine Änderung in der IMOU-App erscheint nicht sofort** → normal, die Aktualisierung erfolgt
   periodisch (keine Echtzeit-Benachrichtigung).
+- **Nichts wird mehr aktualisiert, Log zeigt `OP1013` „Call interface times exceed limit (total)"** →
+  das Aufrufguthaben Ihres IMOU-Kontos ist aufgebraucht. Das Plugin **pausiert** dann (ein Versuch pro
+  Stunde), statt Fehler anzuhäufen. Prüfen Sie in der IMOU-Entwicklerkonsole den **Kontostand (Available
+  Balance)**: Ist er **negativ**, auch nur um 0,01 $, gewährt IMOU das Freikontingent am 1. des Monats
+  **nicht**. **Bewährte Lösung**: Guthaben aufladen (*Recharge* in der Konsole; **1 $
+  genügt**, Zahlung per PayPal möglich). Das Monatskontingent wird **sofort wieder gewährt**: Prüfen Sie
+  unter *My Resources*, dass die *Residue*-Zähler zurück sind (≈ 30.000 Aufrufe, 2 GB Datenvolumen). Das
+  Plugin nimmt den Betrieb innerhalb einer Stunde selbst wieder auf.
 
 ## Bekannte Einschränkungen
 
