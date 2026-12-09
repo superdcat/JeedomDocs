@@ -2,76 +2,79 @@
 
 # 12/09/2026
 
-- Change: continued internal reorganisation of the plugin code, now arranged by feature, with no change in behaviour. <!-- UC94 -->
-- Fix: vehicle tile: the charging state shows "Not charging" instead of "Unplugged" when the car is plugged in but not charging (power cut, load shedding).
-- Fix: trips: the last trip (distance, duration, start, end) is now recorded on vehicles that do not report their instantaneous speed (e.g. Opel Corsa Electric): detection then relies on the ignition state. <!-- UC33 -->
-- Fix: "My vehicles" panel: vehicle name readable in dark theme; OpenStreetMap information banner removed. <!-- UC32 -->
-- Fix: remote commands: when the vehicle refuses a command ("uin.response.ko" refusal, until now shown as "Session renewed, please try again"), the plugin automatically resends it once, within a minute, as the reference tool does. If it is refused again, the failure is shown clearly: "the vehicle did not execute the command". <!-- UC18 -->
-- Fix: market: the placeholder "video" link no longer appears on the plugin page. <!-- UC82 -->
-- Change: vehicle tile: the connection status is now shown by two icons, one for data reading and one for remote control, crossed out until remote control is activated by SMS.
-- Change: vehicle tile: the wake-up button (wake up and refresh data) is now to the right of the title, identical to the refresh button of other plugins (size, colour, position).
-- Fix: the wake-up button now refreshes the data first without waking the car, and only wakes it if that data is more than 5 minutes old (10 minutes while driving or charging): no more needless wake-up of a moving vehicle.
-- Change: "My vehicles" panel: a single map now shows all your vehicles, each with its own colour, and your home; a legend lets you centre the map on a vehicle, the map automatically fits all positions, zooms with the mouse wheel and follows movements live. A new box in the plugin options lets you hide your home from this panel. <!-- UC35 -->
-- Documentation: description of the single map of the "My vehicles" panel, its legend and where the home position comes from. <!-- UC35 -->
-- Fix: maintenance now shows « Next service » (the odometer reading at which the service is due) instead of « Distance to service », and the « service due soon » alert now fires based on the kilometres actually left to drive.
-- Change: first stable release (1.0). New features are now published first in the beta version, with their own changelog, then grouped into the stable version once validated.
+- **1.0.2 — Documentation**: description of the « My vehicles » panel tabs and of the new Battery screen (periods, chart, zoom, statistics). <!-- UC27 -->
+- **1.0.2 — Added: « My vehicles » panel**: new Battery tab charting the charge level (or fuel level) and range over 24 hours, 7 days, 30 days, 1 year or custom dates, with zoom, minimum, maximum and change, from the history already recorded by Jeedom. <!-- UC27 -->
+- **1.0.1 — Fix: « My vehicles » panel**: the map legend is readable again in the light theme.
+- **Change**: continued internal reorganisation of the plugin code, now arranged by feature, with no change in behaviour. <!-- UC94 -->
+- **Fix: vehicle tile**: the charging state shows "Not charging" instead of "Unplugged" when the car is plugged in but not charging (power cut, load shedding).
+- **Fix: trips**: the last trip (distance, duration, start, end) is now recorded on vehicles that do not report their instantaneous speed (e.g. Opel Corsa Electric): detection then relies on the ignition state. <!-- UC33 -->
+- **Fix: "My vehicles" panel**: vehicle name readable in dark theme; OpenStreetMap information banner removed. <!-- UC32 -->
+- **Fix: remote commands**: when the vehicle refuses a command ("uin.response.ko" refusal, until now shown as "Session renewed, please try again"), the plugin automatically resends it once, within a minute, as the reference tool does. If it is refused again, the failure is shown clearly: "the vehicle did not execute the command". <!-- UC18 -->
+- **Fix: market**: the placeholder "video" link no longer appears on the plugin page. <!-- UC82 -->
+- **Change: vehicle tile**: the connection status is now shown by two icons, one for data reading and one for remote control, crossed out until remote control is activated by SMS.
+- **Change: vehicle tile**: the wake-up button (wake up and refresh data) is now to the right of the title, identical to the refresh button of other plugins (size, colour, position).
+- **Fix**: the wake-up button now refreshes the data first without waking the car, and only wakes it if that data is more than 5 minutes old (10 minutes while driving or charging): no more needless wake-up of a moving vehicle.
+- **Change: "My vehicles" panel**: a single map now shows all your vehicles, each with its own colour, and your home; a legend lets you centre the map on a vehicle, the map automatically fits all positions, zooms with the mouse wheel and follows movements live. A new box in the plugin options lets you hide your home from this panel. <!-- UC35 -->
+- **Documentation**: description of the single map of the "My vehicles" panel, its legend and where the home position comes from. <!-- UC35 -->
+- **Fix**: maintenance now shows « Next service » (the odometer reading at which the service is due) instead of « Distance to service », and the « service due soon » alert now fires based on the kilometres actually left to drive.
+- **Change**: first stable release (1.0). New features are now published first in the beta version, with their own changelog, then grouped into the stable version once validated.
 
 # 12/08/2026
 
-- Added: new « Export diagnostics » button (Advanced settings and troubleshooting): it downloads an anonymised text file, built without any call to the API or the vehicle, to review and then attach to a support request. <!-- UC66 -->
-- Documentation: new « Asking for help » section: switch logs to debug, reproduce the problem, then export, review and attach the diagnostics file. <!-- UC66 -->
-- Fix: the position map is displayed again: the map service it relied on has disappeared, it is now shown by an interactive OpenStreetMap map built into the plugin (widget, mobile app and "My vehicles" panel), updated live. The vehicle identification number (VIN) no longer appears in clear text in debug logs.
-- Fix: the charging state (charging, cable plugged in, remaining time, rate, mode and delayed charge time) is displayed again; the plugin was reading this data from a location the API no longer uses.
-- Added: new vehicle tile on the dashboard: battery or fuel gauge with range, status sentence, photo, mini-map of the last position, round buttons (charging, preconditioning and locking as toggles) and Charging, Air conditioning, Vehicle and Maintenance sections; the equipment option "Use the standard Jeedom widget" restores the previous display. <!-- UC56 -->
-- Fix: the French command names "Nombre d’alertes actives", "État de l’alarme" and "Programmer l’heure de charge (HHMM)" get their apostrophe back. <!-- UC56 -->
-- Documentation: the documentation describes the new vehicle tile and its display options. <!-- UC56 -->
-- Added: when the vehicle does not confirm a remote command (wake-up, charging, preconditioning, locking) within 5 minutes, « Dernier résultat commande » (last command result) now shows « Sans confirmation du véhicule » (no confirmation from the vehicle) instead of staying on « Acceptée », the Health page line turns red and a help message explains what to do; nothing is ever resent automatically. <!-- UC80 -->
-- Documentation: new « Command left without confirmation from the vehicle » section in the Supervision part. <!-- UC80 -->
-- Change: automatic wake-up no longer wakes the vehicle on a fixed schedule but only when its data is stale (threshold growing up to 6 h when parked, 5 min while actively charging), and it pauses below an adjustable 12 V battery floor (60% by default). <!-- UC78 -->
-- Documentation: new section on adaptive automatic wake-up (thresholds, 12 V battery floor, cases where no wake-up is attempted). <!-- UC78 -->
-- Change: internal reorganisation of the plugin code, with no change in behaviour. <!-- UC91 -->
-- Fix: the map (widget, vehicle tile and "My vehicles" panel) is finally displayed: its script was blocked by Jeedom's web server security.
-- Change: in Debug logs, each poll shows the charging values returned by the API (status, cable, remaining time, rate, mode), to ease troubleshooting.
-- Fix: the titles and texts of the collapsible areas on the plugin page are readable again in the light theme.
-- Change: home zone: when no coordinates are entered in the plugin, Jeedom's (Settings > System > Configuration) are used; a checkbox lets you opt out.
-- Added: signing in to your account no longer requires the browser console: after logging in on the brand's website, just copy the address of the "This site can't be reached" page and paste it into the plugin; the previous method remains available through a link. <!-- UC68 -->
-- Documentation: account sign-in documentation rewritten around copying the address shown by the browser, with the console method as a fallback. <!-- UC68 -->
-- Fix: adaptive automatic wake-up: while charging, wake-ups now happen at most every 30 min by default (instead of 5), so the vehicle is not woken dozens of times per night.
-- Change: the distance to home is now expressed in kilometres (one decimal); remember to update scenarios that compared it with a value in metres.
-- Fix: account connection: back to the app's return address (the "localhost" method is blocked by the login site); the configuration page summarises how to get the URL from the browser console, with a link to the detailed procedure.
-- Documentation: plugin description on the Market updated (remote control, tile, panel, multi-account).
-- Documentation: placeholder « forum » and « video » links removed from the plugin page.
-- Documentation: link to the Jeedom forum topic added to the plugin page.
-- Change: configuration page: the connection steps and getting the URL from the console are merged into a single list at the top of the account card.
-- Change: configuration page: the login step now mentions the consent page (“Continue”) instead of an error page.
-- Change: vehicle tile: default width increased to 400 px on the dashboard, to show more information without scrolling. A manually set width is kept.
-- Documentation: new troubleshooting note for when the daemon does not start because its port (55009 by default) is already used by another plugin.
-- Fix: horn and lights: a manufacturer refusal "service not available for this vehicle" is now shown as such, instead of "session renewed, please retry" followed by a useless token renewal.
-- Fix: vehicle tile: the failure message of a command no longer shows HTML code, only the cause of the failure.
-- Fix: charging: the charging rate is 0 when not charging (the API returned a value while driving) and "Schedule 00:00" is no longer shown when no charge is scheduled.
-- Added: the plugin detects which remote functions the manufacturer refuses for each vehicle (horn, lights, locking, charging, preconditioning) and removes their buttons; the equipment page shows their status and lets you discover them or show them all again. <!-- UC93 -->
-- Documentation: new “Remote functions” section: automatic learning, discovery and re-display of functions. <!-- UC93 -->
-- Fix: command left unconfirmed: a late response from the vehicle (success or failure) removes the help message, so that only one message is shown. <!-- UC80 -->
+- **Added**: new « Export diagnostics » button (Advanced settings and troubleshooting): it downloads an anonymised text file, built without any call to the API or the vehicle, to review and then attach to a support request. <!-- UC66 -->
+- **Documentation: new « Asking for help » section**: switch logs to debug, reproduce the problem, then export, review and attach the diagnostics file. <!-- UC66 -->
+- **Fix: the position map is displayed again**: the map service it relied on has disappeared, it is now shown by an interactive OpenStreetMap map built into the plugin (widget, mobile app and "My vehicles" panel), updated live. The vehicle identification number (VIN) no longer appears in clear text in debug logs.
+- **Fix**: the charging state (charging, cable plugged in, remaining time, rate, mode and delayed charge time) is displayed again; the plugin was reading this data from a location the API no longer uses.
+- **Added: new vehicle tile on the dashboard**: battery or fuel gauge with range, status sentence, photo, mini-map of the last position, round buttons (charging, preconditioning and locking as toggles) and Charging, Air conditioning, Vehicle and Maintenance sections; the equipment option "Use the standard Jeedom widget" restores the previous display. <!-- UC56 -->
+- **Fix**: the French command names "Nombre d’alertes actives", "État de l’alarme" and "Programmer l’heure de charge (HHMM)" get their apostrophe back. <!-- UC56 -->
+- **Documentation**: the documentation describes the new vehicle tile and its display options. <!-- UC56 -->
+- **Added**: when the vehicle does not confirm a remote command (wake-up, charging, preconditioning, locking) within 5 minutes, « Dernier résultat commande » (last command result) now shows « Sans confirmation du véhicule » (no confirmation from the vehicle) instead of staying on « Acceptée », the Health page line turns red and a help message explains what to do; nothing is ever resent automatically. <!-- UC80 -->
+- **Documentation**: new « Command left without confirmation from the vehicle » section in the Supervision part. <!-- UC80 -->
+- **Change**: automatic wake-up no longer wakes the vehicle on a fixed schedule but only when its data is stale (threshold growing up to 6 h when parked, 5 min while actively charging), and it pauses below an adjustable 12 V battery floor (60% by default). <!-- UC78 -->
+- **Documentation**: new section on adaptive automatic wake-up (thresholds, 12 V battery floor, cases where no wake-up is attempted). <!-- UC78 -->
+- **Change**: internal reorganisation of the plugin code, with no change in behaviour. <!-- UC91 -->
+- **Fix**: the map (widget, vehicle tile and "My vehicles" panel) is finally displayed: its script was blocked by Jeedom's web server security.
+- **Change**: in Debug logs, each poll shows the charging values returned by the API (status, cable, remaining time, rate, mode), to ease troubleshooting.
+- **Fix**: the titles and texts of the collapsible areas on the plugin page are readable again in the light theme.
+- **Change: home zone**: when no coordinates are entered in the plugin, Jeedom's (Settings > System > Configuration) are used; a checkbox lets you opt out.
+- **Added**: signing in to your account no longer requires the browser console: after logging in on the brand's website, just copy the address of the "This site can't be reached" page and paste it into the plugin; the previous method remains available through a link. <!-- UC68 -->
+- **Documentation**: account sign-in documentation rewritten around copying the address shown by the browser, with the console method as a fallback. <!-- UC68 -->
+- **Fix: adaptive automatic wake-up**: while charging, wake-ups now happen at most every 30 min by default (instead of 5), so the vehicle is not woken dozens of times per night.
+- **Change**: the distance to home is now expressed in kilometres (one decimal); remember to update scenarios that compared it with a value in metres.
+- **Fix: account connection**: back to the app's return address (the "localhost" method is blocked by the login site); the configuration page summarises how to get the URL from the browser console, with a link to the detailed procedure.
+- **Documentation**: plugin description on the Market updated (remote control, tile, panel, multi-account).
+- **Documentation**: placeholder « forum » and « video » links removed from the plugin page.
+- **Documentation**: link to the Jeedom forum topic added to the plugin page.
+- **Change: configuration page**: the connection steps and getting the URL from the console are merged into a single list at the top of the account card.
+- **Change: configuration page**: the login step now mentions the consent page (“Continue”) instead of an error page.
+- **Change: vehicle tile**: default width increased to 400 px on the dashboard, to show more information without scrolling. A manually set width is kept.
+- **Documentation**: new troubleshooting note for when the daemon does not start because its port (55009 by default) is already used by another plugin.
+- **Fix: horn and lights**: a manufacturer refusal "service not available for this vehicle" is now shown as such, instead of "session renewed, please retry" followed by a useless token renewal.
+- **Fix: vehicle tile**: the failure message of a command no longer shows HTML code, only the cause of the failure.
+- **Fix: charging**: the charging rate is 0 when not charging (the API returned a value while driving) and "Schedule 00:00" is no longer shown when no charge is scheduled.
+- **Added**: the plugin detects which remote functions the manufacturer refuses for each vehicle (horn, lights, locking, charging, preconditioning) and removes their buttons; the equipment page shows their status and lets you discover them or show them all again. <!-- UC93 -->
+- **Documentation: new “Remote functions” section**: automatic learning, discovery and re-display of functions. <!-- UC93 -->
+- **Fix: command left unconfirmed**: a late response from the vehicle (success or failure) removes the help message, so that only one message is shown. <!-- UC80 -->
 
 # 12/07/2026
 
-- Added: three new hidden info commands per vehicle (« État connexion compte » – account connection state, « État pilotage à distance » – remote control state, « Âge dernière synchronisation » – last synchronisation age) let a scenario (email, notification…) trigger when the account connection or remote control is lost, or when data stops updating; an alert appears in the message centre after 3 h without synchronisation, and the Health page shows the same states. <!-- UC79 -->
-- Change: a remote control command is now refused immediately, with an explicit message, when the MQTT daemon is stopped, blocked or reconnecting (instead of being sent into the void), and a network outage while renewing the remote control token no longer forces you to reactivate remote control. <!-- UC79 -->
-- Documentation: new documentation section on supervision: being notified of a lost connection. <!-- UC79 -->
-- Fix: restoring an authentication backup no longer logs the account out (the current session is kept instead of being replaced by the stale one from the backup); « Renew remote token » now reports the real cause of a failure (quota, OTP server, dependencies) and no longer deletes the OTP device, which used to force spending an activation SMS.
-- Fix: the remote control token now renews itself without SMS (at most 3 times a day) when it is revoked, and the OTP device no longer gets out of sync after a failure or a backup restore
-- Added: no more need to extract or enter the Client ID and Client Secret: choose your account's brand and country, then log in; these fields remain available, optional, under « Advanced settings (optional) », and a dedicated message is shown if the manufacturer rejects the credentials. <!-- UC65 -->
-- Documentation: configuration documentation revised: brand and country are enough, OAuth credentials become optional (automatic or manual extraction as a fallback). <!-- UC65 -->
-- Fix: the account connection now survives box restarts and power cuts as well as a Jeedom cache flush, the remote control token is no longer lost on a transient error and is kept alive even when the daemon is stopped, and reconnection messages offer an « Open the plugin configuration » link. <!-- UC64 -->
-- Documentation: documentation on account connection, remote control and supervision updated: session kept across restarts, token maintenance with the daemon stopped, alert only if automatic renewal fails. <!-- UC64 -->
-- Added: a vehicle's basic information (doors, preconditioning, energy, position, mileage) is no longer created when the API never returns the matching data for that vehicle, and a new "Detected data blocks" field on the equipment page shows what the API has already returned; data that stops being returned never deletes a command or its history. <!-- UC55 -->
-- Documentation: new "Which commands are created for my vehicle?" section explaining why the list of commands varies from one vehicle to another and how to read the "Detected data blocks" field. <!-- UC55 -->
-- Added: the configuration page becomes a three-step wizard (Connection, Vehicles, Remote commands) with a progress bar and status badges; technical settings are folded into "Advanced settings and troubleshooting" and the displayed return address follows the selected brand. <!-- UC63 -->
-- Documentation: the configuration documentation describes the new three-step flow, each brand's return address and how to find it in Firefox and Chrome/Edge. <!-- UC63 -->
-- Fix: the GPS position is updated again (it is read from the vehicle data instead of a separate call that was failing), which also reduces the number of API calls; the 6 OTP codes per day quota is no longer reset by clearing the cache and its message shows when it frees up; the Jeedom API key no longer appears in the daemon log in debug mode; the lock state is recognised whatever format the API returns
-- Change: the Usage statistics page shows the per-endpoint call breakdown in a table
-- Added: each vehicle's configuration page shows its picture (model photo, otherwise the brand badge) at the top of the Device tab, as in the vehicle list. <!-- UC57 -->
-- Documentation: the documentation explains where the vehicle picture comes from (model or brand), how it is updated and the required Jeedom version. <!-- UC57 -->
+- **Added**: three new hidden info commands per vehicle (« État connexion compte » – account connection state, « État pilotage à distance » – remote control state, « Âge dernière synchronisation » – last synchronisation age) let a scenario (email, notification…) trigger when the account connection or remote control is lost, or when data stops updating; an alert appears in the message centre after 3 h without synchronisation, and the Health page shows the same states. <!-- UC79 -->
+- **Change**: a remote control command is now refused immediately, with an explicit message, when the MQTT daemon is stopped, blocked or reconnecting (instead of being sent into the void), and a network outage while renewing the remote control token no longer forces you to reactivate remote control. <!-- UC79 -->
+- **Documentation: new documentation section on supervision**: being notified of a lost connection. <!-- UC79 -->
+- **Fix**: restoring an authentication backup no longer logs the account out (the current session is kept instead of being replaced by the stale one from the backup); « Renew remote token » now reports the real cause of a failure (quota, OTP server, dependencies) and no longer deletes the OTP device, which used to force spending an activation SMS.
+- **Fix**: the remote control token now renews itself without SMS (at most 3 times a day) when it is revoked, and the OTP device no longer gets out of sync after a failure or a backup restore
+- **Added**: no more need to extract or enter the Client ID and Client Secret: choose your account's brand and country, then log in; these fields remain available, optional, under « Advanced settings (optional) », and a dedicated message is shown if the manufacturer rejects the credentials. <!-- UC65 -->
+- **Documentation: configuration documentation revised**: brand and country are enough, OAuth credentials become optional (automatic or manual extraction as a fallback). <!-- UC65 -->
+- **Fix**: the account connection now survives box restarts and power cuts as well as a Jeedom cache flush, the remote control token is no longer lost on a transient error and is kept alive even when the daemon is stopped, and reconnection messages offer an « Open the plugin configuration » link. <!-- UC64 -->
+- **Documentation**: documentation on account connection, remote control and supervision updated: session kept across restarts, token maintenance with the daemon stopped, alert only if automatic renewal fails. <!-- UC64 -->
+- **Added**: a vehicle's basic information (doors, preconditioning, energy, position, mileage) is no longer created when the API never returns the matching data for that vehicle, and a new "Detected data blocks" field on the equipment page shows what the API has already returned; data that stops being returned never deletes a command or its history. <!-- UC55 -->
+- **Documentation**: new "Which commands are created for my vehicle?" section explaining why the list of commands varies from one vehicle to another and how to read the "Detected data blocks" field. <!-- UC55 -->
+- **Added**: the configuration page becomes a three-step wizard (Connection, Vehicles, Remote commands) with a progress bar and status badges; technical settings are folded into "Advanced settings and troubleshooting" and the displayed return address follows the selected brand. <!-- UC63 -->
+- **Documentation**: the configuration documentation describes the new three-step flow, each brand's return address and how to find it in Firefox and Chrome/Edge. <!-- UC63 -->
+- **Fix**: the GPS position is updated again (it is read from the vehicle data instead of a separate call that was failing), which also reduces the number of API calls; the 6 OTP codes per day quota is no longer reset by clearing the cache and its message shows when it frees up; the Jeedom API key no longer appears in the daemon log in debug mode; the lock state is recognised whatever format the API returns
+- **Change**: the Usage statistics page shows the per-endpoint call breakdown in a table
+- **Added**: each vehicle's configuration page shows its picture (model photo, otherwise the brand badge) at the top of the Device tab, as in the vehicle list. <!-- UC57 -->
+- **Documentation**: the documentation explains where the vehicle picture comes from (model or brand), how it is updated and the required Jeedom version. <!-- UC57 -->
 
 # 12/05/2026
 
