@@ -18,6 +18,7 @@
 - Fix: remote commands: when the vehicle refuses a command ("uin.response.ko" refusal, until now shown as "Session renewed, please try again"), the plugin automatically resends it once, within a minute, as the reference tool does. If it is refused again, the failure is shown clearly: "the vehicle did not execute the command". <!-- UC18 -->
 - Fix: market: the placeholder "video" link no longer appears on the plugin page. <!-- UC82 -->
 - Change: vehicle tile: the connection status is now shown by two icons, one for data reading and one for remote control, crossed out until remote control is activated by SMS.
+- Change: vehicle tile: the wake-up button (wake up and refresh data) is now to the right of the title, like the refresh button of other plugins.
 
 # 12/08/2026
 

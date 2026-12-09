@@ -470,8 +470,10 @@ au plugin, à la place de la liste de commandes habituelle de Jeedom. Elle regro
   SMS, à renouveler, ou réservé au compte principal). Survolez-le pour lire le détail.
 - **Photo** du véhicule et **mini-carte** de sa dernière position, avec un lien vers la carte
   complète. La mini-carte est absente quand aucune position n'est connue ou en mode vie privée.
-- **Rangée de boutons ronds** : réveil, charge, préconditionnement, verrouillage (bouton à bascule),
-  klaxon, feux. Une bascule dont l'état est inconnu est grisée. Le **déverrouillage demande une
+- **Bouton de réveil** (flèches circulaires) à droite du titre : réveille le véhicule et rafraîchit
+  ses données.
+- **Rangée de boutons ronds** : charge, préconditionnement, verrouillage (bouton à bascule), klaxon,
+  feux. Une bascule dont l'état est inconnu est grisée. Le **déverrouillage demande une
   confirmation**. Une ligne affiche le **résultat de la dernière commande**.
 - **Sections** Recharge, Climatisation, Véhicule et Entretien. Entretien est mis en évidence quand une
   révision approche ou qu'une alerte est active.

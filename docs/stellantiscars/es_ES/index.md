@@ -472,7 +472,9 @@ plugin, en lugar de la lista de comandos habitual de Jeedom. Reúne:
   por renovar o reservado a la cuenta principal). Páselo por encima con el ratón para ver el detalle.
 - **Foto** del vehículo y **minimapa** de su última posición, con un enlace al mapa completo. El
   minimapa no aparece cuando no se conoce ninguna posición o en modo privacidad.
-- **Fila de botones redondos**: despertar, carga, preacondicionamiento, bloqueo (botón de
+- **Botón de despertar** (flechas circulares) a la derecha del título: despierta el vehículo y
+  actualiza sus datos.
+- **Fila de botones redondos**: carga, preacondicionamiento, bloqueo (botón de
   alternancia), claxon, luces. Un botón de alternancia con estado desconocido aparece en gris. **El
   desbloqueo pide confirmación** («¿Desbloquear el vehículo?»). Una línea muestra el **resultado del
   último comando**.

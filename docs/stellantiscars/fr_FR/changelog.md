@@ -18,6 +18,7 @@
 - Correctif : commandes à distance : quand le véhicule refuse une commande (refus « uin.response.ko », jusqu'ici affiché « Session renouvelée, veuillez réessayer »), le plugin la renvoie automatiquement une fois, dans la minute, comme le fait l'outil de référence. En cas de second refus, l'échec est affiché clairement : « le véhicule n'a pas exécuté la commande ». <!-- UC18 -->
 - Correctif : market : le lien « vidéo » factice n'apparaît plus sur la fiche du plugin. <!-- UC82 -->
 - Évolution : tuile du véhicule : l'état de connexion est désormais affiché par deux pictogrammes, l'un pour la lecture des données, l'autre pour le pilotage à distance, barré tant que le pilotage n'est pas activé par SMS.
+- Évolution : tuile du véhicule : le bouton de réveil (réveiller et rafraîchir les données) est désormais à droite du titre, comme le bouton d'actualisation des autres plugins.
 
 # 08/12/2026
 

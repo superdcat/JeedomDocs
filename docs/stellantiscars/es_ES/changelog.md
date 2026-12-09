@@ -18,6 +18,7 @@
 - Corrección: órdenes a distancia: cuando el vehículo rechaza una orden (rechazo «uin.response.ko», hasta ahora mostrado como «Sesión renovada, vuelva a intentarlo»), el plugin la reenvía automáticamente una vez, en menos de un minuto, como hace la herramienta de referencia. Si se rechaza de nuevo, el error se muestra claramente: «el vehículo no ha ejecutado la orden». <!-- UC18 -->
 - Corrección: market: el enlace de «vídeo» de relleno ya no aparece en la ficha del plugin. <!-- UC82 -->
 - Evolución: ficha del vehículo: el estado de conexión se muestra ahora con dos iconos, uno para la lectura de datos y otro para el control remoto, tachado mientras el control remoto no esté activado por SMS.
+- Evolución: ficha del vehículo: el botón de despertar (despertar y actualizar los datos) está ahora a la derecha del título, como el botón de actualización de otros plugins.
 
 # 08/12/2026
 

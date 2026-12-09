@@ -486,7 +486,9 @@ dargestellt, anstelle der üblichen Jeedom-Befehlsliste. Sie vereint:
   nicht per SMS aktiviert, zu erneuern oder dem Hauptkonto vorbehalten). Für Details mit der Maus darüberfahren.
 - **Foto** des Fahrzeugs und **Minikarte** der letzten Position, mit einem Link zur vollständigen
   Karte. Die Minikarte fehlt, wenn keine Position bekannt ist oder im Privatsphäre-Modus.
-- **Reihe runder Schaltflächen**: Aufwecken, Laden, Vorklimatisierung, Verriegelung
+- **Aufweck-Schaltfläche** (kreisförmige Pfeile) rechts neben dem Titel: weckt das Fahrzeug auf und
+  aktualisiert seine Daten.
+- **Reihe runder Schaltflächen**: Laden, Vorklimatisierung, Verriegelung
   (Umschaltknopf), Hupe, Licht. Ein Umschalter mit unbekanntem Zustand ist ausgegraut. **Das
   Entriegeln verlangt eine Bestätigung** („Fahrzeug entriegeln?"). Eine Zeile zeigt das **Ergebnis
   des letzten Befehls**.

@@ -457,7 +457,9 @@ the usual Jeedom command list. It brings together:
   the primary account). Hover over it for details.
 - **Photo** of the vehicle and **mini-map** of its last position, with a link to the full map. The
   mini-map is absent when no position is known or in privacy mode.
-- **Row of round buttons**: wake-up, charge, preconditioning, lock (toggle button), horn, lights. A
+- **Wake-up button** (circular arrows) to the right of the title: wakes the vehicle up and refreshes
+  its data.
+- **Row of round buttons**: charge, preconditioning, lock (toggle button), horn, lights. A
   toggle whose state is unknown is greyed out. **Unlocking asks for confirmation** ("Unlock the
   vehicle?"). A line shows the **result of the last command**.
 - **Sections** Charging, Climate, Vehicle and Maintenance. Maintenance is highlighted when a service
