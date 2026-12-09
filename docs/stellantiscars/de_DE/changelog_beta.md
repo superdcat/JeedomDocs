@@ -2,6 +2,10 @@
 
 # 09.12.2026
 
+- **1.0.11 — Weiterentwicklung: Panel „Meine Fahrzeuge“**: Die Registerkarte Batterie zeigt standardmäßig die Kurve der 12-V-Batterie statt der Reichweite (auf die Legende klicken, um die Reichweite anzuzeigen).
+- **1.0.11 — Neu: Panel „Meine Fahrzeuge“**: Die Registerkarten Ladevorgänge und Fahrten zeigen die Adresse der Orte (Straße und Ort, oder nur Ort), ermittelt über OpenStreetMap; Ihr Zuhause wird nie gesendet, und eine Konfigurationsoption verhindert jedes Senden. Die Adressen vergangener Ladevorgänge und Fahrten erscheinen nach und nach.
+- **1.0.11 — Weiterentwicklung: Fahrzeugkachel**: Die 12-V-Batterie rückt neben die Restzeit; die Zeile Zeitplan nimmt die ganze Breite ein, mit der Uhrzeit und einem einfachen Kästchen „Planen“ (aktiviert: Laden zur gewählten Zeit, deaktiviert: sofortiges Laden); die Zeile Inspektion fällig entfällt (der Befehl bleibt für Szenarien verfügbar).
+- **1.0.10 — Korrektur: Deaktivierung des Plugins**: Nach dem Deaktivieren und erneuten Aktivieren des Plugins ist keine neue SMS mehr nötig; die Aktivierung der Fernsteuerung bleibt erhalten (bei der Deinstallation wird sie weiterhin gelöscht).
 - **1.0.9 — Neu: Fahrzeugkachel**: In der Zeile Zeitplan lassen sich die Startzeit des Ladens wählen und zwischen sofortigem und geplantem Laden umschalten; die Zeile Privatsphäre-Modus entfällt (die Position bleibt in diesem Modus verborgen).
 - **1.0.8 — Korrektur: Wartung**: Der Inspektionswert ist tatsächlich die noch zu fahrende Strecke (beim Fahren festgestellt); der Befehl heißt jetzt « Inspektion in », und die Warnung « Inspektion bald fällig » vergleicht wieder diese Strecke mit dem Schwellenwert.
 - **1.0.7 — Dokumentation**: Beschreibung des neuen Reiters Fahrten (Liste, Summen, Karte, CSV-Export) und seiner Grenzen: ungefährer Verlauf, geschätzter Verbrauch, Privatmodus, ausgeblendetes Zuhause <!-- UC36 -->

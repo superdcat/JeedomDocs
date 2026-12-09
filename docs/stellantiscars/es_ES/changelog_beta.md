@@ -2,6 +2,10 @@
 
 # 09/12/2026
 
+- **1.0.11 — Evolución: panel «Mis vehículos»**: la pestaña Batería muestra por defecto la curva de la batería de 12 V en lugar de la autonomía (haga clic en la leyenda para mostrar la autonomía).
+- **1.0.11 — Añadido: panel «Mis vehículos»**: las pestañas Cargas y Trayectos muestran la dirección de los lugares (calle y ciudad, o solo ciudad), obtenida de OpenStreetMap; su domicilio nunca se envía y una opción de la configuración permite no enviar nada. Las direcciones de las cargas y trayectos pasados aparecen progresivamente.
+- **1.0.11 — Evolución: mosaico del vehículo**: la batería de 12 V sube junto al tiempo restante; la línea Programación ocupa todo el ancho, con la hora y una simple casilla «Programar» (marcada: carga a la hora elegida, desmarcada: carga inmediata); se retira la línea Revisión próxima (el comando sigue disponible para los escenarios).
+- **1.0.10 — Corrección: desactivación del plugin**: desactivar y volver a activar el plugin ya no exige un nuevo SMS; la activación del control remoto se conserva (se sigue borrando al desinstalar el plugin).
 - **1.0.9 — Añadido: mosaico del vehículo**: la línea Programación permite elegir la hora de inicio de la carga y cambiar entre carga inmediata y programada; se retira la línea Modo privacidad (la posición sigue oculta en este modo).
 - **1.0.8 — Corrección: mantenimiento**: el valor de revisión es realmente la distancia que queda por recorrer (comprobado circulando); el comando se llama ahora « Revisión en » y la alerta « Revisión próxima » vuelve a comparar esta distancia con el umbral.
 - **1.0.7 — Documentación**: descripción de la nueva pestaña Trayectos (lista, totales, mapa, exportación CSV) y de sus límites: recorrido aproximado, consumo estimado, modo privado, domicilio oculto <!-- UC36 -->

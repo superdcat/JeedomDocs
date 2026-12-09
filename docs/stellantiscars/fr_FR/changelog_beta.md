@@ -2,6 +2,10 @@
 
 # 09/12/2026
 
+- **1.0.11 — Évolution : panneau « Mes véhicules »** : l'onglet Batterie affiche par défaut la courbe de la batterie 12 V au lieu de l'autonomie (cliquez sur la légende pour afficher l'autonomie).
+- **1.0.11 — Ajout : panneau « Mes véhicules »** : les onglets Charges et Trajets affichent l'adresse des lieux (rue et ville, ou ville seule), trouvée auprès d'OpenStreetMap ; le domicile n'est jamais envoyé, et une option de la configuration permet de ne rien envoyer. Les adresses des charges et trajets passés apparaissent progressivement.
+- **1.0.11 — Évolution : tuile du véhicule** : la batterie 12 V remonte à côté du temps restant ; la ligne Programmation occupe toute la largeur, avec l'heure et une simple case « Programmer » (cochée : charge à l'heure choisie, décochée : charge immédiate) ; la ligne Révision proche est retirée (la commande reste disponible pour les scénarios).
+- **1.0.10 — Correctif : désactivation du plugin** : désactiver puis réactiver le plugin ne demande plus de nouvel SMS ; l'activation du pilotage à distance est conservée (elle reste effacée à la désinstallation).
 - **1.0.9 — Ajout : tuile du véhicule** : la ligne Programmation permet de choisir l'heure de début de charge et de basculer entre charge immédiate et charge programmée ; la ligne Mode vie privée est retirée (la position reste masquée dans ce mode).
 - **1.0.8 — Correctif : entretien** : la valeur de révision est bien la distance restant à parcourir (constatée en roulant) ; la commande s'appelle désormais « Révision dans » et l'alerte « Révision proche » compare de nouveau cette distance au seuil.
 - **1.0.7 — Documentation** : description du nouvel onglet Trajets (liste, totaux, carte, export CSV) et de ses limites : tracé approximatif, consommation estimée, mode vie privée, domicile masqué <!-- UC36 -->

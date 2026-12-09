@@ -2,6 +2,10 @@
 
 # 12/09/2026
 
+- **1.0.11 — Change: "My vehicles" panel**: the Battery tab shows the 12 V battery curve by default instead of the range (click the legend to show the range).
+- **1.0.11 — Added: "My vehicles" panel**: the Charges and Trips tabs show the address of places (street and town, or town only), looked up with OpenStreetMap; your home is never sent, and a configuration option lets you send nothing. Addresses of past charges and trips appear gradually.
+- **1.0.11 — Change: vehicle tile**: the 12 V battery moves up next to the remaining time; the Schedule line spans the full width, with the time and a single "Schedule" checkbox (ticked: charge at the chosen time, unticked: charge immediately); the Service due line is removed (the command remains available for scenarios).
+- **1.0.10 — Fix: plugin deactivation**: disabling then re-enabling the plugin no longer requires a new SMS; remote control activation is kept (it is still erased when the plugin is uninstalled).
 - **1.0.9 — Added: vehicle tile**: the Schedule line lets you choose the charging start time and switch between immediate and scheduled charging; the Privacy mode line is removed (the position stays hidden in this mode).
 - **1.0.8 — Fix: maintenance**: the service value is indeed the distance left to drive (observed while driving); the command is now called « Service in » and the « Service due soon » alert again compares this distance with the threshold.
 - **1.0.7 — Documentation**: description of the new Trips tab (list, totals, map, CSV export) and of its limits: approximate route, estimated consumption, privacy mode, hidden home <!-- UC36 -->
