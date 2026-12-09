@@ -113,7 +113,7 @@ Sous les cartes, trois sections sont **repliées par défaut** ; leur titre rapp
 | Section | Contenu |
 |---|---|
 | **Comptes secondaires** | Résumé : « aucun » ou « N compte(s) configuré(s) ». Voir « Comptes secondaires ». Visible une fois le compte principal configuré ; sinon la page demande de le configurer d'abord (puis de recharger la page). |
-| **Options** | **Zone domicile (geofencing)** : latitude, longitude et rayon en mètres (150 m par défaut). Le résumé indique « Zone domicile : définie » ou « non définie ». Laissées vides, ce sont les coordonnées de Jeedom (Réglages > Système > Configuration > Informations) qui servent ; cochez « Ne pas utiliser les coordonnées de Jeedom » pour désactiver. **Ne pas afficher le domicile sur le panneau** : masque le picto maison du panneau « Mes véhicules », visible des non-administrateurs. |
+| **Options** | **Zone domicile (geofencing)** : latitude, longitude et rayon en mètres (150 m par défaut). Le résumé indique « Zone domicile : définie » ou « non définie ». Laissées vides, ce sont les coordonnées de Jeedom (Réglages > Système > Configuration > Informations) qui servent ; cochez « Ne pas utiliser les coordonnées de Jeedom » pour désactiver. **Ne pas afficher le domicile sur le panneau** : masque le picto maison du panneau « Mes véhicules », visible des non-administrateurs. **Ne pas rechercher l'adresse des trajets et des charges** : n'envoie aucune position au service d'adresses (cf. « Adresses » dans la description du panneau « Mes véhicules »). |
 | **Paramètres avancés et dépannage** | Voir ci-dessous. Le titre rappelle les identifiants en service : « intégrés au plugin », « personnalisés (saisis ou extraits) » ou « aucun ». |
 
 #### Paramètres avancés et dépannage
@@ -417,9 +417,10 @@ Secret) : vider la seule marque ne suffit pas si une paire d'identifiants y est 
 
 - **Télémétrie** : batterie/état de charge, autonomie (électrique, carburant, totale), position GPS,
   kilométrage, état des portes/ouvrants (portes, coffre, capot…), pression des pneus (alerte), entretien
-  (« Prochaine révision » = kilométrage du compteur auquel la faire, et jours restants ; l'alerte « révision
-  proche » se déclenche quand il reste moins que les seuils réglés sur la page de l'équipement), température extérieure, état de l'alarme (si votre véhicule remonte ces
-  informations).
+  (« Révision dans » = distance restant à parcourir, et jours restants ; l'alerte « révision
+  proche » se déclenche quand il reste moins que les seuils réglés sur la page de l'équipement), température extérieure, mode de charge (normale ou rapide), service d'alarme (si votre véhicule remonte ces
+  informations ; cette commande indique que le service d'alarme est actif sur la voiture, pas si l'alarme est armée :
+  elle n'est donc pas affichée sur la tuile).
 - **Commandes à distance** (compte principal, après activation OTP) : réveil, démarrage/arrêt de la
   charge et programmation d'horaire, préconditionnement climatique, verrouillage/déverrouillage,
   klaxon, feux.
@@ -431,19 +432,139 @@ Secret) : vider la seule marque ne suffit pas si une paire d'identifiants y est 
   en petite carte OpenStreetMap avec un marqueur, mise à jour à chaque nouvelle position, et un lien
   « Voir sur la carte » vers la carte complète. Sans position connue (jamais reçue, ou mode vie privée),
   la carte laisse place à « Position non disponible ».
-- **Panneau carte « Mes véhicules »** : une carte unique, accessible depuis le menu d'accueil de Jeedom,
-  qui réunit tous vos véhicules.
-  - Chaque véhicule a une couleur stable (8 couleurs, répétées au-delà de 8 véhicules). Supprimer un
-    véhicule peut décaler les couleurs des suivants.
-  - Un picto maison marque le domicile : coordonnées de la section Options > Zone domicile, à défaut celles
-    de Jeedom. Cochez « Ne pas afficher le domicile sur le panneau » pour le masquer.
-  - La légende liste les véhicules : un clic centre la carte sur le véhicule et ouvre sa bulle. Un véhicule
-    en mode vie privée ou non localisé est grisé, avec « Position non disponible ».
-  - La carte se cadre automatiquement à l'ouverture ; zoomez à la molette.
-  - La bulle affiche le nom, les coordonnées, l'heure de mise à jour et les liens « Voir sur la carte » et
-    geo: (application de cartographie du téléphone).
-  - Le suivi est en direct : les positions se mettent à jour sans recadrer la carte.
-  - Le panneau est visible des utilisateurs non administrateurs ayant le droit de lecture sur un véhicule.
+- **Panneau « Mes véhicules »** : accessible depuis le menu d'accueil de Jeedom, il réunit tous vos
+  véhicules et propose quatre onglets : **Carte**, **Batterie**, **Charges** et **Trajets**.
+  - **Onglet Carte** : une carte unique qui réunit tous vos véhicules.
+    - Chaque véhicule a une couleur stable (8 couleurs, répétées au-delà de 8 véhicules). Supprimer un
+      véhicule peut décaler les couleurs des suivants.
+    - Un picto maison marque le domicile : coordonnées de la section Options > Zone domicile, à défaut celles
+      de Jeedom. Cochez « Ne pas afficher le domicile sur le panneau » pour le masquer.
+    - La légende liste les véhicules : un clic centre la carte sur le véhicule et ouvre sa bulle. Un véhicule
+      en mode vie privée ou non localisé est grisé, avec « Position non disponible ».
+    - La carte se cadre automatiquement à l'ouverture ; zoomez à la molette.
+    - La bulle affiche le nom, les coordonnées, l'heure de mise à jour et les liens « Voir sur la carte » et
+      geo: (application de cartographie du téléphone).
+    - Le suivi est en direct : les positions se mettent à jour sans recadrer la carte.
+    - Le panneau est visible des utilisateurs non administrateurs ayant le droit de lecture sur un véhicule.
+  - **Onglet Batterie** : le suivi de la batterie (ou du carburant) d'un véhicule dans le temps.
+    - Choisissez le véhicule dans la liste. Cette liste est masquée quand vous n'en avez qu'un.
+    - Choisissez la période : 24 heures, 7 jours (par défaut), 30 jours, 1 an, ou des dates libres
+      (champs « Du » et « Au »). Les flèches passent à la période précédente ou suivante ; la suivante
+      ne dépasse jamais aujourd'hui.
+    - L'en-tête affiche le niveau, l'autonomie, l'état de charge (véhicules électriques et hybrides
+      seulement) et l'heure « Mis à jour ».
+    - Le graphique trace le niveau et la batterie 12 V (en %). La courbe « Autonomie » (km, second axe) est
+      masquée par défaut : cliquez sur sa légende pour l'afficher. Sélectionnez une zone à la souris pour
+      zoomer, puis cliquez sur « Réinitialiser le zoom » pour revenir à la période entière.
+    - Minimum, Maximum et Variation (dernier point moins premier point) sont calculés sur toute la
+      période choisie, pas sur la zone zoomée.
+    - Pour un véhicule thermique, le graphique suit le niveau de carburant et l'autonomie carburant.
+    - Les plages de charge sont surlignées sur le graphique (« Plages de charge » dans la légende).
+    - Les données viennent de l'historique déjà enregistré par Jeedom : le panneau n'interroge jamais
+      le véhicule et ne le réveille pas. L'historique antérieur à la mise à jour du plugin est inclus.
+    - La courbe est en paliers : Jeedom n'enregistre que les changements de valeur. Elle est
+      interrompue après plus de 24 h sans nouvelle valeur.
+    - « Pas de données sur cette période » s'affiche si rien n'a été enregistré. Si l'historisation
+      d'une commande a été désactivée, sa courbe n'apparaît pas.
+    - Ces données restent consultables ailleurs dans Jeedom (historique) par tout utilisateur qui a le
+      droit de lecture sur le véhicule : la case « Afficher sur le panneau » ne les protège pas.
+  - **Onglet Charges** : le journal des charges (électriques et hybrides rechargeables).
+    - Les filtres sont le véhicule et la période, comme pour l'onglet Batterie, plus le **lieu** : Tous,
+      Domicile ou Hors domicile.
+    - Choisissez le regroupement **Année**, **Mois** ou **Jour**. Chaque groupe affiche ses totaux : nombre
+      de charges, durée, énergie, coût et prix moyen. Le prix moyen est le coût divisé par l'énergie, calculé
+      sur les seules charges qui ont les deux ; « — » si aucune. Énergie et coût totalisent les valeurs connues.
+    - Une ligne par charge : début, fin, lieu, durée, niveau de début et de fin, énergie, puissance moyenne,
+      coût et tarif.
+    - Une ligne **En cours** apparaît pendant une charge. Elle est masquée si le suivi n'a pas été rafraîchi
+      depuis 1 heure (charge probablement terminée ou véhicule injoignable).
+    - **Exporter (CSV)** télécharge les lignes affichées. Les séparateurs (colonnes, décimales) suivent la
+      langue de votre navigateur : si votre tableur est réglé autrement, ouvrez le fichier avec la fonction
+      d'import et choisissez le séparateur. La position n'est jamais exportée.
+    - **Énergie et coût sont des estimations** : énergie = variation du niveau de batterie × « Capacité
+      batterie » saisie sur l'équipement ; coût = énergie × tarif (cf. [Tarifs de charge](#tarifs-de-charge)
+      et « Calcul du coût » ci-dessous). Sans capacité ou sans tarif applicable, la valeur affiche « — ».
+    - **Lieu** : « Domicile » si la position au début de la charge est dans la zone domicile (rayon + 50 m de
+      tolérance), « Hors domicile » sinon. « Lieu inconnu » si le véhicule n'avait pas de position, était en
+      mode vie privée, ou si aucune zone domicile n'est définie. Hors domicile, l'**adresse** (rue et ville, ou
+      ville seule) remplace ce libellé dès qu'elle est trouvée (cf. « Adresses » ci-dessous).
+    - **Charges passées** : à la mise à jour du plugin, les charges déjà détectées sont reprises dans le
+      journal, sans lieu ni niveaux. La reprise est approximative si l'historique Jeedom a été archivé.
+    - **Calcul du coût** :
+      - Le tarif retenu est celui en vigueur **à la fin de la charge**, puis il est mémorisé avec la charge :
+        changer un tarif ensuite ne réécrit pas les charges passées.
+      - Charge **à domicile** ou de **lieu inconnu** : tarif domicile. Si les heures creuses sont réglées, le
+        plugin calcule la part du temps de charge passée dans les plages d'heures creuses et applique le tarif
+        heures creuses à cette part de l'énergie (prorata du temps, puissance supposée constante).
+      - Charge **hors domicile** : tarif hors domicile seul, sans heures creuses. Sans tarif hors domicile, le
+        coût affiche « — ». Avant l'ajout de ce tarif, ces charges étaient estimées au tarif unique : elles
+        affichent maintenant « — » tant que le tarif hors domicile est vide, et la commande « Coût dernière
+        charge » repasse alors à vide pour ces charges.
+      - Les plages d'heures creuses suivent le **fuseau horaire du serveur Jeedom**.
+      - La commande « Coût dernière charge » suit le même calcul, mais n'est jamais modifiée par une
+        correction ou un recalcul.
+      - Montants en euros arrondis au centime.
+    - **Limites du calcul** : les bornes de la charge sont les instants où le plugin a relevé l'état du
+      véhicule, pas l'instant exact de branchement ou de débranchement. Une charge programmée détectée en
+      retard (véhicule endormi) fausse la répartition heures creuses / heures pleines. Le prorata suppose une
+      puissance constante.
+    - **Corriger un coût** : dans la colonne Coût, le crayon permet de saisir le **coût réel** (par exemple
+      d'après une facture). La ligne porte alors le badge « Coût saisi » et ce montant est utilisé partout
+      (totaux, synthèse, export). Le bouton « Annuler la saisie » rétablit le coût estimé. La correction est
+      réservée aux profils Jeedom qui ont le droit de modification (Administrateur et Utilisateur) : un profil
+      restreint ne voit ni le crayon ni le bouton de recalcul.
+    - **Recalculer les coûts estimés de la période** : ce bouton applique les **tarifs actuels** à toutes les
+      charges de la période choisie (le filtre de lieu est ignoré), y compris celles reprises de l'historique,
+      sauf celles dont le coût a été saisi. Le plugin demande confirmation en indiquant le nombre de charges
+      concernées. Utile après avoir renseigné ou corrigé un tarif.
+    - **Synthèse en tête de l'écran** (sur la période, tous lieux confondus) : coût total, dont domicile, dont
+      hors domicile, part d'heures creuses (en énergie), prix moyen en €/kWh et coût aux 100 km.
+      - Les charges de lieu inconnu comptent seulement dans le total : « dont domicile » + « dont hors
+        domicile » peut donc être inférieur au total.
+      - Coût aux 100 km = coût total / kilomètres parcourus sur la période, d'après l'historique du
+        kilométrage ; « — » sans kilométrage exploitable.
+      - Les charges sans coût n'entrent pas dans le total : le coût aux 100 km peut alors être sous-estimé.
+    - Le journal est conservé sans limite de durée et supprimé avec l'équipement. Il ne déclenche aucun
+      appel ni réveil du véhicule.
+  - **Onglet Trajets** : le journal des trajets du véhicule choisi, avec la même période que les onglets
+    Batterie et Charges.
+    - Une ligne par trajet : heure de **départ**, trajet « lieu de départ → lieu d'arrivée », distance, durée,
+      vitesse moyenne, niveau de batterie (ou de carburant) au départ → à l'arrivée, et consommation. Les lieux
+      sont **Domicile**, l'**adresse** (rue et ville, ou ville seule) ou, tant qu'elle n'est pas trouvée,
+      **Autre lieu** ou **Lieu inconnu**.
+    - Un **résumé de la période** (nombre de trajets, distance totale, durée totale, vitesse moyenne, énergie
+      consommée et consommation) s'affiche en tête. Choisissez le regroupement **Jour** (par défaut) ou
+      **Mois** : chaque groupe affiche ses propres totaux.
+    - **Carte** : cliquez sur un trajet pour afficher son départ, son arrivée et son tracé ; cliquez de nouveau
+      pour le désélectionner. Sans sélection, la carte montre les tracés de tous les trajets de la période. Le
+      picto maison marque le domicile.
+    - **Exporter (CSV)** télécharge les trajets affichés. Les séparateurs suivent la langue de votre
+      navigateur, comme pour les charges. Les coordonnées ne sont jamais exportées.
+    - **Le tracé est approximatif** : il relie en ligne droite les positions relevées au rythme du
+      rafraîchissement habituel (environ 5 minutes). Le plugin ne fait aucun relevé supplémentaire et ne réveille
+      pas le véhicule.
+    - **Énergie et consommation sont des estimations**, déduites de la baisse de niveau entre le départ et
+      l'arrivée et de la « Capacité batterie » **saisie dans l'équipement**. Sans cette capacité, elles affichent
+      « — » : l'écran Trajets, contrairement à l'écran Charges, n'utilise pas la capacité fournie par le
+      constructeur.
+    - **Mode vie privée** : un trajet effectué pendant ce mode est listé, mais sans lieux ni tracé.
+    - **Trajets passés** : à la mise à jour du plugin, les trajets déjà enregistrés sont repris de l'historique
+      des commandes « Distance dernier trajet » et « Durée dernier trajet », sans lieux ni tracé.
+    - Si vous avez coché « Ne pas afficher le domicile sur le panneau », les positions situées au domicile ne
+      sont pas affichées ; les tracés qui en partent restent visibles à partir de la première position relevée
+      hors de la zone, ce qui laisse deviner le quartier.
+  - **Adresses** (onglets Charges et Trajets, écran et export CSV) : le plugin recherche la rue et la ville des
+    positions de charge, de départ et d'arrivée auprès du service OpenStreetMap Nominatim, depuis le serveur
+    Jeedom.
+    - Les positions situées au domicile ne sont jamais envoyées : ces lieux restent « Domicile ». Sans zone
+      domicile définie (configuration du plugin, section Options), toutes les adresses sont recherchées,
+      domicile compris.
+    - Au plus 2 recherches par minute, les plus récentes d'abord : à la mise à jour du plugin, les adresses des
+      trajets et charges passés apparaissent progressivement. Sans réponse du service, le plugin réessaie plus
+      tard.
+    - Les charges et trajets sans position (mode vie privée, reprise de l'historique) n'ont pas d'adresse.
+    - Pour ne rien envoyer, cochez « Ne pas rechercher l'adresse des trajets et des charges » dans la
+      configuration du plugin (section Options). Les adresses déjà trouvées restent affichées.
 - **À savoir sur les cartes** : les fonds de carte sont chargés par votre navigateur depuis les serveurs
   d'OpenStreetMap France, sans clé ni compte. L'appareil qui affiche Jeedom doit donc avoir accès à
   Internet, et ces serveurs reçoivent la zone affichée. Si votre installation bloque les images
@@ -457,12 +578,35 @@ Secret) : vider la seule marque ne suffit pas si une paire d'identifiants y est 
   zone domicile unique configurée pour le foyer.
 - **Alertes véhicule** : remontée générique des alertes constructeur (pneus, AdBlue, lave-glace,
   voyants…) sous forme de commandes exploitables en scénario.
-- **Statistiques de charge** : détection des sessions de charge, énergie/durée/coût estimés.
+- **Statistiques de charge** : détection des sessions de charge, énergie/durée/coût estimés, consultables
+  dans le journal de l'onglet **Charges** du panneau « Mes véhicules » (cf. ci-dessus).
 - **Supervision scénarisable** : trois commandes d'état (connexion au compte, pilotage à distance,
   âge de la dernière synchronisation) pour être prévenu d'une perte de connexion (cf. section
   suivante).
 
-![Panneau « Mes véhicules »](images/panneau-mes-vehicules.png)
+![Panneau « Mes véhicules » : onglet Carte](images/panneau-carte.png)
+
+![Panneau « Mes véhicules » : onglet Batterie](images/panneau-batterie.png)
+
+![Panneau « Mes véhicules » : onglet Charges](images/panneau-charges.png)
+
+![Panneau « Mes véhicules » : onglet Trajets](images/panneau-trajets.png)
+
+### Tarifs de charge
+
+Pour estimer le coût des charges, renseignez les tarifs dans la configuration de l'équipement (onglet
+Équipement), à côté de la « Capacité batterie ». Tous les tarifs sont en euros par kWh et facultatifs.
+
+| Champ | Rôle |
+|---|---|
+| Tarif domicile | Prix du kWh à domicile. Avec des heures creuses, c'est le tarif heures pleines. Sert aussi aux charges dont le lieu est inconnu. Vide : le coût n'est pas estimé. (Ancien champ « Tarif électricité » : la valeur déjà saisie est conservée.) |
+| Tarif heures creuses | Prix du kWh en heures creuses, appliqué aux charges à domicile ou de lieu inconnu, au prorata du temps passé dans les plages. |
+| Plage heures creuses (deux champs) | Une ou deux plages au format `HH:MM-HH:MM`, par exemple `22:00-06:00`. Une plage peut passer minuit. Vide : pas d'heures creuses. Une plage invalide est refusée à l'enregistrement de l'équipement (« Plage horaire invalide »). |
+| Tarif hors domicile | Prix du kWh pour les charges classées « Hors domicile ». Vide : coût non estimé pour ces charges. |
+
+Les heures creuses ne s'appliquent que si le tarif heures creuses **et** au moins une plage valide sont
+renseignés. Les plages sont lues au fuseau horaire du serveur Jeedom. Détail du calcul et limites : cf.
+l'onglet **Charges** du panneau « Mes véhicules » ci-dessus.
 
 ### Tuile du véhicule (dashboard et mobile)
 
@@ -488,8 +632,12 @@ au plugin, à la place de la liste de commandes habituelle de Jeedom. Elle regro
 - **Rangée de boutons ronds** : charge, préconditionnement, verrouillage (bouton à bascule), klaxon,
   feux. Une bascule dont l'état est inconnu est grisée. Le **déverrouillage demande une
   confirmation**. Une ligne affiche le **résultat de la dernière commande**.
-- **Sections** Recharge, Climatisation, Véhicule et Entretien. Entretien est mis en évidence quand une
-  révision approche ou qu'une alerte est active.
+- **Sections** Recharge, Climatisation, Véhicule et Entretien. Recharge indique notamment, pendant une charge, le **mode
+  de charge** (« Normale » sur prise ou borne en courant alternatif, « Rapide » en charge rapide) et la
+  **vitesse de charge** en km d'autonomie gagnés par heure. Sur le compte principal, la ligne **Programmation**
+  permet de choisir l'heure de début de charge : cochez **Programmer** pour que la voiture attende cette heure,
+  décochez pour qu'elle charge dès qu'elle est branchée. Pour changer l'heure d'une charge déjà programmée,
+  validez la nouvelle heure par la coche. Programmer une heure pendant une charge l'interrompt jusqu'à cette heure. Entretien est mis en évidence quand une révision approche ou qu'une alerte est active.
 
 Sur un **compte secondaire** (lecture seule), la tuile n'a aucun bouton.
 

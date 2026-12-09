@@ -117,7 +117,7 @@ Bajo las tarjetas, tres secciones están **plegadas por defecto**; su título re
 | Sección | Contenido |
 |---|---|
 | **Cuentas secundarias** | Resumen: «ninguno» o «N cuenta(s) configurada(s)». Véase «Cuentas secundarias». Visible una vez configurada la cuenta principal; si no, la página pide configurarla primero (y luego recargar la página). |
-| **Opciones** | **Zona del domicilio (geofencing)**: latitud, longitud y radio en metros (150 m por defecto). El resumen indica «Zona de domicilio: definida» o «no definida». Si se dejan vacías, se usan las coordenadas de Jeedom (Ajustes > Sistema > Configuración > Información); marque «No usar las coordenadas de Jeedom» para desactivar. **No mostrar el domicilio en el panel**: oculta el icono de casa del panel «Mis vehículos», visible para los usuarios no administradores. |
+| **Opciones** | **Zona del domicilio (geofencing)**: latitud, longitud y radio en metros (150 m por defecto). El resumen indica «Zona de domicilio: definida» o «no definida». Si se dejan vacías, se usan las coordenadas de Jeedom (Ajustes > Sistema > Configuración > Información); marque «No usar las coordenadas de Jeedom» para desactivar. **No mostrar el domicilio en el panel**: oculta el icono de casa del panel «Mis vehículos», visible para los usuarios no administradores. **No buscar la dirección de los trayectos y las cargas**: no envía ninguna posición al servicio de direcciones (véase «Direcciones» en la descripción del panel «Mis vehículos»). |
 | **Parámetros avanzados y solución de problemas** | Véase más abajo. El título recuerda los identificadores en uso: «integrados en el plugin», «personalizados (introducidos o extraídos)» o «ninguno». |
 
 #### Parámetros avanzados y solución de problemas
@@ -418,7 +418,7 @@ Secret): vaciar solo la marca no basta si todavía hay un par de identificadores
 
 - **Telemetría**: batería/estado de carga, autonomía (eléctrica, combustible, total), posición GPS,
   kilometraje, estado de puertas/aperturas (puertas, maletero, capó…), presión de neumáticos (alerta),
-  mantenimiento (fecha de revisión), temperatura exterior, estado de la alarma (si su vehículo
+  mantenimiento (distancia y días restantes hasta la próxima revisión), temperatura exterior, modo de carga (normal o rápida), servicio de alarma (este comando indica que el servicio de alarma está activo en el coche, no si la alarma está armada, por lo que no se muestra en el mosaico; si su vehículo
   proporciona esta información).
 - **Comandos remotos** (cuenta principal, tras la activación OTP): despertar, iniciar/detener la
   carga y programación de horario, preacondicionamiento climático, bloqueo/desbloqueo, claxon, luces.
@@ -430,19 +430,84 @@ Secret): vaciar solo la marca no basta si todavía hay un par de identificadores
   un pequeño mapa de OpenStreetMap con un marcador, actualizado con cada nueva posición, y un enlace
   «Ver en el mapa» hacia el mapa completo. Sin posición conocida (nunca recibida, o modo privacidad), el
   mapa se sustituye por «Posición no disponible».
-- **Panel de mapa «Mis vehículos»**: un único mapa, accesible desde el menú de inicio de Jeedom, que
-  reúne todos sus vehículos.
-  - Cada vehículo tiene un color estable (8 colores, repetidos a partir de 8 vehículos). Eliminar un
-    vehículo puede desplazar los colores de los siguientes.
-  - Un icono de casa marca el domicilio: coordenadas de la sección Opciones > Zona de domicilio, o en su
-    defecto las de Jeedom. Marque «No mostrar el domicilio en el panel» para ocultarlo.
-  - La leyenda lista los vehículos: un clic centra el mapa en el vehículo y abre su globo. Un vehículo en
-    modo privacidad o sin localizar aparece en gris, con «Posición no disponible».
-  - El mapa se encuadra automáticamente al abrirse; amplíe con la rueda del ratón.
-  - El globo muestra el nombre, las coordenadas, la hora de actualización y los enlaces «Ver en el mapa»
-    y geo: (aplicación de mapas del teléfono).
-  - El seguimiento es en directo: las posiciones se actualizan sin reencuadrar el mapa.
-  - El panel es visible para los usuarios no administradores con derecho de lectura sobre un vehículo.
+- **Panel «Mis vehículos»**: accesible desde el menú de inicio de Jeedom, reúne todos sus vehículos y
+  ofrece cuatro pestañas: **Mapa**, **Batería**, **Cargas** y **Trayectos**.
+  - **Pestaña Mapa**: un único mapa que reúne todos sus vehículos.
+    - Cada vehículo tiene un color estable (8 colores, repetidos a partir de 8 vehículos). Eliminar un
+      vehículo puede desplazar los colores de los siguientes.
+    - Un icono de casa marca el domicilio: coordenadas de la sección Opciones > Zona del domicilio, o en su
+      defecto las de Jeedom. Marque «No mostrar el domicilio en el panel» para ocultarlo.
+    - La leyenda enumera los vehículos: un clic centra el mapa en el vehículo y abre su globo. Un vehículo
+      en modo privacidad o sin localizar aparece en gris, con «Posición no disponible».
+    - El mapa se encuadra automáticamente al abrirse; haga zoom con la rueda del ratón.
+    - El globo muestra el nombre, las coordenadas, la hora de actualización y los enlaces «Ver en el
+      mapa» y geo: (aplicación de mapas del teléfono).
+    - El seguimiento es en directo: las posiciones se actualizan sin reencuadrar el mapa.
+    - El panel es visible para los usuarios no administradores con derecho de lectura sobre un vehículo.
+  - **Pestaña Batería**: el seguimiento de la batería (o del combustible) de un vehículo a lo largo del
+    tiempo.
+    - Elija el vehículo en la lista. La lista se oculta cuando solo tiene uno.
+    - Elija el período: 24 horas, 7 días (por defecto), 30 días, 1 año o fechas libres (campos «Desde» y
+      «Hasta»). Las flechas pasan al período anterior o siguiente; el siguiente nunca supera hoy.
+    - El encabezado muestra el nivel, la autonomía, el estado de carga (solo vehículos eléctricos e
+      híbridos) y la hora «Actualizado».
+    - El gráfico traza el nivel y la batería de 12 V (en %). La curva «Autonomía» (km, segundo eje) está
+      oculta por defecto: haga clic en su leyenda para mostrarla. Seleccione una zona con el ratón para
+      ampliarla y haga clic en «Restablecer el zoom» para volver al período completo.
+    - Mínimo, Máximo y Variación (último punto menos primer punto) se calculan sobre todo el período
+      elegido, no sobre la zona ampliada.
+    - Para un vehículo de combustión, el gráfico sigue el nivel de combustible y la autonomía de
+      combustible.
+    - Las franjas de carga se resaltan en el gráfico («Franjas de carga» en la leyenda).
+    - Los datos provienen del historial ya registrado por Jeedom: el panel nunca consulta el vehículo ni
+      lo despierta. Se incluye el historial anterior a la actualización del plugin.
+    - La curva es escalonada: Jeedom solo registra los cambios de valor. Se interrumpe tras más de 24 h
+      sin un nuevo valor.
+    - «Sin datos en este período» se muestra si no se ha registrado nada. Si se ha desactivado el
+      historial de un comando, su curva no aparece.
+    - Estos datos siguen siendo consultables en otra parte de Jeedom (historial) por cualquier usuario con
+      derecho de lectura sobre el vehículo: la casilla «Mostrar en el panel» no los protege.
+  - **Pestaña Cargas**: el registro de cargas (vehículos eléctricos e híbridos enchufables).
+    - Los filtros son el vehículo y el período, como en la pestaña Batería, más el **lugar**: Todas, Casa o Fuera de casa.
+    - Elija la agrupación **Año**, **Mes** o **Día**. Cada grupo muestra sus totales: número de cargas, duración, energía, coste y precio medio. El precio medio es el coste dividido por la energía, calculado solo sobre las cargas que tienen ambos; «—» si ninguna. Energía y coste suman los valores conocidos.
+    - Una fila por carga: inicio, fin, lugar, duración, nivel inicial y final, energía, potencia media, coste y tarifa.
+    - Aparece una fila **En curso** durante una carga. Se oculta si el seguimiento no se ha actualizado en 1 hora (carga probablemente terminada o vehículo inaccesible).
+    - **Exportar (CSV)** descarga las filas mostradas. Los separadores (columnas, decimales) siguen el idioma de su navegador: si su hoja de cálculo está configurada de otro modo, abra el archivo con la función de importación y elija el separador. La posición nunca se exporta.
+    - **La energía y el coste son estimaciones**: energía = variación del nivel de batería × «Capacidad de la batería» introducida en el equipo; coste = energía × tarifa (véase [Tarifas de carga](#tarifas-de-carga) y «Cálculo del coste» más abajo). Sin capacidad o sin tarifa aplicable, el valor muestra «—».
+    - **Lugar**: «Casa» si la posición al inicio de la carga está dentro de la zona del domicilio (radio + 50 m de tolerancia), «Fuera de casa» en caso contrario. «Lugar desconocido» si el vehículo no tenía posición, estaba en modo privacidad, o si no hay zona de domicilio definida. Fuera de casa, la **dirección** (calle y ciudad, o solo la ciudad) sustituye a esta etiqueta en cuanto se encuentra (véase «Direcciones» más abajo).
+    - **Cargas pasadas**: al actualizar el plugin, las cargas ya detectadas se incorporan al registro, sin lugar ni niveles. La incorporación es aproximada si el historial de Jeedom ha sido archivado.
+    - **Cálculo del coste**:
+      - La tarifa utilizada es la vigente **al final de la carga**, y se memoriza con la carga: cambiar una tarifa después no reescribe las cargas pasadas.
+      - Carga **en casa** o en un **lugar desconocido**: tarifa en casa. Si se han configurado las horas valle, el plugin calcula la parte del tiempo de carga pasada en las franjas de horas valle y aplica la tarifa de horas valle a esa parte de la energía (proporcional al tiempo, potencia supuesta constante).
+      - Carga **fuera de casa**: solo la tarifa fuera de casa, sin horas valle. Sin tarifa fuera de casa, el coste muestra «—». Antes de añadir esta tarifa, estas cargas se estimaban con la tarifa única: ahora muestran «—» mientras la tarifa fuera de casa esté vacía, y el comando «Coste de la última carga» vuelve entonces a quedar vacío para estas cargas.
+      - Las franjas de horas valle siguen la **zona horaria del servidor Jeedom**.
+      - El comando «Coste de la última carga» sigue el mismo cálculo, pero nunca se modifica por una corrección o un recálculo.
+      - Importes en euros redondeados al céntimo.
+    - **Límites del cálculo**: los límites de la carga son los instantes en que el plugin leyó el estado del vehículo, no el instante exacto de conexión o desconexión. Una carga programada detectada con retraso (vehículo dormido) falsea el reparto horas valle / horas punta. El prorrateo supone una potencia constante.
+    - **Corregir un coste**: en la columna Coste, el lápiz permite introducir el **coste real** (por ejemplo según una factura). La fila lleva entonces la insignia «Coste introducido» y este importe se usa en todas partes (totales, resumen, exportación). El botón «Anular la entrada» restablece el coste estimado. La corrección está reservada a los perfiles de Jeedom con derecho de modificación (Administrador y Usuario): un perfil restringido no ve ni el lápiz ni el botón de recálculo.
+    - **Recalcular los costes estimados del periodo**: este botón aplica las **tarifas actuales** a todas las cargas del periodo elegido (el filtro de lugar se ignora), incluidas las incorporadas del historial, salvo aquellas cuyo coste se haya introducido. El plugin pide confirmación indicando el número de cargas afectadas. Útil tras introducir o corregir una tarifa.
+    - **Resumen al principio de la pantalla** (sobre el periodo, todos los lugares juntos): coste total, de los cuales en casa, de los cuales fuera de casa, parte en horas valle (en energía), precio medio en €/kWh y coste por 100 km.
+      - Las cargas de lugar desconocido solo cuentan en el total: «de los cuales en casa» + «de los cuales fuera de casa» puede por tanto ser inferior al total.
+      - Coste por 100 km = coste total / kilómetros recorridos en el periodo, según el historial del kilometraje; «—» sin kilometraje utilizable.
+      - Las cargas sin coste no entran en el total: el coste por 100 km puede entonces estar subestimado.
+    - El registro se conserva sin límite de tiempo y se elimina con el equipo. Nunca provoca una consulta ni un despertar del vehículo.
+  - **Pestaña Trayectos**: el registro de trayectos del vehículo elegido, con el mismo período que las pestañas Batería y Cargas.
+    - Una fila por trayecto: hora de **salida**, trayecto «lugar de salida → lugar de llegada», distancia, duración, velocidad media, nivel de batería (o de combustible) a la salida → a la llegada, y consumo. Los lugares son **Casa**, la **dirección** (calle y ciudad, o solo la ciudad) o, mientras no se encuentra, **Otro lugar** o **Lugar desconocido**.
+    - Un **resumen del período** (número de trayectos, distancia total, duración total, velocidad media, energía consumida y consumo) se muestra en la parte superior. Elija la agrupación **Día** (por defecto) o **Mes**: cada grupo muestra sus propios totales.
+    - **Mapa**: haga clic en un trayecto para mostrar su salida, su llegada y su trazado; vuelva a hacer clic para deseleccionarlo. Sin selección, el mapa muestra los trazados de todos los trayectos del período. El icono de casa marca el domicilio.
+    - **Exportar (CSV)** descarga los trayectos mostrados. Los separadores siguen el idioma de su navegador, como en las cargas. Las coordenadas nunca se exportan.
+    - **El trazado es aproximado**: une en línea recta las posiciones registradas al ritmo de actualización habitual (unos 5 minutos). El plugin no hace ninguna lectura adicional y no despierta el vehículo.
+    - **La energía y el consumo son estimaciones**, deducidas de la bajada de nivel entre la salida y la llegada y de la «Capacidad de la batería» **introducida en el equipo**. Sin esta capacidad, muestran «—»: la pantalla Trayectos, a diferencia de la pantalla Cargas, no utiliza la capacidad proporcionada por el fabricante.
+    - **Modo privacidad**: un trayecto realizado durante este modo aparece en la lista, pero sin lugares ni trazado.
+    - **Trayectos pasados**: al actualizar el plugin, los trayectos ya registrados se recuperan del historial de los comandos «Distancia del último trayecto» y «Duración del último trayecto», sin lugares ni trazado.
+    - Si ha marcado «No mostrar el domicilio en el panel», las posiciones situadas en el domicilio no se muestran; los trazados que parten de allí siguen visibles a partir de la primera posición registrada fuera de la zona, lo que deja adivinar el barrio.
+  - **Direcciones** (pestañas Cargas y Trayectos, pantalla y exportación CSV): el plugin busca la calle y la ciudad de las posiciones de carga, de salida y de llegada en el servicio OpenStreetMap Nominatim, desde el servidor Jeedom.
+    - Las posiciones situadas en el domicilio nunca se envían: esos lugares siguen siendo «Casa». Sin zona
+      de domicilio definida (configuración del plugin, sección Opciones), se buscan todas las direcciones,
+      domicilio incluido.
+    - Como máximo 2 búsquedas por minuto, las más recientes primero: al actualizar el plugin, las direcciones de los trayectos y cargas pasados aparecen progresivamente. Si el servicio no responde, el plugin lo reintenta más tarde.
+    - Las cargas y trayectos sin posición (modo privacidad, incorporación del historial) no tienen dirección.
+    - Para no enviar nada, marque «No buscar la dirección de los trayectos y las cargas» en la configuración del plugin (sección Opciones). Las direcciones ya encontradas siguen mostrándose.
 - **Sobre los mapas**: los fondos de mapa los carga su navegador desde los servidores de OpenStreetMap
   Francia, sin clave ni cuenta. El dispositivo que muestra Jeedom necesita por tanto acceso a Internet,
   y esos servidores reciben la zona mostrada. Si su instalación bloquea las imágenes externas, solo
@@ -457,13 +522,34 @@ Secret): vaciar solo la marca no basta si todavía hay un par de identificadores
   única zona del domicilio configurada para el hogar.
 - **Alertas del vehículo**: notificación genérica de las alertas del fabricante (neumáticos, AdBlue,
   lavaparabrisas, testigos…) en forma de comandos utilizables en escenarios.
-- **Estadísticas de carga**: detección de sesiones de carga, energía/duración/coste estimados.
+- **Estadísticas de carga**: detección de sesiones de carga, energía/duración/coste estimados,
+  consultables en el registro de la pestaña **Cargas** del panel «Mis vehículos» (véase arriba).
 
 - **Supervisión con escenarios**: tres comandos de estado (conexión a la cuenta, control remoto,
   antigüedad de la última sincronización) para recibir un aviso ante una pérdida de conexión (véase
   la sección siguiente).
 
-![Panel «Mis vehículos»](images/panneau-mes-vehicules.png)
+![Panel «Mis vehículos»: pestaña Mapa](images/panneau-carte.png)
+
+![Panel «Mis vehículos»: pestaña Batería](images/panneau-batterie.png)
+
+![Panel «Mis vehículos»: pestaña Cargas](images/panneau-charges.png)
+
+![Panel «Mis vehículos»: pestaña Trayectos](images/panneau-trajets.png)
+
+### Tarifas de carga
+
+Para estimar el coste de las cargas, introduzca las tarifas en la configuración del equipo (pestaña Equipo), junto a la «Capacidad de la batería». Todas las tarifas son en euros por kWh y opcionales.
+
+| Campo | Función |
+|---|---|
+| Tarifa en casa | Precio del kWh en casa. Con horas valle, es la tarifa de horas punta. También se usa para las cargas en un lugar desconocido. Vacío: el coste no se estima. (Antiguo campo «Tarifa de electricidad»: el valor ya introducido se conserva.) |
+| Tarifa horas valle | Precio del kWh en horas valle, aplicado a las cargas en casa o en un lugar desconocido, en proporción al tiempo pasado en las franjas. |
+| Franja de horas valle (dos campos) | Una o dos franjas con el formato `HH:MM-HH:MM`, por ejemplo `22:00-06:00`. Una franja puede cruzar la medianoche. Vacío: sin horas valle. Una franja no válida se rechaza al guardar el equipo («Franja horaria no válida»). |
+| Tarifa fuera de casa | Precio del kWh para las cargas clasificadas «Fuera de casa». Vacío: coste no estimado para estas cargas. |
+
+Las horas valle solo se aplican si la tarifa de horas valle **y** al menos una franja válida están configuradas. Las franjas se leen en la zona horaria del servidor Jeedom. Detalle y límites del cálculo: véase la pestaña **Cargas** del panel «Mis vehículos» más arriba.
+
 
 ### Tarjeta del vehículo (dashboard y móvil)
 
@@ -488,7 +574,7 @@ plugin, en lugar de la lista de comandos habitual de Jeedom. Reúne:
   alternancia), claxon, luces. Un botón de alternancia con estado desconocido aparece en gris. **El
   desbloqueo pide confirmación** («¿Desbloquear el vehículo?»). Una línea muestra el **resultado del
   último comando**.
-- **Secciones** Recarga, Climatización, Vehículo y Mantenimiento. Mantenimiento se resalta cuando se
+- **Secciones** Recarga, Climatización, Vehículo y Mantenimiento. Durante una carga, Recarga muestra el **modo de carga** («Normal» en enchufe o punto de carga de corriente alterna, «Rápida» en carga rápida) y la **velocidad de carga** en km de autonomía ganados por hora. En la cuenta principal, la línea **Programación** permite elegir la hora de inicio de la carga: marque **Programar** para que el coche espere esa hora, desmárquelo para que cargue en cuanto se enchufe. Para cambiar la hora de una carga ya programada, valide la nueva hora con la marca. Programar una hora durante una carga la interrumpe hasta esa hora. Mantenimiento se resalta cuando se
   acerca una revisión o hay una alerta activa.
 
 En una **cuenta secundaria** (solo lectura), la tarjeta no tiene botones.

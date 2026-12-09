@@ -112,7 +112,7 @@ Under the cards, three sections are **collapsed by default**; their title recall
 | Section | Content |
 |---|---|
 | **Secondary accounts** | Summary: "none" or "N account(s) configured". See "Secondary accounts". Visible once the primary account is configured; otherwise the page asks you to configure it first (then to reload the page). |
-| **Options** | **Home zone (geofencing)**: latitude, longitude and radius in metres (150 m by default). The summary says "Home zone: set" or "not set". When left empty, Jeedom's coordinates (Settings > System > Configuration > Information) are used; tick "Do not use Jeedom's coordinates" to disable. **Do not show home on the panel**: hides the house icon on the "My vehicles" panel, visible to non-administrators. |
+| **Options** | **Home zone (geofencing)**: latitude, longitude and radius in metres (150 m by default). The summary says "Home zone: set" or "not set". When left empty, Jeedom's coordinates (Settings > System > Configuration > Information) are used; tick "Do not use Jeedom's coordinates" to disable. **Do not show home on the panel**: hides the house icon on the "My vehicles" panel, visible to non-administrators. **Do not look up the address of trips and charges**: sends no position to the address service (see "Addresses" in the description of the "My vehicles" panel). |
 | **Advanced settings and troubleshooting** | See below. The title recalls the credentials in use: "built into the plugin", "custom (entered or extracted)" or "none". |
 
 #### Advanced settings and troubleshooting
@@ -405,8 +405,8 @@ Secret): emptying the brand alone is not enough if a pair of credentials is stil
 ## Available features
 
 - **Telemetry**: battery/charging state, range (electric, fuel, total), GPS position, mileage,
-  doors/openings state (doors, trunk, hood…), tyre pressure (alert), servicing (service due date),
-  outside temperature, alarm status (if your vehicle reports this information).
+  doors/openings state (doors, trunk, hood…), tyre pressure (alert), servicing (distance and days remaining before the next service),
+  outside temperature, charging mode (normal or fast), alarm service (if your vehicle reports this information; this command tells that the alarm service is active on the car, not whether the alarm is armed, so it is not shown on the tile).
 - **Remote commands** (primary account, after OTP activation): wake-up, starting/stopping charging
   and schedule programming, climate preconditioning, locking/unlocking, horn, lights.
   Depending on the model or subscription, Stellantis may not enable some services (often the horn and
@@ -417,19 +417,81 @@ Secret): emptying the brand alone is not enough if a pair of credentials is stil
   OpenStreetMap map with a marker, updated with each new position, and a "View on map" link to the
   full map. Without a known position (never received, or privacy mode), the map is replaced by
   "Position not available".
-- **"My vehicles" map panel**: a single map, accessible from Jeedom's home menu, that gathers all your
-  vehicles.
-  - Each vehicle has a stable colour (8 colours, repeated beyond 8 vehicles). Deleting a vehicle may
-    shift the colours of the following ones.
-  - A house icon marks home: coordinates from the Options > Home zone section, otherwise Jeedom's. Tick
-    "Do not show home on the panel" to hide it.
-  - The legend lists the vehicles: a click centres the map on the vehicle and opens its bubble. A vehicle
-    in privacy mode or not located is greyed out, with "Position not available".
-  - The map frames itself automatically on opening; zoom with the mouse wheel.
-  - The bubble shows the name, coordinates, update time and the "View on map" and geo: links (the
-    phone's mapping app).
-  - Tracking is live: positions update without reframing the map.
-  - The panel is visible to non-administrator users who have read access to a vehicle.
+- **"My vehicles" panel**: accessible from Jeedom's home menu, it gathers all your vehicles and offers
+  four tabs: **Map**, **Battery**, **Charges** and **Trips**.
+  - **Map tab**: a single map that gathers all your vehicles.
+    - Each vehicle has a stable color (8 colors, repeated beyond 8 vehicles). Deleting a vehicle may
+      shift the colors of the following ones.
+    - A house icon marks the home: coordinates from the Options > Home zone section, otherwise those of
+      Jeedom. Tick "Do not show home on the panel" to hide it.
+    - The legend lists the vehicles: a click centers the map on the vehicle and opens its bubble. A vehicle
+      in privacy mode or not located is greyed out, with "Position not available".
+    - The map frames itself automatically on opening; zoom with the mouse wheel.
+    - The bubble shows the name, the coordinates, the update time and the "View on map" and geo: links
+      (the phone's mapping app).
+    - Tracking is live: positions update without reframing the map.
+    - The panel is visible to non-administrator users who have read access to a vehicle.
+  - **Battery tab**: the battery (or fuel) level of a vehicle over time.
+    - Choose the vehicle in the list. The list is hidden when you only have one.
+    - Choose the period: 24 hours, 7 days (default), 30 days, 1 year, or custom dates ("From" and "To"
+      fields). The arrows move to the previous or next period; the next one never goes beyond today.
+    - The header shows the level, the range, the charging state (electric and hybrid vehicles only) and
+      the "Updated" time.
+    - The chart plots the level and the 12 V battery (in %). The "Range" curve (km, second axis) is
+      hidden by default: click its legend to display it. Select an area with the mouse to zoom, then
+      click "Reset zoom" to return to the whole period.
+    - Minimum, Maximum and Change (last point minus first point) are computed over the whole selected
+      period, not over the zoomed area.
+    - For a combustion vehicle, the chart follows the fuel level and the fuel range.
+    - Charging periods are highlighted on the chart ("Charging periods" in the legend).
+    - The data comes from the history already recorded by Jeedom: the panel never queries the vehicle
+      and does not wake it up. History from before the plugin update is included.
+    - The curve is stepped: Jeedom only records value changes. It is interrupted after more than 24 h
+      without a new value.
+    - "No data for this period" is displayed if nothing was recorded. If a command's history has been
+      disabled, its curve does not appear.
+    - This data remains viewable elsewhere in Jeedom (history) by any user with read access to the
+      vehicle: the "Show on panel" checkbox does not protect it.
+  - **Charges tab**: the charging log (electric and plug-in hybrid vehicles).
+    - The filters are the vehicle and the period, as in the Battery tab, plus the **location**: All, Home or Away from home.
+    - Choose the grouping **Year**, **Month** or **Day**. Each group shows its totals: number of charges, duration, energy, cost and average price. The average price is the cost divided by the energy, computed only over the charges that have both; "—" if none. Energy and cost add up the known values.
+    - One row per charge: start, end, location, duration, start and end level, energy, average power, cost and rate.
+    - An **In progress** row appears during a charge. It is hidden if tracking has not been refreshed for 1 hour (charge probably finished or vehicle unreachable).
+    - **Export (CSV)** downloads the displayed rows. Separators (columns, decimals) follow your browser language: if your spreadsheet is set differently, open the file with the import function and choose the separator. The position is never exported.
+    - **Energy and cost are estimates**: energy = battery level variation × "Battery capacity" entered on the device; cost = energy × rate (see [Charging rates](#charging-rates) and "Cost calculation" below). Without capacity or without an applicable rate, the value shows "—".
+    - **Location**: "Home" if the position at the start of the charge is within the home zone (radius + 50 m tolerance), "Away from home" otherwise. "Unknown location" if the vehicle had no position, was in privacy mode, or if no home zone is defined. Away from home, the **address** (street and city, or city only) replaces this label as soon as it is found (see "Addresses" below).
+    - **Past charges**: when the plugin is updated, charges already detected are imported into the log, without location or levels. The import is approximate if the Jeedom history has been archived.
+    - **Cost calculation**:
+      - The rate used is the one in force **at the end of the charge**, and it is then stored with the charge: changing a rate afterwards does not rewrite past charges.
+      - Charge **at home** or at an **unknown location**: home rate. If off-peak hours are set, the plugin computes the share of the charging time spent in the off-peak ranges and applies the off-peak rate to that share of the energy (pro rata to time, power assumed constant).
+      - Charge **away from home**: away-from-home rate only, without off-peak hours. Without an away-from-home rate, the cost shows "—". Before this rate was added, these charges were estimated at the single rate: they now show "—" as long as the away-from-home rate is empty, and the "Last charge cost" command then goes back to empty for these charges.
+      - Off-peak ranges follow the **Jeedom server time zone**.
+      - The "Last charge cost" command follows the same calculation, but is never changed by a correction or a recalculation.
+      - Amounts in euros rounded to the cent.
+    - **Limits of the calculation**: the bounds of the charge are the moments when the plugin read the vehicle state, not the exact moment of plugging or unplugging. A scheduled charge detected late (sleeping vehicle) skews the off-peak / peak split. The pro rata assumes constant power.
+    - **Correcting a cost**: in the Cost column, the pencil lets you enter the **actual cost** (for example from an invoice). The row then carries the "Entered cost" badge and this amount is used everywhere (totals, summary, export). The "Cancel entry" button restores the estimated cost. Correction is reserved for Jeedom profiles with edit rights (Administrator and User): a restricted profile sees neither the pencil nor the recalculation button.
+    - **Recalculate estimated costs for the period**: this button applies the **current rates** to all charges in the chosen period (the location filter is ignored), including those imported from the history, except those whose cost was entered. The plugin asks for confirmation, stating the number of charges concerned. Useful after entering or correcting a rate.
+    - **Summary at the top of the screen** (over the period, all locations combined): total cost, of which home, of which away from home, off-peak share (in energy), average price in €/kWh and cost per 100 km.
+      - Charges at an unknown location count only in the total: "of which home" + "of which away from home" may therefore be lower than the total.
+      - Cost per 100 km = total cost / kilometers driven over the period, from the mileage history; "—" without usable mileage.
+      - Charges without a cost are not included in the total: the cost per 100 km may then be underestimated.
+    - The log is kept without time limit and deleted with the device. It never triggers a call to or a wake-up of the vehicle.
+  - **Trips tab**: the trip log of the chosen vehicle, with the same period as the Battery and Charges tabs.
+    - One row per trip: **departure** time, route "departure location → arrival location", distance, duration, average speed, battery (or fuel) level at departure → at arrival, and consumption. Locations are **Home**, the **address** (street and city, or city only) or, as long as it is not found, **Other location** or **Unknown location**.
+    - A **summary of the period** (number of trips, total distance, total duration, average speed, energy consumed and consumption) is displayed at the top. Choose the **Day** (default) or **Month** grouping: each group shows its own totals.
+    - **Map**: click a trip to display its departure, arrival and route; click again to deselect it. With no selection, the map shows the routes of all trips in the period. The house icon marks home.
+    - **Export (CSV)** downloads the displayed trips. Separators follow your browser language, as for charges. Coordinates are never exported.
+    - **The route is approximate**: it links with straight lines the positions read at the usual refresh rate (about 5 minutes). The plugin makes no additional reading and does not wake the vehicle.
+    - **Energy and consumption are estimates**, deduced from the level drop between departure and arrival and from the "Battery capacity" **entered in the device**. Without this capacity, they display "—": the Trips screen, unlike the Charges screen, does not use the capacity provided by the manufacturer.
+    - **Privacy mode**: a trip made during this mode is listed, but without locations or route.
+    - **Past trips**: when the plugin is updated, trips already recorded are taken from the history of the "Last trip distance" and "Last trip duration" commands, without locations or route.
+    - If you ticked "Do not show home on the panel", positions located at home are not displayed; routes starting from there remain visible from the first position read outside the zone, which hints at the neighbourhood.
+  - **Addresses** (Charges and Trips tabs, screen and CSV export): the plugin looks up the street and city of the charge, departure and arrival positions with the OpenStreetMap Nominatim service, from the Jeedom server.
+    - Positions located at home are never sent: these places remain "Home". Without a home zone (plugin
+      configuration, Options section), every address is looked up, home included.
+    - At most 2 lookups per minute, most recent first: when the plugin is updated, the addresses of past trips and charges appear gradually. If the service does not answer, the plugin tries again later.
+    - Charges and trips without a position (privacy mode, history import) have no address.
+    - To send nothing, tick "Do not look up the address of trips and charges" in the plugin configuration (Options section). Addresses already found remain displayed.
 - **About the maps**: map backgrounds are loaded by your browser from the OpenStreetMap France
   servers, with no key or account. The device displaying Jeedom therefore needs Internet access, and
   these servers receive the displayed area. If your installation blocks external images, only the
@@ -443,12 +505,33 @@ Secret): emptying the brand alone is not enough if a pair of credentials is stil
   configured for the household.
 - **Vehicle alerts**: generic reporting of manufacturer alerts (tyres, AdBlue, windshield washer
   fluid, warning lights…) as commands usable in scenarios.
-- **Charging statistics**: charging session detection, estimated energy/duration/cost.
+- **Charging statistics**: charging session detection, estimated energy/duration/cost, viewable
+  in the log of the **Charges** tab of the "My vehicles" panel (see above).
 
 - **Scriptable monitoring**: three status commands (account connection, remote control,
   age of the last synchronization) to be notified of a lost connection (see next section).
 
-!["My vehicles" panel](images/panneau-mes-vehicules.png)
+!["My vehicles" panel: Map tab](images/panneau-carte.png)
+
+!["My vehicles" panel: Battery tab](images/panneau-batterie.png)
+
+!["My vehicles" panel: Charges tab](images/panneau-charges.png)
+
+!["My vehicles" panel: Trips tab](images/panneau-trajets.png)
+
+### Charging rates
+
+To estimate the cost of charges, enter the rates in the device configuration (Device tab), next to the "Battery capacity". All rates are in euros per kWh and optional.
+
+| Field | Role |
+|---|---|
+| Home rate | Price per kWh at home. With off-peak hours, this is the peak rate. Also used for charges at an unknown location. Empty: the cost is not estimated. (Former "Electricity rate" field: the value already entered is kept.) |
+| Off-peak rate | Price per kWh in off-peak hours, applied to charges at home or at an unknown location, pro rata to the time spent in the ranges. |
+| Off-peak range (two fields) | One or two ranges in the format `HH:MM-HH:MM`, for example `22:00-06:00`. A range may cross midnight. Empty: no off-peak hours. An invalid range is refused when the device is saved ("Invalid time range"). |
+| Away-from-home rate | Price per kWh for charges classified "Away from home". Empty: cost not estimated for these charges. |
+
+Off-peak hours apply only if the off-peak rate **and** at least one valid range are set. Ranges are read in the Jeedom server time zone. Calculation details and limits: see the **Charges** tab of the "My vehicles" panel above.
+
 
 ### Vehicle tile (dashboard and mobile)
 
@@ -472,7 +555,7 @@ the usual Jeedom command list. It brings together:
 - **Row of round buttons**: charge, preconditioning, lock (toggle button), horn, lights. A
   toggle whose state is unknown is greyed out. **Unlocking asks for confirmation** ("Unlock the
   vehicle?"). A line shows the **result of the last command**.
-- **Sections** Charging, Climate, Vehicle and Maintenance. Maintenance is highlighted when a service
+- **Sections** Charging, Climate, Vehicle and Maintenance. During a charge, Charging shows the **charging mode** ("Normal" on an AC socket or charging station, "Fast" for fast charging) and the **charging speed** in km of range gained per hour. On the primary account, the **Schedule** line lets you choose the charging start time: tick **Schedule** for the car to wait for that time, untick it for the car to charge as soon as it is plugged in. To change the time of a charge that is already scheduled, confirm the new time with the tick. Scheduling a time during a charge interrupts it until that time. Maintenance is highlighted when a service
   is approaching or an alert is active.
 
 On a **secondary account** (read-only), the tile has no buttons.

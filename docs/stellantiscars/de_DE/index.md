@@ -118,7 +118,7 @@ Unter den Karten sind drei Bereiche **standardmäßig eingeklappt**; ihr Titel n
 | Bereich | Inhalt |
 |---|---|
 | **Zweitkonten** | Zusammenfassung: „keine" oder „N Konto/Konten konfiguriert". Siehe „Zweitkonten". Sichtbar, sobald das Hauptkonto konfiguriert ist; andernfalls bittet die Seite, es zuerst zu konfigurieren (und die Seite dann neu zu laden). |
-| **Optionen** | **Zuhause-Zone (Geofencing)**: Breitengrad, Längengrad und Radius in Metern (standardmäßig 150 m). Die Zusammenfassung zeigt „Heimatzone: festgelegt" oder „nicht festgelegt". Leer gelassen, werden die Koordinaten von Jeedom (Einstellungen > System > Konfiguration > Informationen) verwendet; „Koordinaten von Jeedom nicht verwenden“ ankreuzen, um zu deaktivieren. **Zuhause nicht im Panel anzeigen**: blendet das Haus-Symbol im Panel „Meine Fahrzeuge“ aus, das für Nicht-Administratoren sichtbar ist. |
+| **Optionen** | **Zuhause-Zone (Geofencing)**: Breitengrad, Längengrad und Radius in Metern (standardmäßig 150 m). Die Zusammenfassung zeigt „Heimatzone: festgelegt" oder „nicht festgelegt". Leer gelassen, werden die Koordinaten von Jeedom (Einstellungen > System > Konfiguration > Informationen) verwendet; „Koordinaten von Jeedom nicht verwenden“ ankreuzen, um zu deaktivieren. **Zuhause nicht im Panel anzeigen**: blendet das Haus-Symbol im Panel „Meine Fahrzeuge“ aus, das für Nicht-Administratoren sichtbar ist. **Adresse von Fahrten und Ladevorgängen nicht ermitteln**: sendet keine Position an den Adressdienst (siehe „Adressen“ in der Beschreibung des Panels „Meine Fahrzeuge“). |
 | **Erweiterte Einstellungen und Fehlerbehebung** | Siehe unten. Der Titel nennt die verwendeten Zugangsdaten: „im Plugin integriert", „benutzerdefiniert (eingegeben oder extrahiert)" oder „keine". |
 
 #### Erweiterte Einstellungen und Fehlerbehebung
@@ -433,7 +433,7 @@ Client-Secret): Nur die Marke zu leeren genügt nicht, wenn noch ein Zugangsdate
 
 - **Telemetrie**: Batterie/Ladezustand, Reichweite (elektrisch, Kraftstoff, gesamt), GPS-Position,
   Kilometerstand, Status der Türen/Öffnungen (Türen, Kofferraum, Motorhaube…), Reifendruck (Warnung),
-  Wartung (Inspektionstermin), Außentemperatur, Alarmstatus (sofern Ihr Fahrzeug diese Informationen
+  Wartung (verbleibende Strecke und Tage bis zur nächsten Inspektion), Außentemperatur, Lademodus (normal oder schnell), Alarmdienst (dieser Befehl zeigt an, dass der Alarmdienst im Fahrzeug aktiv ist, nicht ob die Alarmanlage scharf ist, und wird daher nicht auf der Kachel angezeigt; sofern Ihr Fahrzeug diese Informationen
   übermittelt).
 - **Fernbefehle** (Hauptkonto, nach OTP-Aktivierung): Aufwecken, Starten/Stoppen des Ladevorgangs und
   Zeitplanprogrammierung, Klima-Vorklimatisierung, Ver-/Entriegeln, Hupen, Licht.
@@ -445,20 +445,84 @@ Client-Secret): Nur die Marke zu leeren genügt nicht, wenn noch ein Zugangsdate
   OpenStreetMap-Karte mit Markierung angezeigt, bei jeder neuen Position aktualisiert, mit einem Link
   „Auf der Karte ansehen" zur vollständigen Karte. Ohne bekannte Position (nie empfangen oder
   Privatsphäre-Modus) wird die Karte durch „Position nicht verfügbar" ersetzt.
-- **Kartenpanel „Meine Fahrzeuge"**: eine einzige Karte, zugänglich über das Startmenü von Jeedom, die
-  alle Ihre Fahrzeuge vereint.
-  - Jedes Fahrzeug hat eine feste Farbe (8 Farben, ab 8 Fahrzeugen wiederholt). Das Löschen eines
-    Fahrzeugs kann die Farben der folgenden verschieben.
-  - Ein Haus-Symbol markiert das Zuhause: Koordinaten aus dem Abschnitt Optionen > Heimatzone, sonst die
-    von Jeedom. „Zuhause nicht im Panel anzeigen“ ankreuzen, um es auszublenden.
-  - Die Legende listet die Fahrzeuge auf: Ein Klick zentriert die Karte auf das Fahrzeug und öffnet seine
-    Sprechblase. Ein Fahrzeug im Privatsphäre-Modus oder ohne Ortung wird ausgegraut, mit „Position nicht
-    verfügbar“.
-  - Die Karte passt sich beim Öffnen automatisch an; zoomen Sie mit dem Mausrad.
-  - Die Sprechblase zeigt Name, Koordinaten, Zeitpunkt der Aktualisierung und die Links „Auf der Karte
-    ansehen“ und geo: (Karten-App des Telefons).
-  - Die Verfolgung läuft live: Positionen werden aktualisiert, ohne die Karte neu auszurichten.
-  - Das Panel ist für Nicht-Administratoren mit Leserecht auf ein Fahrzeug sichtbar.
+- **Panel „Meine Fahrzeuge“**: zugänglich über das Startmenü von Jeedom, vereint es alle Ihre Fahrzeuge
+  und bietet vier Registerkarten: **Karte**, **Batterie**, **Ladevorgänge** und **Fahrten**.
+  - **Registerkarte Karte**: eine einzige Karte, die alle Ihre Fahrzeuge vereint.
+    - Jedes Fahrzeug hat eine feste Farbe (8 Farben, ab 8 Fahrzeugen wiederholt). Das Löschen eines
+      Fahrzeugs kann die Farben der folgenden verschieben.
+    - Ein Haus-Symbol markiert das Zuhause: Koordinaten aus dem Abschnitt Optionen > Zuhause-Zone, sonst
+      die von Jeedom. „Zuhause nicht im Panel anzeigen“ ankreuzen, um es auszublenden.
+    - Die Legende listet die Fahrzeuge auf: Ein Klick zentriert die Karte auf das Fahrzeug und öffnet
+      seine Sprechblase. Ein Fahrzeug im Privatsphäre-Modus oder ohne Standort ist ausgegraut, mit
+      „Position nicht verfügbar“.
+    - Die Karte passt sich beim Öffnen automatisch an; zoomen Sie mit dem Mausrad.
+    - Die Sprechblase zeigt den Namen, die Koordinaten, die Uhrzeit der Aktualisierung und die Links
+      „Auf der Karte anzeigen“ und geo: (Karten-App des Telefons).
+    - Die Verfolgung läuft live: Die Positionen werden aktualisiert, ohne die Karte neu auszurichten.
+    - Das Panel ist für Nicht-Administratoren mit Leserecht auf ein Fahrzeug sichtbar.
+  - **Registerkarte Batterie**: der Batteriestand (oder Kraftstoffstand) eines Fahrzeugs im Zeitverlauf.
+    - Wählen Sie das Fahrzeug in der Liste aus. Die Liste wird ausgeblendet, wenn Sie nur eines haben.
+    - Wählen Sie den Zeitraum: 24 Stunden, 7 Tage (Standard), 30 Tage, 1 Jahr oder freie Daten (Felder
+      „Von“ und „Bis“). Die Pfeile wechseln zum vorigen oder nächsten Zeitraum; der nächste geht nie über
+      heute hinaus.
+    - Die Kopfzeile zeigt den Stand, die Reichweite, den Ladezustand (nur Elektro- und Hybridfahrzeuge)
+      und die Uhrzeit „Aktualisiert“.
+    - Das Diagramm zeigt den Stand und die 12-V-Batterie (in %). Die Kurve „Reichweite“ (km, zweite Achse)
+      ist standardmäßig ausgeblendet: Klicken Sie auf ihre Legende, um sie anzuzeigen. Wählen Sie mit der
+      Maus einen Bereich zum Zoomen aus und klicken Sie dann auf „Zoom zurücksetzen“, um zum gesamten
+      Zeitraum zurückzukehren.
+    - Minimum, Maximum und Veränderung (letzter Punkt minus erster Punkt) werden über den gesamten
+      gewählten Zeitraum berechnet, nicht über den gezoomten Bereich.
+    - Bei einem Verbrennerfahrzeug zeigt das Diagramm den Kraftstoffstand und die Kraftstoffreichweite.
+    - Die Ladezeiten sind im Diagramm hervorgehoben („Ladezeiten“ in der Legende).
+    - Die Daten stammen aus dem von Jeedom bereits aufgezeichneten Verlauf: Das Panel fragt das
+      Fahrzeug nie ab und weckt es nicht auf. Der Verlauf vor dem Plugin-Update ist enthalten.
+    - Die Kurve ist stufenförmig: Jeedom zeichnet nur Wertänderungen auf. Sie wird nach mehr als 24 h
+      ohne neuen Wert unterbrochen.
+    - „Keine Daten für diesen Zeitraum“ wird angezeigt, wenn nichts aufgezeichnet wurde. Wurde die
+      Historisierung eines Befehls deaktiviert, erscheint seine Kurve nicht.
+    - Diese Daten bleiben anderswo in Jeedom (Verlauf) für jeden Benutzer mit Leserecht auf das Fahrzeug
+      einsehbar: Das Kontrollkästchen „Im Panel anzeigen“ schützt sie nicht.
+  - **Registerkarte Ladevorgänge**: das Ladeprotokoll (Elektro- und Plug-in-Hybridfahrzeuge).
+    - Filter sind das Fahrzeug und der Zeitraum, wie in der Registerkarte Batterie, sowie der **Ort**: Alle, Zuhause oder Unterwegs.
+    - Wählen Sie die Gruppierung **Jahr**, **Monat** oder **Tag**. Jede Gruppe zeigt ihre Summen: Anzahl der Ladevorgänge, Dauer, Energie, Kosten und Durchschnittspreis. Der Durchschnittspreis ist die Kosten geteilt durch die Energie, nur über die Ladevorgänge berechnet, die beides haben; „—“, wenn keiner. Energie und Kosten summieren die bekannten Werte.
+    - Eine Zeile pro Ladevorgang: Beginn, Ende, Ort, Dauer, Start- und Endstand, Energie, Durchschnittsleistung, Kosten und Tarif.
+    - Eine Zeile **Läuft** erscheint während eines Ladevorgangs. Sie wird ausgeblendet, wenn die Verfolgung seit 1 Stunde nicht aktualisiert wurde (Ladevorgang vermutlich beendet oder Fahrzeug nicht erreichbar).
+    - **Exportieren (CSV)** lädt die angezeigten Zeilen herunter. Die Trennzeichen (Spalten, Dezimalstellen) folgen der Sprache Ihres Browsers: Ist Ihre Tabellenkalkulation anders eingestellt, öffnen Sie die Datei mit der Importfunktion und wählen Sie das Trennzeichen. Die Position wird nie exportiert.
+    - **Energie und Kosten sind Schätzungen**: Energie = Änderung des Batteriestands × am Gerät eingegebene „Batteriekapazität“; Kosten = Energie × Tarif (siehe [Ladetarife](#ladetarife) und „Berechnung der Kosten“ unten). Ohne Kapazität oder ohne anwendbaren Tarif zeigt der Wert „—“.
+    - **Ort**: „Zuhause“, wenn die Position zu Beginn des Ladevorgangs in der Zuhause-Zone liegt (Radius + 50 m Toleranz), sonst „Unterwegs“. „Unbekannter Ort“, wenn das Fahrzeug keine Position hatte, im Privatsphäre-Modus war oder keine Zuhause-Zone festgelegt ist. Unterwegs ersetzt die **Adresse** (Straße und Ort, oder nur Ort) diese Bezeichnung, sobald sie gefunden ist (siehe „Adressen“ unten).
+    - **Frühere Ladevorgänge**: Beim Plugin-Update werden bereits erkannte Ladevorgänge ins Protokoll übernommen, ohne Ort und Stände. Die Übernahme ist ungefähr, wenn der Jeedom-Verlauf archiviert wurde.
+    - **Berechnung der Kosten**:
+      - Es gilt der Tarif, der **am Ende des Ladevorgangs** in Kraft ist; er wird anschließend mit dem Ladevorgang gespeichert: Eine spätere Tarifänderung überschreibt vergangene Ladevorgänge nicht.
+      - Ladevorgang **zu Hause** oder an **unbekanntem Ort**: Tarif zu Hause. Sind Nebentarifzeiten eingestellt, berechnet das Plugin den Anteil der Ladezeit in den Nebentarif-Zeiträumen und wendet den Nebentarif auf diesen Anteil der Energie an (anteilig nach Zeit, Leistung als konstant angenommen).
+      - Ladevorgang **unterwegs**: nur der Tarif unterwegs, ohne Nebentarif. Ohne Tarif unterwegs zeigen die Kosten „—“. Vor Einführung dieses Tarifs wurden diese Ladevorgänge zum einheitlichen Tarif geschätzt: Sie zeigen jetzt „—“, solange der Tarif unterwegs leer ist, und der Befehl „Kosten der letzten Ladung“ wird für diese Ladevorgänge dann leer.
+      - Die Nebentarif-Zeiträume folgen der **Zeitzone des Jeedom-Servers**.
+      - Der Befehl „Kosten der letzten Ladung“ folgt derselben Berechnung, wird aber durch eine Korrektur oder Neuberechnung nie verändert.
+      - Beträge in Euro, auf den Cent gerundet.
+    - **Grenzen der Berechnung**: Die Grenzen des Ladevorgangs sind die Zeitpunkte, an denen das Plugin den Fahrzeugzustand abgerufen hat, nicht der genaue Zeitpunkt des Ansteckens oder Abziehens. Ein verspätet erkannter programmierter Ladevorgang (schlafendes Fahrzeug) verfälscht die Aufteilung Nebentarif / Haupttarif. Die anteilige Berechnung setzt eine konstante Leistung voraus.
+    - **Kosten korrigieren**: In der Spalte Kosten ermöglicht der Stift die Eingabe der **tatsächlichen Kosten** (zum Beispiel laut Rechnung). Die Zeile trägt dann das Abzeichen „Eingegebene Kosten“, und dieser Betrag wird überall verwendet (Summen, Zusammenfassung, Export). Die Schaltfläche „Eingabe zurücknehmen“ stellt die geschätzten Kosten wieder her. Die Korrektur ist Jeedom-Profilen mit Bearbeitungsrecht vorbehalten (Administrator und Benutzer): Ein eingeschränktes Profil sieht weder den Stift noch die Schaltfläche zur Neuberechnung.
+    - **Geschätzte Kosten des Zeitraums neu berechnen**: Diese Schaltfläche wendet die **aktuellen Tarife** auf alle Ladevorgänge des gewählten Zeitraums an (der Ortsfilter wird ignoriert), auch auf die aus dem Verlauf übernommenen, außer auf jene, deren Kosten eingegeben wurden. Das Plugin fragt unter Angabe der Anzahl betroffener Ladevorgänge nach Bestätigung. Nützlich, nachdem ein Tarif eingetragen oder korrigiert wurde.
+    - **Zusammenfassung am Anfang des Bildschirms** (über den Zeitraum, alle Orte zusammen): Gesamtkosten, davon zu Hause, davon unterwegs, Anteil Nebentarif (an der Energie), Durchschnittspreis in €/kWh und Kosten pro 100 km.
+      - Ladevorgänge an unbekanntem Ort zählen nur zur Gesamtsumme: „davon zu Hause“ + „davon unterwegs“ kann daher kleiner als die Gesamtsumme sein.
+      - Kosten pro 100 km = Gesamtkosten / im Zeitraum gefahrene Kilometer, laut Kilometerstand-Verlauf; „—“ ohne verwertbaren Kilometerstand.
+      - Ladevorgänge ohne Kosten gehen nicht in die Summe ein: Die Kosten pro 100 km können dann unterschätzt sein.
+    - Das Protokoll wird zeitlich unbegrenzt aufbewahrt und mit dem Gerät gelöscht. Es löst nie einen Abruf und kein Aufwecken des Fahrzeugs aus.
+  - **Registerkarte Fahrten**: das Fahrtenprotokoll des gewählten Fahrzeugs, mit demselben Zeitraum wie die Registerkarten Batterie und Ladevorgänge.
+    - Eine Zeile pro Fahrt: **Abfahrts**zeit, Strecke „Abfahrtsort → Ankunftsort“, Entfernung, Dauer, Durchschnittsgeschwindigkeit, Batteriestand (oder Kraftstoffstand) bei Abfahrt → bei Ankunft und Verbrauch. Die Orte sind **Zuhause**, die **Adresse** (Straße und Ort, oder nur Ort) oder, solange sie nicht gefunden ist, **Anderer Ort** oder **Unbekannter Ort**.
+    - Eine **Zusammenfassung des Zeitraums** (Anzahl der Fahrten, Gesamtstrecke, Gesamtdauer, Durchschnittsgeschwindigkeit, verbrauchte Energie und Verbrauch) wird oben angezeigt. Wählen Sie die Gruppierung **Tag** (Standard) oder **Monat**: Jede Gruppe zeigt ihre eigenen Summen.
+    - **Karte**: Klicken Sie auf eine Fahrt, um Abfahrt, Ankunft und Verlauf anzuzeigen; ein erneuter Klick hebt die Auswahl auf. Ohne Auswahl zeigt die Karte die Verläufe aller Fahrten des Zeitraums. Das Haus-Symbol markiert das Zuhause.
+    - **Exportieren (CSV)** lädt die angezeigten Fahrten herunter. Die Trennzeichen folgen der Sprache Ihres Browsers, wie bei den Ladevorgängen. Koordinaten werden nie exportiert.
+    - **Der Verlauf ist ungefähr**: Er verbindet in geraden Linien die im üblichen Aktualisierungsrhythmus (etwa 5 Minuten) erfassten Positionen. Das Plugin führt keine zusätzliche Abfrage durch und weckt das Fahrzeug nicht auf.
+    - **Energie und Verbrauch sind Schätzungen**, abgeleitet aus dem Rückgang des Stands zwischen Abfahrt und Ankunft und der **am Gerät eingegebenen** „Batteriekapazität“. Ohne diese Kapazität zeigen sie „—“: Die Fahrtenansicht verwendet, anders als die Ladevorgangsansicht, nicht die vom Hersteller gelieferte Kapazität.
+    - **Privatsphäre-Modus**: Eine in diesem Modus durchgeführte Fahrt wird aufgelistet, jedoch ohne Orte und Verlauf.
+    - **Frühere Fahrten**: Beim Plugin-Update werden bereits erfasste Fahrten aus dem Verlauf der Befehle „Strecke der letzten Fahrt“ und „Dauer der letzten Fahrt“ übernommen, ohne Orte und Verlauf.
+    - Wenn Sie „Zuhause nicht im Panel anzeigen“ angekreuzt haben, werden Positionen im Zuhause-Bereich nicht angezeigt; von dort ausgehende Verläufe bleiben ab der ersten außerhalb der Zone erfassten Position sichtbar, was auf die Wohngegend schließen lässt.
+  - **Adressen** (Registerkarten Ladevorgänge und Fahrten, Anzeige und CSV-Export): Das Plugin ermittelt Straße und Ort der Lade-, Abfahrts- und Ankunftspositionen beim Dienst OpenStreetMap Nominatim, vom Jeedom-Server aus.
+    - Positionen am Zuhause werden nie gesendet: Diese Orte bleiben „Zuhause“. Ohne Zuhause-Zone
+      (Plugin-Konfiguration, Abschnitt Optionen) werden alle Adressen ermittelt, das Zuhause eingeschlossen.
+    - Höchstens 2 Abfragen pro Minute, die neuesten zuerst: Beim Plugin-Update erscheinen die Adressen früherer Fahrten und Ladevorgänge nach und nach. Antwortet der Dienst nicht, versucht das Plugin es später erneut.
+    - Ladevorgänge und Fahrten ohne Position (Privatsphäre-Modus, Übernahme des Verlaufs) haben keine Adresse.
+    - Um nichts zu senden, aktivieren Sie „Adresse von Fahrten und Ladevorgängen nicht ermitteln“ in der Plugin-Konfiguration (Abschnitt Optionen). Bereits gefundene Adressen bleiben angezeigt.
 - **Gut zu wissen über die Karten**: Die Kartenhintergründe lädt Ihr Browser von den Servern von
   OpenStreetMap France, ohne Schlüssel oder Konto. Das Gerät, das Jeedom anzeigt, braucht daher
   Internetzugang, und diese Server erhalten den angezeigten Bereich. Blockiert Ihre Installation
@@ -472,13 +536,34 @@ Client-Secret): Nur die Marke zu leeren genügt nicht, wenn noch ein Zugangsdate
   einzigen, für den Haushalt konfigurierten Zuhause-Zone.
 - **Fahrzeugwarnungen**: generische Meldung von Herstellerwarnungen (Reifen, AdBlue, Scheibenwaschwasser,
   Kontrollleuchten…) als in Szenarien nutzbare Befehle.
-- **Ladestatistiken**: Erkennung von Ladevorgängen, geschätzte Energie/Dauer/Kosten.
+- **Ladestatistiken**: Erkennung von Ladevorgängen, geschätzte Energie/Dauer/Kosten, einsehbar
+  im Protokoll der Registerkarte **Ladevorgänge** des Panels „Meine Fahrzeuge“ (siehe oben).
 
 - **Szenariofähige Überwachung**: drei Statusbefehle (Kontoverbindung, Fernsteuerung, Alter der
   letzten Synchronisierung), um bei Verbindungsverlust benachrichtigt zu werden (siehe nächster
   Abschnitt).
 
-![Panel „Meine Fahrzeuge“](images/panneau-mes-vehicules.png)
+![Panel „Meine Fahrzeuge“: Registerkarte Karte](images/panneau-carte.png)
+
+![Panel „Meine Fahrzeuge“: Registerkarte Batterie](images/panneau-batterie.png)
+
+![Panel „Meine Fahrzeuge“: Registerkarte Ladevorgänge](images/panneau-charges.png)
+
+![Panel „Meine Fahrzeuge“: Registerkarte Fahrten](images/panneau-trajets.png)
+
+### Ladetarife
+
+Um die Kosten der Ladevorgänge zu schätzen, tragen Sie die Tarife in der Gerätekonfiguration (Reiter Gerät) neben der „Batteriekapazität“ ein. Alle Tarife sind in Euro pro kWh und optional.
+
+| Feld | Funktion |
+|---|---|
+| Tarif zu Hause | Preis pro kWh zu Hause. Mit Nebentarif ist dies der Haupttarif. Gilt auch für Ladevorgänge an unbekanntem Ort. Leer: Die Kosten werden nicht geschätzt. (Früheres Feld „Stromtarif“: Der bereits eingegebene Wert bleibt erhalten.) |
+| Nebentarif | Preis pro kWh im Nebentarif, angewendet auf Ladevorgänge zu Hause oder an unbekanntem Ort, anteilig nach der in den Zeiträumen verbrachten Zeit. |
+| Zeitraum Nebentarif (zwei Felder) | Ein oder zwei Zeiträume im Format `HH:MM-HH:MM`, zum Beispiel `22:00-06:00`. Ein Zeitraum darf über Mitternacht gehen. Leer: kein Nebentarif. Ein ungültiger Zeitraum wird beim Speichern des Geräts abgelehnt („Ungültiger Zeitraum“). |
+| Tarif unterwegs | Preis pro kWh für als „Unterwegs“ eingestufte Ladevorgänge. Leer: Kosten für diese Ladevorgänge nicht geschätzt. |
+
+Der Nebentarif gilt nur, wenn der Nebentarif **und** mindestens ein gültiger Zeitraum eingetragen sind. Die Zeiträume werden in der Zeitzone des Jeedom-Servers gelesen. Details und Grenzen der Berechnung: siehe den Reiter **Ladevorgänge** des Panels „Meine Fahrzeuge“ oben.
+
 
 ### Fahrzeugkachel (Dashboard und Mobil)
 
@@ -503,7 +588,7 @@ dargestellt, anstelle der üblichen Jeedom-Befehlsliste. Sie vereint:
   (Umschaltknopf), Hupe, Licht. Ein Umschalter mit unbekanntem Zustand ist ausgegraut. **Das
   Entriegeln verlangt eine Bestätigung** („Fahrzeug entriegeln?"). Eine Zeile zeigt das **Ergebnis
   des letzten Befehls**.
-- **Abschnitte** Laden, Klimatisierung, Fahrzeug und Wartung. Wartung wird hervorgehoben, wenn eine
+- **Abschnitte** Laden, Klimatisierung, Fahrzeug und Wartung. Laden zeigt während eines Ladevorgangs den **Lademodus** („Normal“ an einer Wechselstrom-Steckdose oder -Ladestation, „Schnell“ beim Schnellladen) und die **Ladegeschwindigkeit** in km gewonnener Reichweite pro Stunde an. Beim Hauptkonto lässt sich in der Zeile **Zeitplan** die Startzeit des Ladens wählen: Aktivieren Sie **Planen**, damit das Auto auf diese Uhrzeit wartet, deaktivieren Sie es, damit es lädt, sobald es angeschlossen ist. Um die Uhrzeit eines bereits geplanten Ladevorgangs zu ändern, bestätigen Sie die neue Uhrzeit mit dem Häkchen. Wird während eines Ladevorgangs eine Uhrzeit programmiert, wird er bis dahin unterbrochen. Wartung wird hervorgehoben, wenn eine
   Inspektion ansteht oder eine Warnung aktiv ist.
 
 Bei einem **Zweitkonto** (nur Lesen) hat die Kachel keine Schaltflächen.

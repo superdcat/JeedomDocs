@@ -2,6 +2,7 @@
 
 # 09/12/2026
 
+- **1.0.17 — Evolución: panel «Mis vehículos»**: los botones de periodo y de agrupación están separados, los valores numéricos de las tablas Cargas y Trayectos se alinean bajo su encabezado; nuevas capturas de las cuatro pestañas en la documentación y en el Market.
 - **1.0.16 — Evolución: panel «Mis vehículos»**: márgenes añadidos en todas las pestañas (barras de filtros, resúmenes, etiquetas Mínimo / Máximo / Variación de la pestaña Batería, botón de introducción del coste).
 - **1.0.15 — Evolución: panel «Mis vehículos»**: una dirección corregida a mano en la base de datos (recuperación de cargas y trayectos tomados del historial) se muestra en las pestañas Cargas y Trayectos.
 - **1.0.14 — Evolución: direcciones de las cargas y trayectos**: el registro del plugin (nivel debug) indica en cada pasada el número de direcciones encontradas y de lugares sin dirección.

@@ -2,6 +2,7 @@
 
 # 12/09/2026
 
+- **1.0.17 — Change: "My vehicles" panel**: the period and grouping buttons are spaced out, the numeric values of the Charges and Trips tables are aligned under their heading; new screenshots of the four tabs in the documentation and on the Market.
 - **1.0.16 — Change: "My vehicles" panel**: margins added on every tab (filter bars, summaries, Minimum / Maximum / Variation labels of the Battery tab, cost entry button).
 - **1.0.15 — Change: "My vehicles" panel**: an address corrected by hand in the database (catching up charges and trips rebuilt from history) is shown in the Charges and Trips tabs.
 - **1.0.14 — Change: addresses of charges and trips**: the plugin log (debug level) shows, at each pass, the number of addresses found and of places without an address.
