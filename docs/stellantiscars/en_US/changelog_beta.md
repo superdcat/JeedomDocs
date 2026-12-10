@@ -1,5 +1,9 @@
 # Changelog plugin Stellantis Cars - beta
 
+# 12/10/2026
+
+- **1.1.1 — Fix: security**: the plugin's internal configuration file can no longer be downloaded from the web without being logged in to Jeedom.
+
 # 12/09/2026
 
 - **Released as stable 1.1**
