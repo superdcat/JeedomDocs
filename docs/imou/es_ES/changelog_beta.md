@@ -2,6 +2,7 @@
 
 # 10/12/2026
 
+- **1.1.3 — Corrección: seguridad**: el archivo interno plugin_info/configuration.txt ya no se instala en la box, y la copia dejada por una versión anterior se elimina al actualizar (era legible sin autenticación).
 - **1.1.2 — Corrección: actualización del plugin**: un paso de migración fallido ahora se registra y ya no impide los siguientes.
 - **1.1.1 — Corrección: página de configuración**: en una instalación nueva, los ajustes (centro de datos, cuota, frecuencia de actualización, flujo en directo) muestran su valor por defecto en lugar de campos vacíos.
 - **Paso a estable 1.1**

@@ -2,6 +2,7 @@
 
 # 10.12.2026
 
+- **1.1.3 — Korrektur: Sicherheit**: die interne Datei plugin_info/configuration.txt wird nicht mehr auf der Box installiert, und eine von einer früheren Version hinterlassene Kopie wird beim Update entfernt (sie war ohne Anmeldung lesbar).
 - **1.1.2 — Korrektur: Plugin-Aktualisierung**: Ein fehlgeschlagener Migrationsschritt wird jetzt protokolliert und verhindert die folgenden nicht mehr.
 - **1.1.1 — Korrektur: Konfigurationsseite**: Bei einer Neuinstallation zeigen die Einstellungen (Rechenzentrum, Kontingent, Aktualisierungsrate, Live-Stream) ihren Standardwert statt leerer Felder an.
 - **Freigabe als Stable 1.1**

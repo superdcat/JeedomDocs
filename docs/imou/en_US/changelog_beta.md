@@ -2,6 +2,7 @@
 
 # 12/10/2026
 
+- **1.1.3 — Fix: security**: the internal file plugin_info/configuration.txt is no longer installed on the box, and a copy left by a previous version is removed on update (it was readable without authentication).
 - **1.1.2 — Fix: plugin update**: a failing migration step is now logged and no longer prevents the following ones.
 - **1.1.1 — Fix: configuration page**: on a fresh install, the settings (datacenter, quota, refresh rate, live stream) now show their default value instead of empty fields.
 - **Released as stable 1.1**
