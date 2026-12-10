@@ -1,0 +1,40 @@
+# Changelog plugin IMOU - beta
+
+# 10/12/2026
+
+- **Passage en stable 1.1**
+- **1.1 — Évolution : crédit du compte IMOU épuisé** : l'erreur OP1013 est reconnue ; le plugin met
+  en pause ses appels automatiques (un seul avertissement), vérifie toutes les heures et reprend seul une
+  fois le compte rechargé.
+- **1.1 — Évolution : régulation du rafraîchissement** : la cadence tient compte du coût réel mesuré de
+  chaque caméra et réserve les relevés horaires (carte SD, cloud) dans le budget mensuel ; quota data par
+  défaut ramené à 2 Go (grille officielle IMOU).
+- **1.1 — Correctif : page Santé** : les caméras désactivées ne sont plus prises en compte (une caméra
+  désactivée hors ligne ne fait plus passer le plugin en erreur).
+- **1.1 — Évolution : journal des alarmes** : le message « plus de 30 messages sur la fenêtre » du relevé
+  des alarmes passe en niveau debug (fonctionnement normal quand l'intervalle est long ; aucune alarme perdue).
+
+# 01/07/2026
+
+- **1.0 — Ajout : première version complète**, par domaine fonctionnel :
+  - **Socle** : configuration (appId/appSecret/datacenter chiffrés), test de connexion, découverte et
+    synchronisation des caméras (personnalisations préservées, synchronisation sélective par commande).
+  - **Pilotage** : marche/arrêt, surveillance (détection de mouvement), projecteur/lumière, sirène (via le
+    modèle IoT « Things »), PTZ (pavé directionnel + zoom), vision nocturne, réglages d'image
+    (retournement, WDR, OSD, LED).
+  - **Vidéo & images** : flux live (images du direct), affichage plein écran, page « panneau caméras »,
+    miniature de caméra (source au choix).
+  - **Alarmes & détection** : dernier événement (mouvement/humain), sensibilité de détection, plans
+    d'armement (préréglages), détection humaine/IA.
+  - **Gestion des appareils** : affichage du code modèle (code technique uniquement), redémarrage, suivi de
+    batterie & réveil des appareils dormants.
+  - **Contrôle d'accès** : sonnette vidéo, ouverture de porte (matériel compatible).
+  - **Stockage** : état de la carte SD (présence, occupation, capacité) + formatage ; état de l'abonnement
+    cloud (lecture seule, désactivé par défaut — à activer si vous avez un abonnement cloud IMOU).
+  - **Supervision & robustesse** : état en ligne / santé, gestion des erreurs et nouvelles tentatives,
+    statistiques et quota d'appels avec alerte, régulation automatique de la cadence de rafraîchissement,
+    estimation de la consommation data du flux live.
+
+# 15/06/2026
+
+- **0.1 — Version initiale** (en cours de développement).

@@ -4,35 +4,40 @@
 >
 >Wenn es keine Information zur Aktualisierung gibt, betrifft diese ausschließlich Aktualisierungen der Dokumentation, der Übersetzung oder des Textes.
 
-# 1.0.1
+# 10.12.2026
 
-- **Gesundheit**: Deaktivierte Kameras werden auf der Gesundheitsseite nicht mehr berücksichtigt
-  (eine deaktivierte, offline befindliche Kamera versetzt das Plugin nicht mehr in einen Fehlerzustand).
-- **Logs**: Die Meldung „mehr als 30 Nachrichten im Zeitfenster“ der Alarmabfrage wird nun auf
-  Debug-Ebene protokolliert (normales Verhalten bei langem Aktualisierungsintervall; kein Alarm geht verloren).
+- **1.1 — Weiterentwicklung: Guthaben des IMOU-Kontos aufgebraucht**: Der Fehler OP1013 wird erkannt; das
+  Plugin pausiert seine automatischen Aufrufe (eine einzige Warnung), prüft stündlich und setzt nach dem
+  Aufladen des Kontos selbstständig fort.
+- **1.1 — Weiterentwicklung: Regelung der Aktualisierung**: Die Frequenz berücksichtigt die gemessenen
+  tatsächlichen Kosten jeder Kamera und reserviert die stündlichen Abfragen (SD-Karte, Cloud) im
+  Monatsbudget; Standard-Datenkontingent auf 2 GB gesenkt (offizieller IMOU-Tarif).
+- **1.1 — Korrektur: Gesundheitsseite**: Deaktivierte Kameras werden nicht mehr berücksichtigt (eine
+  deaktivierte, offline befindliche Kamera versetzt das Plugin nicht mehr in einen Fehlerzustand).
+- **1.1 — Weiterentwicklung: Alarm-Logs**: Die Meldung „mehr als 30 Nachrichten im Zeitfenster“ der
+  Alarmabfrage wird auf Debug-Ebene protokolliert (normal bei langem Intervall; kein Alarm geht verloren).
 
-# 1.0
+# 01.07.2026
 
-Erste vollständige Version, nach Funktionsbereich:
+- **1.0 — Neu: erste vollständige Version**, nach Funktionsbereich:
+  - **Sockel**: Konfiguration (appId/appSecret/datacenter verschlüsselt), Verbindungstest, Kameraerkennung und
+    -synchronisierung (Anpassungen erhalten, selektive Synchronisierung pro Befehl).
+  - **Steuerung**: Ein-/Ausschalten, Überwachung (Bewegungserkennung), Scheinwerfer/Licht, Sirene (über das
+    IoT-Modell „Things"), PTZ (Richtungsfeld + Zoom), Nachtsicht, Bildeinstellungen
+    (Spiegelung, WDR, OSD, LED).
+  - **Video & Bilder**: Live-Stream (Live-Frames), Vollbildanzeige, Seite „Kamera-Panel",
+    Kamera-Vorschaubild (Quelle nach Wahl).
+  - **Alarme & Erkennung**: letztes Ereignis (Bewegung/Mensch), Erkennungsempfindlichkeit, Schärfungspläne
+    (Voreinstellungen), Personen-/KI-Erkennung.
+  - **Geräteverwaltung**: Anzeige des Modellcodes (nur technischer Code), Neustart, Batterieüberwachung
+    & Aufwecken schlafender Geräte.
+  - **Zugangskontrolle**: Video-Türklingel, Türöffnung (kompatible Hardware).
+  - **Speicher**: SD-Karten-Status (Vorhandensein, Belegung, Kapazität) + Formatierung; Cloud-Abonnementstatus
+    (nur lesbar, standardmäßig deaktiviert — aktivieren, wenn Sie ein IMOU-Cloud-Abonnement haben).
+  - **Supervision & Robustheit**: Online-Status / Gesundheit, Fehlerbehandlung und Wiederholungsversuche,
+    Aufrufstatistiken und Kontingent mit Warnung, automatische Regulierung der Aktualisierungsfrequenz,
+    Schätzung des Datenverbrauchs des Live-Streams.
 
-- **Sockel**: Konfiguration (appId/appSecret/datacenter verschlüsselt), Verbindungstest, Kameraerkennung und
-  -synchronisierung (Anpassungen erhalten, selektive Synchronisierung pro Befehl).
-- **Steuerung**: Ein-/Ausschalten, Überwachung (Bewegungserkennung), Scheinwerfer/Licht, Sirene (über das
-  IoT-Modell „Things"), PTZ (Richtungsfeld + Zoom), Nachtsicht, Bildeinstellungen
-  (Spiegelung, WDR, OSD, LED).
-- **Video & Bilder**: Live-Stream (Live-Frames), Vollbildanzeige, Seite „Kamera-Panel",
-  Kamera-Vorschaubild (Quelle nach Wahl).
-- **Alarme & Erkennung**: letztes Ereignis (Bewegung/Mensch), Erkennungsempfindlichkeit, Schärfungspläne
-  (Voreinstellungen), Personen-/KI-Erkennung.
-- **Geräteverwaltung**: Anzeige des Modellcodes (nur technischer Code), Neustart, Batterieüberwachung
-  & Aufwecken schlafender Geräte.
-- **Zugangskontrolle**: Video-Türklingel, Türöffnung (kompatible Hardware).
-- **Speicher**: SD-Karten-Status (Vorhandensein, Belegung, Kapazität) + Formatierung; Cloud-Abonnementstatus
-  (nur lesbar, standardmäßig deaktiviert — aktivieren, wenn Sie ein IMOU-Cloud-Abonnement haben).
-- **Supervision & Robustheit**: Online-Status / Gesundheit, Fehlerbehandlung und Wiederholungsversuche,
-  Aufrufstatistiken und Kontingent mit Warnung, automatische Regulierung der Aktualisierungsfrequenz,
-  Schätzung des Datenverbrauchs des Live-Streams.
+# 15.06.2026
 
-# 0.1
-
-- Erste Version (in Entwicklung).
+- **0.1 — Erste Version** (in Entwicklung).
