@@ -2,6 +2,7 @@
 
 # 10/12/2026
 
+- **0.28.2 — Correctif** : le fichier plugin_info/configuration.txt (copie de travail du code de la page de configuration du plugin) n'est plus installé, et la mise à jour le supprime des installations existantes : il pouvait être téléchargé sans être connecté à Jeedom. Il ne contenait aucun mot de passe, clé ni code de badge.
 - **0.28.1 — Évolution : le plugin a désormais une version beta** : les nouveautés y arrivent d'abord, avec leur propre journal des modifications, et ne passent en version stable qu'une fois validées.
 - **Passage en stable 0.28**
 
