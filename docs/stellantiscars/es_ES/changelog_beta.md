@@ -2,6 +2,7 @@
 
 # 11/12/2026
 
+- **1.1.7 — Corrección**: sin capacidad introducida en el equipo, la energía y el coste de las cargas usan la capacidad proporcionada por el fabricante aumentada un 20 %, porque la API la subestima (36,7 kWh para un Corsa-e de 46,3 kWh útiles). <!-- UC24 -->
 - **1.1.6 — Evolución**: en nivel debug, el registro anota ahora los datos brutos de la batería de tracción (capacidad, energía restante, estado de salud) en cada cambio, para comprobar la capacidad real de la batería.
 - **1.1.5 — Corrección**: desenchufar tras una carga completa ya no escribe en el registro el falso mensaje «fin detectado sin sesión registrada»: la carga sí quedaba guardada en el diario de cargas. <!-- UC24 -->
 - **1.1.4 — Evolución: versión mínima de Jeedom**: el plugin requiere ahora Jeedom 4.4.7 o posterior, necesaria para el demonio y el control remoto (entorno Python dedicado).

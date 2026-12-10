@@ -2,6 +2,7 @@
 
 # 11.12.2026
 
+- **1.1.7 — Korrektur**: Ohne am Gerät eingegebene Kapazität verwenden Energie und Kosten der Ladevorgänge die vom Hersteller gelieferte Kapazität, um 20 % erhöht, da die API sie unterschätzt (36,7 kWh für einen Corsa-e mit 46,3 kWh nutzbar). <!-- UC24 -->
 - **1.1.6 — Weiterentwicklung**: Auf Debug-Ebene protokolliert das Log nun bei jeder Änderung die Rohdaten der Traktionsbatterie (Kapazität, Restenergie, Gesundheitszustand), um die tatsächliche Batteriekapazität zu prüfen.
 - **1.1.5 — Korrektur**: Das Abstecken nach einer abgeschlossenen Ladung schreibt nicht mehr die falsche Meldung „Ende ohne aufgezeichnete Sitzung erkannt“ ins Protokoll: Die Ladung war korrekt im Ladejournal erfasst. <!-- UC24 -->
 - **1.1.4 — Weiterentwicklung: Mindestversion von Jeedom**: Das Plugin erfordert jetzt Jeedom 4.4.7 oder neuer, notwendig für den Dienst und die Fernsteuerung (eigene Python-Umgebung).

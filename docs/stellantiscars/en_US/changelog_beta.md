@@ -2,6 +2,7 @@
 
 # 12/11/2026
 
+- **1.1.7 — Fix**: without a capacity entered in the device, the energy and cost of charges use the capacity provided by the manufacturer increased by 20 %, because the API underestimates it (36.7 kWh for a Corsa-e with 46.3 kWh usable). <!-- UC24 -->
 - **1.1.6 — Change**: at debug level, the log now records the raw traction battery data (capacity, remaining energy, state of health) whenever it changes, to check the battery's real capacity.
 - **1.1.5 — Fix**: unplugging after a completed charge no longer writes the false "end detected without a recorded session" message to the log: the charge was correctly recorded in the charge log. <!-- UC24 -->
 - **1.1.4 — Change: minimum Jeedom version**: the plugin now requires Jeedom 4.4.7 or later, needed by the daemon and remote control (dedicated Python environment).
