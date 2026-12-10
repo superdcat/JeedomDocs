@@ -1,5 +1,9 @@
 # JeeRoborock Changelog - beta
 
+# 12/11/2026
+
+- **1.0.1 — Fix**: an internal plugin file (the source of the configuration page) is no longer installed on the box, where, depending on the web server configuration, it could be read without logging in; the copy left by a previous version is deleted on install and update
+
 # 12/10/2026
 
 - **Released as stable 1.0**

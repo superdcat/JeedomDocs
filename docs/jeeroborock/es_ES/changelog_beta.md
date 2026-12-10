@@ -1,5 +1,9 @@
 # Changelog JeeRoborock - beta
 
+# 11/12/2026
+
+- **1.0.1 — Corrección**: un archivo interno del plugin (la fuente de la página de configuración) ya no se instala en la box, donde, según la configuración del servidor web, podía leerse sin iniciar sesión; la copia dejada por una versión anterior se elimina al instalar y al actualizar
+
 # 10/12/2026
 
 - **Paso a estable 1.0**
