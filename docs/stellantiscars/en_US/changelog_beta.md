@@ -2,6 +2,7 @@
 
 # 12/10/2026
 
+- **1.1.2 — Change: cleanup**: the plugin no longer ships the renaming tool inherited from the plugin template, which is useless once installed.
 - **1.1.1 — Fix: security**: the plugin's internal configuration file can no longer be downloaded from the web without being logged in to Jeedom.
 
 # 12/09/2026

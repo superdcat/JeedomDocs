@@ -2,6 +2,7 @@
 
 # 10.12.2026
 
+- **1.1.2 — Weiterentwicklung: Bereinigung**: Das Plugin enthält nicht mehr das von der Plugin-Vorlage geerbte Umbenennungswerkzeug, das nach der Installation nutzlos ist.
 - **1.1.1 — Korrektur: Sicherheit**: Die interne Konfigurationsdatei des Plugins kann ohne Anmeldung bei Jeedom nicht mehr aus dem Web heruntergeladen werden.
 
 # 09.12.2026

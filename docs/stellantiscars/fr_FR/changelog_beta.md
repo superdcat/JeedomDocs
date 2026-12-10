@@ -2,6 +2,7 @@
 
 # 10/12/2026
 
+- **1.1.2 — Évolution : nettoyage** : le plugin ne contient plus l'outil de renommage hérité du modèle de plugin, inutile une fois installé.
 - **1.1.1 — Correctif : sécurité** : le fichier interne de configuration du plugin n'est plus téléchargeable depuis le web sans être connecté à Jeedom.
 
 # 09/12/2026

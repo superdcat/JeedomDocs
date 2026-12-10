@@ -2,6 +2,7 @@
 
 # 10/12/2026
 
+- **1.1.2 — Evolución: limpieza**: el plugin ya no incluye la herramienta de renombrado heredada de la plantilla de plugin, inútil una vez instalado.
 - **1.1.1 — Corrección: seguridad**: el archivo interno de configuración del plugin ya no se puede descargar desde la web sin haber iniciado sesión en Jeedom.
 
 # 09/12/2026
