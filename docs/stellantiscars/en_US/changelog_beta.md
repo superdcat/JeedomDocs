@@ -1,5 +1,10 @@
 # Changelog plugin Stellantis Cars - beta
 
+# 12/11/2026
+
+- **1.1.4 — Change: minimum Jeedom version**: the plugin now requires Jeedom 4.4.7 or later, needed by the daemon and remote control (dedicated Python environment).
+- **1.1.3 — Fix: security**: the plugin's internal configuration file is no longer installed on Jeedom, and the update removes it from an existing installation (the previous protection was not enough on every web server setup).
+
 # 12/10/2026
 
 - **1.1.2 — Change: cleanup**: the plugin no longer ships the renaming tool inherited from the plugin template, which is useless once installed.
