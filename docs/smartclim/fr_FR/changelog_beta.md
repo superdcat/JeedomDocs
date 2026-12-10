@@ -1,0 +1,6 @@
+# Changelog plugin SmartClim - beta
+
+# 10/12/2026
+
+- **Passage en stable 1.0**
+- **0.52.1 — Évolution : versions stable et bêta** : le plugin est désormais publié en deux versions, chacune avec son propre journal des modifications ; la version bêta reçoit les nouveautés en premier.

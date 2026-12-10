@@ -1,39 +1,15 @@
-# Changelog SmartClim
+# Changelog plugin SmartClim
 
-> **IMPORTANT**
+>**IMPORTANT**
 >
-> S'il n'y a pas d'information sur une mise à jour, c'est que celle-ci concerne uniquement de la mise à
-> jour de documentation, de traduction ou de texte.
+>S'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
-# En cours de développement
+# 10/12/2026
 
-**Le développement du plugin est terminé.** Toutes les fonctionnalités de la feuille de route initiale
-sont écrites : pilotage des climatiseurs par les trois transports (AUX Home, Broadlink LAN et AUX Cloud /
-AC Freedom), choix automatique ou manuel du transport avec repli en cas d'échec, fonctions de confort,
-oscillations, sécurité enfant, widget de tableau de bord, page-panneau, scan unifié des trois sources,
-relais temps réel du cloud historique, et documentation utilisateur.
-
-> ⚠️ **Développé ne veut pas dire validé.** Une partie de ces fonctions n'a pas encore pu être essayée sur
-> un climatiseur réel. SmartClim reconstitue des protocoles que le fabricant n'a jamais publiés : seule
-> une mesure sur du matériel permet de confirmer qu'une fonction répond réellement comme prévu.
-
-État de la validation à ce jour :
-
-- **AUX Home** — le service en ligne le plus récent du fabricant, celui qu'utilise l'application mobile du
-  même nom — est **validé sur un climatiseur réel** : découverte, lecture de l'état, marche/arrêt, mode,
-  température de consigne et vitesse de ventilation.
-- **Broadlink LAN** — le dialogue direct avec le climatiseur sur votre réseau domestique, sans Internet —
-  et **AUX Cloud (AC Freedom)** — le service en ligne plus ancien, utilisé notamment hors d'Europe et par
-  les appareils de génération précédente — ont été construits et vérifiés contre des implémentations open
-  source de référence, mais **n'ont pas encore été essayés sur un climatiseur réel**.
-- Les **fonctions de confort** (afficheur, mode veille, ioniseur/santé, nettoyage automatique,
-  anti-moisissure), les **oscillations** et la **sécurité enfant** sont développées, mais restent
-  **volontairement inactives** tant qu'une mesure sur matériel n'a pas confirmé la lecture de leur état :
-  aucune de ces commandes n'apparaît aujourd'hui sur vos équipements. Le plugin préfère ne rien afficher
-  plutôt qu'afficher une valeur dont il n'est pas sûr.
-- Le **relais temps réel** du cloud historique n'a pas été essayé sur un compte réel. Il n'est jamais
-  nécessaire au pilotage : le plugin fonctionne pleinement sans lui.
-
-Vos retours d'expérience — succès comme échecs — sont ce qui fait avancer cette liste. Le chapitre
-« Limites connues » de la documentation détaille chacun de ces points, et le chapitre « Signaler un
-problème » explique quelles informations joindre.
+- **1.0 — Ajout : première version stable** : SmartClim pilote depuis Jeedom les climatiseurs Wi-Fi de l'écosystème AUX / Broadlink / AC Freedom, quelle que soit la marque imprimée dessus (AUX, Ballu, Centek, Kenwood, Hisense…).
+- **1.0 — Ajout : trois chemins vers le climatiseur** : le service en ligne AUX Home, le réseau local (Broadlink, sans Internet) et le service en ligne historique AC Freedom / AUX Cloud, choisis automatiquement ou à la main, avec repli si l'un échoue.
+- **1.0 — Ajout : pilotage complet** : marche et arrêt, mode, température de consigne, vitesse de ventilation et température ambiante, rafraîchies automatiquement ou à la demande.
+- **1.0 — Ajout : découverte en un clic** : le bouton « Scanner les climatiseurs » interroge les trois sources et ne crée qu'un équipement par climatiseur, même trouvé plusieurs fois.
+- **1.0 — Ajout : tableau de bord** : tuile dédiée au climatiseur, page « Mes climatiseurs » au menu et page Santé du plugin.
+- **1.0 — Ajout : relais temps réel** : un démon facultatif accélère la remontée d'état du service AC Freedom ; le pilotage fonctionne pleinement sans lui.
+- **1.0 — Ajout : état de la validation** : le service AUX Home est validé sur un climatiseur réel ; le réseau local et AC Freedom n'ont pas encore été essayés sur du matériel, et les fonctions de confort restent masquées tant qu'elles ne sont pas confirmées (voir « Limites connues » dans la documentation).
