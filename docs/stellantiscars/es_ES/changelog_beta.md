@@ -2,6 +2,8 @@
 
 # 11/12/2026
 
+- **1.1.6 — Evolución**: en nivel debug, el registro anota ahora los datos brutos de la batería de tracción (capacidad, energía restante, estado de salud) en cada cambio, para comprobar la capacidad real de la batería.
+- **1.1.5 — Corrección**: desenchufar tras una carga completa ya no escribe en el registro el falso mensaje «fin detectado sin sesión registrada»: la carga sí quedaba guardada en el diario de cargas. <!-- UC24 -->
 - **1.1.4 — Evolución: versión mínima de Jeedom**: el plugin requiere ahora Jeedom 4.4.7 o posterior, necesaria para el demonio y el control remoto (entorno Python dedicado).
 - **1.1.3 — Corrección: seguridad**: el archivo interno de configuración del plugin ya no se instala en Jeedom, y la actualización lo elimina de una instalación existente (la protección anterior no bastaba en todas las configuraciones del servidor web).
 

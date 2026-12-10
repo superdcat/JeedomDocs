@@ -2,6 +2,8 @@
 
 # 11/12/2026
 
+- **1.1.6 — Évolution** : en niveau debug, le log relève désormais les données brutes de la batterie de traction (capacité, énergie restante, état de santé) à chaque changement, pour vérifier la capacité réelle de la batterie.
+- **1.1.5 — Correctif** : le débranchement après une charge complète n'écrit plus dans le log le faux message « fin détectée sans session enregistrée » : la charge était bien enregistrée dans le journal. <!-- UC24 -->
 - **1.1.4 — Évolution : version minimale de Jeedom** : le plugin demande désormais Jeedom 4.4.7 ou plus récent, nécessaire au démon et au pilotage à distance (environnement Python dédié).
 - **1.1.3 — Correctif : sécurité** : le fichier interne de configuration du plugin n'est plus installé sur Jeedom, et la mise à jour le supprime d'une installation existante (la protection précédente ne suffisait pas sur toutes les configurations du serveur web).
 

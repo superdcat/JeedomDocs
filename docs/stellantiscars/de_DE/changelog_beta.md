@@ -2,6 +2,8 @@
 
 # 11.12.2026
 
+- **1.1.6 — Weiterentwicklung**: Auf Debug-Ebene protokolliert das Log nun bei jeder Änderung die Rohdaten der Traktionsbatterie (Kapazität, Restenergie, Gesundheitszustand), um die tatsächliche Batteriekapazität zu prüfen.
+- **1.1.5 — Korrektur**: Das Abstecken nach einer abgeschlossenen Ladung schreibt nicht mehr die falsche Meldung „Ende ohne aufgezeichnete Sitzung erkannt“ ins Protokoll: Die Ladung war korrekt im Ladejournal erfasst. <!-- UC24 -->
 - **1.1.4 — Weiterentwicklung: Mindestversion von Jeedom**: Das Plugin erfordert jetzt Jeedom 4.4.7 oder neuer, notwendig für den Dienst und die Fernsteuerung (eigene Python-Umgebung).
 - **1.1.3 — Korrektur: Sicherheit**: Die interne Konfigurationsdatei des Plugins wird nicht mehr auf Jeedom installiert, und das Update entfernt sie aus einer bestehenden Installation (der bisherige Schutz reichte nicht bei jeder Webserver-Konfiguration).
 

@@ -2,6 +2,8 @@
 
 # 12/11/2026
 
+- **1.1.6 — Change**: at debug level, the log now records the raw traction battery data (capacity, remaining energy, state of health) whenever it changes, to check the battery's real capacity.
+- **1.1.5 — Fix**: unplugging after a completed charge no longer writes the false "end detected without a recorded session" message to the log: the charge was correctly recorded in the charge log. <!-- UC24 -->
 - **1.1.4 — Change: minimum Jeedom version**: the plugin now requires Jeedom 4.4.7 or later, needed by the daemon and remote control (dedicated Python environment).
 - **1.1.3 — Fix: security**: the plugin's internal configuration file is no longer installed on Jeedom, and the update removes it from an existing installation (the previous protection was not enough on every web server setup).
 
