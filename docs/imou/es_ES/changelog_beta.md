@@ -2,6 +2,8 @@
 
 # 10/12/2026
 
+- **1.1.2 — Corrección: actualización del plugin**: un paso de migración fallido ahora se registra y ya no impide los siguientes.
+- **1.1.1 — Corrección: página de configuración**: en una instalación nueva, los ajustes (centro de datos, cuota, frecuencia de actualización, flujo en directo) muestran su valor por defecto en lugar de campos vacíos.
 - **Paso a estable 1.1**
 - **1.1 — Evolución: crédito de la cuenta IMOU agotado**: el error OP1013 se reconoce; el plugin pausa sus
   llamadas automáticas (un único aviso), comprueba cada hora y se reanuda solo una vez recargada la cuenta.

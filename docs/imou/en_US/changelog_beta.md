@@ -2,6 +2,8 @@
 
 # 12/10/2026
 
+- **1.1.2 — Fix: plugin update**: a failing migration step is now logged and no longer prevents the following ones.
+- **1.1.1 — Fix: configuration page**: on a fresh install, the settings (datacenter, quota, refresh rate, live stream) now show their default value instead of empty fields.
 - **Released as stable 1.1**
 - **1.1 — Change: IMOU account credit exhausted**: error OP1013 is now recognised; the plugin pauses its
   automatic calls (a single warning), checks hourly and resumes on its own once the account is topped up.

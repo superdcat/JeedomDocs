@@ -2,6 +2,8 @@
 
 # 10/12/2026
 
+- **1.1.2 — Correctif : mise à jour du plugin** : une étape de migration en échec est désormais journalisée et n'empêche plus les suivantes.
+- **1.1.1 — Correctif : page de configuration** : sur une installation neuve, les réglages (datacenter, quota, cadence de rafraîchissement, flux live) affichent leur valeur par défaut au lieu de champs vides.
 - **Passage en stable 1.1**
 - **1.1 — Évolution : crédit du compte IMOU épuisé** : l'erreur OP1013 est reconnue ; le plugin met
   en pause ses appels automatiques (un seul avertissement), vérifie toutes les heures et reprend seul une

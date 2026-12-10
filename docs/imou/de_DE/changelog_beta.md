@@ -2,6 +2,8 @@
 
 # 10.12.2026
 
+- **1.1.2 — Korrektur: Plugin-Aktualisierung**: Ein fehlgeschlagener Migrationsschritt wird jetzt protokolliert und verhindert die folgenden nicht mehr.
+- **1.1.1 — Korrektur: Konfigurationsseite**: Bei einer Neuinstallation zeigen die Einstellungen (Rechenzentrum, Kontingent, Aktualisierungsrate, Live-Stream) ihren Standardwert statt leerer Felder an.
 - **Freigabe als Stable 1.1**
 - **1.1 — Weiterentwicklung: Guthaben des IMOU-Kontos aufgebraucht**: Der Fehler OP1013 wird erkannt; das
   Plugin pausiert seine automatischen Aufrufe (eine einzige Warnung), prüft stündlich und setzt nach dem
