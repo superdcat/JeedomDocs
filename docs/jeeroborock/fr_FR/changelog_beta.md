@@ -2,6 +2,8 @@
 
 # 11/12/2026
 
+- **1.1.1 — Documentation** : documentation de la liste « Historique des erreurs » de la tuile <!-- UC72 -->
+- **1.1.1 — Ajout** : le bouton « Historique des erreurs » de la tuile ouvre une liste datée des erreurs (début, fin, durée, libellé, nombre d'épisodes par erreur), sur les 30 derniers jours ou tout l'historique ; le graphique reste accessible par « Voir le graphique » <!-- UC72 -->
 - **Passage en stable 1.1**
 - **1.0.3 — Évolution** : message de mise à jour plus lisible et carte « Offre-moi un café » sur la page des équipements <!-- UC67 -->
 - **1.0.2 — Ajout** : nouvelle tuile du robot sur le tableau de bord, organisée en sections et adaptée à chaque robot ; l'option « Widget standard » rétablit l'ancien affichage <!-- UC71 -->

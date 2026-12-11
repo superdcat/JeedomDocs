@@ -2,6 +2,8 @@
 
 # 11.12.2026
 
+- **1.1.1 — Dokumentation**: Dokumentation der Liste „Fehlerverlauf“ der Kachel <!-- UC72 -->
+- **1.1.1 — Neu**: die Schaltfläche „Fehlerverlauf“ der Kachel öffnet eine datierte Fehlerliste (Beginn, Ende, Dauer, Bezeichnung, Anzahl der Episoden pro Fehler), über die letzten 30 Tage oder den gesamten Verlauf; das Diagramm bleibt über „Diagramm anzeigen“ erreichbar <!-- UC72 -->
 - **Freigabe als Stable 1.1**
 - **1.0.3 — Weiterentwicklung**: besser lesbare Aktualisierungsmeldung und eine Karte „Spendier mir einen Kaffee“ auf der Geräteseite <!-- UC67 -->
 - **1.0.2 — Neu**: neue Roboter-Kachel im Dashboard, in Abschnitte gegliedert und an jeden Roboter angepasst; die Option „Standard-Widget“ stellt die bisherige Anzeige wieder her <!-- UC71 -->

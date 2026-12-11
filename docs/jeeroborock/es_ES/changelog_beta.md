@@ -2,6 +2,8 @@
 
 # 11/12/2026
 
+- **1.1.1 — Documentación**: documentación de la lista «Historial de errores» del mosaico <!-- UC72 -->
+- **1.1.1 — Añadido**: el botón «Historial de errores» del mosaico abre una lista fechada de los errores (inicio, fin, duración, descripción, número de episodios por error), de los últimos 30 días o de todo el historial; el gráfico sigue disponible con «Ver el gráfico» <!-- UC72 -->
 - **Paso a estable 1.1**
 - **1.0.3 — Evolución**: mensaje de actualización más legible y tarjeta «Invítame a un café» en la página de equipos <!-- UC67 -->
 - **1.0.2 — Añadido**: nuevo mosaico del robot en el panel, organizado en secciones y adaptado a cada robot; la opción «Widget estándar» restablece la visualización anterior <!-- UC71 -->

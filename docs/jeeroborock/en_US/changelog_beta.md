@@ -2,6 +2,8 @@
 
 # 12/11/2026
 
+- **1.1.1 — Documentation**: documentation of the tile's "Error history" list <!-- UC72 -->
+- **1.1.1 — Added**: the "Error history" button of the tile opens a dated list of errors (start, end, duration, label, number of episodes per error), over the last 30 days or the whole history; the chart remains available through "Show chart" <!-- UC72 -->
 - **Released as stable 1.1**
 - **1.0.3 — Change**: more readable update message and a "Buy me a coffee" card on the equipment page <!-- UC67 -->
 - **1.0.2 — Added**: new robot tile on the dashboard, organized in sections and adapted to each robot; the "Standard widget" option restores the previous display <!-- UC71 -->
