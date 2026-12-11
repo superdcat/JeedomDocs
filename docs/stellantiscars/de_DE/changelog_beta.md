@@ -2,6 +2,13 @@
 
 # 11.12.2026
 
+- **1.1.11 — Korrektur: Fahrzeugkachel**: Unter Jeedom 4.4.7 und 4.4.8 konnte, wenn die Kachel nicht angezeigt werden konnte, die alte Version der Kachel statt des Standard-Widgets erscheinen.
+- **1.1.11 — Korrektur: Sicherheit**: Fahrzeugnamen werden jetzt in der Geräteliste der Plugin-Seite sicher angezeigt.
+- **1.1.11 — Neu: Aktualisierungen**: Nach jeder Installation oder Aktualisierung zeigt eine Nachricht im Nachrichtencenter die neue Version mit Links zu den Neuerungen, der Dokumentation und dem Forum; die Konfigurationsseite bietet außerdem an, das Plugin über PayPal zu unterstützen.
+- **1.1.10 — Neu: Batterie**: neuer Befehl „Batteriezustand“ (in %, historisiert), in der Kachel angezeigt, für Fahrzeuge, deren API diese Information liefert (zum Beispiel Peugeot Plug-in-Hybride).
+- **1.1.10 — Korrektur: Laden**: Die verbleibende Ladezeit geht nach Ende des Ladevorgangs auf 0 zurück, statt die letzte Schätzung zu behalten (eine geladene Batterie konnte noch mehrere Stunden Restzeit anzeigen).
+- **1.1.9 — Weiterentwicklung: Fernsteuerung**: Der Daemon bleibt im Ruhezustand im Standby und verbindet sich nur beim Senden eines Befehls mit dem Befehlsserver, statt seine Verbindung alle 13 Minuten zu erneuern; der erste Befehl nach einer Ruhephase kann einige Sekunden länger dauern. <!-- UC95 -->
+- **1.1.8 — Korrektur: Karte**: Die Kartenhintergründe kommen jetzt von den offiziellen OpenStreetMap-Servern; die Server von OpenStreetMap France antworteten nicht mehr und die Karte der Kachel blieb grau oder halb gefüllt.
 - **1.1.7 — Korrektur**: Ohne am Gerät eingegebene Kapazität verwenden Energie und Kosten der Ladevorgänge die vom Hersteller gelieferte Kapazität, um 20 % erhöht, da die API sie unterschätzt (36,7 kWh für einen Corsa-e mit 46,3 kWh nutzbar). <!-- UC24 -->
 - **1.1.6 — Weiterentwicklung**: Auf Debug-Ebene protokolliert das Log nun bei jeder Änderung die Rohdaten der Traktionsbatterie (Kapazität, Restenergie, Gesundheitszustand), um die tatsächliche Batteriekapazität zu prüfen.
 - **1.1.5 — Korrektur**: Das Abstecken nach einer abgeschlossenen Ladung schreibt nicht mehr die falsche Meldung „Ende ohne aufgezeichnete Sitzung erkannt“ ins Protokoll: Die Ladung war korrekt im Ladejournal erfasst. <!-- UC24 -->

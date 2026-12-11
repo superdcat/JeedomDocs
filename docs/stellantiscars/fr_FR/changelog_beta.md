@@ -2,6 +2,13 @@
 
 # 11/12/2026
 
+- **1.1.11 — Correctif : tuile du véhicule** : sur les versions 4.4.7 et 4.4.8 de Jeedom, si la tuile ne pouvait pas s'afficher, l'ancienne version de la tuile pouvait réapparaître au lieu du widget standard.
+- **1.1.11 — Correctif : sécurité** : le nom des véhicules est désormais affiché de façon sûre dans la liste des équipements de la page du plugin.
+- **1.1.11 — Ajout : mises à jour** : après chaque installation ou mise à jour, un message dans le centre de messages indique la nouvelle version avec des liens vers les nouveautés, la documentation et le forum ; la page de configuration propose aussi de soutenir le plugin via PayPal.
+- **1.1.10 — Ajout : batterie** : nouvelle commande « État de santé batterie » (en %, historisée), affichée dans la tuile, pour les véhicules dont l'API fournit cette information (par exemple les hybrides rechargeables Peugeot).
+- **1.1.10 — Correctif : charge** : le temps de charge restant revient à 0 une fois la charge terminée, au lieu de garder la dernière estimation (une batterie chargée pouvait encore afficher plusieurs heures restantes).
+- **1.1.9 — Évolution : pilotage à distance** : le démon reste en veille au repos et ne se connecte au serveur de commandes qu'à l'envoi d'une commande, au lieu de renouveler sa connexion toutes les 13 minutes ; la première commande après un repos peut prendre quelques secondes de plus. <!-- UC95 -->
+- **1.1.8 — Correctif : carte** : les fonds de carte viennent désormais des serveurs officiels d'OpenStreetMap ; ceux d'OpenStreetMap France ne répondaient plus et la carte de la tuile restait grise ou à moitié remplie.
 - **1.1.7 — Correctif** : sans capacité saisie dans l'équipement, l'énergie et le coût des charges utilisent la capacité fournie par le constructeur majorée de 20 %, car l'API la sous-évalue (36,7 kWh pour une Corsa-e de 46,3 kWh utiles). <!-- UC24 -->
 - **1.1.6 — Évolution** : en niveau debug, le log relève désormais les données brutes de la batterie de traction (capacité, énergie restante, état de santé) à chaque changement, pour vérifier la capacité réelle de la batterie.
 - **1.1.5 — Correctif** : le débranchement après une charge complète n'écrit plus dans le log le faux message « fin détectée sans session enregistrée » : la charge était bien enregistrée dans le journal. <!-- UC24 -->

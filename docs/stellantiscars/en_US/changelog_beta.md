@@ -2,6 +2,13 @@
 
 # 12/11/2026
 
+- **1.1.11 — Fix: vehicle tile**: on Jeedom 4.4.7 and 4.4.8, when the tile could not be displayed, the old version of the tile could reappear instead of the standard widget.
+- **1.1.11 — Fix: security**: vehicle names are now displayed safely in the equipment list of the plugin page.
+- **1.1.11 — Added: updates**: after each installation or update, a message in the message centre shows the new version with links to what's new, the documentation and the forum; the configuration page also offers to support the plugin via PayPal.
+- **1.1.10 — Added: battery**: new "Battery health" command (in %, historized), shown on the tile, for vehicles whose API provides this information (for example Peugeot plug-in hybrids).
+- **1.1.10 — Fix: charging**: the remaining charging time goes back to 0 once charging is over, instead of keeping the last estimate (a charged battery could still show several hours remaining).
+- **1.1.9 — Change: remote control**: the daemon stays on standby when idle and only connects to the command server when a command is sent, instead of renewing its connection every 13 minutes; the first command after an idle period may take a few seconds longer. <!-- UC95 -->
+- **1.1.8 — Fix: map**: map backgrounds now come from the official OpenStreetMap servers; the OpenStreetMap France servers no longer responded and the tile map stayed grey or half filled.
 - **1.1.7 — Fix**: without a capacity entered in the device, the energy and cost of charges use the capacity provided by the manufacturer increased by 20 %, because the API underestimates it (36.7 kWh for a Corsa-e with 46.3 kWh usable). <!-- UC24 -->
 - **1.1.6 — Change**: at debug level, the log now records the raw traction battery data (capacity, remaining energy, state of health) whenever it changes, to check the battery's real capacity.
 - **1.1.5 — Fix**: unplugging after a completed charge no longer writes the false "end detected without a recorded session" message to the log: the charge was correctly recorded in the charge log. <!-- UC24 -->

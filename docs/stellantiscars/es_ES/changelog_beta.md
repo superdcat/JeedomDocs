@@ -2,6 +2,13 @@
 
 # 11/12/2026
 
+- **1.1.11 — Corrección: mosaico del vehículo**: en Jeedom 4.4.7 y 4.4.8, cuando el mosaico no podía mostrarse, podía reaparecer la versión antigua del mosaico en lugar del widget estándar.
+- **1.1.11 — Corrección: seguridad**: el nombre de los vehículos se muestra ahora de forma segura en la lista de equipos de la página del plugin.
+- **1.1.11 — Añadido: actualizaciones**: tras cada instalación o actualización, un mensaje en el centro de mensajes indica la nueva versión con enlaces a las novedades, la documentación y el foro; la página de configuración también ofrece apoyar el plugin con PayPal.
+- **1.1.10 — Añadido: batería**: nuevo comando «Estado de salud de la batería» (en %, con historial), mostrado en el mosaico, para los vehículos cuya API proporciona esta información (por ejemplo los híbridos enchufables Peugeot).
+- **1.1.10 — Corrección: carga**: el tiempo de carga restante vuelve a 0 al terminar la carga, en lugar de conservar la última estimación (una batería cargada podía seguir mostrando varias horas restantes).
+- **1.1.9 — Evolución: control remoto**: el demonio permanece en espera en reposo y solo se conecta al servidor de comandos al enviar un comando, en lugar de renovar su conexión cada 13 minutos; el primer comando tras un periodo de reposo puede tardar unos segundos más. <!-- UC95 -->
+- **1.1.8 — Corrección: mapa**: los fondos de mapa proceden ahora de los servidores oficiales de OpenStreetMap; los de OpenStreetMap Francia ya no respondían y el mapa del mosaico quedaba gris o a medio cargar.
 - **1.1.7 — Corrección**: sin capacidad introducida en el equipo, la energía y el coste de las cargas usan la capacidad proporcionada por el fabricante aumentada un 20 %, porque la API la subestima (36,7 kWh para un Corsa-e de 46,3 kWh útiles). <!-- UC24 -->
 - **1.1.6 — Evolución**: en nivel debug, el registro anota ahora los datos brutos de la batería de tracción (capacidad, energía restante, estado de salud) en cada cambio, para comprobar la capacidad real de la batería.
 - **1.1.5 — Corrección**: desenchufar tras una carga completa ya no escribe en el registro el falso mensaje «fin detectado sin sesión registrada»: la carga sí quedaba guardada en el diario de cargas. <!-- UC24 -->
