@@ -4,6 +4,12 @@
 >
 >Si no hay información sobre la actualización, es porque esta se refiere únicamente a una actualización de documentación, de traducción o de texto.
 
+# 11/12/2026
+
+- **1.1 — Añadido**: nuevo mosaico del robot en el panel, organizado en secciones y adaptado a cada robot; la opción «Widget estándar» restablece la visualización anterior
+- **1.1 — Evolución**: mensaje de actualización más legible y tarjeta «Invítame a un café» en la página de equipos
+- **1.1 — Corrección**: corrección de seguridad en la instalación del plugin
+
 # 10/12/2026
 
 - **1.0 — Añadido: primera versión estable**: JeeRoborock controla los robots aspiradores Roborock (protocolo V1, probado con el Qrevo Curv) desde Jeedom, a través de la nube de Roborock y un demonio local; la cuenta se vincula con un código recibido por correo electrónico, sin contraseña, y cada robot de la cuenta se convierte en un dispositivo.

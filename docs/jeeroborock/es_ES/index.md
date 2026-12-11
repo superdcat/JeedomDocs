@@ -625,14 +625,96 @@ estos casos, **no se elimina ningún uso**.
 
 ## Mosaico del panel de control
 
-Cada robot dispone de un mosaico de panel de control que reúne su foto (o, en su defecto, el icono del
-plugin), su estado, un indicador de batería y las acciones de control habituales (iniciar, pausa,
-detener, volver a la base, localizar).
+Cada robot dispone de un **mosaico único** en el panel de control (y en la aplicación móvil). Sustituye la
+pila de pequeños widgets de comandos: todo se lee de un vistazo y los ajustes habituales se hacen con un clic.
 
-Las órdenes que el mosaico reúne así ya no aparecen **por separado** en la lista estándar de órdenes
-del panel: siguen siendo, no obstante, plenamente utilizables en un escenario, en una vista o en un
-diseño personalizado, exactamente como antes. No se eliminan, solo se ocultan de esa visualización
-agrupada.
+### Qué contiene el mosaico
+
+De arriba abajo:
+
+1. **La cabecera**: un indicador de batería (rayado durante la carga) y, a la derecha, la **habitación
+   actual** si el robot la proporciona; el **estado** del robot (coloreado según esté sin conexión, en
+   error, limpiando, cargando o en reposo); la **frescura** de la información («actualizado hace 2 min»).
+2. **Durante una limpieza**: una barra de **progreso** con la duración y la superficie en curso.
+3. **La foto** del robot (o, en su defecto, el icono del plugin).
+4. **Los cinco botones**: iniciar, pausa, parar, volver a la base, localizar.
+5. **Recuadros de alerta**, solo cuando procede:
+   - **Error** (rojo): error del robot o de la base.
+   - **A vigilar** (naranja): falta de agua, depósito de agua limpia vacío, depósito de agua sucia lleno o
+     ausente, o **consumible al 10 % o menos**.
+   Cada recuadro desaparece en cuanto se resuelve la causa.
+6. **Secciones**, cada una con su título:
+
+| Sección | Contenido |
+|---|---|
+| Limpieza | Modo, aspiración, caudal de agua, ruta, estado de la secuencia «aspirar y luego fregar» |
+| Rutinas | Una pastilla por rutina de la aplicación Roborock: un clic la lanza |
+| Base | Vaciado, lavado, secado, error de la base, agua limpia, agua sucia, mopa; modos de vaciado y de lavado; pastillas «Vaciar el depósito», «Lavar la mopa», «Secar» |
+| Habitaciones | Las habitaciones de la planta activa para marcar, el número de pasadas si el robot lo admite, y el botón «Limpiar (n)» |
+| Última limpieza | Inicio, duración y superficie, motivo de fin, error eventual (en rojo) |
+| Mantenimiento | Cada consumible con su porcentaje y un mini indicador (naranja por debajo del 30 %, rojo al 10 % o menos) |
+| Ajustes | No molestar (franja), horas valle (franja), bloqueo infantil, volumen — solo lectura |
+
+7. **El enlace «Abrir el panel del robot»**, al pie del mosaico: abre el panel de control de este robot
+   (página Mapa en el ordenador, panel de control en la aplicación móvil).
+
+Un valor nunca recibido se muestra como un guion, nunca «0». Durante el secado de la mopa, la pastilla
+«Secar» pasa a ser «Detener el secado».
+
+El mosaico se actualiza **solo**, sin recargar la página. Nunca consulta la nube: solo muestra los valores
+ya recibidos, y abrir el panel de control no lanza ninguna acción del robot.
+
+### Qué se ajusta con un clic
+
+Haz clic en el valor del **modo de limpieza**, de la **aspiración**, del **caudal de agua**, de la **ruta**,
+del **modo de vaciado** o del **modo de lavado**: aparece la lista de opciones. Elegir un valor tiene el
+mismo efecto que el comando de ajuste correspondiente. El valor mostrado sigue la **confirmación del
+robot**: no cambia hasta que este ha respondido.
+
+Si el robot está **sin conexión**, o si tu cuenta de Jeedom no tiene derecho a ejecutar los comandos del
+dispositivo, el mosaico se muestra pero los botones, pastillas y ajustes aparecen en gris e inoperantes.
+
+### El mosaico se adapta al robot
+
+El mosaico no conoce ningún modelo: se construye a partir de los comandos presentes en el dispositivo, que a
+su vez dependen de las capacidades detectadas en tu robot (véase «Comandos según el modelo»).
+
+- **Una fila solo aparece si el robot tiene la función.** Un robot sin base no tiene sección Base ni
+  consumibles de la base; un robot sin bloqueo infantil no tiene esa fila.
+- **Una sección sin ninguna fila desaparece**, título incluido.
+- El estado, la batería y los cinco botones están **siempre** presentes.
+
+### Quitar una fila del mosaico
+
+En la pestaña **Comandos** del dispositivo, desmarca **«Mostrar»** en un comando: su fila (o su pastilla)
+desaparece del mosaico. Vuelve a marcar la casilla para recuperarla.
+
+La cabecera (batería, habitación actual, estado, frescura, progreso, foto), los cinco botones de control y
+los recuadros **Error** y **A vigilar** no siguen esta casilla. Una excepción: la alerta de un consumible
+desaparece si desmarcas «Mostrar» en su información de desgaste.
+
+### Volver a la visualización estándar de Jeedom
+
+En la página del dispositivo, en la zona «Opciones», marca **«Widget estándar»**. Jeedom muestra entonces el
+dispositivo como antes del mosaico (el mosaico del estado y los widgets de cada comando). Desmarca la casilla
+para recuperar el mosaico.
+
+Esta opción está **sincronizada** con la casilla «Plantilla de widget» de la configuración avanzada del
+dispositivo en Jeedom: desmarcar «Plantilla de widget» equivale a marcar «Widget estándar».
+
+Si el mosaico no puede mostrarse por una razón técnica, Jeedom vuelve solo a la visualización estándar y el
+plugin deja constancia en su registro.
+
+### Lo que ya no está en el mosaico
+
+Estos comandos ya no se muestran en el panel de control, pero **siguen siendo utilizables en un escenario** y,
+en su mayoría, en el panel del robot: limpiar una zona, ir a un punto, definir las franjas «no molestar» y
+«horas valle», activar o desactivar estos ajustes y el bloqueo infantil, ajustar el volumen, reiniciar un
+consumible, lanzar «aspirar y luego fregar» con una lista de habitaciones.
+
+**Ningún comando se elimina ni se renombra**: tus escenarios, vistas y diseños siguen funcionando igual. Los
+comandos que el antiguo mosaico había ocultado (batería, limpiando, error, conectado, en línea) siguen
+ocultos de la lista estándar; se siguen usando en un escenario.
 
 ## Mapa y habitaciones
 
@@ -1358,9 +1440,12 @@ resincronizar o cerrar por completo la aplicación.
 - La precisión de **« Desconocido »** es del orden de **unos minutos**: el inicio puede preceder a la parada
   real unos minutos. Un corte de **menos de 15 minutos** sin reinicio del demonio no aparece.
 - Solo las **10 últimas limpiezas** del registro pueden resaltarse en la línea de tiempo.
-- Las órdenes retomadas por el mosaico del panel de control (batería, limpiando, error, conectado,
-  en línea y las cinco acciones de control) se ocultan una sola vez, al crear el mosaico. Si vuelves a
-  mostrar una manualmente, el plugin nunca vuelve a ocultarla: tu elección se conserva.
+- Un **comando añadido a mano** al dispositivo no aparece en el mosaico, que solo recoge los comandos que
+  conoce. Para mostrarlo, pasa el dispositivo a **«Widget estándar»**.
+- La **personalización avanzada de la visualización** del dispositivo (plantilla de widget, disposición)
+  solo está disponible en **«Widget estándar»**: el mosaico tiene su propia disposición.
+- Un comando que habías **ocultado** para aligerar la antigua visualización sigue oculto: su fila no
+  aparece, por tanto, en el mosaico. Vuelve a marcar «Mostrar» para recuperarla.
 - En una instalación actualizada desde una versión antigua del plugin, una migración técnica puntual
   pudo reactivar la historización de la orden « Error »: si no deseas historizar esta orden,
   desactívala manualmente en su configuración.

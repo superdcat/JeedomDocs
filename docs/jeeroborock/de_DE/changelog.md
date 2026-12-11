@@ -5,6 +5,12 @@
 >Wenn zu einer Aktualisierung keine Information angegeben ist, betrifft diese ausschließlich eine
 >Aktualisierung der Dokumentation, der Übersetzung oder von Texten.
 
+# 11.12.2026
+
+- **1.1 — Neu**: neue Roboter-Kachel im Dashboard, in Abschnitte gegliedert und an jeden Roboter angepasst; die Option „Standard-Widget“ stellt die bisherige Anzeige wieder her
+- **1.1 — Weiterentwicklung**: besser lesbare Aktualisierungsmeldung und eine Karte „Spendier mir einen Kaffee“ auf der Geräteseite
+- **1.1 — Korrektur**: Sicherheitskorrektur bei der Installation des Plugins
+
 # 10.12.2026
 
 - **1.0 — Neu: erste stabile Version**: JeeRoborock steuert Roborock-Saugroboter (Protokoll V1, getestet mit dem Qrevo Curv) aus Jeedom über die Roborock-Cloud und einen lokalen Daemon; das Konto wird mit einem per E-Mail erhaltenen Code verknüpft, ohne Passwort, und jeder Roboter des Kontos wird zu einem Gerät.

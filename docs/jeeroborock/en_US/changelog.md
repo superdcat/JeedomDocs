@@ -5,6 +5,12 @@
 >If there is no information about an update, it means that update only concerns documentation,
 >translation or text changes.
 
+# 12/11/2026
+
+- **1.1 — Added**: new robot tile on the dashboard, organized in sections and adapted to each robot; the "Standard widget" option restores the previous display
+- **1.1 — Change**: more readable update message and a "Buy me a coffee" card on the equipment page
+- **1.1 — Fix**: security fix in the plugin installation
+
 # 12/10/2026
 
 - **1.0 — Added: first stable release**: JeeRoborock controls Roborock robot vacuums (V1 protocol, tested on the Qrevo Curv) from Jeedom, through the Roborock cloud and a local daemon; the account is linked with a code received by e-mail, with no password, and each robot on the account becomes a device.

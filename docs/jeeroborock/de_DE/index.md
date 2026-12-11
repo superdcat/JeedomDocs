@@ -760,14 +760,100 @@ explizite Meldung: In all diesen Fällen wird **keine** Routine gelöscht.
 
 ## Dashboard-Kachel
 
-Jeder Roboter verfügt über eine Dashboard-Kachel, die sein Foto (oder, in Ermangelung dessen, das
-Plugin-Symbol), seinen Status, eine Batterieanzeige und die aktuellen Steuerungsaktionen (Starten,
-Pause, Stopp, Rückkehr zur Basis, Orten) zusammenfasst.
+Jeder Roboter verfügt über eine **einzige Kachel** im Dashboard (und in der Mobile-App). Sie ersetzt den
+Stapel kleiner Befehls-Widgets: Alles ist auf einen Blick lesbar, und die gängigen Einstellungen sind mit
+einem Klick erreichbar.
 
-Die auf diese Weise in der Kachel zusammengefassten Befehle erscheinen nicht mehr **separat** in der
-Standardliste der Dashboard-Befehle: Sie bleiben dennoch vollständig in einem Szenario, in einer
-Ansicht oder in einem benutzerdefinierten Design nutzbar, genau wie zuvor. Sie werden nicht gelöscht,
-sondern nur in dieser Sammelansicht ausgeblendet.
+### Was die Kachel enthält
+
+Von oben nach unten:
+
+1. **Die Kopfzeile**: eine Batterieanzeige (gestreift beim Laden) und rechts der **aktuelle Raum**, sofern
+   der Roboter ihn liefert; der **Status** des Roboters (eingefärbt je nachdem, ob er offline ist, einen
+   Fehler hat, reinigt, lädt oder ruht); die **Aktualität** der Information („vor 2 Min. aktualisiert“).
+2. **Während einer Reinigung**: ein **Fortschrittsbalken** mit der aktuellen Dauer und Fläche.
+3. **Das Foto** des Roboters (oder, in Ermangelung dessen, das Plugin-Symbol).
+4. **Die fünf Schaltflächen**: Start, Pause, Stopp, Rückkehr zur Station, Orten.
+5. **Warnfelder**, nur wenn nötig:
+   - **Fehler** (rot): Fehler des Roboters oder der Station.
+   - **Beobachten** (orange): Wassermangel, leerer Frischwassertank, Schmutzwassertank voll oder fehlt oder
+     ein **Verbrauchsmaterial bei 10 % oder weniger**.
+   Jedes Feld verschwindet, sobald die Ursache behoben ist.
+6. **Abschnitte**, jeweils mit eigenem Titel:
+
+| Abschnitt | Inhalt |
+|---|---|
+| Reinigung | Modus, Saugkraft, Wasserdurchfluss, Route, Zustand der Sequenz „Saugen, dann Wischen“ |
+| Routinen | Ein Chip pro Routine der Roborock-App: Ein Klick startet sie |
+| Station | Entleerung, Waschen, Trocknung, Stationsfehler, Frischwasser, Schmutzwasser, Wischmopp; Entleerungs- und Waschmodus; Chips „Behälter leeren“, „Wischmopp waschen“, „Trocknen“ |
+| Räume | Die Räume der aktiven Etage zum Ankreuzen, die Anzahl der Durchgänge, falls der Roboter sie unterstützt, und die Schaltfläche „Reinigen (n)“ |
+| Letzte Reinigung | Start, Dauer und Fläche, Endgrund, ggf. Fehler (in Rot) |
+| Wartung | Jedes Verbrauchsmaterial mit Prozentwert und Mini-Anzeige (orange unter 30 %, rot bei 10 % oder weniger) |
+| Einstellungen | Nicht stören (Zeitfenster), Nebenzeiten (Zeitfenster), Kindersicherung, Lautstärke — nur Lesen |
+
+7. **Der Link „Roboter-Panel öffnen“** am Fuß der Kachel: Er öffnet das Steuerungspanel für diesen
+   Roboter (Seite Karte am Computer, Steuerungspanel in der Mobile-App).
+
+Ein nie empfangener Wert wird als Strich angezeigt, nie als „0“. Während der Wischmopp trocknet, wird der
+Chip „Trocknen“ zu „Trocknung stoppen“.
+
+Die Kachel aktualisiert sich **von selbst**, ohne Neuladen der Seite. Sie fragt nie die Cloud ab: Sie zeigt
+nur bereits empfangene Werte an, und das Öffnen des Dashboards löst keine Roboteraktion aus.
+
+### Was sich mit einem Klick einstellen lässt
+
+Klicken Sie auf den Wert von **Reinigungsmodus**, **Saugkraft**, **Wasserdurchfluss**, **Route**,
+**Entleerungsmodus** oder **Waschmodus**: Die Auswahlliste erscheint. Die Wahl eines Werts hat dieselbe
+Wirkung wie der entsprechende Einstellungsbefehl. Der angezeigte Wert folgt der **Bestätigung des
+Roboters**: Er ändert sich erst, wenn dieser geantwortet hat.
+
+Ist der Roboter **offline** oder darf Ihr Jeedom-Konto die Befehle des Geräts nicht ausführen, wird die
+Kachel angezeigt, aber Schaltflächen, Chips und Einstellungen sind ausgegraut und wirkungslos.
+
+### Die Kachel passt sich dem Roboter an
+
+Die Kachel kennt kein Modell: Sie wird anhand der auf dem Gerät vorhandenen Befehle aufgebaut, die selbst
+von den erkannten Fähigkeiten Ihres Roboters abhängen (siehe „Befehle je nach Modell“).
+
+- **Eine Zeile erscheint nur, wenn der Roboter die Funktion hat.** Ein Roboter ohne Station hat weder den
+  Abschnitt Station noch Verbrauchsmaterialien der Station; ein Roboter ohne Kindersicherung hat diese
+  Zeile nicht.
+- **Ein Abschnitt ohne jede Zeile verschwindet**, einschließlich Titel.
+- Status, Batterie und die fünf Schaltflächen sind **immer** vorhanden.
+
+### Eine Zeile aus der Kachel entfernen
+
+Deaktivieren Sie im Reiter **Befehle** des Geräts bei einem Befehl das Kästchen **„Anzeigen“**: Seine Zeile
+(oder sein Chip) verschwindet aus der Kachel. Aktivieren Sie das Kästchen erneut, um sie zurückzuholen.
+
+Die Kopfzeile (Batterie, aktueller Raum, Status, Aktualität, Fortschritt, Foto), die fünf
+Steuerungsschaltflächen und die Felder **Fehler** und **Beobachten** folgen diesem Kästchen nicht. Eine
+Ausnahme: Die Warnung eines Verbrauchsmaterials verschwindet, wenn Sie „Anzeigen“ bei seiner
+Verschleißinformation deaktivieren.
+
+### Zur Standardanzeige von Jeedom zurückkehren
+
+Aktivieren Sie auf der Geräteseite im Bereich „Optionen“ das Kästchen **„Standard-Widget“**. Jeedom zeigt
+das Gerät dann wie vor der Kachel an (die Statuskachel und die Widgets jedes Befehls). Deaktivieren Sie das
+Kästchen, um die Kachel zurückzubekommen.
+
+Diese Option ist mit dem Kästchen „Widget-Template“ in der erweiterten Konfiguration des Geräts in Jeedom
+**synchronisiert**: Das Deaktivieren von „Widget-Template“ entspricht dem Aktivieren von „Standard-Widget“.
+
+Kann die Kachel aus technischen Gründen nicht angezeigt werden, fällt Jeedom von selbst auf die
+Standardanzeige zurück, und das Plugin hinterlässt eine Spur in seinem Protokoll.
+
+### Was nicht mehr auf der Kachel ist
+
+Diese Befehle werden nicht mehr im Dashboard angezeigt, **bleiben aber in einem Szenario nutzbar** und
+meist auch im Roboter-Panel: eine Zone reinigen, einen Punkt anfahren, die Zeitfenster „Nicht stören“ und
+„Nebenzeiten“ festlegen, diese Einstellungen und die Kindersicherung aktivieren oder deaktivieren, die
+Lautstärke einstellen, ein Verbrauchsmaterial zurücksetzen, „Saugen, dann Wischen“ mit einer Raumliste
+starten.
+
+**Kein Befehl wird gelöscht oder umbenannt**: Ihre Szenarien, Ansichten und Designs funktionieren
+unverändert weiter. Die Befehle, die die frühere Kachel ausgeblendet hatte (Batterie, Reinigt, Fehler,
+Verbunden, Online), bleiben in der Standardliste ausgeblendet; sie bleiben in einem Szenario nutzbar.
 
 ## Karte und Räume
 
@@ -1538,9 +1624,12 @@ dem Smartphone, die App neu synchronisieren oder vollständig schließen.
   dem tatsächlichen Ausfall um einige Minuten vorausgehen. Ein Ausfall von **weniger als 15 Minuten** ohne
   Neustart des Daemons erscheint nicht.
 - Nur die **10 letzten Reinigungen** des Protokolls können auf der Zeitleiste hervorgehoben werden.
-- Die von der Dashboard-Kachel übernommenen Befehle (Batterie, Reinigt, Fehler, Verbunden, Online und
-  die fünf Steuerungsaktionen) werden nur einmal ausgeblendet, bei der Erstellung der Kachel. Blenden
-  Sie einen davon manuell wieder ein, blendet das Plugin ihn nie wieder aus: Ihre Wahl bleibt erhalten.
+- Ein **von Hand** zum Gerät hinzugefügter Befehl erscheint nicht in der Kachel, die nur die ihr bekannten
+  Befehle übernimmt. Um ihn anzuzeigen, stellen Sie das Gerät auf **„Standard-Widget“** um.
+- Die **erweiterte Anzeigeanpassung** des Geräts (Widget-Template, Layout) ist nur im **„Standard-Widget“**
+  verfügbar: Die Kachel hat ihr eigenes Layout.
+- Ein Befehl, den Sie **ausgeblendet** hatten, um die frühere Anzeige zu entlasten, bleibt ausgeblendet:
+  Seine Zeile erscheint daher nicht in der Kachel. Aktivieren Sie „Anzeigen“ erneut, um sie zurückzuholen.
 - Auf einer von einer älteren Plugin-Version aktualisierten Installation hat eine einmalige technische
   Migration möglicherweise die Historisierung des Befehls „Fehler“ reaktiviert: Wenn Sie diesen Befehl
   nicht historisieren möchten, deaktivieren Sie es manuell in seiner Konfiguration.

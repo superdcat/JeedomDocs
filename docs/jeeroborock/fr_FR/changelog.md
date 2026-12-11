@@ -4,6 +4,12 @@
 >
 >S'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+# 11/12/2026
+
+- **1.1 — Ajout** : nouvelle tuile du robot sur le tableau de bord, organisée en sections et adaptée à chaque robot ; l'option « Widget standard » rétablit l'ancien affichage
+- **1.1 — Évolution** : message de mise à jour plus lisible et carte « Offre-moi un café » sur la page des équipements
+- **1.1 — Correctif** : correctif de sécurité de l'installation du plugin
+
 # 10/12/2026
 
 - **1.0 — Ajout : première version stable** : JeeRoborock pilote les aspirateurs Roborock (protocole V1, testé sur Qrevo Curv) depuis Jeedom, par le cloud Roborock et un démon local ; le compte se lie avec un code reçu par e-mail, sans mot de passe, et chaque robot du compte devient un équipement.

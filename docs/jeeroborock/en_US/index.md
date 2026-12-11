@@ -708,12 +708,95 @@ cases, **no usage is deleted**.
 
 ## Dashboard tile
 
-Each robot has a dashboard tile combining its photo (or, failing that, the plugin's icon), its status,
-a battery gauge and the current control actions (start, pause, stop, return to base, locate).
+Each robot has a **single tile** on the dashboard (and in the mobile app). It replaces the stack of small
+command widgets: everything can be read at a glance, and the usual settings are one click away.
 
-The commands thus gathered by the tile no longer appear **separately** in the dashboard's standard
-command list: they remain, however, fully usable in a scenario, in a view or in a custom design,
-exactly as before. They are not deleted, only hidden from this grouped display.
+### What the tile contains
+
+From top to bottom:
+
+1. **The header**: a battery gauge (striped while charging) and, on the right, the **current room** if the
+   robot provides it; the robot's **status** (colored according to whether it is offline, in error,
+   cleaning, charging or idle); the **freshness** of the information ("updated 2 min ago").
+2. **During a cleaning**: a **progress** bar with the current duration and area.
+3. **The photo** of the robot (or, failing that, the plugin's icon).
+4. **The five buttons**: start, pause, stop, return to base, locate.
+5. **Alert boxes**, only when relevant:
+   - **Error** (red): robot or dock error.
+   - **To watch** (orange): water shortage, empty clean water tank, dirty water tank full or missing, or
+     a **consumable at 10% or less**.
+   Each box disappears as soon as the cause is resolved.
+6. **Sections**, each with its title:
+
+| Section | Content |
+|---|---|
+| Cleaning | Mode, suction, water flow, route, state of the "vacuum then mop" sequence |
+| Routines | One chip per routine of the Roborock app: one click starts it |
+| Dock | Emptying, washing, drying, dock error, clean water, dirty water, mop; emptying and washing modes; chips "Empty the bin", "Wash the mop", "Dry" |
+| Rooms | The rooms of the active floor to tick, the number of passes if the robot supports it, and the "Clean (n)" button |
+| Last cleaning | Start, duration and area, end reason, error if any (in red) |
+| Maintenance | Each consumable with its percentage and a mini gauge (orange below 30%, red at 10% or less) |
+| Settings | Do Not Disturb (time range), off-peak hours (time range), child lock, volume — read-only |
+
+7. **The "Open the robot panel" link**, at the bottom of the tile: it opens the control panel on this
+   robot (Map page on desktop, control panel in the mobile app).
+
+A value never received is shown as a dash, never "0". While the mop is drying, the "Dry" chip becomes
+"Stop drying".
+
+The tile updates **by itself**, without reloading the page. It never queries the cloud: it only shows the
+values already received, and opening the dashboard starts no robot action.
+
+### What can be set in one click
+
+Click the value of the **cleaning mode**, **suction**, **water flow**, **route**, **emptying mode** or
+**washing mode**: the list of choices appears. Choosing a value has the same effect as the corresponding
+setting command. The displayed value follows the **robot's confirmation**: it does not change until the
+robot has answered.
+
+If the robot is **offline**, or if your Jeedom account is not allowed to execute the device's commands, the
+tile is displayed but the buttons, chips and settings are greyed out and inoperative.
+
+### The tile adapts to the robot
+
+The tile knows no model: it is built from the commands present on the device, which themselves depend on
+the capabilities detected on your robot (see "Commands depending on the model").
+
+- **A row only appears if the robot has the feature.** A robot without a dock has no Dock section and no
+  dock consumables; a robot without child lock has no such row.
+- **A section without any row disappears**, title included.
+- The status, battery and five buttons are **always** present.
+
+### Removing a row from the tile
+
+In the device's **Commands** tab, untick **"Display"** on a command: its row (or chip) disappears from the
+tile. Tick the box again to bring it back.
+
+The header (battery, current room, status, freshness, progress, photo), the five control buttons and the
+**Error** and **To watch** boxes do not follow this checkbox. One exception: a consumable's alert
+disappears if you untick "Display" on its wear information.
+
+### Going back to Jeedom's standard display
+
+On the device page, in the "Options" area, tick **"Standard widget"**. Jeedom then displays the device as
+before the tile (the status tile and the widgets of each command). Untick the box to get the tile back.
+
+This option is **synchronized** with the "Widget template" box of the device's advanced configuration in
+Jeedom: unticking "Widget template" is equivalent to ticking "Standard widget".
+
+If the tile cannot be displayed for a technical reason, Jeedom falls back to the standard display by
+itself, and the plugin leaves a trace in its log.
+
+### What is no longer on the tile
+
+These commands are no longer displayed on the dashboard, but **remain usable in a scenario** and, for most
+of them, in the robot panel: clean a zone, go to a point, set the "do not disturb" and "off-peak hours"
+ranges, enable or disable these settings and the child lock, set the volume, reset a consumable, start
+"vacuum then mop" with a list of rooms.
+
+**No command is deleted or renamed**: your scenarios, views and designs keep working unchanged. The
+commands that the former tile had hidden (battery, cleaning, error, connected, online) remain hidden from
+the standard list; they are still usable in a scenario.
 
 ## Map and rooms
 
@@ -1417,9 +1500,12 @@ state" on the timeline) and, on mobile, resynchronize or fully close the app.
 - The accuracy of **"Unknown"** is on the order of **a few minutes**: its start may precede the actual stop
   by a few minutes. An outage of **less than 15 minutes** without a daemon restart does not show up.
 - Only the **last 10 cleanings** of the log can be highlighted on the strip.
-- The commands absorbed by the dashboard tile (battery, cleaning, error, connected, online and the five
-  control actions) are hidden only once, when the tile is created. If you manually unhide one, the
-  plugin never hides it again: your choice is kept.
+- A command **added by hand** to the device does not appear in the tile, which only shows the commands it
+  knows. To display it, switch the device to **"Standard widget"**.
+- The **advanced display customization** of the device (widget template, layout) is only available in
+  **"Standard widget"**: the tile has its own layout.
+- A command that you had **hidden** to lighten the former display stays hidden: its row therefore does not
+  appear in the tile. Tick "Display" again to bring it back.
 - On an installation updated from an old plugin version, a one-off technical migration may have
   re-enabled history logging for the "Error" command: if you do not want to log this
   command's history, disable it manually on its configuration.

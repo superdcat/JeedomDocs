@@ -634,14 +634,97 @@ ces cas, **aucun usage n'est supprimé**.
 
 ## Tuile de tableau de bord
 
-Chaque robot dispose d'une tuile de tableau de bord regroupant sa photo (ou, à défaut, l'icône du
-plugin), son état, une jauge de batterie et les actions de pilotage courantes (démarrer, pause, arrêt,
-retour à la base, localiser).
+Chaque robot dispose d'une **tuile unique** sur le tableau de bord (et dans l'application mobile). Elle
+remplace la pile de petits widgets de commandes : tout se lit d'un coup d'œil, et les réglages courants se
+font d'un clic.
 
-Les commandes que la tuile réunit ainsi n'apparaissent plus **séparément** dans la liste standard des
-commandes du dashboard : elles restent néanmoins pleinement utilisables dans un scénario, dans une vue ou
-dans un design personnalisé, exactement comme avant. Elles ne sont pas supprimées, seulement masquées de
-cet affichage groupé.
+### Ce que contient la tuile
+
+De haut en bas :
+
+1. **L'en-tête** : une jauge de batterie (rayée en charge) et, à droite, la **pièce courante** si le robot
+   la fournit ; l'**état** du robot (coloré selon qu'il est hors ligne, en erreur, en nettoyage, en charge
+   ou au repos) ; la **fraîcheur** de l'information (« mis à jour il y a 2 min »).
+2. **Pendant un nettoyage** : une barre d'**avancement** avec la durée et la surface en cours.
+3. **La photo** du robot (ou, à défaut, l'icône du plugin).
+4. **Les cinq boutons** : démarrer, pause, arrêt, retour à la base, localiser.
+5. **Des encadrés d'alerte**, seulement quand il y a lieu :
+   - **Erreur** (rouge) : erreur du robot ou de la station.
+   - **À surveiller** (orange) : manque d'eau, réservoir d'eau propre vide, bac d'eau sale plein ou
+     absent, ou **consommable à 10 % ou moins**.
+   Chaque encadré disparaît dès que la cause est levée.
+6. **Des sections**, chacune avec son titre :
+
+| Section | Contenu |
+|---|---|
+| Nettoyage | Mode, aspiration, débit d'eau, itinéraire, état de la séquence « aspirer puis laver » |
+| Usages | Une pastille par routine de l'application Roborock : un clic la lance |
+| Station | Vidage, lavage, séchage, erreur de station, eau propre, eau sale, serpillière ; modes de vidage et de lavage ; pastilles « Vider le bac », « Laver la serpillière », « Sécher » |
+| Pièces | Les pièces de l'étage actif à cocher, le nombre de passages si le robot le gère, et le bouton « Nettoyer (n) » |
+| Dernier nettoyage | Début, durée et surface, motif de fin, erreur éventuelle (en rouge) |
+| Entretien | Chaque consommable avec son pourcentage et une mini-jauge (orange sous 30 %, rouge à 10 % ou moins) |
+| Réglages | Ne pas déranger (plage), heures creuses (plage), verrou enfant, volume — en lecture |
+
+7. **Le lien « Ouvrir le panneau du robot »**, en pied de tuile : il ouvre le panneau de pilotage sur ce
+   robot (page Carte sur ordinateur, panneau de pilotage dans l'application mobile).
+
+Une valeur jamais reçue s'affiche sous forme de tiret, jamais « 0 ». Pendant un séchage de la serpillière,
+la pastille « Sécher » devient « Arrêter le séchage ».
+
+La tuile se met à jour **toute seule**, sans recharger la page. Elle n'interroge jamais le cloud : elle
+n'affiche que les valeurs déjà reçues, et ouvrir le tableau de bord ne lance aucune action du robot.
+
+### Ce qui se règle d'un clic
+
+Cliquez sur la valeur du **mode de nettoyage**, de l'**aspiration**, du **débit d'eau**, de l'**itinéraire**,
+du **mode de vidage** ou du **mode de lavage** : la liste des choix apparaît. Choisir une valeur a le même
+effet que la commande de réglage correspondante. La valeur affichée suit la **confirmation du robot** :
+elle ne change pas tant qu'il n'a pas répondu.
+
+Si le robot est **hors ligne**, ou si votre compte Jeedom n'a pas le droit d'exécuter les commandes de
+l'équipement, la tuile s'affiche mais les boutons, pastilles et réglages sont grisés et inopérants.
+
+### La tuile s'adapte au robot
+
+La tuile ne connaît aucun modèle : elle se construit d'après les commandes présentes sur l'équipement, qui
+dépendent elles-mêmes des capacités détectées de votre robot (voir « Commandes selon le modèle »).
+
+- **Une ligne n'apparaît que si le robot a la fonction.** Un robot sans station n'a ni section Station, ni
+  consommables de station ; un robot sans verrou enfant n'a pas cette ligne.
+- **Une section sans aucune ligne disparaît**, titre compris.
+- L'état, la batterie et les cinq boutons sont **toujours** présents.
+
+### Retirer une ligne de la tuile
+
+Dans l'onglet **Commandes** de l'équipement, décochez **« Afficher »** sur une commande : sa ligne (ou sa
+pastille) disparaît de la tuile. Recochez la case pour la faire revenir.
+
+L'en-tête (batterie, pièce courante, état, fraîcheur, avancement, photo), les cinq boutons de pilotage et
+les encadrés **Erreur** et **À surveiller** ne suivent pas cette case. Une exception : l'alerte d'un
+consommable disparaît si vous décochez « Afficher » sur son information d'usure.
+
+### Revenir à l'affichage standard de Jeedom
+
+Sur la page de l'équipement, dans la zone « Options », cochez **« Widget standard »**. Jeedom affiche alors
+l'équipement comme avant la tuile (la tuile de l'état et les widgets de chaque commande). Décochez la case
+pour retrouver la tuile.
+
+Cette option est **synchronisée** avec la case « Template de widget » de la configuration avancée de
+l'équipement dans Jeedom : décocher « Template de widget » équivaut à cocher « Widget standard ».
+
+Si la tuile ne peut pas s'afficher pour une raison technique, Jeedom retombe tout seul sur l'affichage
+standard, et le plugin en laisse une trace dans son journal.
+
+### Ce qui n'est plus sur la tuile
+
+Ces commandes ne s'affichent plus sur le tableau de bord, mais **restent utilisables dans un scénario** et,
+pour la plupart, dans le panneau du robot : nettoyer une zone, aller à un point, définir les plages « ne
+pas déranger » et « heures creuses », activer ou désactiver ces réglages et le verrou enfant, régler le
+volume, remettre à zéro un consommable, lancer « aspirer puis laver » avec une liste de pièces.
+
+**Aucune commande n'est supprimée ni renommée** : vos scénarios, vues et designs continuent de fonctionner
+à l'identique. Les commandes que l'ancienne tuile avait masquées (batterie, en nettoyage, erreur, connecté,
+en ligne) restent masquées de la liste standard ; elles servent toujours dans un scénario.
 
 ## Carte et pièces
 
@@ -1379,9 +1462,12 @@ resynchroniser ou fermer complètement l'application.
   réel de quelques minutes. Une coupure de **moins de 15 minutes** sans redémarrage du démon n'apparaît
   pas.
 - Seuls les **10 derniers nettoyages** du journal peuvent être surlignés sur la frise.
-- Les commandes reprises par la tuile de tableau de bord (batterie, en nettoyage, erreur, connecté,
-  en ligne et les cinq actions de pilotage) sont masquées une seule fois, à la création de la tuile.
-  Si vous en réaffichez une manuellement, le plugin ne la re-masque jamais : votre choix est conservé.
+- Une **commande ajoutée à la main** sur l'équipement n'apparaît pas dans la tuile, qui ne reprend que
+  les commandes qu'elle connaît. Pour l'afficher, passez l'équipement en **« Widget standard »**.
+- La **personnalisation avancée de l'affichage** de l'équipement (template de widget, disposition) n'est
+  disponible qu'en **« Widget standard »** : la tuile a sa propre mise en page.
+- Une commande que vous aviez **masquée** pour alléger l'ancien affichage reste masquée : sa ligne
+  n'apparaît donc pas dans la tuile. Recochez « Afficher » pour la faire revenir.
 - Sur une installation mise à jour depuis une version ancienne du plugin, une migration technique
   ponctuelle a pu réactiver l'historisation de la commande « Erreur » : si vous ne souhaitez pas
   historiser cette commande, désactivez-le manuellement sur sa configuration.
