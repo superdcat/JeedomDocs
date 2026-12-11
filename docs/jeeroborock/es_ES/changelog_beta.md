@@ -2,6 +2,8 @@
 
 # 11/12/2026
 
+- **1.0.2 — Documentación: la sección «Mosaico del panel» describe el nuevo mosaico**: su contenido, los ajustes con un clic, la opción «Widget standard» (widget estándar) y sus limitaciones <!-- UC71 -->
+- **1.0.2 — Añadido**: el mosaico del robot en el panel se ha rediseñado por completo: secciones claras (limpieza, rutinas, estación, habitaciones, última limpieza, mantenimiento, ajustes) que se adaptan a las funciones de cada robot, ajustes de limpieza y de la estación modificables con un clic, comandos de la estación, alertas visibles de un vistazo y un enlace al panel del robot; la opción de equipo «Widget standard» (widget estándar) restablece la visualización anterior <!-- UC71 -->
 - **1.0.1 — Corrección**: un archivo interno del plugin (la fuente de la página de configuración) ya no se instala en la box, donde, según la configuración del servidor web, podía leerse sin iniciar sesión; la copia dejada por una versión anterior se elimina al instalar y al actualizar
 
 # 10/12/2026

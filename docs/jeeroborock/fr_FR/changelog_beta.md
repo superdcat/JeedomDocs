@@ -2,6 +2,8 @@
 
 # 11/12/2026
 
+- **1.0.2 — Documentation** : la section « Tuile de tableau de bord » décrit la nouvelle tuile : son contenu, les réglages d'un clic, l'option « Widget standard » et ses limites <!-- UC71 -->
+- **1.0.2 — Ajout** : la tuile du robot sur le tableau de bord est entièrement repensée : sections claires (nettoyage, usages, station, pièces, dernier nettoyage, entretien, réglages) qui s'adaptent aux fonctions de chaque robot, réglages de nettoyage et de la station modifiables d'un clic, commandes de la station, alertes visibles d'un coup d'œil et lien vers le panneau du robot ; l'option d'équipement « Widget standard » rétablit l'affichage précédent <!-- UC71 -->
 - **1.0.1 — Correctif** : un fichier interne du plugin (la source de la page de configuration) n'est plus installé sur la box, où, selon la configuration du serveur web, il pouvait être lu sans connexion ; la copie laissée par une version précédente est supprimée à l'installation et à la mise à jour
 
 # 10/12/2026

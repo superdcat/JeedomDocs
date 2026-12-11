@@ -2,6 +2,8 @@
 
 # 11.12.2026
 
+- **1.0.2 — Dokumentation: der Abschnitt „Dashboard-Kachel“ beschreibt die neue Kachel**: ihren Inhalt, die Einstellungen per Klick, die Option „Widget standard“ (Standard-Widget) und ihre Einschränkungen <!-- UC71 -->
+- **1.0.2 — Neu**: die Kachel des Roboters im Dashboard wurde vollständig überarbeitet: übersichtliche Abschnitte (Reinigung, Routinen, Station, Räume, letzte Reinigung, Wartung, Einstellungen), die sich an die Funktionen jedes Roboters anpassen, Reinigungs- und Stationseinstellungen mit einem Klick änderbar, Stationsbefehle, auf einen Blick sichtbare Warnungen und ein Link zum Roboter-Panel; die Geräteoption „Widget standard“ (Standard-Widget) stellt die bisherige Anzeige wieder her <!-- UC71 -->
 - **1.0.1 — Korrektur**: eine interne Plugin-Datei (die Quelle der Konfigurationsseite) wird nicht mehr auf der Box installiert, wo sie je nach Webserver-Konfiguration ohne Anmeldung gelesen werden konnte; die von einer früheren Version hinterlassene Kopie wird bei Installation und Update gelöscht
 
 # 10.12.2026

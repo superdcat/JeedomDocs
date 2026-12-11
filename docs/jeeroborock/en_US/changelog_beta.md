@@ -2,6 +2,8 @@
 
 # 12/11/2026
 
+- **1.0.2 — Documentation: the "Dashboard tile" section describes the new tile**: its content, one-click settings, the "Widget standard" (Standard widget) option and its limitations <!-- UC71 -->
+- **1.0.2 — Added**: the robot tile on the dashboard has been completely redesigned: clear sections (cleaning, routines, dock, rooms, last cleaning, maintenance, settings) that adapt to each robot's features, cleaning and dock settings changeable in one click, dock commands, alerts visible at a glance and a link to the robot panel; the "Widget standard" (Standard widget) equipment option restores the previous display <!-- UC71 -->
 - **1.0.1 — Fix**: an internal plugin file (the source of the configuration page) is no longer installed on the box, where, depending on the web server configuration, it could be read without logging in; the copy left by a previous version is deleted on install and update
 
 # 12/10/2026
