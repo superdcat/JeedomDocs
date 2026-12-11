@@ -1,5 +1,13 @@
 # Changelog plugin IMOU - beta
 
+# 11/12/2026
+
+- **1.1.6 — Documentation : documentation de la tuile caméra complétée** : messages affichés par la tuile, actions qui consomment du quota et nouvelles entrées de dépannage. <!-- UC199 -->
+- **1.1.5 — Documentation : documentation de la tuile caméra sur mobile** : affichage, confirmation de la sirène, direct en plein écran et geste Retour. <!-- UC102 -->
+- **1.1.5 — Ajout** : dans l'application mobile et la vue mobile de Jeedom, les caméras s'affichent désormais avec la même tuile que sur le dashboard, en pleine largeur et utilisable au doigt (boutons agrandis, confirmation native de la sirène, direct en plein écran). <!-- UC102 -->
+- **1.1.4 — Documentation : documentation de la tuile caméra du dashboard** : contenu, direct au clic, bascules, option de retour au widget standard et limites. <!-- UC101 -->
+- **1.1.4 — Ajout** : sur le dashboard, chaque caméra s'affiche désormais dans une tuile ordonnée : état en ligne et batterie, image cliquable pour ouvrir le direct, boutons ronds caméra, surveillance et projecteur, sirène avec confirmation, dernière alarme en date lisible, pavé PTZ et bouton Rafraîchir ; une option par équipement permet de revenir à l'affichage standard de Jeedom. <!-- UC101 -->
+
 # 10/12/2026
 
 - **1.1.3 — Correctif : sécurité** : le fichier interne plugin_info/configuration.txt n'est plus installé sur la box, et une copie laissée par une version précédente est supprimée à la mise à jour (il était lisible sans authentification).

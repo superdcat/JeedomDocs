@@ -1,5 +1,13 @@
 # Changelog plugin Imou - beta
 
+# 12/11/2026
+
+- **1.1.6 — Documentation: camera tile documentation completed**: messages shown by the tile, actions that consume quota and new troubleshooting entries. <!-- UC199 -->
+- **1.1.5 — Documentation: documentation of the camera tile on mobile**: display, siren confirmation, full-screen live view and Back gesture. <!-- UC102 -->
+- **1.1.5 — Added**: in the Jeedom mobile app and mobile view, cameras are now shown with the same tile as on the dashboard, full width and touch-friendly (larger buttons, native siren confirmation, full-screen live view). <!-- UC102 -->
+- **1.1.4 — Documentation: documentation of the dashboard camera tile**: content, live view on click, toggles, option to return to the standard widget, and limitations. <!-- UC101 -->
+- **1.1.4 — Added: on the dashboard, each camera is now shown in a tidy tile**: online status and battery, clickable image to open the live view, round camera, motion detection and spotlight buttons, siren with confirmation, last alarm as a readable date, PTZ pad and Refresh button; a per-equipment option restores the standard Jeedom display. <!-- UC101 -->
+
 # 12/10/2026
 
 - **1.1.3 — Fix: security**: the internal file plugin_info/configuration.txt is no longer installed on the box, and a copy left by a previous version is removed on update (it was readable without authentication).

@@ -1,5 +1,13 @@
 # Changelog plugin Imou - beta
 
+# 11/12/2026
+
+- **1.1.6 — Documentación: documentación del mosaico de cámara completada**: mensajes que muestra el mosaico, acciones que consumen cuota y nuevas entradas de solución de problemas. <!-- UC199 -->
+- **1.1.5 — Documentación: documentación del mosaico de cámara en móvil**: visualización, confirmación de la sirena, directo a pantalla completa y gesto Atrás. <!-- UC102 -->
+- **1.1.5 — Añadido**: en la aplicación móvil y la vista móvil de Jeedom, las cámaras se muestran ahora con el mismo mosaico que en el dashboard, a ancho completo y fácil de usar con el dedo (botones más grandes, confirmación nativa de la sirena, directo a pantalla completa). <!-- UC102 -->
+- **1.1.4 — Documentación: documentación del mosaico de cámara del dashboard**: contenido, directo al hacer clic, conmutadores, opción para volver al widget estándar y limitaciones. <!-- UC101 -->
+- **1.1.4 — Añadido**: en el dashboard, cada cámara se muestra ahora en un mosaico ordenado: estado en línea y batería, imagen en la que se puede hacer clic para abrir el directo, botones redondos de cámara, vigilancia y foco, sirena con confirmación, última alarma como fecha legible, panel PTZ y botón Actualizar; una opción por equipo permite volver a la visualización estándar de Jeedom. <!-- UC101 -->
+
 # 10/12/2026
 
 - **1.1.3 — Corrección: seguridad**: el archivo interno plugin_info/configuration.txt ya no se instala en la box, y la copia dejada por una versión anterior se elimina al actualizar (era legible sin autenticación).

@@ -1,5 +1,13 @@
 # Changelog plugin Imou - beta
 
+# 11.12.2026
+
+- **1.1.6 — Dokumentation: Dokumentation der Kamerakachel ergänzt**: von der Kachel angezeigte Meldungen, Aktionen mit Kontingentverbrauch und neue Einträge zur Fehlerbehebung. <!-- UC199 -->
+- **1.1.5 — Dokumentation: Dokumentation der Kamerakachel auf Mobilgeräten**: Anzeige, Bestätigung der Sirene, Live-Ansicht im Vollbild und Zurück-Geste. <!-- UC102 -->
+- **1.1.5 — Neu**: In der Jeedom-App und der mobilen Ansicht werden Kameras jetzt mit derselben Kachel wie im Dashboard angezeigt, in voller Breite und fingerfreundlich (größere Schaltflächen, native Bestätigung der Sirene, Live-Ansicht im Vollbild). <!-- UC102 -->
+- **1.1.4 — Dokumentation: Dokumentation der Kamerakachel im Dashboard**: Inhalt, Live-Ansicht per Klick, Umschalter, Option zur Rückkehr zum Standard-Widget und Einschränkungen. <!-- UC101 -->
+- **1.1.4 — Neu**: Im Dashboard wird jede Kamera jetzt in einer übersichtlichen Kachel angezeigt: Online-Status und Batterie, anklickbares Bild für die Live-Ansicht, runde Schaltflächen für Kamera, Überwachung und Scheinwerfer, Sirene mit Bestätigung, letzter Alarm als lesbares Datum, PTZ-Steuerung und Schaltfläche „Aktualisieren“; eine Option pro Gerät stellt die Standardanzeige von Jeedom wieder her. <!-- UC101 -->
+
 # 10.12.2026
 
 - **1.1.3 — Korrektur: Sicherheit**: die interne Datei plugin_info/configuration.txt wird nicht mehr auf der Box installiert, und eine von einer früheren Version hinterlassene Kopie wird beim Update entfernt (sie war ohne Anmeldung lesbar).
