@@ -274,3 +274,24 @@
   border-color: var(--jeedom-vert);
   color: #fff;
 }
+
+/* ------------------------------------------------------------------ *
+ * Bouton de don PayPal (pages d'accueil)
+ * ------------------------------------------------------------------ */
+
+.md-typeset .md-button.bouton-paypal {
+  background-color: #0070ba;
+  border-color: #0070ba;
+  color: #fff;
+}
+
+.md-typeset .md-button.bouton-paypal:hover,
+.md-typeset .md-button.bouton-paypal:focus {
+  background-color: #003087;
+  border-color: #003087;
+  color: #fff;
+}
+
+.md-typeset .md-button.bouton-paypal .twemoji {
+  margin-right: 0.3em;
+}
