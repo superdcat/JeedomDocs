@@ -2,6 +2,12 @@
 
 # 12/12/2026
 
+- **1.3.4 — Documentation** : exemple de scénario (caméra allumée, détection humaine activée, orientation sur un préréglage), coût en quota des préréglages et des réglages LED, détection humaine et suivi intelligent, place de ces commandes dans la tuile et nouvelles entrées de dépannage <!-- UC599 -->
+- **1.3.3 — Documentation** : préréglages PTZ décrits dans la liste des commandes disponibles, la tuile caméra, le dépannage et les limites connues <!-- UC502 -->
+- **1.3.3 — Ajout** : les caméras motorisées qui gèrent les préréglages proposent la commande « Aller au préréglage » (choix dans le panneau PTZ de la tuile et en scénario) et la commande « Enregistrer la position actuelle » ; la liste des préréglages se met à jour à la synchronisation (relancer la synchronisation après la mise à jour) <!-- UC502 -->
+- **1.3.2 — Documentation** : réglages LED, détection de forme humaine et suivi intelligent des caméras classiques décrits dans la liste des commandes disponibles <!-- UC501 -->
+- **1.3.2 — Ajout** : les caméras classiques (non IoT) proposent désormais les commandes de LED de l'appareil, de détection de forme humaine et de suivi intelligent lorsqu'elles les prennent en charge (masquées et non interrogées par défaut ; relancer la synchronisation après la mise à jour) <!-- UC501 -->
+- **1.3.1 — Documentation** : correction de l'affichage des listes sur le site (tuile caméra, configuration du plugin) ; lien vers le sujet de présentation du forum ajouté à la fiche Market.
 - **Passage en stable 1.3**
 - **1.2.1 — Documentation** : captures d'écran ajoutées à la documentation et à la fiche Market : panneau « mur de caméras », tuile, liste des équipements et configuration du plugin
 - **1.2.1 — Ajout** : annonce de chaque nouvelle version dans le centre de messages de Jeedom, sur une ligne : version installée, liens vers les nouveautés et la documentation ; carte « Offre-moi un café » (PayPal) sur la page des équipements ; nom des caméras protégé à l'affichage dans la liste des équipements

@@ -2,6 +2,12 @@
 
 # 12.12.2026
 
+- **1.3.4 — Dokumentation**: Beispielszenario (Kamera eingeschaltet, Personenerkennung aktiviert, Ausrichtung auf eine Voreinstellung), Kontingentverbrauch der Voreinstellungen und der Einstellungen für LED, Personenerkennung und intelligente Verfolgung, Platz dieser Befehle in der Kachel und neue Einträge zur Fehlerbehebung <!-- UC599 -->
+- **1.3.3 — Dokumentation**: PTZ-Voreinstellungen in der Liste der verfügbaren Befehle, der Kamerakachel, der Fehlerbehebung und den bekannten Einschränkungen beschrieben <!-- UC502 -->
+- **1.3.3 — Neu**: motorisierte Kameras mit Unterstützung für Voreinstellungen bieten jetzt den Befehl „Aller au préréglage“ (Voreinstellung anfahren), im PTZ-Bereich der Kachel und in Szenarien verfügbar, sowie den Befehl „Enregistrer la position actuelle“ (aktuelle Position speichern); die Liste der Voreinstellungen wird bei der Synchronisierung aktualisiert (nach dem Update die Synchronisierung erneut starten) <!-- UC502 -->
+- **1.3.2 — Dokumentation**: Einstellungen für Geräte-LED, Personenerkennung und intelligente Verfolgung klassischer Kameras in der Liste der verfügbaren Befehle beschrieben <!-- UC501 -->
+- **1.3.2 — Neu**: klassische (Nicht-IoT-)Kameras bieten jetzt die Befehle für die Geräte-LED, die Personenerkennung und die intelligente Verfolgung an, sofern sie diese unterstützen (standardmäßig ausgeblendet und nicht abgefragt; nach dem Update die Synchronisierung erneut ausführen) <!-- UC501 -->
+- **1.3.1 — Dokumentation**: Darstellung der Listen auf der Website korrigiert (Kamera-Kachel, Plugin-Konfiguration); Link zum Vorstellungsthema im Forum auf der Market-Seite hinzugefügt.
 - **Freigabe als Stable 1.3**
 - **1.2.1 — Dokumentation**: Screenshots in der Dokumentation und auf der Market-Seite ergänzt: Panel „Kamera-Wall", Kachel, Geräteliste und Plugin-Konfiguration
 - **1.2.1 — Neu**: jede neue Version wird im Jeedom-Nachrichtencenter in einer Zeile angekündigt: installierte Version, Links zu den Neuigkeiten und zur Dokumentation; Karte „Spendier mir einen Kaffee“ (PayPal) auf der Geräteseite; Kameranamen in der Geräteliste sicher maskiert

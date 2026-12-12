@@ -2,6 +2,12 @@
 
 # 12/12/2026
 
+- **1.3.4 — Documentación**: ejemplo de escenario (cámara encendida, detección humana activada, orientación hacia un preajuste), consumo de cuota de los preajustes y de los ajustes de LED, detección humana y seguimiento inteligente, lugar de estos comandos en el mosaico y nuevas entradas de resolución de problemas <!-- UC599 -->
+- **1.3.3 — Documentación**: preajustes PTZ descritos en la lista de comandos disponibles, el mosaico de la cámara, la resolución de problemas y las limitaciones conocidas <!-- UC502 -->
+- **1.3.3 — Añadido**: las cámaras motorizadas que admiten preajustes ofrecen ahora el comando «Aller au préréglage» (ir al preajuste), disponible en el panel PTZ del mosaico y en escenarios, y el comando «Enregistrer la position actuelle» (guardar la posición actual); la lista de preajustes se actualiza en la sincronización (volver a lanzar la sincronización tras la actualización) <!-- UC502 -->
+- **1.3.2 — Documentación**: ajustes de LED, detección de forma humana y seguimiento inteligente de las cámaras clásicas descritos en la lista de comandos disponibles <!-- UC501 -->
+- **1.3.2 — Añadido**: las cámaras clásicas (no IoT) ofrecen ahora los comandos de LED del dispositivo, detección de forma humana y seguimiento inteligente cuando los admiten (ocultos y no consultados por defecto; vuelva a ejecutar la sincronización tras la actualización) <!-- UC501 -->
+- **1.3.1 — Documentación**: corregida la visualización de las listas en el sitio (mosaico de cámara, configuración del plugin); enlace al tema de presentación del foro añadido a la ficha del Market.
 - **Paso a estable 1.3**
 - **1.2.1 — Documentación**: capturas de pantalla añadidas a la documentación y a la ficha del Market: panel «muro de cámaras», mosaico, lista de equipos y configuración del plugin
 - **1.2.1 — Añadido**: cada nueva versión se anuncia en el centro de mensajes de Jeedom, en una línea: versión instalada, enlaces a las novedades y a la documentación; tarjeta «Invítame a un café» (PayPal) en la página de equipos; nombres de las cámaras escapados de forma segura en la lista de equipos
