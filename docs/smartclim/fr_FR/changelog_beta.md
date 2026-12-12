@@ -2,6 +2,15 @@
 
 # 12/12/2026
 
+- **1.0.22 — Documentation** : captures d'écran des principaux écrans, nouvelle partie sur la fenêtre « Santé du plugin », liens internes fiables sur le site de documentation. <!-- UC499 -->
+- **1.0.22 — Correctif : page du plugin** : la liste des équipements s'intitule désormais « Mes climatiseurs », et l'écran de la Sonde de diagnostic invite à relire le rapport avant de le partager. <!-- UC499 -->
+- **1.0.21 — Documentation : documentation utilisateur entièrement réécrite** : démarrage rapide en quelques étapes, dépannage sous forme de questions avec les messages du plugin cités tels quels, vocabulaire simplifié, et pilotage par le Wi-Fi de la maison expliqué pas à pas. <!-- UC499 -->
+- **1.0.20 — Documentation** : nouvelle section « Demander de l'aide » (passer le log en Debug, exporter le diagnostic anonymisé, ouvrir un sujet par le bouton Assistance), et précision : un seul réglage de niveau de log vaut pour le plugin et le démon. <!-- UC399 -->
+- **1.0.19 — Documentation** : nouvelle section « Ouvrir un sujet avec le bouton « Assistance » » : contenu du bloc « Informations SmartClim » ajouté au sujet de forum pré-rempli, et différence avec le fichier « Exporter le diagnostic » <!-- UC303 -->
+- **1.0.19 — Ajout** : le bouton « Assistance » de la page du plugin ajoute au sujet de forum pré-rempli un bloc replié « Informations SmartClim » (version, comptes configurés, démon, niveau de log, type et transport de chaque climatiseur, dernière erreur par transport), sans aucune donnée personnelle, ni nom, ni adresse, ni identifiant <!-- UC303 -->
+- **1.0.18 — Documentation** : nouvelle section « Exporter le diagnostic » (fichier anonymisé à joindre à une demande d'aide sur le forum) ; l'emplacement du bouton « Sonde de diagnostic » est corrigé (page des équipements). <!-- UC302 -->
+- **1.0.18 — Ajout** : nouveau bouton « Exporter le diagnostic » dans la configuration du plugin (section Dépannage) : il télécharge en un clic un fichier texte anonymisé (environnement, démon, configuration, santé, climatiseurs, derniers échanges, fin des journaux) à relire puis joindre à une demande d'aide sur le forum, sans contacter ni le cloud ni les climatiseurs. <!-- UC302 -->
+- **1.0.17 — Ajout : préparation du diagnostic** : le plugin garde en mémoire, pour chaque climatiseur, le dernier état reçu, le dernier ordre envoyé et la dernière erreur de communication, sans aucun appel supplémentaire ni mot de passe ; cette mémoire s'efface après 7 jours ou à la suppression du climatiseur, et rien ne change à l'écran <!-- UC301 -->
 - **1.0.16 — Correctif** : une température minimale ou maximale personnalisée au demi-degré (par exemple 18,5 °C) n'est plus arrondie à l'entier sur certains serveurs anciens (PHP 7) ; une valeur déjà saisie est relue correctement, sans rien ressaisir. <!-- UC107 -->
 
 # 11/12/2026
