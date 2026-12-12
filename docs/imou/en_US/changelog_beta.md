@@ -2,6 +2,7 @@
 
 # 12/12/2026
 
+- **1.3.5 — Added**: “Documentation” card at the top of the equipment page, next to “Configuration”: it opens the plugin documentation in a new tab.
 - **1.3.4 — Documentation**: example scenario (camera on, human detection enabled, turned to a preset), quota cost of presets and of the LED, human detection and smart tracking settings, place of these commands in the tile and new troubleshooting entries <!-- UC599 -->
 - **1.3.3 — Documentation**: pTZ presets described in the list of available commands, the camera tile, troubleshooting and known limitations <!-- UC502 -->
 - **1.3.3 — Added**: motorised cameras that support presets now offer the “Aller au préréglage” (go to preset) command, available in the PTZ panel of the tile and in scenarios, and the “Enregistrer la position actuelle” (save current position) command; the preset list is updated on synchronisation (run the synchronisation again after the update) <!-- UC502 -->

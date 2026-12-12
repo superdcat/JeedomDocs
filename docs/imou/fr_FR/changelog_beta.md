@@ -2,6 +2,7 @@
 
 # 12/12/2026
 
+- **1.3.5 — Ajout** : carte « Documentation » en haut de la page des équipements, à côté de « Configuration » : elle ouvre la documentation du plugin dans un nouvel onglet.
 - **1.3.4 — Documentation** : exemple de scénario (caméra allumée, détection humaine activée, orientation sur un préréglage), coût en quota des préréglages et des réglages LED, détection humaine et suivi intelligent, place de ces commandes dans la tuile et nouvelles entrées de dépannage <!-- UC599 -->
 - **1.3.3 — Documentation** : préréglages PTZ décrits dans la liste des commandes disponibles, la tuile caméra, le dépannage et les limites connues <!-- UC502 -->
 - **1.3.3 — Ajout** : les caméras motorisées qui gèrent les préréglages proposent la commande « Aller au préréglage » (choix dans le panneau PTZ de la tuile et en scénario) et la commande « Enregistrer la position actuelle » ; la liste des préréglages se met à jour à la synchronisation (relancer la synchronisation après la mise à jour) <!-- UC502 -->

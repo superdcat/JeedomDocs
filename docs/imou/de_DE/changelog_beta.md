@@ -2,6 +2,7 @@
 
 # 12.12.2026
 
+- **1.3.5 — Neu**: Karte „Dokumentation“ oben auf der Geräteseite, neben „Konfiguration“: Sie öffnet die Dokumentation des Plugins in einem neuen Tab.
 - **1.3.4 — Dokumentation**: Beispielszenario (Kamera eingeschaltet, Personenerkennung aktiviert, Ausrichtung auf eine Voreinstellung), Kontingentverbrauch der Voreinstellungen und der Einstellungen für LED, Personenerkennung und intelligente Verfolgung, Platz dieser Befehle in der Kachel und neue Einträge zur Fehlerbehebung <!-- UC599 -->
 - **1.3.3 — Dokumentation**: PTZ-Voreinstellungen in der Liste der verfügbaren Befehle, der Kamerakachel, der Fehlerbehebung und den bekannten Einschränkungen beschrieben <!-- UC502 -->
 - **1.3.3 — Neu**: motorisierte Kameras mit Unterstützung für Voreinstellungen bieten jetzt den Befehl „Aller au préréglage“ (Voreinstellung anfahren), im PTZ-Bereich der Kachel und in Szenarien verfügbar, sowie den Befehl „Enregistrer la position actuelle“ (aktuelle Position speichern); die Liste der Voreinstellungen wird bei der Synchronisierung aktualisiert (nach dem Update die Synchronisierung erneut starten) <!-- UC502 -->

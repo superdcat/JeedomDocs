@@ -2,6 +2,7 @@
 
 # 12/12/2026
 
+- **1.3.5 — Añadido**: tarjeta «Documentación» en la parte superior de la página de equipos, junto a «Configuración»: abre la documentación del plugin en una nueva pestaña.
 - **1.3.4 — Documentación**: ejemplo de escenario (cámara encendida, detección humana activada, orientación hacia un preajuste), consumo de cuota de los preajustes y de los ajustes de LED, detección humana y seguimiento inteligente, lugar de estos comandos en el mosaico y nuevas entradas de resolución de problemas <!-- UC599 -->
 - **1.3.3 — Documentación**: preajustes PTZ descritos en la lista de comandos disponibles, el mosaico de la cámara, la resolución de problemas y las limitaciones conocidas <!-- UC502 -->
 - **1.3.3 — Añadido**: las cámaras motorizadas que admiten preajustes ofrecen ahora el comando «Aller au préréglage» (ir al preajuste), disponible en el panel PTZ del mosaico y en escenarios, y el comando «Enregistrer la position actuelle» (guardar la posición actual); la lista de preajustes se actualiza en la sincronización (volver a lanzar la sincronización tras la actualización) <!-- UC502 -->
