@@ -1,7 +1,20 @@
 # Changelog plugin IMOU - beta
 
+# 12/12/2026
+
+- **Passage en stable 1.2**
+- **1.1.13 — Documentation** : documentation du direct quand la caméra est désactivée (mode privé) : affichage, reprise automatique et bouton « Réessayer ». <!-- UC103 -->
+- **1.1.13 — Ajout** : quand une caméra est désactivée (mode privé), le direct de la tuile affiche « Caméra désactivée » au lieu de retenter en boucle (et de consommer du quota), reprend seul dès la réactivation et propose un bouton « Réessayer ». <!-- UC103 -->
+
 # 11/12/2026
 
+- **1.1.12 — Documentation : libellés mis à jour** : le bouton « Synchroniser les caméras IMOU » et le message d'horloge désynchronisée sont cités tels qu'ils s'affichent <!-- UC399 -->
+- **1.1.11 — Documentation : dépannage** : conduite à tenir quand l'administration affiche « Erreur inattendue » <!-- UC305 -->
+- **1.1.11 — Correctif** : une erreur imprévue lors du test de connexion, de la synchronisation ou de la récupération d'une miniature affiche désormais un message lisible au lieu d'un échec muet, et laisse une ligne dans le log du plugin <!-- UC305 -->
+- **1.1.10 — Évolution : code principal du plugin réparti par domaine** : la classe des caméras est découpée en plusieurs fichiers plus courts, sans changement à l'écran <!-- UC304 -->
+- **1.1.9 — Évolution : code d'accès à l'API IMOU réorganisé** : la gestion des appels et des erreurs vit désormais dans ses propres fichiers, sans changement à l'écran. <!-- UC303 -->
+- **1.1.8 — Évolution : fichiers d'exemple inutilisés retirés** : un widget d'exemple sans fonction n'est plus proposé dans le choix du widget d'une commande ; aucun autre changement à l'écran. <!-- UC302 -->
+- **1.1.7 — Évolution : fichiers de traduction nettoyés** : deux traductions qui n'étaient plus utilisées ont été retirées, sans changement à l'écran. <!-- UC301 -->
 - **1.1.6 — Documentation : documentation de la tuile caméra complétée** : messages affichés par la tuile, actions qui consomment du quota et nouvelles entrées de dépannage. <!-- UC199 -->
 - **1.1.5 — Documentation : documentation de la tuile caméra sur mobile** : affichage, confirmation de la sirène, direct en plein écran et geste Retour. <!-- UC102 -->
 - **1.1.5 — Ajout** : dans l'application mobile et la vue mobile de Jeedom, les caméras s'affichent désormais avec la même tuile que sur le dashboard, en pleine largeur et utilisable au doigt (boutons agrandis, confirmation native de la sirène, direct en plein écran). <!-- UC102 -->

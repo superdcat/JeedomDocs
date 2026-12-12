@@ -1,7 +1,20 @@
 # Changelog plugin Imou - beta
 
+# 12/12/2026
+
+- **Released as stable 1.2**
+- **1.1.13 — Documentation**: documentation of the live view when the camera is disabled (privacy mode): display, automatic resume and “Retry” button. <!-- UC103 -->
+- **1.1.13 — Added**: when a camera is disabled (privacy mode), the tile's live view shows “Camera disabled” instead of retrying endlessly (and consuming quota), resumes on its own as soon as the camera is re-enabled, and offers a “Retry” button. <!-- UC103 -->
+
 # 12/11/2026
 
+- **1.1.12 — Documentation: labels updated**: the "Synchronize IMOU cameras" button and the clock out-of-sync message are now quoted exactly as displayed <!-- UC399 -->
+- **1.1.11 — Documentation: troubleshooting**: what to do when the administration shows "Unexpected error" <!-- UC305 -->
+- **1.1.11 — Fix**: an unexpected error during the connection test, synchronization or thumbnail retrieval now shows a readable message instead of failing silently, and leaves a line in the plugin log <!-- UC305 -->
+- **1.1.10 — Change: main plugin code split by area**: the camera class is divided into several shorter files, with no change on screen <!-- UC304 -->
+- **1.1.9 — Change: IMOU API access code reorganised**: call and error handling now live in their own files, with no change on screen. <!-- UC303 -->
+- **1.1.8 — Change: unused sample files removed**: a sample widget with no function is no longer offered when choosing a command's widget; no other change on screen. <!-- UC302 -->
+- **1.1.7 — Change: translation files cleaned up**: two translations that were no longer used have been removed, with no change on screen. <!-- UC301 -->
 - **1.1.6 — Documentation: camera tile documentation completed**: messages shown by the tile, actions that consume quota and new troubleshooting entries. <!-- UC199 -->
 - **1.1.5 — Documentation: documentation of the camera tile on mobile**: display, siren confirmation, full-screen live view and Back gesture. <!-- UC102 -->
 - **1.1.5 — Added**: in the Jeedom mobile app and mobile view, cameras are now shown with the same tile as on the dashboard, full width and touch-friendly (larger buttons, native siren confirmation, full-screen live view). <!-- UC102 -->

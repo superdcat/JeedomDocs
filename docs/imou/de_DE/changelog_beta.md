@@ -1,7 +1,20 @@
 # Changelog plugin Imou - beta
 
+# 12.12.2026
+
+- **Freigabe als Stable 1.2**
+- **1.1.13 — Dokumentation**: Dokumentation der Live-Ansicht bei deaktivierter Kamera (Privatmodus): Anzeige, automatische Fortsetzung und Schaltfläche „Erneut versuchen“. <!-- UC103 -->
+- **1.1.13 — Neu**: Wenn eine Kamera deaktiviert ist (Privatmodus), zeigt die Live-Ansicht der Kachel „Kamera deaktiviert“ an, statt endlos neue Versuche zu starten (und Kontingent zu verbrauchen), setzt nach der Reaktivierung von selbst fort und bietet eine Schaltfläche „Erneut versuchen“. <!-- UC103 -->
+
 # 11.12.2026
 
+- **1.1.12 — Dokumentation: Bezeichnungen aktualisiert**: die Schaltfläche „IMOU-Kameras synchronisieren“ und die Meldung zur nicht synchronisierten Uhr werden so zitiert, wie sie angezeigt werden <!-- UC399 -->
+- **1.1.11 — Dokumentation: Fehlerbehebung**: Vorgehen, wenn die Verwaltung „Unerwarteter Fehler“ anzeigt <!-- UC305 -->
+- **1.1.11 — Korrektur**: ein unerwarteter Fehler beim Verbindungstest, bei der Synchronisierung oder beim Abrufen einer Miniatur zeigt jetzt eine lesbare Meldung statt stillschweigend fehlzuschlagen und hinterlässt eine Zeile im Plugin-Log <!-- UC305 -->
+- **1.1.10 — Weiterentwicklung: Hauptcode des Plugins nach Bereichen aufgeteilt**: Die Kameraklasse ist auf mehrere kürzere Dateien verteilt, ohne Änderung an der Oberfläche <!-- UC304 -->
+- **1.1.9 — Weiterentwicklung: Code für den Zugriff auf die IMOU-API neu organisiert**: Aufrufe und Fehlerbehandlung liegen jetzt in eigenen Dateien, ohne Änderung auf dem Bildschirm. <!-- UC303 -->
+- **1.1.8 — Weiterentwicklung: ungenutzte Beispieldateien entfernt**: ein funktionsloses Beispiel-Widget wird bei der Widget-Auswahl eines Befehls nicht mehr angeboten; sonst keine sichtbare Änderung. <!-- UC302 -->
+- **1.1.7 — Weiterentwicklung: Übersetzungsdateien bereinigt**: zwei nicht mehr verwendete Übersetzungen wurden entfernt, ohne sichtbare Änderung. <!-- UC301 -->
 - **1.1.6 — Dokumentation: Dokumentation der Kamerakachel ergänzt**: von der Kachel angezeigte Meldungen, Aktionen mit Kontingentverbrauch und neue Einträge zur Fehlerbehebung. <!-- UC199 -->
 - **1.1.5 — Dokumentation: Dokumentation der Kamerakachel auf Mobilgeräten**: Anzeige, Bestätigung der Sirene, Live-Ansicht im Vollbild und Zurück-Geste. <!-- UC102 -->
 - **1.1.5 — Neu**: In der Jeedom-App und der mobilen Ansicht werden Kameras jetzt mit derselben Kachel wie im Dashboard angezeigt, in voller Breite und fingerfreundlich (größere Schaltflächen, native Bestätigung der Sirene, Live-Ansicht im Vollbild). <!-- UC102 -->

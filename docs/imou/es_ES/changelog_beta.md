@@ -1,7 +1,20 @@
 # Changelog plugin Imou - beta
 
+# 12/12/2026
+
+- **Paso a estable 1.2**
+- **1.1.13 — Documentación**: documentación del directo cuando la cámara está desactivada (modo privado): visualización, reanudación automática y botón «Reintentar». <!-- UC103 -->
+- **1.1.13 — Añadido**: cuando una cámara está desactivada (modo privado), el directo del mosaico muestra «Cámara desactivada» en lugar de reintentar sin fin (y consumir cuota), se reanuda solo en cuanto se reactiva la cámara y ofrece un botón «Reintentar». <!-- UC103 -->
+
 # 11/12/2026
 
+- **1.1.12 — Documentación: etiquetas actualizadas**: el botón «Sincronizar las cámaras IMOU» y el mensaje de reloj desincronizado se citan tal como se muestran <!-- UC399 -->
+- **1.1.11 — Documentación: solución de problemas**: qué hacer cuando la administración muestra «Error inesperado» <!-- UC305 -->
+- **1.1.11 — Corrección**: un error inesperado durante la prueba de conexión, la sincronización o la obtención de una miniatura muestra ahora un mensaje legible en lugar de fallar sin aviso, y deja una línea en el log del plugin <!-- UC305 -->
+- **1.1.10 — Evolución: código principal del plugin repartido por áreas**: la clase de las cámaras se divide en varios archivos más cortos, sin cambios en pantalla <!-- UC304 -->
+- **1.1.9 — Evolución: código de acceso a la API IMOU reorganizado**: la gestión de las llamadas y de los errores está ahora en sus propios archivos, sin cambios en pantalla. <!-- UC303 -->
+- **1.1.8 — Evolución: archivos de ejemplo sin uso eliminados**: un widget de ejemplo sin función ya no se ofrece al elegir el widget de un comando; ningún otro cambio en pantalla. <!-- UC302 -->
+- **1.1.7 — Evolución: archivos de traducción depurados**: se han eliminado dos traducciones que ya no se usaban, sin cambios en pantalla. <!-- UC301 -->
 - **1.1.6 — Documentación: documentación del mosaico de cámara completada**: mensajes que muestra el mosaico, acciones que consumen cuota y nuevas entradas de solución de problemas. <!-- UC199 -->
 - **1.1.5 — Documentación: documentación del mosaico de cámara en móvil**: visualización, confirmación de la sirena, directo a pantalla completa y gesto Atrás. <!-- UC102 -->
 - **1.1.5 — Añadido**: en la aplicación móvil y la vista móvil de Jeedom, las cámaras se muestran ahora con el mismo mosaico que en el dashboard, a ancho completo y fácil de usar con el dedo (botones más grandes, confirmación nativa de la sirena, directo a pantalla completa). <!-- UC102 -->
