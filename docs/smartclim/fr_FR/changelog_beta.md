@@ -2,6 +2,7 @@
 
 # 12/12/2026
 
+- **Passage en stable 1.1**
 - **1.0.22 — Documentation** : captures d'écran des principaux écrans, nouvelle partie sur la fenêtre « Santé du plugin », liens internes fiables sur le site de documentation. <!-- UC499 -->
 - **1.0.22 — Correctif : page du plugin** : la liste des équipements s'intitule désormais « Mes climatiseurs », et l'écran de la Sonde de diagnostic invite à relire le rapport avant de le partager. <!-- UC499 -->
 - **1.0.21 — Documentation : documentation utilisateur entièrement réécrite** : démarrage rapide en quelques étapes, dépannage sous forme de questions avec les messages du plugin cités tels quels, vocabulaire simplifié, et pilotage par le Wi-Fi de la maison expliqué pas à pas. <!-- UC499 -->
