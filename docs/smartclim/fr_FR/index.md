@@ -1,384 +1,385 @@
 # SmartClim — piloter un climatiseur AUX / Broadlink / AC Freedom depuis Jeedom
 
-> Documentation à jour de la version 0.45 du plugin.
+## SmartClim en bref
 
-SmartClim permet de piloter depuis [Jeedom](https://jeedom.com) un climatiseur Wi-Fi de l'écosystème AUX
-/ Broadlink / AC Freedom : marche/arrêt, mode, température de consigne, vitesse de ventilation, ainsi que
-la lecture de la température ambiante et de l'état de l'appareil. Cette page couvre l'installation, la
-configuration d'un compte, la découverte de vos climatiseurs, les modes de transport et l'usage courant du
-plugin.
+SmartClim permet de piloter depuis [Jeedom](https://jeedom.com) un climatiseur Wi-Fi de la famille AUX / Broadlink / AC Freedom. Vous le mettez en marche ou à l'arrêt, vous réglez le mode, la température de consigne et la vitesse de ventilation, et vous lisez la température de la pièce et l'état de l'appareil.
 
-## 1. À lire avant d'installer
+Le plugin crée un équipement Jeedom par climatiseur trouvé. Chaque équipement reçoit les commandes des fonctions que votre appareil propose réellement : deux utilisateurs n'ont pas forcément la même liste de commandes, et c'est normal.
 
-### 1.1 Ce que fait ce plugin
+### Ce qu'il faut avant de commencer
 
-SmartClim crée dans Jeedom un équipement par climatiseur découvert, avec les commandes correspondant aux
-fonctions réellement détectées sur votre appareil (pas de liste figée de fonctions communes à tous les
-modèles). Il peut joindre votre climatiseur par trois chemins différents, appelés des **« transports »**
-dans cette documentation — un transport est simplement la voie technique empruntée pour parler à
-l'appareil (un service en ligne du fabricant, ou directement votre réseau local) :
+- **Jeedom 4.4.7 ou plus récent.** Sur une version plus ancienne, Jeedom refuse d'activer le plugin : mettez Jeedom à jour d'abord.
+- **Un climatiseur qui fonctionne déjà** dans l'application du fabricant (AUX Home ou AC Freedom), ou qui est branché sur le même Wi-Fi que Jeedom.
+- **Le compte de cette application** : l'adresse e-mail, le mot de passe et le pays choisis à sa création.
 
-- **AUX Home** — le **cloud** (un service en ligne géré par le fabricant, par opposition à un dialogue
-  direct sur votre réseau) le plus récent du fabricant AUX, celui utilisé par l'application mobile
-  « AUX Home » ;
-- **Broadlink LAN** — un dialogue direct avec le climatiseur sur votre réseau local (**LAN**, c'est-à-dire
-  votre réseau domestique), sans passer par Internet ;
-- **AUX Cloud (AC Freedom)** — un cloud plus ancien, utilisé notamment par l'application « AC Freedom » et
-  par certains appareils plus anciens ou hors Europe.
+### Mon climatiseur est-il compatible ?
 
-### 1.2 Mon climatiseur est-il compatible ?
+Il n'existe pas de liste de modèles compatibles, et ce n'est pas un oubli. Ce qui compte, c'est que votre climatiseur réponde au plugin, quelle que soit la marque imprimée sur la façade. Des marques très différentes vendent le même type d'appareil : AUX, Ballu, Centek, Dunham Bush, Kenwood, Rinnai, Rcool, Tornado, Akai, Hyundai, Hisense, Royal Clima, et probablement d'autres. Seule la recherche de climatiseurs du plugin (le « scan ») vous dira si le vôtre répond.
 
-Il n'existe **aucune liste de marques ou de modèles compatibles**, et ce n'est pas un oubli : le seul
-critère qui compte est que votre climatiseur soit **joignable par l'un des trois transports** ci-dessus
-(un compte AUX Home ou AC Freedom auquel il est rattaché, ou une réponse à une découverte sur le réseau
-local). Ce protocole est utilisé, sous des noms commerciaux très différents, par de nombreuses marques —
-AUX, Ballu, Centek, Dunham Bush, Kenwood, Rinnai, Rcool, Tornado, Akai, Hyundai, Hisense, Royal Clima, et
-probablement d'autres non répertoriées ici. Le nom imprimé sur la façade de votre climatiseur ne décide
-donc de rien : c'est le résultat d'un **scan** — la recherche automatique de vos climatiseurs, en
-interrogeant vos comptes cloud et votre réseau local, détaillée au § 4 — qui vous dira si votre appareil
-répond.
+### Un plugin non officiel
 
-### 1.3 Ce que ce plugin n'est pas
+SmartClim n'est pas un plugin officiel du fabricant : le fabricant ne publie pas ses services, donc une mise à jour de sa part peut interrompre une fonction sans prévenir. Ce n'est alors pas un défaut de votre installation. Pour limiter ce risque, le plugin peut joindre le climatiseur par plusieurs voies et, en réglage automatique, passer de l'une à l'autre tout seul.
 
-> ⚠️ SmartClim s'appuie sur du **reverse engineering communautaire** : l'observation et la reconstitution
-> de protocoles que le fabricant n'a jamais documentés publiquement, par des développeurs indépendants qui
-> ont analysé les échanges réseau de leurs propres appareils. Ce n'est ni un plugin officiel AUX, ni un
-> plugin certifié par un fabricant.
->
-> Conséquence directe : une mise à jour du firmware de votre climatiseur, ou une évolution du service
-> cloud du fabricant, **peut casser un transport sans préavis**, à tout moment, sans que ce soit un défaut
-> du plugin. C'est précisément pour limiter ce risque que trois transports indépendants existent : si l'un
-> cesse de fonctionner, les autres peuvent continuer à couvrir votre appareil (cf. § 5).
+## Démarrage rapide
 
-## 2. Installation
+Comptez quelques minutes. Chaque étape vous dit ce que vous devez voir quand elle a réussi.
 
-### 2.1 Depuis le market
+1. **Installez et activez le plugin.** Dans Jeedom, ouvrez le Market, cherchez « SmartClim », installez-le, puis activez-le. Vous devez voir SmartClim dans **Plugins → Gestion des plugins**. Si Jeedom propose d'installer des dépendances (des composants complémentaires), laissez-le faire : cela n'empêche pas de continuer.
+2. **Saisissez le compte de votre application.** Ouvrez la configuration du plugin. Dans le bloc **« Compte AUX Home »**, renseignez l'**adresse e-mail**, le **mot de passe** et le **pays** du compte de l'application, par exemple `mon.compte@exemple.fr` (adresse fictive). Le pays à choisir est celui du compte, pas forcément celui de votre domicile. Vous devez voir les trois champs remplis.
+3. **Enregistrez.** Cliquez sur **« Sauvegarder »**. Vous devez voir Jeedom confirmer l'enregistrement.
+4. **Testez la connexion.** Cliquez sur **« Tester la connexion »**. Vous devez voir le message « Connexion réussie au compte AUX Home ». Si un autre message s'affiche, vérifiez l'e-mail, le mot de passe et le pays, enregistrez, puis recommencez.
+5. **Cherchez vos climatiseurs.** Ouvrez la page du plugin (la liste de ses équipements) et cliquez sur **« Scanner les climatiseurs »**. Vous devez voir un bloc « Sources interrogées » où AUX Home est « Disponible », puis un tableau qui contient votre climatiseur. Un équipement est créé pour lui et apparaît dans la liste des équipements de la page.
+6. **Affichez la tuile.** Ouvrez l'équipement, choisissez son **Objet parent** (la pièce où il se trouve), vérifiez que **Visible** est coché (c'est le cas par défaut), puis sauvegardez. Allez ensuite sur le dashboard de Jeedom : vous devez voir une tuile avec un bouton rond de marche/arrêt, la température de consigne et des pastilles de mode et de ventilation.
+7. **Pilotez.** Sur la tuile, appuyez sur le bouton rond, puis sur « + » ou « − » pour la température. Votre climatiseur réagit.
 
-SmartClim s'installe comme n'importe quel plugin Jeedom, depuis le Market de votre installation Jeedom.
-Une fois installé, activez-le pour faire apparaître sa page de configuration dans le menu Plugins.
+## Utiliser son climatiseur au quotidien
 
-### 2.2 Dépendances
+### <a id="scan"></a>Trouver de nouveaux climatiseurs (le scan)
 
-Jeedom affiche un écran « Dépendances » pour tout plugin qui en déclare. SmartClim en déclare deux
-(installées automatiquement par Jeedom, aucune action manuelle n'est nécessaire) : elles sont utilisées
-par le petit programme auxiliaire décrit au paragraphe suivant.
+Il n'existe **aucun bouton « Ajouter »**. C'est voulu : un climatiseur créé à la main n'aurait pas été reconnu et n'aurait aucune commande utilisable. Un équipement apparaît uniquement quand le plugin le **découvre**.
 
-### 2.3 Le démon
+Sur la page du plugin, le bouton **« Scanner les climatiseurs »** interroge vos comptes (ceux que vous avez renseignés) et le Wi-Fi de la maison. Chaque climatiseur trouvé devient un équipement, ou est rattaché à l'équipement qui existe déjà : un même appareil n'est jamais créé deux fois.
 
-SmartClim embarque un petit programme auxiliaire, exécuté en tâche de fond, que Jeedom appelle un
-**démon**. Il apparaît dans le panneau « Démon » de la page de configuration, avec son propre état
-(démarré/arrêté) et ses propres logs.
+![Page du plugin : les boutons « Configuration », « Scanner les climatiseurs », « Sonde de diagnostic » et « Santé du plugin », puis la liste « Mes climatiseurs »](images/smartclim_screenshot2.png)
 
-> ⚠️ Ce démon **accélère** certains échanges (relais temps réel avec le cloud historique), il ne
-> **conditionne** jamais le fonctionnement du plugin : SmartClim continue de piloter et de relire l'état
-> de vos climatiseurs même si le démon est arrêté, en erreur, ou si ses dépendances ne sont pas installées.
-> Si vous ne le voyez jamais démarrer, ce n'est pas bloquant pour l'usage courant décrit dans cette
-> documentation.
+Le résultat du scan se lit de haut en bas.
 
-## 3. Configurer un compte
+![Résultat d'un scan : les sources interrogées, le tableau des climatiseurs trouvés et les autres appareils détectés (adresses fictives)](images/smartclim_screenshot3.png)
 
-La configuration se fait depuis la page du plugin (menu **Plugins → Confort → SmartClim**, ou équivalent
-selon votre version de Jeedom), onglet **Configuration**.
+- **« Sources interrogées »** : une ligne par source (AUX Home, compte AC Freedom, Wi-Fi de la maison), avec un état :
 
-### 3.1 Compte AUX Home (appareils récents)
+  | État | Ce que cela veut dire |
+  |---|---|
+  | **Disponible** | La source a répondu normalement. |
+  | **Dégradée** | La source a répondu, mais certains appareils n'ont pas pu être lus. |
+  | **En échec** | La source n'a pas répondu du tout. |
+  | **Non configurée** | Ce n'est **pas une erreur** : vous n'avez simplement pas renseigné cette source. |
 
-Renseignez les trois champs du bloc « Compte AUX Home » :
+- **« Climatiseurs (LAN + cloud) »** : le tableau principal, une ligne par climatiseur, avec son nom, son adresse MAC (un identifiant unique inscrit dans chaque appareil connecté, par exemple `aa:bb:cc:dd:ee:ff`), son adresse IP (son adresse sur votre réseau, par exemple `192.168.1.42`), son modèle, s'il est en ligne et la voie de connexion utilisée.
+- Trois sections n'apparaissent que si elles contiennent quelque chose :
+  - **« Appareils écartés »** : des appareils détectés mais impossibles à rattacher automatiquement à un climatiseur. Ce ne sont pas forcément des climatiseurs ;
+  - **« Autres appareils détectés »** : des appareils qui ont répondu mais ne sont manifestement pas des climatiseurs (une télécommande universelle, une prise connectée…). Ils ne sont **jamais** créés comme équipements ;
+  - **« Climatiseurs introuvables sur le compte »** : des équipements déjà connus que le dernier scan n'a pas retrouvés (appareil débranché, retiré du compte…).
 
-- **Adresse e-mail** — celle du compte utilisé dans l'application mobile AUX Home, par exemple
-  `mon.compte@exemple.fr` (exemple fictif) ;
-- **Mot de passe** — le même mot de passe que dans l'application. Il est stocké **chiffré** par Jeedom et
-  n'apparaît jamais en clair dans les logs ;
-- **Pays** — cf. § 3.2 ci-dessous.
+### La tuile du dashboard
 
-### 3.2 Choisir le pays
+La tuile regroupe sur une seule vignette ce qui sert tous les jours.
 
-Le champ **Pays** est une liste déroulante. Elle propose par défaut la France (`FRA`), mais **le pays
-attendu est celui du compte AUX Home tel que choisi à sa création dans l'application mobile — pas
-nécessairement celui de votre installation Jeedom.** Un pays incorrect fait échouer la connexion.
+![Tuile d'un climatiseur en refroidissement, ventilation forte, consigne à 19 °C](images/smartclim_screenshot1.png)
 
-Si votre pays n'apparaît pas dans la liste, sélectionnez l'option « Autre pays » : un champ de saisie
-libre apparaît, dans lequel vous pouvez entrer le **code ISO à 3 lettres** de votre pays (par exemple
-`BEL` pour la Belgique, `CHE` pour la Suisse).
+- **En haut** : un bouton rond de marche/arrêt, l'état en clair (par exemple « Refroidissement · Fort » ou « Arrêté »), l'âge de la dernière lecture et la voie de connexion utilisée.
+- **Au centre** : un dessin de climatiseur dont le souffle s'anime quand l'appareil fonctionne. La tuile prend la couleur du mode : bleu en refroidissement, orange en chauffage, vert en automatique.
+- **Température** : la consigne en grand, réglable avec « − » et « + », et la température de la pièce juste en dessous quand l'appareil la mesure.
+- **Mode** et **Ventilation** : une pastille par mode et par vitesse disponibles sur votre appareil. La pastille en surbrillance est la valeur en cours.
+- **Bandeau orange « Hors ligne »** : l'appareil ne répond plus. Les boutons restent utilisables.
 
-### 3.3 Compte cloud historique (AC Freedom / AUX Cloud)
+Le dessin dépend du champ **« Type d'appareil »** de l'équipement (voir [Réglages](#reglages)). Si vous préférez les commandes une par une, vous pouvez afficher chacune d'elles depuis l'équipement.
 
-Bloc distinct « Compte cloud historique », pour les appareils plus anciens ou rattachés au cloud
-« AC Freedom » / « AUX Cloud » :
+### La page « Mes climatiseurs »
 
-- **Adresse e-mail** et **Mot de passe** — mêmes remarques que pour AUX Home (mot de passe chiffré) ;
-- **Région** — une liste déroulante **fermée** (contrairement au champ Pays ci-dessus, aucune saisie
-  libre n'est possible) : Europe, USA, Chine ou Russie, selon celle de votre compte.
+Cette page, accessible depuis le menu principal de Jeedom, liste sous forme de tuiles les climatiseurs que l'utilisateur connecté a le droit de voir.
 
-### 3.4 Un seul compte, les deux, ou aucun
+Elle reste **masquée** dans le menu tant qu'un administrateur n'a pas coché l'option « Afficher le panneau desktop » du plugin dans Jeedom. Les droits par équipement (limiter un utilisateur à certains climatiseurs) ne s'appliquent qu'aux profils « restreint » : les administrateurs et les utilisateurs standard voient tous les climatiseurs.
 
-Les deux comptes sont **totalement indépendants**. Vous pouvez ne renseigner que le compte AUX Home, que
-le compte historique, les deux à la fois (si une partie de votre parc de climatiseurs est sur l'un et
-l'autre sur l'autre), ou même aucun si vous ne comptez piloter vos appareils qu'en réseau local (cf.
-§ 5.1).
+### Relire l'état tout de suite : le bouton « Rafraîchir »
 
-### 3.5 Tester la connexion
+Chaque équipement a un bouton **« Rafraîchir »**. Il relit immédiatement l'état de tous vos climatiseurs, sans attendre la relecture automatique suivante. Utilisez-le quand vous venez de modifier un réglage depuis l'application du fabricant : le plugin n'est pas informé en temps réel et peut mettre quelques minutes à le voir.
 
-Chaque bloc de compte porte un bouton **« Tester la connexion »**, qui vérifie vos identifiants sans
-attendre le prochain scan. Pensez à **enregistrer** vos modifications avant de tester : le test utilise
-les identifiants déjà enregistrés.
+### Piloter depuis un scénario
 
-Le bloc AUX Home porte en plus un bouton **« Effacer les identifiants »**, qui supprime l'e-mail et le
-mot de passe enregistrés pour ce compte (avec confirmation). ⚠️ Ce bouton n'existe **que pour le compte
-AUX Home** : il n'y a pas d'équivalent pour le compte cloud historique, dont les identifiants s'effacent
-en vidant les champs à la main puis en enregistrant.
+Dans un scénario Jeedom, vous retrouvez les commandes de l'équipement. Voici les principales :
 
-### 3.6 Intervalle de rafraîchissement
-
-Le champ **« Intervalle de rafraîchissement (minutes) »** règle la fréquence à laquelle le plugin relit
-l'état de vos climatiseurs sur le cloud AUX Home : entre 1 et 1440 minutes, 5 minutes par défaut.
-
-> ⚠️ Descendre cet intervalle très bas n'accélère pas la donnée : la **température ambiante** remontée
-> par AUX Home se rafraîchit elle-même lentement côté fabricant (cf. § 8.2). Les deux autres transports
-> (réseau local, cloud historique) ont leur propre cadence de lecture, fixe, à **15 minutes**,
-> **indépendante** de ce réglage — cf. § 5.
-
-## 4. Découvrir ses climatiseurs (le scan)
-
-### 4.1 Il n'y a pas de bouton « Ajouter »
-
-Contrairement à beaucoup de plugins Jeedom, il n'existe **aucun moyen de créer un équipement climatiseur
-à la main**. C'est volontaire : un climatiseur créé « à vide » n'aurait ni identifiant technique, ni
-profil de fonctions détectées, donc aucune commande utilisable. Un équipement n'apparaît que par
-**découverte** — un scan cloud, ou une réponse sur le réseau local.
-
-### 4.2 Le bouton « Scanner les climatiseurs »
-
-Sur la page de configuration, le bouton **« Scanner les climatiseurs »** interroge à la fois vos deux
-comptes cloud (ceux que vous avez configurés) et le réseau local par diffusion. Chaque climatiseur trouvé
-est créé comme équipement Jeedom, ou rattaché à un équipement existant s'il est déjà connu (un même
-appareil retrouvé à la fois en local et dans le cloud n'est jamais dupliqué).
-
-### 4.3 Lire le résultat
-
-Le résultat du scan affiche d'abord un bloc **« Sources interrogées »**, une ligne par source (AUX Home,
-cloud historique, réseau local) avec un état parmi :
-
-> Repère de vocabulaire pour la suite : l'**adresse MAC** est l'identifiant physique unique de la carte
-> réseau d'un appareil (six paires de caractères séparées par des deux-points, par exemple
-> `aa:bb:cc:dd:ee:ff`, exemple fictif) ; les **capacités** d'un climatiseur sont les fonctions qu'il a
-> réellement annoncées lors du scan (modes, vitesses, options de confort…) — c'est d'après elles, et non
-> d'après un catalogue générique, que les commandes Jeedom sont créées (§ 6.1).
-
-- **Disponible** — la source a répondu normalement ;
-- **Dégradée** — la source a répondu, mais partiellement (certains appareils n'ont pas pu être lus) ;
-- **En échec** — la source n'a pas répondu du tout ;
-- **Non configurée** — ⚠️ ce **n'est pas une erreur** : c'est simplement une source que vous n'avez pas
-  renseignée (§ 3.4).
-
-Suit le tableau principal **« Climatiseurs (LAN + cloud) »**, une ligne par appareil, avec son nom, son
-adresse MAC, son adresse IP, son modèle, son identifiant cloud, sa disponibilité sur chaque transport,
-son état en ligne, ses capacités détectées et son transport actif.
-
-Deux sections apparaissent seulement si elles contiennent quelque chose :
-
-- **« Appareils écartés »** — des appareils détectés mais qu'il n'a pas été possible de rattacher
-  automatiquement à un climatiseur (identifiant manquant, doublon dans une réponse…) — ce ne sont pas
-  forcément des climatiseurs ;
-- **« Autres appareils détectés »** — des appareils qui ont répondu sur le réseau local mais qui ne sont
-  manifestement pas des climatiseurs (une télécommande universelle Broadlink, une prise connectée…). Ils
-  ne sont **jamais** créés comme équipements.
-
-Une dernière section, **« Climatiseurs introuvables sur le compte »**, liste les équipements déjà connus
-que le dernier scan cloud n'a pas retrouvés (appareil débranché, supprimé du compte…).
-
-Par exemple, une ligne du tableau principal peut ressembler à : nom « Salon » (exemple fictif), adresse
-MAC `aa:bb:cc:dd:ee:ff` (exemple fictif), adresse IP `192.168.1.42` (exemple fictif), identifiant cloud
-`XXXXXXXXXXXX` (exemple fictif).
-
-### 4.4 Mon climatiseur n'apparaît pas : que faire
-
-- Vérifiez d'abord le bloc « Sources interrogées » : une source « En échec » explique déjà beaucoup ;
-- Si votre climatiseur est sur un réseau séparé de Jeedom (VLAN, réseau segmenté), la diffusion de
-  découverte du réseau local peut ne jamais l'atteindre — voir la page dédiée
-  [Pilotage en réseau local](reseau-local.md) ;
-- Consultez les logs du plugin (§ 7.1) : une erreur d'identifiants ou de région y apparaît généralement en
-  clair, sans jamais exposer votre mot de passe.
-
-## 5. Les modes de transport
-
-### 5.1 Les trois chemins
-
-Un même climatiseur peut être joignable par plusieurs des trois transports présentés au § 1.1. Le plugin
-choisit lequel utiliser à chaque instant, selon le réglage décrit ci-dessous.
-
-### 5.2 Le réglage « Mode de transport »
-
-Sur la fiche de configuration de chaque équipement, le champ **« Mode de transport »** propose trois
-choix :
-
-- **Automatique** (réglage par défaut) — le réseau local est privilégié quand l'appareil y répond ; en
-  cas d'échecs répétés, le plugin bascule automatiquement sur le cloud, puis revient au réseau local dès
-  qu'il redevient joignable ;
-- **Local** — le cloud n'est jamais utilisé pour cet équipement ;
-- **Cloud** — le réseau local n'est jamais utilisé pour cet équipement.
-
-### 5.3 Ce qu'affiche « Transport actif »
-
-La commande **« Transport actif »** affiche le chemin **réellement emprunté à la dernière lecture ou à
-la dernière commande envoyée** — c'est une observation, pas un réglage. Elle prend l'une des trois
-valeurs : « AUX Home », « Broadlink LAN » ou « AUX Cloud (AC Freedom) ».
-
-> **« Mode de transport » = ce que vous demandez. « Transport actif » = ce qui a effectivement été
-> utilisé.** Les deux peuvent diverger : un équipement réglé en « Automatique » qui affiche « AUX Home »
-> alors que le réseau local a récemment échoué, c'est le **repli automatique** en action (§ 5.4), pas une
-> anomalie.
-
-### 5.4 Le repli automatique et le retour au local
-
-En mode **Automatique**, après **3 échecs consécutifs** sur le réseau local, le plugin bascule
-temporairement sur le cloud. Il retente ensuite le réseau local à intervalles croissants (30 secondes,
-puis jusqu'à un maximum de 5 minutes entre deux tentatives), et y revient dès qu'une tentative aboutit —
-sans action de votre part.
-
-### 5.5 Pilotage en réseau local
-
-Le détail du fonctionnement du transport « Broadlink LAN » (comment l'adresse de l'appareil est trouvée,
-ce qui se passe si elle change, comment sécuriser durablement ce fonctionnement) fait l'objet d'une page
-dédiée : [Pilotage en réseau local](reseau-local.md).
-
-## 6. Utiliser le plugin au quotidien
-
-### 6.1 Les commandes créées
-
-Chaque équipement reçoit les commandes correspondant à ses fonctions **réellement détectées** lors du
-scan — jamais un catalogue générique. On y trouve typiquement : Disponibilité, Marche, Arrêt, Mode,
-Consigne (curseur de température), Température ambiante, Vitesse de ventilation, Transport actif,
-Dernière mise à jour, et le bouton **« Rafraîchir »** (cf. § 6.4). Selon votre appareil, des commandes de
-mode (Automatique, Refroidissement, Déshumidification, Chauffage, Ventilation) et de vitesse (Automatique,
-Silencieux, Faible, Moyen-faible, Moyen, Moyen-fort, Fort, Turbo) s'y ajoutent — uniquement celles
-détectées sur votre appareil.
-
-### 6.2 La tuile sur le dashboard
-
-Un widget résumé (« tuile ») peut être posé sur le dashboard Jeedom : il regroupe l'état marche/arrêt, le
-mode courant, la consigne et la vitesse sur une seule vignette, avec une icône selon le mode. Les
-commandes détaillées restent accessibles en réaffichant la commande correspondante depuis l'équipement,
-si vous préférez leur affichage individuel.
-
-### 6.3 La page « Mes climatiseurs »
-
-Une page dédiée, accessible depuis le menu principal de Jeedom, liste tous les climatiseurs sur lesquels
-l'utilisateur connecté a le droit de lecture, sous forme de tuiles.
-
-> ⚠️ Cette page reste **masquée** dans le menu tant qu'un administrateur n'a pas coché l'option
-> correspondante (« Afficher le panneau desktop ») dans les préférences de Jeedom. Par ailleurs, les
-> droits par équipement (limiter tel utilisateur à tels climatiseurs) ne s'appliquent qu'aux profils
-> utilisateur de type **« restreint »** : les profils administrateur et utilisateur standard voient tous
-> les climatiseurs installés.
-
-### 6.4 Le bouton « Rafraîchir »
-
-Présent sur chaque équipement, ce bouton déclenche immédiatement un cycle complet de lecture d'état pour
-tout votre parc de climatiseurs, sans attendre le prochain cycle automatique.
-
-### 6.5 Bornes de température personnalisées
-
-Par défaut, la consigne de température est comprise entre 16 et 32 °C, par pas de 0,5 °C — les valeurs
-observées sur l'appareil. Sur la fiche de chaque équipement, vous pouvez personnaliser ces bornes (borne
-minimale, borne maximale, pas de réglage) dans une enveloppe autorisée de 5 à 35 °C. Laisser un champ vide
-revient à utiliser la valeur détectée automatiquement.
-
-## 7. Régler un problème
-
-### 7.1 Les logs
-
-Comme tout plugin Jeedom, SmartClim journalise dans ses propres logs (menu **Outils du système → Log**,
-fichier `smartclim`), consultables sans redémarrer quoi que ce soit. Les secrets (mots de passe, jetons de
-session) n'y apparaissent **jamais** en clair.
-
-### 7.2 « Sonde de diagnostic »
-
-Sur la page de configuration, le bouton **« Sonde de diagnostic »** produit un rapport technique détaillé
-sur un équipement, utile pour signaler un problème ou une incompatibilité. Ses identifiants sensibles sont
-**masqués automatiquement** avant affichage.
-
-> ⚠️ Même masqué, **relisez ce rapport avant de le partager publiquement** (forum, ticket) : un masquage
-> automatique reste une aide, pas une garantie absolue face à un format de réponse inhabituel de votre
-> appareil.
-
-### 7.3 Supprimer un équipement en trop
-
-Un doublon (même appareil créé deux fois avant fusion) ou une fausse détection sur le réseau local (un
-autre appareil Broadlink de votre domicile, pas un climatiseur) se supprime comme n'importe quel
-équipement Jeedom, depuis sa fiche de configuration.
-
-### 7.4 Désinstaller ou désactiver le plugin
-
-> ⚠️ Désinstaller ou simplement **désactiver** le plugin n'efface **pas** automatiquement vos identifiants
-> enregistrés. Si vous souhaitez les retirer, utilisez le bouton « Effacer les identifiants » (§ 3.5)
-> avant de désinstaller, ou videz les champs de mot de passe à la main.
-
-### 7.5 Symptômes courants
-
-| Symptôme | Cause probable |
+| Commande | Ce qu'elle fait |
 |---|---|
-| « Tester la connexion » échoue | Identifiants incorrects, ou pays/région erroné (§ 3.2, § 3.3) |
-| Un climatiseur connu n'apparaît plus dans le scan | Débranché, retiré du compte, ou hors de portée du réseau local (§ 4.3, § 4.4) |
-| « Transport actif » n'est pas celui attendu | Repli automatique en cours (§ 5.4) — pas une anomalie |
-| La température ambiante semble figée | Retard normal du cloud AUX Home (§ 8.2) |
-| Une fonction visible dans l'application du fabricant n'apparaît pas dans Jeedom | Fonction non disponible à ce jour dans le plugin (§ 8.4), ou non détectée sur votre appareil précis |
+| **Marche**, **Arrêt** | Allume ou éteint le climatiseur. |
+| **Régler la consigne** | Fixe la température demandée. |
+| **Mode …** (par exemple Refroidissement, Chauffage) | Choisit le mode. |
+| **Vitesse …** (par exemple Silencieux, Fort, Turbo) | Choisit la vitesse de ventilation. |
+| **Rafraîchir** | Relit l'état. |
+| **Température ambiante**, **Disponibilité**, **Dernière mise à jour**, **Transport actif** | Informations à lire. |
 
-## 8. Limites connues
+**La liste dépend de votre appareil** : seuls les modes, vitesses et fonctions réellement détectés sur votre climatiseur sont créés. Si votre appareil perd une fonction, sa commande est masquée mais n'est jamais supprimée.
 
-### 8.1 Des protocoles non documentés par le fabricant
+### <a id="supprimer-un-equipement"></a>Supprimer un équipement en trop
 
-Comme rappelé au § 1.3, les trois transports reposent sur du reverse engineering communautaire, sans
-documentation officielle. Une mise à jour de firmware ou une évolution du cloud du fabricant peut casser
-un transport **sans préavis** — un risque inhérent à ce type d'intégration, pas un défaut du plugin.
+Un équipement en double, ou un appareil qui n'est pas un climatiseur (un autre appareil Broadlink de votre domicile, par exemple), se supprime comme n'importe quel équipement Jeedom, depuis sa page de configuration.
 
-### 8.2 La température ambiante est en retard
+## <a id="reglages"></a>Réglages
 
-D'après une observation tierce documentée par un développeur ayant étudié ce protocole (jamais mesurée
-directement par ce plugin), la température ambiante remontée par le cloud AUX Home peut accuser **de
-quelques minutes à une demi-heure de retard** sur la réalité — ce retard a été relevé y compris dans
-l'application officielle du fabricant, il n'est donc pas propre à SmartClim.
+La configuration du plugin se trouve dans **Plugins → Gestion des plugins → SmartClim**. Les réglages d'un climatiseur se trouvent sur la page de son équipement.
 
-> ⚠️ **Ne vous appuyez jamais sur cette température pour une régulation fine** (asservissement d'un
-> chauffage d'appoint, scénario de thermostat précis). Pour ce type d'usage, préférez une **sonde de
-> température Jeedom dédiée**, posée physiquement dans la pièce. Pour évaluer la fraîcheur de la donnée
-> affichée, regardez la commande « Dernière mise à jour » (§ 6.1) ou la date affichée sur la tuile
-> (§ 6.2).
+![Configuration du plugin : le compte AUX Home, le compte AC Freedom et l'intervalle de rafraîchissement (adresse fictive)](images/smartclim_screenshot5.png)
 
-### 8.3 Broadlink LAN et AUX Cloud (AC Freedom) : non validés sur matériel réel à ce jour
+### Compte AUX Home
 
-Les transports **Broadlink LAN** et **AUX Cloud (AC Freedom)** ont été construits et vérifiés contre des
-implémentations open source de référence, mais **n'ont pas encore été validés sur un climatiseur réel** à
-la date de cette documentation. Vos retours d'expérience — succès comme échecs — sont utiles pour les
-faire progresser : voir § 10.
+Le bloc **« Compte AUX Home »** correspond à l'application mobile AUX Home (appareils récents). Renseignez :
 
-### 8.4 Fonctions non disponibles à ce jour
+| Champ | Ce qu'il attend |
+|---|---|
+| **Adresse e-mail** | Celle du compte de l'application, par exemple `mon.compte@exemple.fr` (fictive). |
+| **Mot de passe** | Le même que dans l'application. Il est conservé chiffré par Jeedom et n'apparaît jamais en clair dans les journaux. |
+| **Pays** | Le pays **du compte**, tel que choisi à sa création dans l'application, **et non celui de votre installation Jeedom**. Un pays erroné fait échouer la connexion. |
 
-Certaines fonctions de confort que l'on peut voir dans l'application mobile du fabricant — afficheur,
-mode veille, ioniseur/santé, nettoyage automatique, anti-moisissure — ainsi que les oscillations
-(verticale et horizontale) et la sécurité enfant, **ne sont pas disponibles à ce jour** dans SmartClim :
-aucune de ces commandes n'apparaît sur vos équipements. Leur activation est conditionnée à une mesure
-préalable sur du matériel réel, qui n'a pas encore eu lieu pour ces fonctions.
+La liste propose la France par défaut. Si votre pays n'y figure pas, choisissez **« Autre pays (code ISO à 3 lettres) »** et saisissez le code à 3 lettres de votre pays, par exemple `BEL` pour la Belgique ou `CHE` pour la Suisse.
 
-### 8.5 Le rafraîchissement n'est pas du temps réel
+### Compte AC Freedom
 
-Hors relais temps réel latéral décrit au § 2.3 (qui ne concerne que le cloud historique et n'est jamais
-requis), la lecture de l'état de vos climatiseurs se fait par cycles périodiques (§ 3.6, § 5), pas par une
-notification instantanée du fabricant. Un changement fait à la télécommande ou dans l'application du
-fabricant met donc un peu de temps à se refléter dans Jeedom — sauf déclenchement manuel du bouton
-« Rafraîchir » (§ 6.4).
+Le bloc **« Compte cloud historique (AC Freedom / AUX Cloud) »** correspond à l'application AC Freedom, utilisée par des appareils plus anciens ou vendus hors d'Europe. Renseignez l'**adresse e-mail**, le **mot de passe** et la **région** du compte. La région se choisit dans une liste fermée (Europe, USA, Chine ou Russie) : contrairement au pays, vous ne pouvez pas saisir autre chose.
 
-## 9. Crédits et licences
+### Un seul compte, les deux, ou aucun
 
-SmartClim s'appuie sur l'analyse de plusieurs projets open source qui ont documenté ces protocoles avant
-lui, et reprend du code de certains d'entre eux dans le respect de leur licence. Le plugin lui-même est
-publié sous licence **GPL-3.0-or-later**.
+Les deux comptes sont indépendants. Renseignez uniquement celui de votre application, ou les deux si votre parc est réparti entre les deux applications, ou aucun si vous pilotez vos appareils uniquement par le Wi-Fi de la maison. Un compte laissé vide n'est pas une erreur.
 
-La liste complète des projets cités, avec leur auteur, leur licence et ce qui a été repris de chacun, fait
-l'objet d'une page dédiée : [Crédits et licences](credits.md).
+### Tester la connexion, enregistrer, effacer
 
-## 10. Signaler un problème / contribuer
+- Chaque bloc de compte a un bouton **« Tester la connexion »**. Il utilise les identifiants **déjà enregistrés** : cliquez d'abord sur **« Sauvegarder »**.
+- Un test réussi lève aussi une éventuelle suspension du compte (voir [Le plugin affiche « Connexion suspendue »](#connexion-suspendue)). Un test qui échoue n'en déclenche jamais.
+- **« Sauvegarder » sans rien changer ne reconnecte pas** : vous pouvez enregistrer un autre réglage sans effet sur vos comptes. Seul le changement de l'e-mail, du mot de passe, du pays ou de la région force une nouvelle connexion du compte concerné.
+- Le bloc AUX Home a en plus un bouton **« Effacer les identifiants »** (avec confirmation) qui supprime l'e-mail et le mot de passe enregistrés. Ce bouton **n'existe que pour AUX Home** : pour le compte AC Freedom, videz les champs à la main puis enregistrez.
 
-Pour signaler un problème, une incompatibilité, ou simplement confirmer qu'un transport fonctionne chez
-vous (particulièrement utile pour les transports du § 8.3), utilisez le forum de la communauté Jeedom.
-Un rapport produit par la « Sonde de diagnostic » (§ 7.2) — relu avant envoi — accélère grandement le
-diagnostic.
+### Intervalle de rafraîchissement
+
+Le champ **« Intervalle de rafraîchissement (minutes) »** règle la fréquence à laquelle le plugin relit l'état de vos climatiseurs AUX Home : de 1 à 1440 minutes, **5 par défaut**. Les autres voies de connexion (Wi-Fi de la maison, compte AC Freedom) sont relues toutes les **15 minutes**, quel que soit ce réglage.
+
+Descendre cet intervalle très bas n'accélère pas la température de la pièce : elle se rafraîchit lentement chez le fabricant (voir [Limites connues](#limites-connues)).
+
+### Réglages d'un équipement
+
+Ouvrez l'équipement depuis la page du plugin.
+
+![Page d'un équipement : réglages à gauche, état de connexion et fonctions détectées à droite](images/smartclim_screenshot4.png)
+
+- **Type d'appareil** : **« Climatiseur mobile »** (par défaut) ou **« Climatiseur mural »**. Le plugin ne peut pas le deviner : choisissez-le une fois et sauvegardez. Il détermine le dessin de la tuile et l'image de l'équipement.
+- **Bornes de température personnalisées** : **« Température minimale »**, **« Température maximale »** et **« Pas de réglage »** (0,5 °C ou 1 °C). Par défaut, le plugin utilise les valeurs détectées sur l'appareil. Vous pouvez les restreindre entre **5 et 35 °C**. **Un champ vide = la valeur détectée.**
+- **« Mode de transport »** : la voie que le plugin doit utiliser pour parler à ce climatiseur, **par Internet** (compte de l'application) **ou par le Wi-Fi de la maison**. Trois choix :
+  - **Automatique** (par défaut) : le Wi-Fi de la maison est préféré quand l'appareil y répond. Sinon, ou après des échecs répétés, le plugin passe par Internet, puis revient au Wi-Fi de la maison dès que l'appareil y répond de nouveau ;
+  - **Local** : jamais par Internet pour cet équipement ;
+  - **Cloud** : jamais par le Wi-Fi de la maison pour cet équipement.
+- **« Adresse IP locale »** et **« Adresse MAC locale »** : à renseigner uniquement si le plugin ne trouve pas l'appareil sur le Wi-Fi de la maison. Voir [Pilotage par le Wi-Fi de la maison](reseau-local.md).
+
+La commande **« Transport actif »** affiche la voie **réellement utilisée** à la dernière lecture ou commande : « AUX Home », « Broadlink LAN » ou « AUX Cloud (AC Freedom) ». C'est un constat, pas un réglage. **« Mode de transport » = ce que vous demandez ; « Transport actif » = ce qui a servi.** Ils peuvent différer sans que ce soit une panne : un équipement en « Automatique » qui affiche « AUX Home » alors que le Wi-Fi de la maison a récemment échoué, c'est le basculement automatique à l'œuvre. Pendant une panne complète, « Transport actif » garde la dernière voie utilisée.
+
+### Désinstaller ou désactiver le plugin
+
+⚠️ Désinstaller ou simplement **désactiver** le plugin **n'efface pas** vos identifiants enregistrés. Pour les retirer, cliquez sur « Effacer les identifiants » (AUX Home) avant de désinstaller, ou videz les champs de mot de passe à la main.
+
+## En cas de problème
+
+Cherchez la question qui ressemble à ce que vous voyez. Les messages du plugin sont cités tels qu'ils s'affichent : utilisez la recherche de votre navigateur.
+
+### Faire le point : la fenêtre « Santé du plugin »
+
+Sur la page du plugin, le bouton **« Santé du plugin »** ouvre une fenêtre qui résume l'état de SmartClim. Elle ne contacte ni le service du fabricant ni vos climatiseurs : elle montre seulement ce que le plugin sait déjà. C'est le bon point de départ avant de chercher plus loin.
+
+![Fenêtre « Santé du plugin » : la synthèse, le tableau des climatiseurs et le rapport à copier (adresse masquée)](images/smartclim_screenshot6.png)
+
+- **« Synthèse du plugin »** : une ligne par point à vérifier (vos comptes, le programme de fond, la dernière lecture de chaque voie de connexion…), avec un état (**Correct**, **Attention**…) et, si besoin, un conseil. Un compte que vous n'utilisez pas apparaît en « Attention » avec « Non configuré » : ce n'est pas une panne.
+- **« Climatiseurs »** : une ligne par climatiseur, avec la voie de connexion choisie, celle qui a vraiment servi et la date du dernier état reçu.
+- **« Rapport à copier »** : un résumé en texte, prêt à coller dans une demande d'aide. Les noms et les adresses y sont masqués ; relisez-le tout de même avant de le partager.
+
+### « Tester la connexion » échoue
+
+**Ce qui se passe** : le service du fabricant a refusé la connexion, ou n'a pas pu être joint. Le message affiché donne la cause.
+
+| Message affiché | Que faire |
+|---|---|
+| « Échec de la connexion — vérifiez vos identifiants et le pays sélectionné » (AUX Home) | Vérifiez l'e-mail et le mot de passe (essayez-les dans l'application), puis le pays : c'est celui du compte. Enregistrez, puis testez de nouveau. |
+| « Le service AUX Home a refusé la requête initiale — vérifiez le code pays (FRA, BEL…) » | Le pays est probablement faux. Corrigez-le (ou saisissez le code à 3 lettres via « Autre pays »), enregistrez et testez. |
+| « Identifiants invalides — vérifiez l'e-mail, le mot de passe et la région » (AC Freedom) | Vérifiez les identifiants et la région du compte. |
+| « Compte AUX Home non configuré : renseignez l'e-mail et le mot de passe » | Il manque l'e-mail ou le mot de passe. Renseignez-les, enregistrez, testez. |
+| « Service AUX Home injoignable, réessayez plus tard » ou « Serveur du cloud historique injoignable, réessayez plus tard » | Ce n'est pas un problème d'identifiants : le service du fabricant ou votre accès Internet est coupé. Patientez, puis testez de nouveau. |
+| « Certificat de sécurité invalide (serveur ou magasin de certificats local) » ou « Magasin de certificats local de ce Jeedom illisible » | Ce n'est pas un problème d'identifiants : Jeedom n'arrive pas à vérifier la sécurité du service AC Freedom, et le plugin refuse alors de s'y connecter, pour vous protéger. Voir [Demander de l'aide](#demander-de-l-aide). |
+| « Le test n'a pas répondu à temps » ou « Erreur de communication avec le serveur Jeedom » | Le test n'a pas abouti : rechargez la page, puis recommencez. |
+| « Réponse inattendue… — consultez les logs du plugin » ou « Erreur interne… — consultez les logs du plugin » | Le service a répondu de façon imprévue. Voir [Demander de l'aide](#demander-de-l-aide). |
+
+Après un refus d'identifiants lors d'une connexion automatique, le plugin peut aussi suspendre le compte : voir la question suivante.
+
+### <a id="connexion-suspendue"></a>Le plugin affiche « Connexion suspendue »
+
+**Ce qui se passe** : le service a **refusé vos identifiants** lors d'une connexion automatique. Le plugin cesse alors de réessayer tout seul, pour ne pas faire verrouiller votre compte par le fabricant. Ce n'est pas une panne du plugin. Seul le compte concerné est suspendu : l'autre compte et le Wi-Fi de la maison continuent de fonctionner. Une simple coupure d'Internet ne suspend **jamais** un compte.
+
+Vous le voyez à quatre endroits :
+
+- la santé du plugin : la ligne du compte est en erreur, avec « Connexion suspendue : identifiants refusés depuis le » suivi de la date et de l'heure. Les lignes « Dernier cycle AUX Home » ou « Dernier cycle AC Freedom » affichent « Sans objet : connexion suspendue » : l'arrêt est voulu ;
+- la page de configuration : un bandeau rouge dans le bloc du compte, avec le même message ;
+- le centre de messages de Jeedom : un message « connexion automatique suspendue, identifiants refusés », émis une seule fois ;
+- le journal du plugin : une ligne d'erreur datée.
+
+**Que faire** : la suspension se lève dès que l'une de ces actions réussit.
+
+1. **Corrigez** l'e-mail, le mot de passe, le pays ou la région **et enregistrez**.
+2. Ou cliquez sur **« Tester la connexion »** et obtenez une connexion réussie.
+3. Ou lancez une action manuelle qui aboutit (scan, commande, « Rafraîchir »).
+4. Ou effacez les identifiants du compte.
+
+**Enregistrer sans rien changer ne lève rien.** La suspension survit à un redémarrage de Jeedom.
+
+### Mon climatiseur n'apparaît pas après le scan
+
+**Ce qui se passe** : aucune source n'a trouvé l'appareil.
+
+1. Regardez le bloc **« Sources interrogées »**. Une source « **En échec** » explique déjà beaucoup. Une source « **Non configurée** » n'est pas une erreur : c'est un compte que vous n'avez pas renseigné.
+2. Vérifiez que votre climatiseur est allumé, connecté au Wi-Fi et visible dans l'application du fabricant.
+3. Consultez les sections « Appareils écartés » et « Autres appareils détectés » : l'appareil peut y figurer.
+4. Si vous comptez sur le Wi-Fi de la maison et que le climatiseur est sur un réseau séparé de Jeedom (un « réseau invité », par exemple), suivez [Pilotage par le Wi-Fi de la maison](reseau-local.md).
+
+### Un climatiseur connu a disparu du scan
+
+**Ce qui se passe** : il figure sans doute dans « Climatiseurs introuvables sur le compte » : le dernier scan ne l'a pas retrouvé (débranché, retiré du compte, hors de portée du Wi-Fi). Branchez-le, vérifiez l'application, puis relancez le scan. L'équipement reste dans Jeedom.
+
+### La température de la pièce ne bouge pas
+
+**Ce qui se passe** : ce n'est pas une panne. La température de la pièce remontée par AUX Home est elle-même mise à jour lentement par le fabricant, avec jusqu'à une demi-heure de retard, y compris dans son application. Réduire l'intervalle de rafraîchissement n'y change rien. Regardez la commande « Dernière mise à jour » ou l'âge affiché sur la tuile pour juger de la fraîcheur de la donnée. Voir aussi [Limites connues](#limites-connues).
+
+### « Transport actif » n'est pas celui que j'attendais
+
+**Ce qui se passe** : ce n'est pas une anomalie. « Mode de transport » est ce que vous demandez, « Transport actif » est ce qui a réellement servi à la dernière lecture. En « Automatique », le plugin passe par Internet quand le Wi-Fi de la maison ne répond plus, puis revient tout seul. Pour toujours imposer une voie, changez le « Mode de transport » (voir [Réglages](#reglages)).
+
+### Mon climatiseur est « Hors ligne » ou une commande échoue
+
+**Ce qui se passe** : le plugin n'arrive pas à joindre l'appareil, ou l'appareil refuse l'ordre. Selon le cas, vous pouvez voir :
+
+- « Appareil injoignable sur le réseau local, réessayez plus tard » : l'appareil ne répond pas par le Wi-Fi de la maison. Vérifiez qu'il est allumé et connecté, puis lisez [Pilotage par le Wi-Fi de la maison](reseau-local.md) ;
+- « Adresse réseau locale inconnue pour cet équipement — lancez un scan ou renseignez l'adresse IP » : lancez « Scanner les climatiseurs », ou saisissez l'adresse dans l'équipement ;
+- « Le service AUX Home a refusé la commande — cette fonction est peut-être indisponible dans l'état actuel de l'appareil » : l'appareil refuse cette fonction dans son état actuel (certains réglages de confort ne s'activent pas quand le climatiseur fonctionne). Changez son état dans l'application pour voir si elle l'accepte.
+
+### Une fonction de l'application n'existe pas dans Jeedom
+
+**Ce qui se passe** : soit votre appareil ne l'a pas annoncée au scan (les commandes suivent les fonctions détectées), soit la fonction n'est pas encore prise en charge. Les fonctions de confort (afficheur, mode veille, ioniseur, nettoyage automatique, anti-moisissure), les oscillations et la sécurité enfant sont dans ce cas. Voir [Limites connues](#limites-connues).
+
+### Le « Démon » affiche « non lançable » ou reste arrêté
+
+**Ce qui se passe** : ce n'est pas une panne et cela ne gêne pas le pilotage. Le « Démon » est un petit programme de fond facultatif. Pendant l'installation des dépendances, il affiche « Installation des dépendances en cours — le démon démarrera ensuite » : patientez, Jeedom le démarre tout seul au contrôle suivant, **5 minutes au plus** après la fin de l'installation. Si le message persiste, lisez [Le programme de fond](#programme-de-fond).
+
+### J'ai un équipement en double ou en trop
+
+**Ce qui se passe** : un même appareil a été créé deux fois, ou le scan a pris un autre appareil pour un climatiseur. Supprimez l'équipement concerné, comme décrit dans [Supprimer un équipement en trop](#supprimer-un-equipement).
+
+### <a id="demander-de-l-aide"></a>Demander de l'aide
+
+Votre problème n'est pas dans cette liste ? Suivez ces étapes pour qu'on puisse vous aider dès le premier message.
+
+1. Ouvrez la configuration du plugin (**Plugins → Gestion des plugins → SmartClim**), passez le **Niveau log** en **Debug** et enregistrez. Ce sélecteur unique règle le journal du plugin et celui de son programme de fond. Si le problème concerne le programme de fond, redémarrez-le ensuite depuis le bloc « Démon » : il ne lit ce niveau qu'à son démarrage.
+2. **Reproduisez le problème** (relancez un scan, envoyez une commande qui échoue…).
+3. Toujours dans la configuration du plugin, section **« Dépannage »**, cliquez sur **« Exporter le diagnostic »**. Votre navigateur télécharge un fichier texte daté, du type `smartclim-diagnostic-2026-12-11.txt`. Ouvrez-le et **relisez-le en entier**.
+4. Sur la page du plugin, cliquez sur le bouton **« Assistance »** : un sujet du forum de la communauté Jeedom s'ouvre, déjà pré-rempli, avec un bloc **« Informations SmartClim »** qui s'ajoute tout seul. Décrivez le problème (ce que vous attendiez, ce qui se passe) et **joignez le fichier de diagnostic**.
+5. Une fois le problème réglé, repassez le **Niveau log** en **Info** : le mode Debug alourdit les journaux.
+
+**Ce que contient le fichier** : votre configuration sans les secrets, l'état du programme de fond, la santé du plugin, vos climatiseurs et leurs dernières valeurs, leurs derniers échanges et les dernières lignes des journaux. Les mots de passe et les codes de connexion temporaires sont retirés. Les adresses e-mail, MAC et IP et les identifiants d'appareil sont remplacés par un code neutre. Vos objets et équipements sont renumérotés (« Objet 1 », « Climatiseur 1 »…). Le détail est dans [Le fichier « Exporter le diagnostic » en détail](#fichier-diagnostic).
+
+**Rien n'est envoyé automatiquement** : l'export est un simple téléchargement sur votre ordinateur, et le sujet du forum n'est publié que lorsque **vous** cliquez pour l'envoyer. L'export **ne contacte rien** : ni le service du fabricant, ni votre climatiseur.
+
+⚠️ **Un journal copié à la main n'est pas anonymisé.** Si vous copiez des lignes depuis **Outils du système → Log**, seuls les secrets (mots de passe, codes de connexion temporaires, clé API de Jeedom) en sont absents. Les adresses e-mail, MAC, IP et les noms de vos équipements y restent visibles. Préférez le fichier exporté, et relisez-le quand même avant de le publier.
+
+## Pour aller plus loin (facultatif)
+
+Cette partie s'adresse aux curieux et aux cas particuliers. Vous n'avez pas besoin de la lire pour utiliser le plugin.
+
+### Par Internet ou par le Wi-Fi de la maison : les trois voies de connexion
+
+Le plugin sait joindre un climatiseur de trois façons, appelées des **transports** dans l'interface :
+
+- **AUX Home** : par Internet, via le service en ligne (le « cloud ») le plus récent d'AUX, celui de l'application AUX Home ;
+- **Broadlink LAN** : directement sur le réseau de votre maison, sans passer par Internet (LAN signifie « réseau local ») ;
+- **AUX Cloud (AC Freedom)** : par Internet, via un service en ligne plus ancien, celui de l'application AC Freedom.
+
+Le plugin choisit la voie selon le « Mode de transport » de l'équipement (voir [Réglages](#reglages)). En « Automatique », après plusieurs échecs sur le Wi-Fi de la maison, il bascule seul sur Internet, puis retente de temps en temps le Wi-Fi de la maison et y revient dès que cela fonctionne. Le détail du pilotage par le Wi-Fi de la maison est dans [Pilotage par le Wi-Fi de la maison](reseau-local.md).
+
+### <a id="programme-de-fond"></a>Le programme de fond, ou Démon
+
+SmartClim embarque un petit programme qui tourne en tâche de fond, que Jeedom appelle un **démon**. Il apparaît dans le bloc « Démon » de la configuration, avec son état (démarré ou arrêté) et son propre journal, `smartclim_demon`.
+
+**Il accélère certains échanges, il ne conditionne jamais le plugin.** SmartClim continue de piloter et de relire vos climatiseurs même si le démon est arrêté, en erreur ou sans ses dépendances.
+
+- **Pendant l'installation des dépendances**, le bloc « Démon » affiche « non lançable » avec « Installation des dépendances en cours — le démon démarrera ensuite ». Avec la gestion automatique activée, Jeedom le démarre au contrôle suivant, toutes les 5 minutes. Le message peut rester jusqu'à une minute après la fin de l'installation.
+- **Le démon rappelle Jeedom** à l'adresse de l'**accès interne** (Réglages → Système → Configuration → Réseaux). Si cette adresse commence par **HTTPS** (la version sécurisée d'une adresse web, avec un cadenas) et que le certificat est **auto-signé** (fabriqué par vous et non reconnu), le démon ne démarre pas. Le journal `smartclim` indique alors « aucun état actif observé… consultez le journal smartclim_demon », et `smartclim_demon` montre un problème de communication. **Remède** : passez l'accès interne de Jeedom en **http**.
+- Dans tous ces cas, vos climatiseurs restent pilotés et relus.
+
+### Être alerté quand un climatiseur ne communique plus
+
+La « dernière communication » d'un équipement est la date du dernier message reçu de lui. Pendant une panne (Internet coupé, compte inaccessible, climatiseur débranché), elle **n'avance plus** : l'alerte native de Jeedom peut donc se déclencher. Pour l'activer :
+
+1. Ouvrez l'équipement, puis **« Configuration avancée »**.
+2. Ouvrez l'onglet **« Alertes »**, ligne **« Communication »**.
+3. Renseignez un délai en minutes : **« En alerte »** et, si vous le souhaitez, **« Danger »**.
+
+L'alerte est visible dans **Analyse → Équipements** et sur la tuile. Elle s'efface à la première lecture réussie. Choisissez un délai **supérieur** à l'intervalle de lecture, sinon elle se déclenche à tort :
+
+| Voie de connexion | Intervalle de lecture | Délai d'alerte conseillé |
+|---|---|---|
+| AUX Home | Votre intervalle de rafraîchissement (5 minutes par défaut) | 15 à 20 minutes avec le réglage par défaut |
+| Wi-Fi de la maison | 15 minutes | Plus de 15 minutes |
+| AC Freedom | 15 minutes (jusqu'à 60 si le démon est actif) | Plus de 15 minutes, et plus de 60 si vous utilisez le démon |
+
+À savoir :
+
+- Le passage « en ligne » → « hors ligne » compte comme un message : le délai se compte à partir de ce passage.
+- En mode « Automatique » avec une adresse locale connue, si seul Internet tombe, le climatiseur reste joignable par le Wi-Fi de la maison : **pas d'alerte**, et « Disponibilité » peut alterner entre les deux états. C'est attendu.
+- Si vous réglez la répétition des valeurs sur **« toujours »** pour « Disponibilité » ou « Transport actif », la dernière communication avance à chaque lecture et l'alerte **ne peut pas se déclencher**. Gardez la répétition par défaut.
+
+### Les journaux (logs) et la clé API
+
+Le plugin journalise dans **Outils du système → Log**, fichier `smartclim` (et `smartclim_demon` pour le démon). Vous n'avez pas à redémarrer quoi que ce soit pour les lire. Les mots de passe et les codes de connexion temporaires n'y apparaissent jamais en clair. Le sélecteur **Niveau log** de la configuration règle les deux journaux ; le démon ne le lit qu'à son démarrage. En niveau Debug, les lignes détaillées des bibliothèques réseau du démon sont masquées : leurs avertissements et erreurs restent visibles.
+
+⚠️ **Relisez un journal avant de le partager** (forum, ticket). La **clé API de Jeedom** est le code secret qui autorise les échanges avec votre Jeedom. Un journal du démon en Debug produit par une version du plugin **antérieure à la 1.1 (bêta : antérieure à la 1.0.8)** pouvait la contenir. Si vous avez partagé un tel journal, videz-le avec le bouton de suppression de la fenêtre des logs ; **s'il a été publié**, régénérez la clé API dans Jeedom (**Réglages → Système → Configuration → onglet API**, et non dans SmartClim) et mettez à jour les outils qui l'utilisent. À partir de la 1.1 (bêta 1.0.8), les journaux ne la contiennent plus.
+
+### <a id="fichier-diagnostic"></a>Le fichier « Exporter le diagnostic » en détail
+
+Le bouton est réservé aux administrateurs et le fichier n'est conservé nulle part sur le serveur. Il se compose de sept parties :
+
+1. **Environnement** : versions du plugin (avec sa branche, stable ou bêta), de Jeedom et de PHP, système, langue, fuseau horaire.
+2. **Démon et dépendances** : état, motif s'il ne peut pas démarrer, dernier lancement, niveaux de log.
+3. **Configuration** : pour chaque compte, configuré ou non, pays ou région, e-mail partiellement masqué, mot de passe indiqué seulement « present » ou « absent », et les réglages non sensibles.
+4. **Synthèse de santé** : la même que la fenêtre Santé du plugin.
+5. **Équipements** : pour chaque climatiseur, son état, sa voie de connexion, son profil détecté et la dernière valeur de chaque commande.
+6. **Derniers échanges** : par climatiseur, la dernière trame reçue, le dernier ordre envoyé et son résultat, la dernière erreur.
+7. **Journaux** : les 300 dernières lignes au plus du journal du plugin et de celui du démon.
+
+**Ce qui est retiré ou remplacé**
+
+- **Retirés** (remplacés par `[retire]`) : mots de passe, jetons de session, clés de session du réseau local, clé API de Jeedom.
+- **Remplacés par un jeton** de la forme `masque:` suivi de six caractères : adresses e-mail, adresses MAC, adresses IP, identifiants d'appareil du cloud. Un même élément porte le même jeton dans tout le fichier, ce qui permet de suivre un appareil d'une partie à l'autre. Les jetons **changent à chaque export** : deux fichiers publiés ne se recoupent pas.
+- **Noms** : les objets et équipements deviennent « Objet 1 », « Climatiseur 1 »… Ces numéros restent stables dans tout le fichier.
+- Une ligne de journal que le masquage ne peut pas traiter sûrement est **remplacée** par une mention « ligne retiree ».
+
+**Limites**
+
+- La taille du fichier est bornée (512 Kio au plus). Si les journaux sont très longs, leur **fin peut être tronquée** : l'en-tête du journal l'indique (« TRONQUE »).
+- Une partie qui ne peut pas être produite est remplacée par « section indisponible », sans empêcher les autres. Un plugin non configuré ou sans équipement donne aussi un fichier valide, qui précise ce qui manque.
+
+**Relisez le fichier en entier avant de le publier.** Le masquage reconnaît les formes connues (e-mail, MAC, IP, noms de vos équipements…), mais ne peut pas tout deviner dans du texte libre. Une adresse IPv6, par exemple, n'est pas toujours masquée. Supprimez vous-même toute information que vous ne voulez pas rendre publique.
+
+### Le bloc « Informations SmartClim » en détail
+
+Le bouton **« Assistance »** de la page du plugin ouvre un sujet du forum pré-rempli. Tout utilisateur connecté peut s'en servir. SmartClim y ajoute un bloc replié **« Informations SmartClim »** : dépliez-le avant d'envoyer pour vérifier son contenu. Il indique :
+
+- la version du plugin et sa branche (stable ou bêta) ;
+- les comptes configurés (AUX Home avec son pays, AC Freedom), avec la mention « connexion suspendue » le cas échéant ;
+- l'état du démon (démarré ou arrêté, lançable ou non) et le niveau de log ;
+- le nombre de climatiseurs puis, pour chacun des cinq premiers (« Climatiseur 1 », « Climatiseur 2 »…), sa voie de connexion, son type (mural ou mobile), s'il est en ligne et l'âge de sa dernière lecture ; les suivants sont résumés par un total ;
+- la dernière erreur de chaque voie de connexion, réduite à sa catégorie et à son code ;
+- un rappel d'ajouter le fichier de « Exporter le diagnostic ».
+
+Ce bloc ne contient aucune donnée personnelle : ni adresse e-mail, ni adresse MAC ou IP, ni identifiant, ni nom d'objet ou d'équipement. Il est construit à partir de ce que le plugin sait déjà : aucun appel n'est fait au service du fabricant, aux climatiseurs ni au démon. Il est **plus léger** que le fichier de diagnostic (pas de journaux) : joignez le fichier si l'on vous le demande.
+
+### La Sonde de diagnostic
+
+Sur la page du plugin, le bouton **« Sonde de diagnostic »** produit un rapport technique sur un équipement : ce que le service AUX Home annonce des fonctions réelles de l'appareil. Contrairement à « Exporter le diagnostic », la sonde **interroge** le service du fabricant. Ses identifiants sensibles sont masqués automatiquement, et vous pouvez copier le rapport ou le télécharger.
+
+Même masqué, **relisez ce rapport avant de le partager publiquement** : un masquage automatique est une aide, pas une garantie face à une réponse inhabituelle de votre appareil.
+
+## <a id="limites-connues"></a>Limites connues
+
+| Limite | Ce que cela change pour vous |
+|---|---|
+| **Une mise à jour du fabricant peut interrompre une fonction.** Le plugin repose sur l'observation de services que le fabricant ne documente pas. | Une voie de connexion peut cesser de fonctionner sans prévenir. Les autres voies prennent le relais quand elles sont disponibles ; sinon, signalez-le sur le forum. |
+| **La température de la pièce peut avoir jusqu'à une demi-heure de retard** (AUX Home). Ce retard est signalé par des développeurs tiers, y compris dans l'application du fabricant ; le plugin ne l'a pas mesuré lui-même. | ⚠️ Ne vous en servez pas pour réguler un chauffage d'appoint ou un thermostat précis : utilisez une sonde de température Jeedom posée dans la pièce. |
+| **Le pilotage par le Wi-Fi de la maison (« Broadlink LAN ») et le compte AC Freedom n'ont pas été validés sur un climatiseur réel.** Ils ont été vérifiés contre des projets open source de référence. | Ils peuvent ne pas fonctionner comme attendu chez vous. Vos retours, succès comme échecs, sont précieux (voir [Crédits et aide](#credits-et-aide)). |
+| **Des fonctions de l'application ne sont pas disponibles** : afficheur, mode veille, ioniseur, nettoyage automatique, anti-moisissure, oscillations (verticale et horizontale), sécurité enfant. | Aucune commande correspondante n'apparaît sur vos équipements, même si l'application les propose. |
+| **Ce n'est pas du temps réel.** Le plugin relit l'état à intervalles réguliers (voir [Réglages](#reglages)). | Un changement fait avec la télécommande ou dans l'application met un peu de temps à apparaître dans Jeedom. Utilisez « Rafraîchir » pour le voir tout de suite. |
+| **Aucun bouton « Ajouter ».** | Un climatiseur n'apparaît qu'après un scan (voir [Trouver de nouveaux climatiseurs](#scan)). |
+
+## <a id="credits-et-aide"></a>Crédits et aide
+
+- SmartClim s'appuie sur l'analyse de projets open source qui ont documenté ces services avant lui, et reprend du code de certains d'entre eux dans le respect de leur licence. Le plugin est publié sous licence **GPL-3.0-or-later**. La liste complète des projets, de leur auteur et de leur licence est dans la page [Crédits et licences](credits.md).
+- **Pour demander de l'aide, signaler un problème ou confirmer qu'une voie de connexion fonctionne chez vous** (utile surtout pour celles qui n'ont pas été validées), utilisez le forum de la communauté Jeedom. Joignez de préférence le fichier de « Exporter le diagnostic », relu avant l'envoi : suivez la procédure [Demander de l'aide](#demander-de-l-aide).
