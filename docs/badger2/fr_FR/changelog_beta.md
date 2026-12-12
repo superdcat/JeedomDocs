@@ -1,5 +1,9 @@
 # Changelog plugin Badger Fork - beta
 
+# 12/12/2026
+
+- **0.28.3 — Ajout** : chaque nouvelle version du plugin est annoncée une fois dans le centre de messages de Jeedom, sur une ligne : version installée, liens vers les nouveautés, la documentation et le forum ; une simple réactivation du plugin ne la répète pas. La page des équipements gagne aussi une carte « Offre-moi un café », à côté de « Documentation », pour soutenir l'auteur via PayPal.
+
 # 10/12/2026
 
 - **0.28.2 — Correctif** : le fichier plugin_info/configuration.txt (copie de travail du code de la page de configuration du plugin) n'est plus installé, et la mise à jour le supprime des installations existantes : il pouvait être téléchargé sans être connecté à Jeedom. Il ne contenait aucun mot de passe, clé ni code de badge.
