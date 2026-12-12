@@ -43,17 +43,17 @@ Scheinwerfer/Sirene, Nachtsicht, Bildeinstellungen, Live-Stream, Vorschaubild, N
   Aufrufe** und warnt Sie bei Annäherung an das Limit.
 - **Automatische Frequenzregulierung**: Grenzen `refreshIntervalMin`/`refreshIntervalMax`. Das Plugin
   passt die Aktualisierungsfrequenz automatisch an, um innerhalb des monatlichen Aufrufbudgets zu bleiben.
-- **Gleichzeitige Live-Streams**: `liveMaxConcurrent` (Anzahl gleichzeitig angezeigter Live-Streams).
+- **Gleichzeitige Livestreams**: `liveMaxConcurrent` (Anzahl gleichzeitig angezeigter Live-Streams).
 - **Datenschätzung**: `dataQuotaGo` / `dataBitrateKbps` (siehe „Kontingent & Supervision").
 
 ## Kameras hinzufügen
 
-- Klicken Sie auf **Synchronisieren**: Das Plugin ruft die Kameras des Kontos ab und erstellt **ein Gerät pro
+- Klicken Sie auf **IMOU-Kameras synchronisieren**: Das Plugin ruft die Kameras des Kontos ab und erstellt **ein Gerät pro
   Kamera** (eines pro Kanal bei Mehrkanalgeräten).
 - Benennen Sie die Geräte um und ordnen Sie sie wie gewohnt Ihren Objekten zu: **Ihre Anpassungen bleiben**
   bei den folgenden Synchronisierungen **erhalten**.
 - **Selektive Synchronisierung**: Jeder Statusbefehl kann vom automatischen Refresh ausgeschlossen werden
-  (Kontrollkästchen „Vom automatischen Refresh ausschließen"), um Aufrufe für nicht benötigte Befehle zu sparen.
+  (Kontrollkästchen „Vom automatischen Aktualisieren ausschließen"), um Aufrufe für nicht benötigte Befehle zu sparen.
 
 > 💡 **Befehle sind abhängig von den Fähigkeiten der Kamera.** Das Plugin erstellt nur Befehle,
 > die tatsächlich von jedem Modell unterstützt werden. Wenn ein Befehl (PTZ, Sirene, Nachtsicht, SD-Karte…)
@@ -67,7 +67,8 @@ Scheinwerfer/Sirene, Nachtsicht, Bildeinstellungen, Live-Stream, Vorschaubild, N
 - **PTZ**: Richtungsfeld (oben/unten/links/rechts) und Zoom bei motorisierten Kameras.
 - **Nachtsicht**: Modus (automatisch / Infrarot / Farbe je nach Modell).
 - **Bildeinstellungen**: Spiegelung, WDR, Datum-/Uhrzeit-Einblendung (OSD), LED-Anzeige…
-- **Live-Stream**: aktualisiertes Live-Bild, **per Klick im Vollbild anzeigbar**.
+- **Live-Stream**: aktualisiertes Live-Bild, **per Klick im Vollbild anzeigbar** (im Dashboard per Klick
+  auf das Kachelbild, siehe „Die Kamerakachel (Dashboard und Mobil)").
 - **Vorschaubild** der Kamera (Quelle nach Wahl: Live-Schnappschuss oder Cover-Bild).
 - **Modell (Code)**: technischer Code der Kamera, als **schreibgeschütztes Feld** in der
   Gerätekonfiguration angezeigt (neben der Kennung), nicht als Befehl.
@@ -86,7 +87,131 @@ Scheinwerfer/Sirene, Nachtsicht, Bildeinstellungen, Live-Stream, Vorschaubild, N
 
 Die Cloud-Befehle werden standardmäßig **ausgeblendet und nicht abgefragt** (die meisten Konten haben
 kein Abonnement). Wenn Sie ein Cloud-Abonnement haben: Machen Sie den Befehl **Cloud aktiv** sichtbar und
-deaktivieren Sie dessen Kontrollkästchen „Vom automatischen Refresh ausschließen", um die Überwachung zu aktivieren (einmal pro Stunde geprüft).
+deaktivieren Sie dessen Kontrollkästchen „Vom automatischen Aktualisieren ausschließen", um die Überwachung zu aktivieren (einmal pro Stunde geprüft).
+
+## Die Kamerakachel (Dashboard und Mobil)
+
+Im Dashboard und auf Mobilgeräten wird jede Kamera als **eigene Kachel** angezeigt (Dashboard:
+Standardbreite 320 px, eine manuell eingestellte Breite wird beibehalten; Mobil: siehe „Auf Mobilgeräten"). Titel, Größenänderung und Bearbeitungsmodus bleiben die von Jeedom.
+Es werden nur **sichtbare** Befehle übernommen: Ein ausgeblendeter Befehl erscheint nicht, ein später
+sichtbar gemachter Befehl erscheint von selbst. Von oben nach unten:
+
+1. **Kopfzeile**: Statuspunkt und Zustand („Online" / „Offline"; „Offline oder im Standby" bei einer
+   Akku-Kamera, da das Plugin beides nicht unterscheiden kann), Zeitpunkt der letzten Aktualisierung
+   („Aktualisiert vor 4 Min.") und **Akku**stand, falls die Kamera einen hat. Offline weist ein orangefarbenes
+   Banner „Kamera nicht erreichbar" darauf hin und das Bild wird ausgegraut.
+2. **Kontingent-Banner**: „IMOU-Kontingent erschöpft — Aktualisierung pausiert", wenn das Plugin die
+   Hintergrundaufrufe pausiert hat (siehe Fehlerbehebung, `OP1013`). Es wird beim Anzeigen der Kachel
+   ausgewertet.
+3. **Bild**: das Vorschaubild der Kamera, ersatzweise das Plugin-Symbol. **Ein Klick auf das Bild öffnet den
+   Live-Stream im Vollbild.** Der Live-Stream startet **erst bei diesem Klick**: Das Anzeigen des Dashboards
+   startet weder Stream noch Aufnahme und verbraucht daher kein Kontingent. Schließen Sie das Fenster (Kreuz,
+   Esc-Taste oder Klick daneben), um den Stream zu beenden. Nur anklickbar, wenn der Live-Befehl sichtbar ist. Beim Öffnen zeigt das Fenster „Wird geladen…"; ist der
+   Stream nicht bereit, erscheint „Stream nicht verfügbar — neuer Versuch…" und es wird von selbst in immer
+   größeren Abständen (bis zu 30 s) erneut versucht, solange das Fenster geöffnet bleibt.
+
+   **Kamera deaktiviert (privater Modus).** Steht der von Jeedom gespeicherte Kamerazustand auf
+   „deaktiviert" (Schalter **Kamera** aus), sendet der Live-Stream keine Aufnahmeanfrage an IMOU und zeigt
+   **„Kamera deaktiviert"** mit einem durchgestrichenen Kamerasymbol: kein Aufruf, also kein verbrauchtes
+   Kontingent. Der Live-Stream **wird von selbst fortgesetzt** (nach einigen Sekunden, solange die Kamera
+   ihren Stream neu startet), sobald die Kamera wieder aktiviert wird, über Jeedom oder ein Szenario, ohne das
+   Fenster zu schließen. Der Button **Erneut versuchen** dient dazu, wenn die Kamera **anderswo** wieder
+   eingeschaltet wurde, z. B. in der IMOU-App, und Jeedom es noch nicht weiß: Er fragt den realen Zustand bei
+   IMOU ab (**ein Aufruf**, höchstens **einmal pro Minute** und Kamera). Ist die Kamera wieder an, wird der
+   Zustand aktualisiert und der Live-Stream setzt fort. Andernfalls zeigt eine Meldung unter dem Button:
+   „Weiterhin deaktiviert" oder „Überprüfung derzeit nicht möglich" (Kamera nicht erreichbar oder im
+   Ruhemodus, Kontingent oder zu schneller neuer Versuch). Der Button **erscheint nicht** während der
+   Kontingentpause. Dieser Schutz betrifft nur die **Kachel**: Das Live-Widget und die Kamerawand behalten ihr
+   gewohntes Verhalten („Stream nicht verfügbar…"). Auch eine Kamera, deren Zustand nie empfangen wurde,
+   behält das alte Verhalten.
+4. **Steuerung**: **ein runder Button pro Ein/Aus-Paar** — Kamera, Überwachung, Scheinwerfer — je nach
+   vorhandenen Befehlen. Der Button folgt dem **tatsächlichen Zustand**; ein Klick sendet den umgekehrten
+   Befehl. Ist der Zustand **unbekannt** (nie empfangen), ist der Button **deaktiviert** (Tooltip
+   „Unbekannter Status") und es wird nichts gesendet. Die **Sirene** verlangt vor dem Senden eine
+   **Bestätigung** (Abbrechen sendet nichts); ein Button „Stoppen" erscheint, wenn die Kamera dies erlaubt.
+   - Visuelle Rückmeldung: Der Button wird zur Sanduhr und eine Zeile zeigt „Wird gesendet…", dann „Befehl
+     gesendet" oder „Fehlgeschlagen: <Ursache>". Der Button zeigt den **gewünschten** Zustand, bis der
+     tatsächliche Zustand zurückkommt (höchstens 30 s, sonst „Keine Antwort" und Rückkehr zum tatsächlichen
+     Zustand). Ein Button ist nie länger als 60 s blockiert.
+   - Kamera offline: Die Buttons bleiben nutzbar, werden aber als „nicht erreichbar" markiert; ein
+     angezeigter Erfolg ist dann kein Beweis, dass die Kamera gehorcht hat.
+5. **Ereignisse**: „Letzter Alarm" (Datum und Uhrzeit in der Zeitzone von Jeedom, Strich wenn keiner) oder
+   „Letztes Klingeln" bei einer Türklingel. Der Alarmtyp wird in der Kachel nicht angezeigt.
+6. **PTZ-Steuerung** (motorisierte Kameras): klappt ein Steuerkreuz mit Zoom auf.
+   **Aktualisieren**: löst ein echtes Auslesen der Kamera aus (wie der Cron), mit derselben visuellen
+   Rückmeldung. Sind die Aufrufe pausiert (Kontingent), zeigt die Kachel dies an, statt IMOU aufzurufen.
+7. **Weitere Informationen**: schreibgeschützte Liste Name / Wert der sichtbaren Informationen, die oben
+   nicht enthalten sind (standardmäßig: Vorhandensein und Belegung der SD-Karte; die übrigen, etwa das
+   Cloud-Abonnement, sind standardmäßig ausgeblendet).
+8. **Weitere Befehle**: die sichtbaren Aktionsbefehle, die oben nicht enthalten sind (Neustart,
+   SD-Formatierung, Türöffnung, Scharfschaltplan, Empfindlichkeit…), mit der üblichen Jeedom-Darstellung.
+   Sie sind **standardmäßig ausgeblendet**: Machen Sie sie im Reiter Befehle des Geräts sichtbar, um sie hier
+   zu sehen.
+
+Leere Blöcke erscheinen nicht, ebenso wenig ihr Titel.
+
+**Aktualisierungen und Kontingent.** Die Kachel zeigt nur die **bereits von Jeedom gespeicherten** Werte:
+Das Öffnen oder Neuladen des Dashboards ruft IMOU **nie** auf. Nur ein Klick (Umschalter, Sirene,
+Aktualisieren, Live) erzeugt Aufrufe, die **von Ihrem monatlichen Kontingent abgezogen werden** (siehe
+Abschnitt „Aktualisierung, Kontingent & Supervision" weiter unten): Eine Aktion sendet einen Aufruf an IMOU,
+**Aktualisieren** löst ein erneutes Auslesen der Kamera aus (je nach Fähigkeiten ein oder mehrere Aufrufe), und der
+**Live-Stream** löst eine Bildaufnahme aus (und verbraucht etwas vom Datenkontingent). Scrollen, Größenänderung
+und die bloße Anzeige der Kachel kosten nichts. Ändert sich ein Wert (Cron, Aktion, Szenario), aktualisiert sich die
+Kachel ohne Neuladen der Seite. Der Button **Aktualisieren** der Kachel **ersetzt** das ⟳ der Titelleiste
+(das nur die gespeicherten Werte neu anzeigt): Es erscheint daher nicht auf der Kachel.
+
+**Nur Lesen.** Ohne Ausführungsrecht auf das Gerät zeigt die Kachel weder Umschalter, Sirene, PTZ,
+Aktualisieren noch „Weitere Befehle"; sie bleibt einsehbar und der Live-Stream lässt sich weiterhin öffnen.
+
+### Auf Mobilgeräten
+
+In der mobilen Jeedom-App und in der mobilen Ansicht des Browsers hat die Kachel **denselben Inhalt** wie
+im Dashboard (Kopfzeile, Bild, Steuerelemente, Ereignisse, Aktualisieren usw.), angepasst an die
+Touch-Bedienung:
+
+- **Breite**: volle Breite im Hochformat, halbe Breite im Querformat (also bis zu zwei Kacheln pro Reihe).
+  Kein horizontales Scrollen.
+- **Vergrößerte Schaltflächen** (mindestens 44 px) zum Antippen mit dem Finger.
+- **Unbekannter Status**: kein Tooltip mehr bei Berührung. Der Text „Unbekannter Status" steht **unter der
+  betreffenden Schaltfläche**; ein Antippen dieser Schaltfläche zeigt ihn auch in der Statuszeile an und
+  sendet nichts.
+- **Sirene**: Die Bestätigung ist der native Dialog des Telefons; Abbrechen sendet nichts.
+- **Live**: Ein Antippen des Bildes öffnet es im Vollbild (das Wiedergabesymbol ist immer sichtbar). Vor
+  diesem Antippen startet nichts. Die Schaltfläche **Schließen** (oben) oder ein Antippen neben dem Bild
+  schließt es.
+- **Zurück-Geste oder -Taste** des Telefons: Sie **schließt den Live-Stream und kehrt auch zur vorherigen
+  Seite** der App zurück. Um nur den Live-Stream zu schließen, verwenden Sie **Schließen**.
+- **Mobile App, Tab „Dashboard"**: Er zeigt die **Dashboard**-Variante der Kachel (320 px), nicht die
+  mobile Variante; nur die Touch-Anpassungen (sichtbares Wiedergabesymbol, kein Hover) gelten dort.
+- Wie im Dashboard ruft die Anzeige der Kachel **nie IMOU auf**, und die Schaltfläche ⟳ der Titelleiste
+  wird durch **Aktualisieren** ersetzt.
+
+### Zurück zum Standard-Widget von Jeedom
+
+Auf der Geräteseite das Kontrollkästchen **„Kamerakachel"** → **„Standard-Widget von Jeedom verwenden"**
+(standardmäßig nicht aktiviert): Wenn aktiviert, wird das Gerät mit der Standarddarstellung von Jeedom
+angezeigt (eine Zeile pro Befehl), **im Dashboard und auf Mobilgeräten**. Befehle, Historien und Szenarien
+sind in beiden Modi identisch. Speichern Sie: Die Änderung ist ohne Leeren des Caches sichtbar (auf
+Mobilgeräten laden Sie die Seite neu).
+
+- **Jeedom 4.4 und höher**: Dieses Kontrollkästchen ist das **Gegenteil** des nativen Kontrollkästchens
+  „Widget-Template" in der erweiterten Konfiguration des Geräts (Deaktivieren von „Widget-Template" =
+  Standard-Widget, und umgekehrt); beide bleiben synchron.
+- **Jeedom 4.2**: Die erweiterte Anpassung des Geräts ist **nicht verfügbar**, auch nicht im Standardmodus.
+- Kann die Kachel nicht erzeugt werden (Fehler), zeigt Jeedom automatisch das Standard-Widget an.
+
+### Einschränkungen der Kachel
+
+- **Mobil**: Die Kachel nimmt im Hochformat die volle Breite ein; bei vielen Kameras scrollt die Seite
+  mehr. Die Zurück-Geste schließt den Live-Stream **und** verlässt die Seite (siehe „Auf Mobilgeräten").
+  Ein sehr altes Telefon (iOS unter 14.5) kann aneinanderstoßende Schaltflächen anzeigen.
+- **Mobil, Standard-Widget**: Auf Mobilgeräten startet die Standarddarstellung den Stream bei der Anzeige;
+  die Kachel nie.
+- In der Kachel ist der Zustand „Offline oder im Standby" bei Akku-Kameras nicht unterscheidbar.
+- Das Banner „Kontingent erschöpft" wird beim Anzeigen ausgewertet: Laden Sie die Seite neu, um es zu
+  aktualisieren.
+- „Aktualisiert vor …" altert weiter, solange sich kein Wert ändert (ein unveränderter Wert löst kein
+  Ereignis aus).
 
 ## Das „Kamera-Wall"-Panel
 
@@ -121,13 +246,58 @@ Steuerungsbefehle und empfängt Statusmetadaten sowie aus dem Live-Stream extrah
 
 - **Synchronisierung findet keine Kameras** → prüfen Sie `appId`/`appSecret`/`Datacenter`, den
   **Verbindung testen**-Button, und dass Ihre Kameras in der IMOU Life-Anwendung korrekt mit dem Konto verknüpft sind.
+- **Die Administration zeigt eine Warnung „Unerwarteter Fehler: …"** (Verbindungstest, Synchronisierung,
+  Vorschaubild) → das ist ein Fehler des Plugins oder der Installation, nicht der Kamera. Konsultieren Sie das `imou`-Log:
+  die fehlerhafte Zeile nennt die betroffene Datei und Zeile. Fügen Sie sie Ihrer Meldung bei.
 - **Ein Befehl existiert nicht bei meiner Kamera** → die Fähigkeit wird von diesem Modell nicht unterstützt. Das ist normal.
 - **Der Live-Stream wird nicht angezeigt** → prüfen Sie, ob die Plugin-**Abhängigkeiten** installiert sind (`ffmpeg`),
   ob die Kamera online ist, und konsultieren Sie die `imou`-Logs auf *debug*-Ebene.
+- **Das Dashboard zeigt eine Zeile pro Befehl statt der Kachel** → Das Kontrollkästchen „Standard-Widget von
+  Jeedom verwenden" ist am Gerät aktiviert (oder „Widget-Template" ist in Jeedom 4.4+ deaktiviert); dasselbe
+  Kontrollkästchen gilt für Mobilgeräte. Andernfalls ist die Erzeugung der Kachel fehlgeschlagen: siehe
+  die `imou`-Logs.
+- **Auf Mobilgeräten passt sich die Kachel nach einer Einstellungsänderung nicht an** → Laden Sie die
+  mobile Seite neu.
+- **Auf Mobilgeräten verlässt die Zurück-Geste zusätzlich die Seite, statt nur den Live-Stream zu
+  schließen** → Das ist das aktuelle Verhalten; verwenden Sie die Schaltfläche **Schließen**.
+- **Ein Button der Kachel ist ausgegraut („Unbekannter Status")** → Der Zustand wurde nie empfangen: Klicken
+  Sie auf **Aktualisieren** oder warten Sie auf den nächsten Zyklus.
+- **Ein Befehl erscheint nicht in der Kachel** → Er ist ausgeblendet: Machen Sie ihn im Reiter Befehle des
+  Geräts sichtbar.
+- **Die Kachel zeigt „IMOU-Kontingent erschöpft — Aktualisierung pausiert"** → siehe den Eintrag `OP1013`
+  weiter unten. Laden Sie die Seite neu, damit das Banner verschwindet, sobald das Kontingent wiederhergestellt ist.
+- **Die Kachel zeigt „Offline" (Banner „Kamera nicht erreichbar", ausgegrautes Bild)** → IMOU meldet die Kamera
+  als nicht erreichbar (Stromversorgung, WLAN oder Kamera ausgeschaltet). Die Buttons bleiben nutzbar, aber ein
+  „Befehl gesendet" ist dann kein Beweis, dass die Kamera gehorcht hat. Bei einer Akku-Kamera lautet die
+  Anzeige „Offline oder im Standby": Das Plugin kann beides nicht unterscheiden; wecken Sie die Kamera und
+  klicken Sie dann auf **Aktualisieren**.
+- **Nach einem Klick auf einen Button zeigt die Kachel „Keine Antwort"** → der Befehl wurde gesendet, aber der
+  tatsächliche Zustand hat sich innerhalb von 30 Sekunden nicht geändert; der Button kehrt zum tatsächlichen
+  Zustand zurück. Klicken Sie auf **Aktualisieren**: Ändert sich der Zustand weiterhin nicht, hat die Kamera
+  den Befehl nicht übernommen (offline, im Standby).
+- **Nach einem Klick zeigt die Kachel „Fehlgeschlagen: …"** → IMOU oder das Plugin hat den Befehl abgelehnt; die
+  Ursache folgt auf das Wort „Fehlgeschlagen". Prüfen Sie die `imou`-Logs (Stufe *debug*). Häufige Ursachen:
+  Kontingent erschöpft (siehe `OP1013`), Lizenzfehler, Kamera offline.
+- **Der Button Aktualisieren ruft nichts auf und die Kachel zeigt „IMOU-Kontingent erschöpft…"** → das ist so
+  gewollt: Die Aufrufe sind pausiert, es wird kein Aufruf an IMOU gesendet (siehe `OP1013`).
+- **Im Live-Stream: „Stream nicht verfügbar — neuer Versuch…"** → der Stream ist noch nicht bereit oder die
+  Kamera antwortet nicht; die Kachel versucht es von selbst erneut. Dauert es an, prüfen Sie, ob die Kamera
+  online und `ffmpeg` installiert ist (siehe „Der Live-Stream wird nicht angezeigt").
+- **Im Live-Stream: „Kamera deaktiviert"** → der Schalter **Kamera** steht auf Aus (privater Modus): die
+  Kachel fragt IMOU nicht mehr ab und der Live-Stream setzt bei der Reaktivierung von selbst fort. Wurde die
+  Kamera in der IMOU-App wieder eingeschaltet, klicken Sie auf **Erneut versuchen** (höchstens eine
+  Prüfung pro Minute). „Weiterhin deaktiviert": IMOU bestätigt, dass sie aus ist. „Überprüfung derzeit nicht
+  möglich": Kamera nicht erreichbar oder im Ruhemodus, Kontingent oder zu schneller neuer Versuch; versuchen
+  Sie es später erneut. Kein Button Erneut versuchen während der Kontingentpause (siehe `OP1013`).
+- **Das Kachelbild ist das Plugin-Symbol statt eines Vorschaubilds** → für diese Kamera wurde noch kein
+  Vorschaubild abgerufen (oder die Kamera liefert keines). Prüfen Sie die im Gerät gewählte Vorschaubild-Quelle.
+- **Die Kachel ist nicht aktuell (altes „Aktualisiert vor …")** → die Kachel zeigt nur die von Jeedom
+  gespeicherten Werte; die Angabe altert, solange sich kein Wert ändert. Klicken Sie auf **Aktualisieren**, um
+  ein Auslesen zu erzwingen, und prüfen Sie, dass das Kontingent nicht pausiert ist.
 - **Befehle schlagen mit Lizenzfehler fehl** → Sie erreichen möglicherweise das Limit steuerbarer Geräte
   des kostenlosen IMOU-Tarifs (theoretisch ~5, in der Praxis erlaubt IMOU jedoch oft mehr; siehe
   Voraussetzungen). Dann ist ein geeignetes IMOU-Angebot erforderlich – dies ist keine Plugin-Einschränkung.
-- **„Uhr nicht synchronisiert" / Signaturfehler** → synchronisieren Sie die Uhr des Jeedom-Servers (NTP):
+- **„Jeedom-Serveruhr nicht synchronisiert" / Signaturfehler** → synchronisieren Sie die Uhr des Jeedom-Servers (NTP):
   eine Abweichung von mehr als 5 Minuten führt dazu, dass IMOU-Anfragen abgelehnt werden.
 - **Eine Änderung in der IMOU-App erscheint nicht sofort** → normal, die Aktualisierung erfolgt
   periodisch (keine Echtzeit-Benachrichtigung).

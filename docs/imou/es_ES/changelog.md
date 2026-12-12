@@ -4,6 +4,16 @@
 >
 >Si no hay información sobre la actualización, es que solo se refiere a una actualización de documentación, de traducción o de texto.
 
+# 12/12/2026
+
+- **1.2 — Añadido: nuevo mosaico de cámara**: en el dashboard, cada cámara se muestra en un mosaico ordenado (estado en línea y batería, imagen clicable para abrir el directo, botones de cámara, vigilancia y foco, sirena con confirmación, última alarma, mando PTZ), con una opción para volver a la visualización estándar.
+- **1.2 — Añadido: mosaico de cámara en móvil**: en la aplicación móvil y la vista móvil de Jeedom, las cámaras se muestran con el mismo mosaico, a ancho completo y utilizable con el dedo (confirmación nativa de la sirena, directo a pantalla completa).
+- **1.2 — Añadido: cámara desactivada**: cuando una cámara está en modo privado, el directo del mosaico muestra «Cámara desactivada» en lugar de reintentar sin fin y consumir cuota, se reanuda solo al reactivarla y ofrece un botón «Reintentar».
+- **1.2 — Corrección: página de configuración**: en una instalación nueva, los ajustes (centro de datos, cuota, frecuencia de actualización, flujo en directo) muestran su valor por defecto en lugar de campos vacíos.
+- **1.2 — Corrección: fiabilidad**: un paso de migración fallido ya no impide los siguientes, y un error inesperado en la administración (prueba de conexión, sincronización, miniatura) muestra un mensaje legible en lugar de fallar en silencio.
+- **1.2 — Corrección: seguridad**: el archivo interno plugin_info/configuration.txt ya no se instala en la box, y una copia dejada por una versión anterior se elimina durante la actualización.
+- **1.2 — Documentación: documentación completada**: mosaico de cámara en el dashboard y en móvil, mensajes mostrados, acciones que consumen cuota y nuevas entradas de solución de problemas.
+
 # 10/12/2026
 
 - **1.1 — Evolución: crédito de la cuenta IMOU agotado**: el error OP1013 se reconoce; el plugin pausa sus

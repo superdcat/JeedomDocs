@@ -44,12 +44,12 @@ foco/sirena, visión nocturna, ajustes de imagen, transmisión en vivo, miniatur
   avisa al acercarse al límite.
 - **Regulación automática de la frecuencia**: límites `refreshIntervalMin`/`refreshIntervalMax`. El plugin
   ajusta automáticamente la frecuencia de actualización para mantenerse dentro del presupuesto mensual de llamadas.
-- **Transmisiones en vivo concurrentes**: `liveMaxConcurrent` (número de transmisiones en vivo mostradas simultáneamente).
+- **Transmisiones en directo simultáneas**: `liveMaxConcurrent` (número de transmisiones en vivo mostradas simultáneamente).
 - **Estimación del consumo de datos**: `dataQuotaGo` / `dataBitrateKbps` (véase «Cuota y supervisión»).
 
 ## Añadir cámaras
 
-- Haga clic en **Sincronizar**: el plugin recupera las cámaras de la cuenta y crea **un equipo por
+- Haga clic en **Sincronizar las cámaras IMOU**: el plugin recupera las cámaras de la cuenta y crea **un equipo por
   cámara** (uno por canal para los dispositivos multicanal).
 - Renombre y organice los equipos en sus objetos como de costumbre: **sus personalizaciones se
   conservan** en las sincronizaciones posteriores.
@@ -68,7 +68,8 @@ foco/sirena, visión nocturna, ajustes de imagen, transmisión en vivo, miniatur
 - **PTZ**: almohadilla direccional (arriba/abajo/izquierda/derecha) y zoom en cámaras motorizadas.
 - **Visión nocturna**: modo (automático / infrarrojo / color según el modelo).
 - **Ajustes de imagen**: volteo, WDR, superposición de fecha/hora (OSD), indicador LED…
-- **Transmisión en vivo**: imagen en vivo actualizada, **visualizable a pantalla completa** con un clic.
+- **Transmisión en vivo**: imagen en vivo actualizada, **visualizable a pantalla completa** con un clic
+  (en el dashboard, un clic en la imagen del mosaico, véase «El mosaico de cámara (dashboard y móvil)»).
 - **Miniatura** de la cámara (fuente a elegir: instantánea del vivo o imagen de portada).
 - **Modelo (código)**: código técnico de la cámara, mostrado como **campo de solo lectura** en la
   configuración del equipo (junto al identificador), no como comando.
@@ -90,6 +91,122 @@ foco/sirena, visión nocturna, ajustes de imagen, transmisión en vivo, miniatur
 Los comandos cloud se crean **ocultos y sin consulta** por defecto (la mayoría de las cuentas no tienen
 abono). Si tiene un abono cloud: haga visible el comando **Cloud activo** y
 desmarque su casilla «Excluir de la actualización automática» para activar el seguimiento (comprobado una vez por hora).
+
+## El mosaico de cámara (dashboard y móvil)
+
+En el dashboard y en móvil, cada cámara se muestra como un **mosaico dedicado** (dashboard: ancho por
+defecto de 320 px, un ancho ajustado a mano se respeta; móvil: véase «En móvil»). El título, el cambio de tamaño y el modo de edición siguen siendo los de Jeedom.
+Solo se muestran los comandos **visibles**: un comando oculto no aparece, un comando que se hace visible
+más tarde aparece solo. De arriba abajo:
+
+1. **Cabecera**: indicador y estado («En línea» / «Fuera de línea»; «Sin conexión o en reposo» en una
+   cámara de batería, ya que el plugin no distingue ambos casos), hora de la última actualización
+   («Actualizado hace 4 min») y nivel de **batería** si la cámara tiene una. Fuera de línea, un banner
+   naranja «Cámara no accesible» lo indica y la imagen se muestra en gris.
+2. **Banner de cuota**: «Cuota IMOU agotada — actualización en pausa» cuando el plugin ha puesto en pausa
+   las llamadas de fondo (véase Solución de problemas, `OP1013`). Se evalúa al mostrar el mosaico.
+3. **Imagen**: la miniatura de la cámara, o el icono del plugin por defecto. **Un clic en la imagen abre la
+   transmisión en vivo a pantalla completa.** La transmisión solo se inicia **con ese clic**: mostrar el
+   dashboard no inicia ninguna transmisión ni captura, por lo que no consume cuota. Cierre la ventana (cruz,
+   tecla Esc o clic fuera) para detener la transmisión. Solo es clicable si el comando de directo es visible. Durante la apertura, la ventana
+   indica «Cargando…»; si la transmisión no está lista, muestra «Flujo no disponible — reintentando…» y
+   reintenta sola, a intervalos cada vez más espaciados (hasta 30 s), mientras la ventana siga abierta.
+
+   **Cámara desactivada (modo privado).** Si el estado de la cámara registrado por Jeedom es «desactivada»
+   (interruptor **Cámara** apagado), el directo no envía ninguna captura a IMOU y muestra **«Cámara
+   desactivada»** con el icono de una cámara tachada: ninguna llamada, por tanto ninguna cuota consumida. El
+   directo **se reanuda solo** (tras unos segundos, el tiempo que la cámara reinicia su flujo) en cuanto la
+   cámara se reactiva, desde Jeedom o un escenario, sin cerrar la ventana. El botón **Reintentar** sirve
+   cuando la cámara se ha vuelto a encender **en otro sitio**, por ejemplo desde la aplicación IMOU, y Jeedom
+   aún no lo sabe: pide el estado real a IMOU (**una llamada**, como máximo **una vez por minuto** y por
+   cámara). Si la cámara está encendida, el estado se actualiza y el directo se reanuda. Si no, un mensaje lo
+   indica bajo el botón: «Sigue desactivada» o «No se puede comprobar por el momento» (cámara inaccesible o
+   en reposo, cuota, o nuevo intento demasiado próximo). El botón **no aparece** durante la pausa de cuota.
+   Esta protección solo afecta al **mosaico**: el widget del directo y el muro de cámaras conservan su
+   comportamiento habitual («Flujo no disponible…»). Una cámara cuyo estado nunca se ha recibido conserva
+   también el comportamiento anterior.
+4. **Controles**: un **botón redondo por pareja encendido/apagado** — Cámara, Vigilancia, Foco — según los
+   comandos presentes. El botón sigue el **estado real**; un clic envía la orden inversa. Si el estado es
+   **desconocido** (nunca recibido), el botón está **desactivado** (información «Estado desconocido») y no se
+   envía nada. La **sirena** pide una **confirmación** antes de enviar (Cancelar no envía nada); aparece un
+   botón «Detener» si la cámara lo permite.
+   - Respuesta visual: el botón se convierte en un reloj de arena y una línea indica «Enviando…», luego
+     «Comando enviado» o «Error: <causa>». El botón muestra el estado **deseado** hasta que vuelve el estado
+     real (30 s como máximo; si no, «Sin respuesta» y vuelta al estado real). Un botón nunca queda bloqueado
+     más de 60 s.
+   - Cámara fuera de línea: los botones siguen siendo utilizables pero se marcan como «no accesible»; un
+     éxito mostrado no es entonces prueba de que la cámara haya obedecido.
+5. **Eventos**: «Última alarma» (fecha y hora en la zona horaria de Jeedom, guion si no hay ninguna) o
+   «Última pulsación del timbre» en un timbre. El tipo de alarma no se muestra en el mosaico.
+6. **Control PTZ** (cámaras motorizadas): despliega un panel direccional con zoom.
+   **Actualizar**: lanza una lectura real de la cámara (como el cron), con la misma respuesta visual.
+   Si las llamadas están en pausa (cuota), el mosaico lo indica en lugar de llamar a IMOU.
+7. **Otra información**: lista nombre / valor, de solo lectura, de las informaciones visibles no incluidas
+   arriba (por defecto: presencia y ocupación de la tarjeta SD; las demás, como el abono cloud, están
+   ocultas por defecto).
+8. **Otros comandos**: los comandos de acción visibles no incluidos arriba (reinicio, formateo de SD,
+   apertura de puerta, plan de armado, sensibilidad…), con su aspecto habitual de Jeedom. Están **ocultos por
+   defecto**: hágalos visibles en la pestaña Comandos del dispositivo para verlos aquí.
+
+Los bloques vacíos no aparecen, ni su título.
+
+**Actualizaciones y cuota.** El mosaico solo muestra los valores **ya almacenados** por Jeedom: abrir o
+recargar el dashboard **nunca** llama a IMOU. Solo un clic (interruptor, sirena, Actualizar, directo)
+genera llamadas, que se **descuentan de su cuota mensual** (véase
+la sección «Actualización, cuota y supervisión» más abajo): una acción envía una llamada a IMOU,
+**Actualizar** relanza una lectura de la cámara (una o varias llamadas según sus capacidades) y el **directo**
+desencadena una captura de imagen (y consume un poco de la cuota de datos). Desplazarse, redimensionar y la
+simple visualización del mosaico no cuestan nada. Cuando cambia un valor (cron, acción, escenario), el mosaico
+se actualiza sin recargar la página. El botón **Actualizar** del mosaico **sustituye** al ⟳ de la barra de título (que solo vuelve a
+mostrar los valores almacenados): por eso no aparece en el mosaico.
+
+**Solo lectura.** Sin derecho de ejecución sobre el dispositivo, el mosaico no muestra interruptores,
+sirena, PTZ, Actualizar ni «Otros comandos»; sigue siendo consultable y el directo se puede abrir.
+
+### En móvil
+
+En la aplicación móvil de Jeedom y en la vista móvil del navegador, el mosaico tiene **el mismo contenido**
+que en el dashboard (cabecera, imagen, controles, eventos, Actualizar, etc.), adaptado al tacto:
+
+- **Ancho**: ancho completo en vertical, medio ancho en horizontal (hasta dos mosaicos por fila). Sin
+  desplazamiento horizontal.
+- **Botones ampliados** (al menos 44 px) para pulsarlos con el dedo.
+- **Estado desconocido**: ya no hay información sobre herramientas al tocar. El texto «Estado desconocido»
+  se escribe **bajo el botón** afectado; tocar este botón también lo muestra en la línea de estado y no
+  envía nada.
+- **Sirena**: la confirmación es el cuadro de diálogo nativo del teléfono; Cancelar no envía nada.
+- **Directo**: tocar la imagen la abre a pantalla completa (el icono de reproducción está siempre visible).
+  Nada se inicia antes de ese toque. El botón **Cerrar** (arriba) o un toque junto a la imagen lo cierra.
+- **Gesto o botón Atrás** del teléfono: **cierra el directo y también vuelve a la página anterior** de la
+  aplicación. Para cerrar solo el directo, use **Cerrar**.
+- **Aplicación móvil, pestaña «dashboard»**: muestra la variante **dashboard** del mosaico (320 px), no la
+  variante móvil; solo se aplican las adaptaciones al tacto (icono de reproducción visible, sin hover).
+- Como en el dashboard, mostrar el mosaico **nunca llama a IMOU** y el botón ⟳ de la barra de título se
+  sustituye por **Actualizar**.
+
+### Volver al widget estándar de Jeedom
+
+En la página del dispositivo, casilla **«Mosaico de cámara»** → **«Usar el widget estándar de Jeedom»**
+(desmarcada por defecto): marcada, el dispositivo se muestra con el aspecto estándar de Jeedom (una línea
+por comando), **en el dashboard y en móvil**. Los comandos, historiales y escenarios son idénticos en ambos
+modos. Guarde: el cambio es visible sin vaciar la caché (en móvil, recargue la página).
+
+- **Jeedom 4.4 y posteriores**: esta casilla es la **inversa** de la casilla nativa «Plantilla de widget» de
+  la configuración avanzada del dispositivo (desmarcar «Plantilla de widget» = widget estándar, y
+  viceversa); ambas permanecen sincronizadas.
+- **Jeedom 4.2**: la personalización avanzada del dispositivo **no está disponible**, ni siquiera en modo
+  estándar.
+- Si no se puede generar el mosaico (error), Jeedom muestra automáticamente el widget estándar.
+
+### Límites del mosaico
+
+- **Móvil**: el mosaico ocupa todo el ancho en vertical; con muchas cámaras, la página se desplaza más. El
+  gesto Atrás cierra el directo **y** sale de la página (véase «En móvil»). Un teléfono muy antiguo (iOS
+  anterior a 14.5) puede mostrar botones pegados.
+- **Móvil, widget estándar**: en móvil, el aspecto estándar inicia el flujo al mostrarse; el mosaico, nunca.
+- En el mosaico, el estado «Sin conexión o en reposo» no se distingue en las cámaras de batería.
+- El banner «cuota agotada» se evalúa al mostrarse: recargue la página para actualizarlo.
+- «Actualizado hace…» envejece mientras no cambie ningún valor (un valor sin cambios no emite evento).
 
 ## El panel «muro de cámaras»
 
@@ -124,13 +241,56 @@ comandos de control y recibe metadatos de estado así como imágenes extraídas 
 
 - **La sincronización no encuentra ninguna cámara** → verifique `appId`/`appSecret`/`Datacenter`, el botón
   **Probar la conexión**, y que sus cámaras estén correctamente asociadas a la cuenta en la aplicación IMOU Life.
+- **La administración muestra una alerta «Error inesperado: …»** (prueba de conexión, sincronización,
+  miniatura) → es un defecto del plugin o de la instalación, no de la cámara. Consulte el registro `imou`:
+  la línea de error indica el archivo y la línea afectados. Adjúntela a su reporte.
 - **Un comando no existe en mi cámara** → la capacidad no está admitida por este modelo. Es normal.
 - **La transmisión en vivo no se muestra** → verifique que las **dependencias** del plugin estén instaladas (`ffmpeg`),
   que la cámara esté en línea, y consulte los registros `imou` en nivel *debug*.
+- **El dashboard muestra una línea por comando en lugar del mosaico** → la casilla «Usar el widget estándar
+  de Jeedom» está marcada en el dispositivo (o «Plantilla de widget» desmarcada en Jeedom 4.4+); la misma
+  casilla vale para el móvil. Si no, ha fallado la generación del mosaico: consulte los logs `imou`.
+- **En móvil, el mosaico no se adapta tras cambiar un ajuste** → recargue la página móvil.
+- **En móvil, el gesto Atrás sale de la página además de cerrar el directo** → es el comportamiento actual;
+  use el botón **Cerrar**.
+- **Un botón del mosaico está en gris («Estado desconocido»)** → el estado nunca se ha recibido: haga clic en
+  **Actualizar** o espere al siguiente ciclo.
+- **Un comando no aparece en el mosaico** → está oculto: hágalo visible en la pestaña Comandos del
+  dispositivo.
+- **El mosaico muestra «Cuota IMOU agotada — actualización en pausa»** → véase la entrada `OP1013` más abajo.
+  Recargue la página para que el banner desaparezca una vez restablecida la cuota.
+- **El mosaico muestra «Fuera de línea» (banner «Cámara no accesible», imagen en gris)** → IMOU declara la
+  cámara inaccesible (alimentación, Wi-Fi o cámara apagada). Los botones siguen siendo utilizables, pero un
+  «Comando enviado» no es entonces una prueba de que la cámara haya obedecido. En una cámara de batería, la
+  etiqueta es «Sin conexión o en reposo»: el plugin no distingue ambos casos; despierte la cámara y haga clic
+  en **Actualizar**.
+- **Tras hacer clic en un botón, el mosaico muestra «Sin respuesta»** → la orden se envió pero el estado real
+  no cambió en 30 segundos; el botón vuelve al estado real. Haga clic en **Actualizar**: si el estado sigue sin
+  cambiar, la cámara no aplicó la orden (fuera de línea, en reposo).
+- **Tras un clic, el mosaico muestra «Error: …»** → IMOU o el plugin rechazó la orden; la causa sigue a la
+  palabra «Error». Consulte los logs `imou` (nivel *debug*). Causas frecuentes: cuota agotada (véase `OP1013`),
+  error de licencia, cámara fuera de línea.
+- **El botón Actualizar no llama a nada y el mosaico indica «Cuota IMOU agotada…»** → es lo previsto: las
+  llamadas están en pausa, no se envía ninguna llamada a IMOU (véase `OP1013`).
+- **En el directo: «Flujo no disponible — reintentando…»** → la transmisión aún no está lista o la cámara no
+  responde; el mosaico reintenta solo. Si se prolonga, verifique que la cámara esté en línea y que `ffmpeg`
+  esté instalado (véase «La transmisión en vivo no se muestra»).
+- **En el directo: «Cámara desactivada»** → el interruptor **Cámara** está apagado (modo privado): el
+  mosaico ya no consulta a IMOU y el directo se reanuda solo al reactivarla. Si la cámara se ha vuelto a
+  encender desde la aplicación IMOU, haga clic en **Reintentar** (una comprobación por minuto como máximo).
+  «Sigue desactivada»: IMOU confirma que está apagada. «No se puede comprobar por el momento»: cámara
+  inaccesible o en reposo, cuota, o intento demasiado próximo; reinténtelo más tarde. Sin botón Reintentar
+  durante la pausa de cuota (véase `OP1013`).
+- **La imagen del mosaico es el icono del plugin en lugar de una miniatura** → aún no se ha recuperado ninguna
+  miniatura para esta cámara (o la cámara no proporciona ninguna). Verifique la fuente de miniatura elegida en
+  el equipo.
+- **El mosaico no está actualizado («Actualizado hace…» antiguo)** → el mosaico solo muestra los valores
+  almacenados por Jeedom; la mención envejece mientras no cambie ningún valor. Haga clic en **Actualizar**
+  para forzar una lectura y verifique que la cuota no esté en pausa.
 - **Los comandos fallan con un error de licencia** → puede que esté alcanzando el límite de dispositivos
   controlables del plan gratuito de IMOU (en teoría ~5, aunque en la práctica IMOU suele permitir más;
   véase Requisitos previos). Entonces se requiere un plan IMOU adecuado — esto no es una limitación del plugin.
-- **«Reloj desincronizado» / error de firma** → sincronice el reloj del servidor Jeedom (NTP):
+- **«Reloj del servidor Jeedom desincronizado» / error de firma** → sincronice el reloj del servidor Jeedom (NTP):
   una desviación de más de 5 minutos hace que IMOU rechace las solicitudes.
 - **Un cambio hecho en la app IMOU no aparece de inmediato** → normal, la actualización es
   periódica (sin notificación en tiempo real).

@@ -4,6 +4,16 @@
 >
 >Wenn es keine Information zur Aktualisierung gibt, betrifft diese ausschließlich Aktualisierungen der Dokumentation, der Übersetzung oder des Textes.
 
+# 12.12.2026
+
+- **1.2 — Neu: Neue Kamerakachel**: Auf dem Dashboard wird jede Kamera in einer übersichtlichen Kachel angezeigt (Online-Status und Akku, anklickbares Bild zum Öffnen des Live-Bilds, Schaltflächen für Kamera, Überwachung und Scheinwerfer, Sirene mit Bestätigung, letzter Alarm, PTZ-Steuerung), mit einer Option zur Rückkehr zur Standardanzeige.
+- **1.2 — Neu: Kamerakachel auf Mobilgeräten**: In der mobilen App und der mobilen Ansicht von Jeedom werden Kameras mit derselben Kachel angezeigt, in voller Breite und per Finger bedienbar (native Sirenenbestätigung, Live-Bild im Vollbild).
+- **1.2 — Neu: Kamera deaktiviert**: Ist eine Kamera im Privatmodus, zeigt der Live-Stream der Kachel „Kamera deaktiviert“ an, statt endlos neu zu versuchen und Kontingent zu verbrauchen, setzt nach der Reaktivierung von selbst fort und bietet eine Schaltfläche „Erneut versuchen“.
+- **1.2 — Korrektur: Konfigurationsseite**: Bei einer Neuinstallation zeigen die Einstellungen (Rechenzentrum, Kontingent, Aktualisierungsrate, Live-Stream) ihren Standardwert statt leerer Felder.
+- **1.2 — Korrektur: Zuverlässigkeit**: Ein fehlgeschlagener Migrationsschritt blockiert die folgenden nicht mehr, und ein unerwarteter Fehler in der Verwaltung (Verbindungstest, Synchronisierung, Vorschaubild) zeigt eine lesbare Meldung statt stillschweigend fehlzuschlagen.
+- **1.2 — Korrektur: Sicherheit**: Die interne Datei plugin_info/configuration.txt wird nicht mehr auf der Box installiert, und eine von einer früheren Version hinterlassene Kopie wird beim Update entfernt.
+- **1.2 — Dokumentation: Dokumentation ergänzt**: Kamerakachel auf Dashboard und Mobilgerät, angezeigte Meldungen, kontingentverbrauchende Aktionen und neue Einträge zur Fehlerbehebung.
+
 # 10.12.2026
 
 - **1.1 — Weiterentwicklung: Guthaben des IMOU-Kontos aufgebraucht**: Der Fehler OP1013 wird erkannt; das

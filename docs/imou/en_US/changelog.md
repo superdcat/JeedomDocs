@@ -4,6 +4,16 @@
 >
 >If there is no information about the update, it only concerns documentation, translation or text updates.
 
+# 12/12/2026
+
+- **1.2 — Added: new camera tile**: on the dashboard, each camera is shown in a tidy tile (online status and battery, clickable image to open the live view, camera, surveillance and spotlight buttons, siren with confirmation, last alarm, PTZ pad), with an option to return to the standard display.
+- **1.2 — Added: camera tile on mobile**: in the mobile app and Jeedom's mobile view, cameras are shown with the same tile, full width and touch-friendly (native siren confirmation, full-screen live view).
+- **1.2 — Added: camera disabled**: when a camera is in privacy mode, the tile's live view shows “Camera disabled” instead of retrying endlessly and consuming quota, resumes on its own when re-enabled and offers a “Retry” button.
+- **1.2 — Fix: configuration page**: on a fresh installation, the settings (datacenter, quota, refresh rate, live stream) show their default value instead of empty fields.
+- **1.2 — Fix: reliability**: a failed migration step no longer blocks the following ones, and an unexpected error in the administration (connection test, synchronization, thumbnail) shows a readable message instead of failing silently.
+- **1.2 — Fix: security**: the internal file plugin_info/configuration.txt is no longer installed on the box, and a copy left by a previous version is removed during the update.
+- **1.2 — Documentation: documentation completed**: camera tile on dashboard and mobile, displayed messages, actions that consume quota and new troubleshooting entries.
+
 # 12/10/2026
 
 - **1.1 — Change: IMOU account credit exhausted**: error OP1013 is now recognised; the plugin pauses its

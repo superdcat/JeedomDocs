@@ -4,6 +4,16 @@
 >
 >S'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+# 12/12/2026
+
+- **1.2 — Ajout : nouvelle tuile caméra** : sur le dashboard, chaque caméra s'affiche dans une tuile ordonnée (état en ligne et batterie, image cliquable pour ouvrir le direct, boutons caméra, surveillance et projecteur, sirène avec confirmation, dernière alarme, pavé PTZ), avec une option pour revenir à l'affichage standard.
+- **1.2 — Ajout : tuile caméra sur mobile** : dans l'application mobile et la vue mobile de Jeedom, les caméras s'affichent avec la même tuile, en pleine largeur et utilisable au doigt (confirmation native de la sirène, direct en plein écran).
+- **1.2 — Ajout : caméra désactivée** : quand une caméra est en mode privé, le direct de la tuile affiche « Caméra désactivée » au lieu de retenter en boucle et de consommer du quota, reprend seul à la réactivation et propose un bouton « Réessayer ».
+- **1.2 — Correctif : page de configuration** : sur une installation neuve, les réglages (datacenter, quota, cadence de rafraîchissement, flux live) affichent leur valeur par défaut au lieu de champs vides.
+- **1.2 — Correctif : fiabilité** : une étape de migration en échec n'empêche plus les suivantes, et une erreur imprévue dans l'administration (test de connexion, synchronisation, miniature) affiche un message lisible au lieu d'un échec muet.
+- **1.2 — Correctif : sécurité** : le fichier interne plugin_info/configuration.txt n'est plus installé sur la box, et une copie laissée par une version précédente est supprimée à la mise à jour.
+- **1.2 — Documentation : documentation complétée** : tuile caméra sur dashboard et mobile, messages affichés, actions qui consomment du quota et nouvelles entrées de dépannage.
+
 # 10/12/2026
 
 - **1.1 — Évolution : crédit du compte IMOU épuisé** : l'erreur OP1013 est reconnue ; le plugin met
