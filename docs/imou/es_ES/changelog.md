@@ -6,6 +6,10 @@
 
 # 12/12/2026
 
+- **1.4 — Añadido: preajustes PTZ**: en las cámaras motorizadas, «Ir al preajuste» (panel PTZ del mosaico y escenarios) y «Guardar la posición actual»; la lista se actualiza en la sincronización.
+- **1.4 — Añadido: cámaras clásicas (no IoT)**: comandos de LED del aparato, detección de forma humana y seguimiento inteligente cuando la cámara los admite (ocultos por defecto; volver a lanzar la sincronización).
+- **1.4 — Añadido: página de equipos**: nueva tarjeta «Documentación» que abre la documentación del plugin en una nueva pestaña.
+- **1.4 — Corrección: documentación en línea**: las listas vuelven a mostrarse correctamente y la ficha del Market enlaza con el tema de presentación del foro.
 - **1.3 — Añadido: anuncio de nuevas versiones**: cada instalación o actualización del plugin deja una línea en el centro de mensajes de Jeedom, con la versión instalada y enlaces a las novedades y a la documentación.
 - **1.3 — Añadido: apoyo**: tarjeta «Invítame a un café» (PayPal) en la página de equipos, y capturas de pantalla en la documentación y en el Market.
 - **1.3 — Evolución: seguridad**: lista de equipos: los nombres de las cámaras procedentes de la nube IMOU se muestran ahora sin riesgo de inyección de código.

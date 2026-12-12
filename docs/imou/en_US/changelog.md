@@ -6,6 +6,10 @@
 
 # 12/12/2026
 
+- **1.4 — Added: motorized camera presets**: “Go to preset” (PTZ panel of the tile and scenarios) and “Save current position”; the list is updated at synchronization.
+- **1.4 — Added: classic (non-IoT) cameras**: device LED, human shape detection and smart tracking commands when the camera supports them (hidden by default; run the synchronization again).
+- **1.4 — Added: equipment page**: new “Documentation” card that opens the plugin documentation in a new tab.
+- **1.4 — Fix: online documentation**: lists display correctly again, and the Market page links to the forum presentation topic.
 - **1.3 — Added: new version announcement**: each install or update of the plugin leaves one line in the Jeedom message centre, with the installed version and links to what's new and to the documentation.
 - **1.3 — Added: support**: "Buy me a coffee" card (PayPal) on the equipment page, and screenshots in the documentation and on the Market.
 - **1.3 — Change: security**: equipment list: camera names coming from the IMOU cloud are now displayed with no risk of code injection.

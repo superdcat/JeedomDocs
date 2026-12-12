@@ -6,6 +6,10 @@
 
 # 12.12.2026
 
+- **1.4 — Neu: PTZ-Voreinstellungen**: auf motorisierten Kameras „Zur Voreinstellung fahren“ (PTZ-Bereich der Kachel und Szenarien) und „Aktuelle Position speichern“; die Liste wird bei der Synchronisierung aktualisiert.
+- **1.4 — Neu: Klassische Kameras (nicht IoT)**: Befehle für die Geräte-LED, die Erkennung menschlicher Formen und die intelligente Verfolgung, sofern die Kamera sie unterstützt (standardmäßig ausgeblendet; Synchronisierung erneut ausführen).
+- **1.4 — Neu: Geräteseite**: neue Karte „Dokumentation“, die die Dokumentation des Plugins in einem neuen Tab öffnet.
+- **1.4 — Korrektur: Online-Dokumentation**: Listen werden wieder korrekt angezeigt, und die Market-Seite verweist auf das Vorstellungsthema im Forum.
 - **1.3 — Neu: Ankündigung neuer Versionen**: Jede Installation oder Aktualisierung des Plugins hinterlässt eine Zeile im Jeedom-Nachrichtencenter, mit der installierten Version und Links zu den Neuigkeiten und zur Dokumentation.
 - **1.3 — Neu: Unterstützung**: Karte „Spendier mir einen Kaffee“ (PayPal) auf der Geräteseite sowie Screenshots in der Dokumentation und im Market.
 - **1.3 — Weiterentwicklung: Sicherheit**: Geräteliste: Die aus der IMOU-Cloud stammenden Kameranamen werden jetzt ohne Risiko einer Code-Einschleusung angezeigt.

@@ -33,9 +33,9 @@ spotlight/siren, night vision, image settings, live stream, thumbnail, restart, 
 
 1. Enable the plugin (Plugins → Plugin management → IMOU) and let Jeedom install the dependencies.
 2. In the plugin configuration, fill in:
-   - **App ID**: the identifier of your IMOU application;
-   - **App Secret**: the associated secret (**stored encrypted**, never displayed in plain text);
-   - **Datacenter**: the region of your account (Europe by default).
+    - **App ID**: the identifier of your IMOU application;
+    - **App Secret**: the associated secret (**stored encrypted**, never displayed in plain text);
+    - **Datacenter**: the region of your account (Europe by default).
 3. Click **Test connection** to validate your credentials.
 
 ### Advanced settings (optional)
@@ -69,8 +69,14 @@ spotlight/siren, night vision, image settings, live stream, thumbnail, restart, 
 - **Monitoring** (motion detection): enable / disable.
 - **Spotlight / light** and **siren** (on compatible models, via the IoT "Things" model).
 - **PTZ**: directional pad (up/down/left/right) and zoom on motorized cameras.
+- **PTZ presets** (motorized cameras that report this capability): **"Go to preset"** (choice list: **visible by default**: points the camera at the chosen position, usable in a scenario; one order = one call counted against the quota) and **"Save current position"** (message command, **hidden by default**: enter the preset name). The name is **1 to 32** letters, digits, spaces or the characters `( ) + - . , ' _`; a name already in use is rejected. You can also create your presets in the IMOU app. The list is re-read **at synchronization** and **after a save from Jeedom**, never during refreshes (no quota consumed in routine); as long as no preset exists, the list shows "No preset". After updating the plugin, run **Synchronize IMOU cameras** again to see these commands.
 - **Night vision**: mode (auto / infrared / colour depending on the model).
-- **Image settings**: flip, WDR, date/time overlay (OSD), LED indicator…
+- **Image settings**: flip, WDR, date/time overlay (OSD)… (the LED indicator has its own entry below).
+- **LED, human detection and intelligent tracking** (classic **and** IoT "Things" cameras, only if the camera reports the capability): **"Turn on / Turn off device LED"** and its state **"Device LED (state)"**, **"Enable / Disable human form detection"** and **"Human form detection (state)"**, **"Enable / Disable intelligent tracking"** and **"Intelligent tracking (state)"** (motorized cameras). The labels are the same on both camera families.
+    - **Default visibility**: all these commands (actions and states) are created **hidden**, and the states are **excluded from automatic refresh**. To use them, open the **Commands** tab of the device and check "Show"; to track a state, make it visible **and** uncheck "Exclude from automatic refresh". Actions work in a scenario even when hidden.
+    - **Place in the tile**: these commands have no dedicated button in the tile. Once visible, actions appear under **"Other commands"** and states under **"Other information"**.
+    - **Quota**: one order sent = one call; each **tracked state** (visible and not excluded) costs **one call per refresh cycle**; a hidden or excluded state costs nothing (see "Refresh, quota & supervision").
+    - After updating the plugin, run **Synchronize IMOU cameras** again to see these commands appear. Since the LED is a device-level setting, on a multi-channel recorder it only appears on the first channel's device on classic cameras.
 - **Live stream**: refreshed live image, **viewable fullscreen** with a click (on the dashboard,
   click the tile image, see "The camera tile (dashboard and mobile)").
 - **Thumbnail** of the camera (source of your choice: live snapshot or cover image).
@@ -94,6 +100,18 @@ The cloud commands are created **hidden and not polled** by default (most accoun
 subscription). If you have a cloud subscription: make the **Cloud active** command visible and
 uncheck its "Exclude from automatic refresh" box to enable monitoring (checked once per hour).
 
+### Example scenario: when leaving home
+
+Goal: when you leave, turn on the camera, enable human detection and point it at the "Entrance" preset. Prerequisites: a motorized camera with a preset named **Entrance** (created in the IMOU app or with "Save current position", then **Synchronize IMOU cameras**) and the action command "Enable human form detection" (created hidden, but usable in a scenario).
+
+1. Create a scenario triggered by your departure (presence, alarm, button…).
+2. Add an **Action** block and choose the command **Turn on camera**.
+3. Add an action **Enable human form detection** (if the camera reports this capability).
+4. Add an action **Go to preset** and select **Entrance** in the list.
+5. Save and run the scenario to test it. Each action sends one call to IMOU (3 calls in total).
+
+To insert a pause between two actions, add a Jeedom **Wait** action.
+
 ## The camera tile (dashboard and mobile)
 
 ![IMOU camera tile on the dashboard](images/imou_screenshot2.png)
@@ -103,50 +121,50 @@ of 320 px, a manually set width is respected; mobile: see "On mobile"). Title, r
 shown: a hidden command does not appear, a command made visible later appears by itself. From top to bottom:
 
 1. **Header**: status dot and state ("Online" / "Offline"; "Offline or asleep" on a battery camera, as the
-   plugin cannot tell the two apart), last update time ("Updated 4 min ago") and **battery** level if the
-   camera has one. When offline, an orange banner
-   "Camera unreachable" says so and the image is greyed out.
+    plugin cannot tell the two apart), last update time ("Updated 4 min ago") and **battery** level if the
+    camera has one. When offline, an orange banner
+    "Camera unreachable" says so and the image is greyed out.
 2. **Quota banner**: "IMOU quota exhausted — refresh paused" when the plugin has paused background calls
-   (see Troubleshooting, `OP1013`). It is evaluated when the tile is displayed.
+    (see Troubleshooting, `OP1013`). It is evaluated when the tile is displayed.
 3. **Image**: the camera thumbnail, or the plugin icon by default. **Clicking the image opens the live
-   stream fullscreen.** The live stream starts **only on that click**: displaying the dashboard starts no
-   stream or capture, so it consumes no quota. Close the window (cross, Esc key or click outside) to stop
-   the stream. Clickable only if the live command is visible. While opening, the window shows "Loading…";
-   if the stream is not ready, it shows "Stream unavailable — retrying…" and retries by itself, at
-   increasingly spaced intervals (up to 30 s), as long as the window stays open.
+    stream fullscreen.** The live stream starts **only on that click**: displaying the dashboard starts no
+    stream or capture, so it consumes no quota. Close the window (cross, Esc key or click outside) to stop
+    the stream. Clickable only if the live command is visible. While opening, the window shows "Loading…";
+    if the stream is not ready, it shows "Stream unavailable — retrying…" and retries by itself, at
+    increasingly spaced intervals (up to 30 s), as long as the window stays open.
 
-   **Camera disabled (private mode).** If the camera state stored by Jeedom is "disabled" (**Camera**
-   toggle off), the live view sends no snapshot request to IMOU and shows **"Camera disabled"** with a
-   crossed-out camera icon: no call, so no quota used. The live view **resumes by itself** (after a few
-   seconds, while the camera restarts its stream) as soon as the camera is re-enabled, from Jeedom or a
-   scenario, without closing the window. The **Retry** button is for when the camera was turned back on
-   **elsewhere**, for example from the IMOU app, and Jeedom does not know yet: it asks IMOU for the real
-   state (**one call**, at most **once per minute** per camera). If the camera is back on, the state is
-   updated and the live view resumes. Otherwise, a message under the button says so: "Still disabled", or
-   "Unable to check right now" (camera unreachable or asleep, quota, or retry too soon). The button **does
-   not appear** during the quota pause. This protection only applies to the **tile**: the live widget and
-   the camera wall keep their usual behavior ("Stream unavailable…"). A camera whose state has never been
-   received also keeps the old behavior.
+    **Camera disabled (private mode).** If the camera state stored by Jeedom is "disabled" (**Camera**
+    toggle off), the live view sends no snapshot request to IMOU and shows **"Camera disabled"** with a
+    crossed-out camera icon: no call, so no quota used. The live view **resumes by itself** (after a few
+    seconds, while the camera restarts its stream) as soon as the camera is re-enabled, from Jeedom or a
+    scenario, without closing the window. The **Retry** button is for when the camera was turned back on
+    **elsewhere**, for example from the IMOU app, and Jeedom does not know yet: it asks IMOU for the real
+    state (**one call**, at most **once per minute** per camera). If the camera is back on, the state is
+    updated and the live view resumes. Otherwise, a message under the button says so: "Still disabled", or
+    "Unable to check right now" (camera unreachable or asleep, quota, or retry too soon). The button **does
+    not appear** during the quota pause. This protection only applies to the **tile**: the live widget and
+    the camera wall keep their usual behavior ("Stream unavailable…"). A camera whose state has never been
+    received also keeps the old behavior.
 4. **Controls**: one **round button per on/off pair** — Camera, Surveillance, Spotlight — depending on the
-   commands present. The button follows the **real state**; a click sends the opposite order. If the state
-   is **unknown** (never received), the button is **disabled** (tooltip "Unknown state") and nothing is
-   sent. The **siren** asks for **confirmation** before sending (Cancel sends nothing); a "Stop" button
-   appears if the camera supports it.
-   - Visual feedback: the button turns into an hourglass and a line says "Sending…", then "Command sent" or
-     "Failed: <cause>". The button shows the **requested** state until the real state comes back (30 s at
-     most, otherwise "No response" and back to the real state). A button is never blocked for more than 60 s.
-   - Offline camera: buttons remain usable but are flagged "unreachable"; a displayed success is then not
-     proof that the camera obeyed.
+    commands present. The button follows the **real state**; a click sends the opposite order. If the state
+    is **unknown** (never received), the button is **disabled** (tooltip "Unknown state") and nothing is
+    sent. The **siren** asks for **confirmation** before sending (Cancel sends nothing); a "Stop" button
+    appears if the camera supports it.
+    - Visual feedback: the button turns into an hourglass and a line says "Sending…", then "Command sent" or
+      "Failed: *cause*". The button shows the **requested** state until the real state comes back (30 s at
+      most, otherwise "No response" and back to the real state). A button is never blocked for more than 60 s.
+    - Offline camera: buttons remain usable but are flagged "unreachable"; a displayed success is then not
+      proof that the camera obeyed.
 5. **Events**: "Last alarm" (date and time in the Jeedom timezone, dash if none) or "Last doorbell press" on
-   a doorbell. The alarm type is not shown in the tile.
-6. **PTZ control** (motorised cameras): unfolds a directional pad with zoom.
-   **Refresh**: triggers a real read of the camera (like the cron), with the same visual feedback.
-   If calls are paused (quota), the tile says so instead of calling IMOU.
+    a doorbell. The alarm type is not shown in the tile.
+6. **PTZ control** (motorised cameras): unfolds a directional pad with zoom. If the camera has presets (and "Go to preset" is visible), the unfolded panel adds a row with the **preset list** (names as in the IMOU app) and a **send button** (same visual feedback as the other actions); with no preset, the row shows "No preset". If the PTZ pad is not visible, the list appears under "Other commands". "Save current position" is **not** in the tile (scenarios and Commands page).
+    **Refresh**: triggers a real read of the camera (like the cron), with the same visual feedback.
+    If calls are paused (quota), the tile says so instead of calling IMOU.
 7. **Other information**: read-only name / value list of the visible information not shown above (by
-   default: SD card presence and usage; the others, such as the cloud subscription, are hidden by default).
+    default: SD card presence and usage; the others, such as the cloud subscription, are hidden by default).
 8. **Other commands**: visible action commands not shown above (restart, SD formatting, door opening,
-   arming plan, sensitivity…), with their usual Jeedom display. They are **hidden by default**: make them
-   visible in the device's Commands tab to see them here.
+    arming plan, sensitivity…), with their usual Jeedom display. They are **hidden by default**: make them
+    visible in the device's Commands tab to see them here.
 
 Empty blocks, and their titles, are not shown.
 
@@ -227,6 +245,8 @@ The plugin periodically polls the IMOU cloud (cron). Two **separate** budgets to
   This is an **informational indicator**: the **actual** value is shown in the **IMOU developer portal**,
   which is the authoritative source. The IMOU API does not expose actual data consumption.
 
+On the additional control side: the **PTZ preset list** is only read at synchronization (and after a save from Jeedom), never at refresh; the **state** of the LED, human form detection or intelligent tracking is only re-read (one call per state and per cycle) if it is visible and not excluded from refresh; each **order** sent (preset, setting) costs one call.
+
 The plugin's **Health** screen summarizes camera reachability, the call quota, the regulated refresh rate, and
 the data consumption estimate.
 
@@ -244,6 +264,15 @@ control commands and receives state metadata as well as frames extracted from th
   thumbnail) → this is a plugin or installation defect, not a camera problem. Check the `imou` log:
   the error line gives the file and line concerned. Attach it to your report.
 - **A command does not exist on my camera** → the capability is not supported by this model. This is normal.
+- **The LED, human form detection or intelligent tracking commands do not exist** → the camera does not report the capability (normal), or the commands are not created yet: run **Synchronize IMOU cameras** again after updating the plugin. On a multi-channel recorder, the LED is only on the first channel (classic cameras). If they exist but are not displayed, they are **hidden by default**: check "Show" in the Commands tab.
+- **The LED / human detection / intelligent tracking state does not update** → the state is excluded from refresh by default: make it visible and uncheck "Exclude from automatic refresh".
+- **A setting (LED, detection, tracking) is sent without error but changes nothing on my camera** → the plugin cannot guarantee the effect on every model: the camera accepted the order (or IMOU ignored it). Click **Refresh** to re-read the actual state, check the setting in the IMOU app and consult the `imou` logs (*debug* level). If the order is refused, the failure message is displayed (see "Failed: …").
+- **A PTZ preset does not appear in "Go to preset"** → run **Synchronize IMOU cameras** again: the list is only re-read at synchronization and after a save from Jeedom.
+- **"No known preset for this camera…"** → the list is empty: run the synchronization again, or create a preset in the IMOU app or with "Save current position".
+- **"Unknown preset: run the synchronization again…"** → the chosen preset (for example in a scenario) is no longer in the list (deleted or renamed in the IMOU app). Run the synchronization again, then select it again.
+- **"A preset already has this name."** → choose another name for "Save current position".
+- **"Maximum number of presets reached…"** → delete a preset in the IMOU app.
+- **"Invalid preset name…"** → the name must be 1 to 32 characters: letters, digits, spaces or `( ) + - . , ' _`.
 - **The live stream is not displayed** → check that the plugin **dependencies** are installed (`ffmpeg`),
   that the camera is online, then consult the `imou` logs at *debug* level.
 - **The dashboard shows one line per command instead of the tile** → the "Use the standard Jeedom widget"
@@ -306,6 +335,7 @@ control commands and receives state metadata as well as frames extracted from th
 - **No commercial model name**: only the technical model code is displayed (there is no reliable
   code → commercial name mapping database).
 - **Detection zones, firmware updates, device association/renaming on the IMOU side**: not managed.
+- **PTZ presets**: a preset created or deleted in the IMOU app only appears (or disappears) in Jeedom after a **synchronization**; the list is not re-read at each refresh, so as not to consume quota. **Renaming or deleting** a preset is done in the IMOU app, not in Jeedom. Outside the tile (scenario, Commands page), the characters `< > " & ; | #` of a name are shown as full-width equivalents (for example `＜` for `<`); the tile shows the name as is. Operation on IoT "Things" cameras is **to be confirmed**: if the order is refused, the list may stay empty.
 
 ## Uninstalling
 

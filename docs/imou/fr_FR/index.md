@@ -33,9 +33,9 @@ projecteur/sirène, vision nocturne, réglages d'image, flux live, miniature, re
 
 1. Activez le plugin (Plugins → Gestion des plugins → IMOU) et laissez Jeedom installer les dépendances.
 2. Dans la configuration du plugin, renseignez :
-   - **App ID** : l'identifiant de votre application IMOU ;
-   - **App Secret** : le secret associé (**stocké chiffré**, jamais affiché en clair) ;
-   - **Datacenter** : la région de votre compte (Europe par défaut).
+    - **App ID** : l'identifiant de votre application IMOU ;
+    - **App Secret** : le secret associé (**stocké chiffré**, jamais affiché en clair) ;
+    - **Datacenter** : la région de votre compte (Europe par défaut).
 3. Cliquez sur **Tester la connexion** pour valider vos identifiants.
 
 ### Réglages avancés (facultatifs)
@@ -70,7 +70,22 @@ projecteur/sirène, vision nocturne, réglages d'image, flux live, miniature, re
 - **Projecteur / lumière** et **sirène** (sur les modèles compatibles, via le modèle IoT « Things »).
 - **PTZ** : pavé directionnel (haut/bas/gauche/droite) et zoom sur les caméras motorisées.
 - **Vision nocturne** : mode (auto / infrarouge / couleur selon le modèle).
-- **Réglages d'image** : retournement, WDR, incrustation date/heure (OSD), voyant LED…
+- **Préréglages PTZ** (caméras motorisées qui annoncent cette capacité) : **« Aller au préréglage »**
+  (liste de choix, **visible par défaut** : oriente la caméra sur la position choisie, utilisable dans un
+  scénario ; un ordre = un appel décompté du quota) et
+  **« Enregistrer la position actuelle »** (commande à message, **masquée par défaut** : saisissez le nom du
+  préréglage). Le nom fait de **1 à 32** lettres, chiffres, espaces ou signes `( ) + - . , ' _` ; un nom déjà
+  pris est refusé. Vous pouvez aussi créer vos préréglages dans l'application IMOU. La liste est relue **à la
+  synchronisation** et **après un enregistrement depuis Jeedom**, jamais pendant les rafraîchissements
+  (aucun quota consommé en routine) ; tant qu'aucun préréglage n'existe, la liste affiche « Aucun
+  préréglage ». Après la mise à jour du plugin, relancez **Synchroniser les caméras IMOU** pour voir ces
+  commandes.
+- **Réglages d'image** : retournement, WDR, incrustation date/heure (OSD)… (le voyant LED a sa propre entrée ci-dessous).
+- **LED, détection humaine et suivi intelligent** (caméras classiques **et** IoT « Things », seulement si la caméra annonce la capacité) : **« Allumer / Éteindre la LED de l'appareil »** et son état **« LED de l'appareil (état) »**, **« Activer / Désactiver la détection de forme humaine »** et **« Détection de forme humaine (état) »**, **« Activer / Désactiver le suivi intelligent »** et **« Suivi intelligent (état) »** (caméras motorisées). Les libellés sont les mêmes sur les deux familles de caméras.
+    - **Visibilité par défaut** : toutes ces commandes (actions et états) sont créées **masquées**, et les états sont **exclus du rafraîchissement automatique**. Pour les utiliser, ouvrez l'onglet **Commandes** de l'équipement et cochez « Afficher » ; pour suivre un état, rendez-le visible **et** décochez « Exclure du rafraîchissement automatique ». Les actions fonctionnent dans un scénario même masquées.
+    - **Place dans la tuile** : ces commandes n'ont pas de bouton dédié dans la tuile. Une fois visibles, les actions apparaissent dans **« Autres commandes »** et les états dans **« Autres informations »**.
+    - **Quota** : un ordre envoyé = un appel ; chaque **état suivi** (visible et non exclu) coûte **un appel par cycle** de rafraîchissement ; un état masqué ou exclu ne coûte rien (voir « Rafraîchissement, quota & supervision »).
+    - Après la mise à jour du plugin, relancez **Synchroniser les caméras IMOU** pour voir ces commandes apparaître. La LED étant un réglage de l'appareil, sur un enregistreur multi-canaux elle n'apparaît que sur l'équipement du premier canal sur les caméras classiques.
 - **Flux live** : image rafraîchie du direct, **affichable en plein écran** d'un clic (sur le dashboard,
   d'un clic sur l'image de la tuile, voir « La tuile caméra (dashboard et mobile) »).
 - **Miniature** de la caméra (source au choix : cliché du live ou image de couverture).
@@ -96,6 +111,21 @@ pas d'abonnement). Si vous avez un abonnement cloud : rendez la commande **Cloud
 décochez sa case « Exclure du rafraîchissement automatique » pour activer le suivi (vérifié une fois par
 heure).
 
+### Exemple de scénario : en partant de la maison
+
+Objectif : à votre départ, allumer la caméra, activer la détection humaine et l'orienter sur le préréglage
+« Entrée ». Prérequis : une caméra motorisée avec un préréglage nommé **Entrée** (créé dans l'application IMOU
+ou avec « Enregistrer la position actuelle », puis **Synchroniser les caméras IMOU**) et la commande
+d'action « Activer la détection de forme humaine » (créée masquée, mais utilisable en scénario).
+
+1. Créez un scénario déclenché par votre départ (présence, alarme, bouton…).
+2. Ajoutez un bloc **Action** et choisissez la commande **Allumer caméra**.
+3. Ajoutez une action **Activer la détection de forme humaine** (si la caméra annonce cette capacité).
+4. Ajoutez une action **Aller au préréglage** et sélectionnez **Entrée** dans la liste.
+5. Enregistrez et lancez le scénario pour tester. Chaque action envoie un appel à IMOU (3 appels au total).
+
+Pour insérer une pause entre deux actions, ajoutez une action **Attendre** de Jeedom.
+
 ## La tuile caméra (dashboard et mobile)
 
 ![Tuile caméra IMOU sur le dashboard](images/imou_screenshot2.png)
@@ -106,54 +136,59 @@ Seules les commandes **visibles** sont reprises : une commande masquée n'appara
 visible plus tard apparaît toute seule. De haut en bas :
 
 1. **En-tête** : pastille et état (« En ligne » / « Hors ligne » ; « Hors ligne ou en veille » sur une
-   caméra à batterie, car le plugin ne distingue pas les deux), heure de dernière mise à jour (« Mis à jour
-   il y a 4 min ») et niveau de **batterie** si la caméra en a un. Hors ligne, un bandeau orange
-   « Caméra non joignable » l'indique et l'image est grisée.
+    caméra à batterie, car le plugin ne distingue pas les deux), heure de dernière mise à jour (« Mis à jour
+    il y a 4 min ») et niveau de **batterie** si la caméra en a un. Hors ligne, un bandeau orange
+    « Caméra non joignable » l'indique et l'image est grisée.
 2. **Bandeau quota** : « Quota IMOU épuisé — rafraîchissement en pause » quand le plugin a mis les appels de
-   fond en pause (voir Dépannage, `OP1013`). Il est évalué à l'affichage de la tuile.
+    fond en pause (voir Dépannage, `OP1013`). Il est évalué à l'affichage de la tuile.
 3. **Image** : la miniature de la caméra, ou l'icône du plugin à défaut. **Un clic sur l'image ouvre le
-   direct en plein écran.** Le direct ne démarre **qu'à ce clic** : afficher le dashboard ne lance ni flux ni
-   capture, donc ne consomme pas de quota. Fermez la fenêtre (croix, touche Échap ou clic à côté) pour
-   arrêter le flux. Cliquable seulement si la commande du direct est visible. Pendant l'ouverture, la fenêtre
-   indique « Chargement… » ; si le flux n'est pas prêt, elle affiche « Flux indisponible — nouvelle
-   tentative… » et réessaie toute seule, à intervalles de plus en plus espacés (jusqu'à 30 s), tant que
-   la fenêtre reste ouverte.
+    direct en plein écran.** Le direct ne démarre **qu'à ce clic** : afficher le dashboard ne lance ni flux ni
+    capture, donc ne consomme pas de quota. Fermez la fenêtre (croix, touche Échap ou clic à côté) pour
+    arrêter le flux. Cliquable seulement si la commande du direct est visible. Pendant l'ouverture, la fenêtre
+    indique « Chargement… » ; si le flux n'est pas prêt, elle affiche « Flux indisponible — nouvelle
+    tentative… » et réessaie toute seule, à intervalles de plus en plus espacés (jusqu'à 30 s), tant que
+    la fenêtre reste ouverte.
 
-   **Caméra désactivée (mode privé).** Si l'état de la caméra enregistré par Jeedom est « désactivée »
-   (bascule **Caméra** sur arrêt), le direct n'envoie aucune capture à IMOU et affiche **« Caméra
-   désactivée »** avec l'icône d'une caméra barrée : aucun appel, donc aucun quota consommé. Le direct
-   **reprend tout seul** (après quelques secondes, le temps que la caméra relance son flux) dès que la caméra est réactivée, depuis Jeedom ou un
-   scénario, sans fermer la fenêtre. Le bouton **Réessayer** sert quand la caméra a été rallumée
-   **ailleurs**, par exemple depuis l'application IMOU, et que Jeedom ne le sait pas encore : il demande
-   l'état réel à IMOU (**un appel**, au plus **une fois par minute** et par caméra). Si la caméra est
-   rallumée, l'état est mis à jour et le direct reprend. Sinon, un message l'indique sous le bouton :
-   « Toujours désactivée », ou « Vérification impossible pour le moment » (caméra injoignable ou en veille,
-   quota, ou nouvel essai trop rapproché). Le bouton **n'apparaît pas** pendant la pause quota. Cette
-   protection ne concerne que la **tuile** : le widget du direct et le mur de caméras gardent leur
-   comportement habituel (« Flux indisponible… »). Une caméra dont l'état n'a jamais été reçu garde aussi
-   l'ancien comportement.
+    **Caméra désactivée (mode privé).** Si l'état de la caméra enregistré par Jeedom est « désactivée »
+    (bascule **Caméra** sur arrêt), le direct n'envoie aucune capture à IMOU et affiche **« Caméra
+    désactivée »** avec l'icône d'une caméra barrée : aucun appel, donc aucun quota consommé. Le direct
+    **reprend tout seul** (après quelques secondes, le temps que la caméra relance son flux) dès que la caméra est réactivée, depuis Jeedom ou un
+    scénario, sans fermer la fenêtre. Le bouton **Réessayer** sert quand la caméra a été rallumée
+    **ailleurs**, par exemple depuis l'application IMOU, et que Jeedom ne le sait pas encore : il demande
+    l'état réel à IMOU (**un appel**, au plus **une fois par minute** et par caméra). Si la caméra est
+    rallumée, l'état est mis à jour et le direct reprend. Sinon, un message l'indique sous le bouton :
+    « Toujours désactivée », ou « Vérification impossible pour le moment » (caméra injoignable ou en veille,
+    quota, ou nouvel essai trop rapproché). Le bouton **n'apparaît pas** pendant la pause quota. Cette
+    protection ne concerne que la **tuile** : le widget du direct et le mur de caméras gardent leur
+    comportement habituel (« Flux indisponible… »). Une caméra dont l'état n'a jamais été reçu garde aussi
+    l'ancien comportement.
 4. **Contrôles** : un **bouton rond par paire marche/arrêt** — Caméra, Surveillance, Projecteur — selon les
-   commandes présentes. Le bouton suit l'**état réel** ; un clic envoie l'ordre inverse. Si l'état est
-   **inconnu** (jamais reçu), le bouton est **désactivé** (infobulle « État inconnu ») et rien n'est envoyé.
-   La **sirène** demande une **confirmation** avant envoi (Annuler n'envoie rien) ; un bouton « Arrêter »
-   apparaît si la caméra le permet.
-   - Retour visuel : le bouton devient un sablier et une ligne indique « Envoi en cours… », puis « Commande
-     envoyée » ou « Échec : <cause> ». Le bouton affiche l'état **voulu** jusqu'à ce que l'état réel remonte
-     (30 s au plus, sinon « Aucune réponse » et retour à l'état réel). Un bouton n'est jamais bloqué plus de
-     60 s.
-   - Caméra hors ligne : les boutons restent utilisables mais sont signalés « non joignable » ; un succès
-     affiché n'est alors pas une preuve que la caméra a obéi.
+    commandes présentes. Le bouton suit l'**état réel** ; un clic envoie l'ordre inverse. Si l'état est
+    **inconnu** (jamais reçu), le bouton est **désactivé** (infobulle « État inconnu ») et rien n'est envoyé.
+    La **sirène** demande une **confirmation** avant envoi (Annuler n'envoie rien) ; un bouton « Arrêter »
+    apparaît si la caméra le permet.
+    - Retour visuel : le bouton devient un sablier et une ligne indique « Envoi en cours… », puis « Commande
+      envoyée » ou « Échec : *cause* ». Le bouton affiche l'état **voulu** jusqu'à ce que l'état réel remonte
+      (30 s au plus, sinon « Aucune réponse » et retour à l'état réel). Un bouton n'est jamais bloqué plus de
+      60 s.
+    - Caméra hors ligne : les boutons restent utilisables mais sont signalés « non joignable » ; un succès
+      affiché n'est alors pas une preuve que la caméra a obéi.
 5. **Événements** : « Dernière alarme » (date et heure au fuseau de Jeedom, tiret si aucune) ou « Dernier
-   appui sonnette » sur une sonnette. Le type d'alarme n'est pas affiché dans la tuile.
-6. **Contrôle PTZ** (caméras motorisées) : déplie un pavé directionnel avec zoom.
-   **Rafraîchir** : relance une vraie lecture de la caméra (comme le cron), avec le même retour visuel.
-   Si les appels sont en pause (quota), la tuile l'indique au lieu d'appeler IMOU.
+    appui sonnette » sur une sonnette. Le type d'alarme n'est pas affiché dans la tuile.
+6. **Contrôle PTZ** (caméras motorisées) : déplie un pavé directionnel avec zoom. Si la caméra a des
+    préréglages (et que « Aller au préréglage » est visible), le panneau déplié ajoute une ligne avec la
+    **liste des préréglages** (noms tels que dans l'application IMOU) et un **bouton d'envoi** (même retour
+    visuel que les autres actions) ; sans préréglage, la ligne indique « Aucun préréglage ». Si le pavé PTZ
+    n'est pas visible, la liste apparaît dans « Autres commandes ». « Enregistrer la position actuelle »
+    n'est **pas** dans la tuile (scénarios et page Commandes).
+    **Rafraîchir** : relance une vraie lecture de la caméra (comme le cron), avec le même retour visuel.
+    Si les appels sont en pause (quota), la tuile l'indique au lieu d'appeler IMOU.
 7. **Autres informations** : liste nom / valeur, en lecture seule, des informations visibles non reprises
-   ci-dessus (par défaut : présence et taux d'occupation de la carte SD ; les autres, comme l'abonnement
-   cloud, sont masquées par défaut).
+    ci-dessus (par défaut : présence et taux d'occupation de la carte SD ; les autres, comme l'abonnement
+    cloud, sont masquées par défaut).
 8. **Autres commandes** : les commandes d'action visibles non reprises ci-dessus (redémarrage, formatage SD,
-   ouverture de porte, plan d'armement, sensibilité…), avec leur affichage habituel de Jeedom. Elles sont
-   **masquées par défaut** : rendez-les visibles dans l'onglet Commandes de l'équipement pour les voir ici.
+    ouverture de porte, plan d'armement, sensibilité…), avec leur affichage habituel de Jeedom. Elles sont
+    **masquées par défaut** : rendez-les visibles dans l'onglet Commandes de l'équipement pour les voir ici.
 
 Les blocs vides n'apparaissent pas, ni leur titre.
 
@@ -239,6 +274,11 @@ Le plugin interroge le cloud IMOU périodiquement (cron). Deux budgets **distinc
   C'est un **indicateur informatif** : la valeur **réelle** est celle du **portail développeur IMOU**, qui
   fait foi. L'API IMOU n'expose pas la consommation data réelle.
 
+Côté pilotage complémentaire : la **liste des préréglages PTZ** n'est lue qu'à la synchronisation (et après un
+enregistrement depuis Jeedom), jamais au rafraîchissement ; l'**état** de la LED, de la détection de forme
+humaine ou du suivi intelligent n'est relu (un appel par état et par cycle) que s'il est visible et non exclu du
+rafraîchissement ; chaque **ordre** envoyé (préréglage, réglage) coûte un appel.
+
 L'écran **Santé** du plugin résume la joignabilité des caméras, le quota d'appels, la cadence régulée et
 l'estimation de consommation data.
 
@@ -256,6 +296,28 @@ des commandes de pilotage et reçoit des métadonnées d'état ainsi que des ima
   miniature) → c'est un défaut du plugin ou de l'installation, pas de la caméra. Consultez le log `imou` :
   la ligne en erreur indique le fichier et la ligne concernés. Joignez-la à votre signalement.
 - **Une commande n'existe pas sur ma caméra** → la capacité n'est pas supportée par ce modèle. C'est normal.
+- **Les commandes LED, détection de forme humaine ou suivi intelligent n'existent pas** → la caméra n'annonce
+  pas la capacité (normal), ou les commandes ne sont pas encore créées : relancez **Synchroniser les caméras
+  IMOU** après la mise à jour du plugin. Sur un enregistreur multi-canaux, la LED n'est que sur le premier
+  canal (caméras classiques). Si elles existent mais ne s'affichent pas, elles sont **masquées par défaut** :
+  cochez « Afficher » dans l'onglet Commandes.
+- **L'état LED / détection humaine / suivi intelligent ne se met pas à jour** → l'état est exclu du
+  rafraîchissement par défaut : rendez-le visible et décochez « Exclure du rafraîchissement automatique ».
+- **Un réglage (LED, détection, suivi) est envoyé sans erreur mais ne change rien sur ma caméra** → le plugin
+  ne peut pas garantir l'effet sur chaque modèle : la caméra a accepté l'ordre (ou IMOU l'a ignoré). Cliquez
+  sur **Rafraîchir** pour relire l'état réel, vérifiez le réglage dans l'application IMOU et consultez les
+  logs `imou` (niveau *debug*). Si l'ordre est refusé, le message d'échec s'affiche (voir « Échec : … »).
+- **Un préréglage PTZ n'apparaît pas dans « Aller au préréglage »** → relancez **Synchroniser les caméras
+  IMOU** : la liste n'est relue qu'à la synchronisation et après un enregistrement depuis Jeedom.
+- **« Aucun préréglage connu pour cette caméra… »** → la liste est vide : relancez la synchronisation, ou
+  créez un préréglage dans l'application IMOU ou avec « Enregistrer la position actuelle ».
+- **« Préréglage inconnu : relancez la synchronisation… »** → le préréglage choisi (par exemple dans un
+  scénario) n'existe plus dans la liste (supprimé ou renommé dans l'application IMOU). Relancez la
+  synchronisation puis choisissez-le à nouveau.
+- **« Un préréglage porte déjà ce nom. »** → choisissez un autre nom pour « Enregistrer la position actuelle ».
+- **« Nombre maximal de préréglages atteint… »** → supprimez un préréglage dans l'application IMOU.
+- **« Nom de préréglage invalide… »** → le nom doit faire de 1 à 32 caractères : lettres, chiffres, espaces
+  ou `( ) + - . , ' _`.
 - **Le flux live ne s'affiche pas** → vérifiez que les **dépendances** du plugin sont installées (`ffmpeg`),
   que la caméra est en ligne, puis consultez les logs `imou` en niveau *debug*.
 - **Le dashboard affiche une ligne par commande au lieu de la tuile** → la case « Utiliser le widget
@@ -322,6 +384,13 @@ des commandes de pilotage et reçoit des métadonnées d'état ainsi que des ima
 - **Pas de nom commercial du modèle** : seul le code technique du modèle est affiché (il n'existe pas de
   base de correspondance fiable code → nom commercial).
 - **Zones de détection, mise à jour du firmware, association/renommage côté IMOU** : non gérés.
+- **Préréglages PTZ** : un préréglage créé ou supprimé dans l'application IMOU n'apparaît (ou ne disparaît)
+  dans Jeedom qu'après une **synchronisation** ; la liste n'est pas relue à chaque rafraîchissement, pour ne
+  pas consommer de quota. **Renommer ou supprimer** un préréglage se fait dans l'application IMOU, pas dans
+  Jeedom. Hors de la tuile (scénario, page Commandes), les caractères `< > " & ; | #` d'un nom s'affichent
+  en équivalents pleine largeur (par exemple `＜` pour `<`) ; la tuile affiche le nom tel quel. Le
+  fonctionnement sur les caméras IoT « Things » est **à confirmer** : si l'ordre est refusé, la liste peut
+  rester vide.
 
 ## Désinstallation
 

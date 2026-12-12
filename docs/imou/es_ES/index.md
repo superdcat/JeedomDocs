@@ -34,9 +34,9 @@ foco/sirena, visión nocturna, ajustes de imagen, transmisión en vivo, miniatur
 
 1. Active el plugin (Plugins → Gestión de plugins → IMOU) y deje que Jeedom instale las dependencias.
 2. En la configuración del plugin, introduzca:
-   - **App ID**: el identificador de su aplicación IMOU;
-   - **App Secret**: el secreto asociado (**almacenado cifrado**, nunca mostrado en texto claro);
-   - **Datacenter**: la región de su cuenta (Europa por defecto).
+    - **App ID**: el identificador de su aplicación IMOU;
+    - **App Secret**: el secreto asociado (**almacenado cifrado**, nunca mostrado en texto claro);
+    - **Datacenter**: la región de su cuenta (Europa por defecto).
 3. Haga clic en **Probar la conexión** para validar sus credenciales.
 
 ### Ajustes avanzados (opcionales)
@@ -70,8 +70,14 @@ foco/sirena, visión nocturna, ajustes de imagen, transmisión en vivo, miniatur
 - **Vigilancia** (detección de movimiento): activar / desactivar.
 - **Foco / luz** y **sirena** (en modelos compatibles, a través del modelo IoT «Things»).
 - **PTZ**: almohadilla direccional (arriba/abajo/izquierda/derecha) y zoom en cámaras motorizadas.
+- **Preajustes PTZ** (cámaras motorizadas que declaran esta capacidad): **«Ir al preajuste»** (lista de opciones: **visible por defecto**: orienta la cámara a la posición elegida, utilizable en un escenario; una orden = una llamada descontada de la cuota) y **«Guardar la posición actual»** (comando de mensaje, **oculto por defecto**: introduzca el nombre del preajuste). El nombre tiene de **1 a 32** letras, cifras, espacios o los signos `( ) + - . , ' _`; un nombre ya usado se rechaza. También puede crear sus preajustes en la aplicación IMOU. La lista se vuelve a leer **en la sincronización** y **tras un guardado desde Jeedom**, nunca durante las actualizaciones (sin cuota consumida de forma rutinaria); mientras no exista ningún preajuste, la lista muestra «Ningún preajuste». Tras actualizar el plugin, vuelva a lanzar **Sincronizar las cámaras IMOU** para ver estos comandos.
 - **Visión nocturna**: modo (automático / infrarrojo / color según el modelo).
-- **Ajustes de imagen**: volteo, WDR, superposición de fecha/hora (OSD), indicador LED…
+- **Ajustes de imagen**: volteo, WDR, superposición de fecha/hora (OSD)… (el indicador LED tiene su propia entrada más abajo).
+- **LED, detección humana y seguimiento inteligente** (cámaras clásicas **y** IoT «Things», solo si la cámara declara la capacidad): **«Encender / Apagar el LED del dispositivo»** y su estado **«LED del dispositivo (estado)»**, **«Activar / Desactivar la detección de silueta humana»** y **«Detección de silueta humana (estado)»**, **«Activar / Desactivar el seguimiento inteligente»** y **«Seguimiento inteligente (estado)»** (cámaras motorizadas). Las etiquetas son las mismas en las dos familias de cámaras.
+    - **Visibilidad por defecto**: todos estos comandos (acciones y estados) se crean **ocultos**, y los estados están **excluidos de la actualización automática**. Para usarlos, abra la pestaña **Comandos** del equipo y marque «Mostrar»; para seguir un estado, hágalo visible **y** desmarque «Excluir de la actualización automática». Las acciones funcionan en un escenario aunque estén ocultas.
+    - **Lugar en el mosaico**: estos comandos no tienen un botón dedicado en el mosaico. Una vez visibles, las acciones aparecen en **«Otros comandos»** y los estados en **«Otra información»**.
+    - **Cuota**: una orden enviada = una llamada; cada **estado seguido** (visible y no excluido) cuesta **una llamada por ciclo** de actualización; un estado oculto o excluido no cuesta nada (véase «Actualización, cuota y supervisión»).
+    - Tras actualizar el plugin, vuelva a ejecutar **Sincronizar las cámaras IMOU** para ver estos comandos aparecer. Como el LED es un ajuste del dispositivo, en un grabador multicanal solo aparece en el equipo del primer canal en las cámaras clásicas.
 - **Transmisión en vivo**: imagen en vivo actualizada, **visualizable a pantalla completa** con un clic
   (en el dashboard, un clic en la imagen del mosaico, véase «El mosaico de cámara (dashboard y móvil)»).
 - **Miniatura** de la cámara (fuente a elegir: instantánea del vivo o imagen de portada).
@@ -96,6 +102,18 @@ Los comandos cloud se crean **ocultos y sin consulta** por defecto (la mayoría 
 abono). Si tiene un abono cloud: haga visible el comando **Cloud activo** y
 desmarque su casilla «Excluir de la actualización automática» para activar el seguimiento (comprobado una vez por hora).
 
+### Ejemplo de escenario: al salir de casa
+
+Objetivo: al salir, encender la cámara, activar la detección humana y orientarla al preajuste «Entrada». Requisitos previos: una cámara motorizada con un preajuste llamado **Entrada** (creado en la aplicación IMOU o con «Guardar la posición actual», y luego **Sincronizar las cámaras IMOU**) y el comando de acción «Activar la detección de silueta humana» (creado oculto, pero utilizable en un escenario).
+
+1. Cree un escenario activado por su salida (presencia, alarma, botón…).
+2. Añada un bloque **Acción** y elija el comando **Encender cámara**.
+3. Añada una acción **Activar la detección de silueta humana** (si la cámara declara esta capacidad).
+4. Añada una acción **Ir al preajuste** y seleccione **Entrada** en la lista.
+5. Guarde y ejecute el escenario para probarlo. Cada acción envía una llamada a IMOU (3 llamadas en total).
+
+Para insertar una pausa entre dos acciones, añada una acción **Esperar** de Jeedom.
+
 ## El mosaico de cámara (dashboard y móvil)
 
 ![Mosaico de cámara IMOU en el dashboard](images/imou_screenshot2.png)
@@ -106,53 +124,53 @@ Solo se muestran los comandos **visibles**: un comando oculto no aparece, un com
 más tarde aparece solo. De arriba abajo:
 
 1. **Cabecera**: indicador y estado («En línea» / «Fuera de línea»; «Sin conexión o en reposo» en una
-   cámara de batería, ya que el plugin no distingue ambos casos), hora de la última actualización
-   («Actualizado hace 4 min») y nivel de **batería** si la cámara tiene una. Fuera de línea, un banner
-   naranja «Cámara no accesible» lo indica y la imagen se muestra en gris.
+    cámara de batería, ya que el plugin no distingue ambos casos), hora de la última actualización
+    («Actualizado hace 4 min») y nivel de **batería** si la cámara tiene una. Fuera de línea, un banner
+    naranja «Cámara no accesible» lo indica y la imagen se muestra en gris.
 2. **Banner de cuota**: «Cuota IMOU agotada — actualización en pausa» cuando el plugin ha puesto en pausa
-   las llamadas de fondo (véase Solución de problemas, `OP1013`). Se evalúa al mostrar el mosaico.
+    las llamadas de fondo (véase Solución de problemas, `OP1013`). Se evalúa al mostrar el mosaico.
 3. **Imagen**: la miniatura de la cámara, o el icono del plugin por defecto. **Un clic en la imagen abre la
-   transmisión en vivo a pantalla completa.** La transmisión solo se inicia **con ese clic**: mostrar el
-   dashboard no inicia ninguna transmisión ni captura, por lo que no consume cuota. Cierre la ventana (cruz,
-   tecla Esc o clic fuera) para detener la transmisión. Solo es clicable si el comando de directo es visible. Durante la apertura, la ventana
-   indica «Cargando…»; si la transmisión no está lista, muestra «Flujo no disponible — reintentando…» y
-   reintenta sola, a intervalos cada vez más espaciados (hasta 30 s), mientras la ventana siga abierta.
+    transmisión en vivo a pantalla completa.** La transmisión solo se inicia **con ese clic**: mostrar el
+    dashboard no inicia ninguna transmisión ni captura, por lo que no consume cuota. Cierre la ventana (cruz,
+    tecla Esc o clic fuera) para detener la transmisión. Solo es clicable si el comando de directo es visible. Durante la apertura, la ventana
+    indica «Cargando…»; si la transmisión no está lista, muestra «Flujo no disponible — reintentando…» y
+    reintenta sola, a intervalos cada vez más espaciados (hasta 30 s), mientras la ventana siga abierta.
 
-   **Cámara desactivada (modo privado).** Si el estado de la cámara registrado por Jeedom es «desactivada»
-   (interruptor **Cámara** apagado), el directo no envía ninguna captura a IMOU y muestra **«Cámara
-   desactivada»** con el icono de una cámara tachada: ninguna llamada, por tanto ninguna cuota consumida. El
-   directo **se reanuda solo** (tras unos segundos, el tiempo que la cámara reinicia su flujo) en cuanto la
-   cámara se reactiva, desde Jeedom o un escenario, sin cerrar la ventana. El botón **Reintentar** sirve
-   cuando la cámara se ha vuelto a encender **en otro sitio**, por ejemplo desde la aplicación IMOU, y Jeedom
-   aún no lo sabe: pide el estado real a IMOU (**una llamada**, como máximo **una vez por minuto** y por
-   cámara). Si la cámara está encendida, el estado se actualiza y el directo se reanuda. Si no, un mensaje lo
-   indica bajo el botón: «Sigue desactivada» o «No se puede comprobar por el momento» (cámara inaccesible o
-   en reposo, cuota, o nuevo intento demasiado próximo). El botón **no aparece** durante la pausa de cuota.
-   Esta protección solo afecta al **mosaico**: el widget del directo y el muro de cámaras conservan su
-   comportamiento habitual («Flujo no disponible…»). Una cámara cuyo estado nunca se ha recibido conserva
-   también el comportamiento anterior.
+    **Cámara desactivada (modo privado).** Si el estado de la cámara registrado por Jeedom es «desactivada»
+    (interruptor **Cámara** apagado), el directo no envía ninguna captura a IMOU y muestra **«Cámara
+    desactivada»** con el icono de una cámara tachada: ninguna llamada, por tanto ninguna cuota consumida. El
+    directo **se reanuda solo** (tras unos segundos, el tiempo que la cámara reinicia su flujo) en cuanto la
+    cámara se reactiva, desde Jeedom o un escenario, sin cerrar la ventana. El botón **Reintentar** sirve
+    cuando la cámara se ha vuelto a encender **en otro sitio**, por ejemplo desde la aplicación IMOU, y Jeedom
+    aún no lo sabe: pide el estado real a IMOU (**una llamada**, como máximo **una vez por minuto** y por
+    cámara). Si la cámara está encendida, el estado se actualiza y el directo se reanuda. Si no, un mensaje lo
+    indica bajo el botón: «Sigue desactivada» o «No se puede comprobar por el momento» (cámara inaccesible o
+    en reposo, cuota, o nuevo intento demasiado próximo). El botón **no aparece** durante la pausa de cuota.
+    Esta protección solo afecta al **mosaico**: el widget del directo y el muro de cámaras conservan su
+    comportamiento habitual («Flujo no disponible…»). Una cámara cuyo estado nunca se ha recibido conserva
+    también el comportamiento anterior.
 4. **Controles**: un **botón redondo por pareja encendido/apagado** — Cámara, Vigilancia, Foco — según los
-   comandos presentes. El botón sigue el **estado real**; un clic envía la orden inversa. Si el estado es
-   **desconocido** (nunca recibido), el botón está **desactivado** (información «Estado desconocido») y no se
-   envía nada. La **sirena** pide una **confirmación** antes de enviar (Cancelar no envía nada); aparece un
-   botón «Detener» si la cámara lo permite.
-   - Respuesta visual: el botón se convierte en un reloj de arena y una línea indica «Enviando…», luego
-     «Comando enviado» o «Error: <causa>». El botón muestra el estado **deseado** hasta que vuelve el estado
-     real (30 s como máximo; si no, «Sin respuesta» y vuelta al estado real). Un botón nunca queda bloqueado
-     más de 60 s.
-   - Cámara fuera de línea: los botones siguen siendo utilizables pero se marcan como «no accesible»; un
-     éxito mostrado no es entonces prueba de que la cámara haya obedecido.
+    comandos presentes. El botón sigue el **estado real**; un clic envía la orden inversa. Si el estado es
+    **desconocido** (nunca recibido), el botón está **desactivado** (información «Estado desconocido») y no se
+    envía nada. La **sirena** pide una **confirmación** antes de enviar (Cancelar no envía nada); aparece un
+    botón «Detener» si la cámara lo permite.
+    - Respuesta visual: el botón se convierte en un reloj de arena y una línea indica «Enviando…», luego
+      «Comando enviado» o «Error: *causa*». El botón muestra el estado **deseado** hasta que vuelve el estado
+      real (30 s como máximo; si no, «Sin respuesta» y vuelta al estado real). Un botón nunca queda bloqueado
+      más de 60 s.
+    - Cámara fuera de línea: los botones siguen siendo utilizables pero se marcan como «no accesible»; un
+      éxito mostrado no es entonces prueba de que la cámara haya obedecido.
 5. **Eventos**: «Última alarma» (fecha y hora en la zona horaria de Jeedom, guion si no hay ninguna) o
-   «Última pulsación del timbre» en un timbre. El tipo de alarma no se muestra en el mosaico.
-6. **Control PTZ** (cámaras motorizadas): despliega un panel direccional con zoom.
-   **Actualizar**: lanza una lectura real de la cámara (como el cron), con la misma respuesta visual.
-   Si las llamadas están en pausa (cuota), el mosaico lo indica en lugar de llamar a IMOU.
+    «Última pulsación del timbre» en un timbre. El tipo de alarma no se muestra en el mosaico.
+6. **Control PTZ** (cámaras motorizadas): despliega un panel direccional con zoom. Si la cámara tiene preajustes (y «Ir al preajuste» está visible), el panel desplegado añade una fila con la **lista de preajustes** (nombres tal como en la aplicación IMOU) y un **botón de envío** (mismo aviso visual que las demás acciones); sin preajuste, la fila indica «Ningún preajuste». Si el panel PTZ no está visible, la lista aparece en «Otros comandos». «Guardar la posición actual» **no** está en el mosaico (escenarios y página Comandos).
+    **Actualizar**: lanza una lectura real de la cámara (como el cron), con la misma respuesta visual.
+    Si las llamadas están en pausa (cuota), el mosaico lo indica en lugar de llamar a IMOU.
 7. **Otra información**: lista nombre / valor, de solo lectura, de las informaciones visibles no incluidas
-   arriba (por defecto: presencia y ocupación de la tarjeta SD; las demás, como el abono cloud, están
-   ocultas por defecto).
+    arriba (por defecto: presencia y ocupación de la tarjeta SD; las demás, como el abono cloud, están
+    ocultas por defecto).
 8. **Otros comandos**: los comandos de acción visibles no incluidos arriba (reinicio, formateo de SD,
-   apertura de puerta, plan de armado, sensibilidad…), con su aspecto habitual de Jeedom. Están **ocultos por
-   defecto**: hágalos visibles en la pestaña Comandos del dispositivo para verlos aquí.
+    apertura de puerta, plan de armado, sensibilidad…), con su aspecto habitual de Jeedom. Están **ocultos por
+    defecto**: hágalos visibles en la pestaña Comandos del dispositivo para verlos aquí.
 
 Los bloques vacíos no aparecen, ni su título.
 
@@ -236,6 +254,8 @@ El plugin consulta la nube IMOU periódicamente (cron). Hay dos presupuestos **d
   Es un **indicador informativo**: el valor **real** es el del **portal de desarrolladores IMOU**,
   que es la fuente oficial. La API de IMOU no expone el consumo de datos real.
 
+En cuanto al control complementario: la **lista de preajustes PTZ** solo se lee en la sincronización (y tras un guardado desde Jeedom), nunca en la actualización; el **estado** del LED, de la detección de silueta humana o del seguimiento inteligente solo se vuelve a leer (una llamada por estado y por ciclo) si es visible y no está excluido de la actualización; cada **orden** enviada (preajuste, ajuste) cuesta una llamada.
+
 La pantalla de **Salud** del plugin resume la accesibilidad de las cámaras, la cuota de llamadas, la frecuencia regulada y
 la estimación del consumo de datos.
 
@@ -253,6 +273,15 @@ comandos de control y recibe metadatos de estado así como imágenes extraídas 
   miniatura) → es un defecto del plugin o de la instalación, no de la cámara. Consulte el registro `imou`:
   la línea de error indica el archivo y la línea afectados. Adjúntela a su reporte.
 - **Un comando no existe en mi cámara** → la capacidad no está admitida por este modelo. Es normal.
+- **Los comandos LED, detección de silueta humana o seguimiento inteligente no existen** → la cámara no declara la capacidad (normal), o los comandos aún no están creados: vuelva a lanzar **Sincronizar las cámaras IMOU** tras actualizar el plugin. En un grabador multicanal, el LED solo está en el primer canal (cámaras clásicas). Si existen pero no se muestran, están **ocultos por defecto**: marque «Mostrar» en la pestaña Comandos.
+- **El estado LED / detección humana / seguimiento inteligente no se actualiza** → el estado está excluido de la actualización por defecto: hágalo visible y desmarque «Excluir de la actualización automática».
+- **Un ajuste (LED, detección, seguimiento) se envía sin error pero no cambia nada en mi cámara** → el plugin no puede garantizar el efecto en cada modelo: la cámara aceptó la orden (o IMOU la ignoró). Haga clic en **Actualizar** para releer el estado real, compruebe el ajuste en la aplicación IMOU y consulte los logs `imou` (nivel *debug*). Si la orden se rechaza, se muestra el mensaje de fallo (véase «Error: …»).
+- **Un preajuste PTZ no aparece en «Ir al preajuste»** → vuelva a lanzar **Sincronizar las cámaras IMOU**: la lista solo se vuelve a leer en la sincronización y tras un guardado desde Jeedom.
+- **«Ningún preajuste conocido para esta cámara…»** → la lista está vacía: vuelva a lanzar la sincronización, o cree un preajuste en la aplicación IMOU o con «Guardar la posición actual».
+- **«Preajuste desconocido: vuelva a lanzar la sincronización…»** → el preajuste elegido (por ejemplo en un escenario) ya no está en la lista (eliminado o renombrado en la aplicación IMOU). Vuelva a lanzar la sincronización y selecciónelo de nuevo.
+- **«Ya existe un preajuste con este nombre.»** → elija otro nombre para «Guardar la posición actual».
+- **«Se ha alcanzado el número máximo de preajustes…»** → elimine un preajuste en la aplicación IMOU.
+- **«Nombre de preajuste no válido…»** → el nombre debe tener de 1 a 32 caracteres: letras, cifras, espacios o `( ) + - . , ' _`.
 - **La transmisión en vivo no se muestra** → verifique que las **dependencias** del plugin estén instaladas (`ffmpeg`),
   que la cámara esté en línea, y consulte los registros `imou` en nivel *debug*.
 - **El dashboard muestra una línea por comando en lugar del mosaico** → la casilla «Usar el widget estándar
@@ -320,6 +349,7 @@ comandos de control y recibe metadatos de estado así como imágenes extraídas 
 - **Sin nombre comercial del modelo**: solo se muestra el código técnico del modelo (no existe una base de datos
   fiable de correspondencia código → nombre comercial).
 - **Zonas de detección, actualizaciones de firmware, asociación/renombrado del lado IMOU**: no gestionados.
+- **Preajustes PTZ**: un preajuste creado o eliminado en la aplicación IMOU solo aparece (o desaparece) en Jeedom tras una **sincronización**; la lista no se vuelve a leer en cada actualización, para no consumir cuota. **Renombrar o eliminar** un preajuste se hace en la aplicación IMOU, no en Jeedom. Fuera del mosaico (escenario, página Comandos), los caracteres `< > " & ; | #` de un nombre se muestran como equivalentes de ancho completo (por ejemplo `＜` para `<`); el mosaico muestra el nombre tal cual. El funcionamiento en las cámaras IoT «Things» está **por confirmar**: si se rechaza la orden, la lista puede quedar vacía.
 
 ## Desinstalación
 

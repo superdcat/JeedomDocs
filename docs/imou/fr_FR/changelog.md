@@ -6,6 +6,10 @@
 
 # 12/12/2026
 
+- **1.4 — Ajout : préréglages PTZ** : sur les caméras motorisées, « Aller au préréglage » (panneau PTZ de la tuile et scénarios) et « Enregistrer la position actuelle » ; la liste se met à jour à la synchronisation.
+- **1.4 — Ajout : caméras classiques (non IoT)** : commandes de LED de l'appareil, de détection de forme humaine et de suivi intelligent lorsque la caméra les gère (masquées par défaut ; relancer la synchronisation).
+- **1.4 — Ajout : page des équipements** : nouvelle carte « Documentation » qui ouvre la documentation du plugin dans un nouvel onglet.
+- **1.4 — Correctif : documentation en ligne** : les listes s'affichent de nouveau correctement, et la fiche Market renvoie au sujet de présentation du forum.
 - **1.3 — Ajout : annonce des nouvelles versions** : chaque installation ou mise à jour du plugin laisse une ligne dans le centre de messages de Jeedom, avec la version installée et les liens vers les nouveautés et la documentation.
 - **1.3 — Ajout : soutien** : carte « Offre-moi un café » (PayPal) sur la page des équipements, et captures d'écran dans la documentation et sur le Market.
 - **1.3 — Évolution : sécurité** : liste des équipements : le nom des caméras venu du cloud IMOU est désormais affiché sans risque d'injection de code.
