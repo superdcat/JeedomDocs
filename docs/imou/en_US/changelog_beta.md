@@ -2,6 +2,7 @@
 
 # 12/12/2026
 
+- **Released as stable 1.3**
 - **1.2.1 — Documentation: screenshots added to the documentation and the Market page**: "camera wall" panel, tile, equipment list and plugin configuration
 - **1.2.1 — Added**: each new version is announced in the Jeedom message centre, on one line: installed version, links to what's new and to the documentation; "Buy me a coffee" card (PayPal) on the equipment page; camera names safely escaped in the equipment list
 - **Released as stable 1.2**

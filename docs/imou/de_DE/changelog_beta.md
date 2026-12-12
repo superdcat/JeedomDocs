@@ -2,6 +2,7 @@
 
 # 12.12.2026
 
+- **Freigabe als Stable 1.3**
 - **1.2.1 — Dokumentation**: Screenshots in der Dokumentation und auf der Market-Seite ergänzt: Panel „Kamera-Wall", Kachel, Geräteliste und Plugin-Konfiguration
 - **1.2.1 — Neu**: jede neue Version wird im Jeedom-Nachrichtencenter in einer Zeile angekündigt: installierte Version, Links zu den Neuigkeiten und zur Dokumentation; Karte „Spendier mir einen Kaffee“ (PayPal) auf der Geräteseite; Kameranamen in der Geräteliste sicher maskiert
 - **Freigabe als Stable 1.2**

@@ -2,6 +2,7 @@
 
 # 12/12/2026
 
+- **Paso a estable 1.3**
 - **1.2.1 — Documentación**: capturas de pantalla añadidas a la documentación y a la ficha del Market: panel «muro de cámaras», mosaico, lista de equipos y configuración del plugin
 - **1.2.1 — Añadido**: cada nueva versión se anuncia en el centro de mensajes de Jeedom, en una línea: versión instalada, enlaces a las novedades y a la documentación; tarjeta «Invítame a un café» (PayPal) en la página de equipos; nombres de las cámaras escapados de forma segura en la lista de equipos
 - **Paso a estable 1.2**
