@@ -6,6 +6,9 @@
 
 # 12.12.2026
 
+- **1.3 — Neu: Ankündigung neuer Versionen**: Jede Installation oder Aktualisierung des Plugins hinterlässt eine Zeile im Jeedom-Nachrichtencenter, mit der installierten Version und Links zu den Neuigkeiten und zur Dokumentation.
+- **1.3 — Neu: Unterstützung**: Karte „Spendier mir einen Kaffee“ (PayPal) auf der Geräteseite sowie Screenshots in der Dokumentation und im Market.
+- **1.3 — Weiterentwicklung: Sicherheit**: Geräteliste: Die aus der IMOU-Cloud stammenden Kameranamen werden jetzt ohne Risiko einer Code-Einschleusung angezeigt.
 - **1.2 — Neu: Neue Kamerakachel**: Auf dem Dashboard wird jede Kamera in einer übersichtlichen Kachel angezeigt (Online-Status und Akku, anklickbares Bild zum Öffnen des Live-Bilds, Schaltflächen für Kamera, Überwachung und Scheinwerfer, Sirene mit Bestätigung, letzter Alarm, PTZ-Steuerung), mit einer Option zur Rückkehr zur Standardanzeige.
 - **1.2 — Neu: Kamerakachel auf Mobilgeräten**: In der mobilen App und der mobilen Ansicht von Jeedom werden Kameras mit derselben Kachel angezeigt, in voller Breite und per Finger bedienbar (native Sirenenbestätigung, Live-Bild im Vollbild).
 - **1.2 — Neu: Kamera deaktiviert**: Ist eine Kamera im Privatmodus, zeigt der Live-Stream der Kachel „Kamera deaktiviert“ an, statt endlos neu zu versuchen und Kontingent zu verbrauchen, setzt nach der Reaktivierung von selbst fort und bietet eine Schaltfläche „Erneut versuchen“.

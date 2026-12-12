@@ -29,6 +29,8 @@ projecteur/sirène, vision nocturne, réglages d'image, flux live, miniature, re
 
 ## Configuration du plugin
 
+![Configuration du plugin IMOU : identifiants, quota et consommation d'appels](images/imou_screenshot4.png)
+
 1. Activez le plugin (Plugins → Gestion des plugins → IMOU) et laissez Jeedom installer les dépendances.
 2. Dans la configuration du plugin, renseignez :
    - **App ID** : l'identifiant de votre application IMOU ;
@@ -47,6 +49,8 @@ projecteur/sirène, vision nocturne, réglages d'image, flux live, miniature, re
 - **Estimation de la consommation data** : `dataQuotaGo` / `dataBitrateKbps` (voir « Quota & supervision »).
 
 ## Ajout des caméras
+
+![Liste des équipements IMOU après synchronisation](images/imou_screenshot3.png)
 
 - Cliquez sur **Synchroniser les caméras IMOU** : le plugin récupère les caméras du compte et crée **un équipement par
   caméra** (un par canal pour les appareils multi-canaux).
@@ -93,6 +97,8 @@ décochez sa case « Exclure du rafraîchissement automatique » pour activer le
 heure).
 
 ## La tuile caméra (dashboard et mobile)
+
+![Tuile caméra IMOU sur le dashboard](images/imou_screenshot2.png)
 
 Sur le dashboard et sur mobile, chaque caméra s'affiche sous forme d'une **tuile dédiée** (dashboard :
 largeur par défaut de 320 px, une largeur réglée à la main est respectée ; mobile : voir « Sur mobile »). Titre, redimensionnement et mode édition restent ceux de Jeedom.
@@ -211,6 +217,8 @@ deux modes. Sauvegardez : le changement est visible sans vider de cache (sur mob
   d'événement).
 
 ## Le panneau « mur de caméras »
+
+![Panneau « mur de caméras » IMOU](images/imou_screenshot1.png)
 
 Le plugin ajoute une **page dédiée** au menu Jeedom affichant une grille des flux live de vos caméras (avec
 PTZ, sirène, projecteur selon les modèles). Activez-la dans la **gestion du plugin** (case « Afficher le

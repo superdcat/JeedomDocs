@@ -6,6 +6,9 @@
 
 # 12/12/2026
 
+- **1.3 — Added: new version announcement**: each install or update of the plugin leaves one line in the Jeedom message centre, with the installed version and links to what's new and to the documentation.
+- **1.3 — Added: support**: "Buy me a coffee" card (PayPal) on the equipment page, and screenshots in the documentation and on the Market.
+- **1.3 — Change: security**: equipment list: camera names coming from the IMOU cloud are now displayed with no risk of code injection.
 - **1.2 — Added: new camera tile**: on the dashboard, each camera is shown in a tidy tile (online status and battery, clickable image to open the live view, camera, surveillance and spotlight buttons, siren with confirmation, last alarm, PTZ pad), with an option to return to the standard display.
 - **1.2 — Added: camera tile on mobile**: in the mobile app and Jeedom's mobile view, cameras are shown with the same tile, full width and touch-friendly (native siren confirmation, full-screen live view).
 - **1.2 — Added: camera disabled**: when a camera is in privacy mode, the tile's live view shows “Camera disabled” instead of retrying endlessly and consuming quota, resumes on its own when re-enabled and offers a “Retry” button.

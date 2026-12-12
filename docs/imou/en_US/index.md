@@ -29,6 +29,8 @@ spotlight/siren, night vision, image settings, live stream, thumbnail, restart, 
 
 ## Plugin configuration
 
+![IMOU plugin configuration: credentials, quota and API call usage](images/imou_screenshot4.png)
+
 1. Enable the plugin (Plugins → Plugin management → IMOU) and let Jeedom install the dependencies.
 2. In the plugin configuration, fill in:
    - **App ID**: the identifier of your IMOU application;
@@ -47,6 +49,8 @@ spotlight/siren, night vision, image settings, live stream, thumbnail, restart, 
 - **Data consumption estimate**: `dataQuotaGo` / `dataBitrateKbps` (see "Quota & supervision").
 
 ## Adding cameras
+
+![List of IMOU equipment after synchronisation](images/imou_screenshot3.png)
 
 - Click **Synchronize IMOU cameras**: the plugin retrieves the account's cameras and creates **one device per
   camera** (one per channel for multi-channel devices).
@@ -91,6 +95,8 @@ subscription). If you have a cloud subscription: make the **Cloud active** comma
 uncheck its "Exclude from automatic refresh" box to enable monitoring (checked once per hour).
 
 ## The camera tile (dashboard and mobile)
+
+![IMOU camera tile on the dashboard](images/imou_screenshot2.png)
 
 On the dashboard and on mobile, each camera is shown as a **dedicated tile** (dashboard: default width
 of 320 px, a manually set width is respected; mobile: see "On mobile"). Title, resizing and edit mode remain those of Jeedom. Only **visible** commands are
@@ -200,6 +206,8 @@ the change is visible without clearing any cache (on mobile, reload the page).
 - "Updated … ago" keeps ageing as long as no value changes (an unchanged value emits no event).
 
 ## The "camera wall" panel
+
+![IMOU "camera wall" panel](images/imou_screenshot1.png)
 
 The plugin adds a **dedicated page** to the Jeedom menu displaying a grid of live streams from your cameras (with
 PTZ, siren, spotlight depending on the models). Enable it in **plugin management** (checkbox "Display desktop panel"),

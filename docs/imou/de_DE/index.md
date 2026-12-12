@@ -29,6 +29,8 @@ Scheinwerfer/Sirene, Nachtsicht, Bildeinstellungen, Live-Stream, Vorschaubild, N
 
 ## Konfiguration des Plugins
 
+![Konfiguration des IMOU-Plugins: Zugangsdaten, Kontingent und API-Aufrufe](images/imou_screenshot4.png)
+
 1. Aktivieren Sie das Plugin (Plugins → Plugin-Verwaltung → IMOU) und lassen Sie Jeedom die Abhängigkeiten installieren.
 2. Geben Sie in der Plugin-Konfiguration Folgendes ein:
    - **App ID**: die Kennung Ihrer IMOU-Anwendung;
@@ -47,6 +49,8 @@ Scheinwerfer/Sirene, Nachtsicht, Bildeinstellungen, Live-Stream, Vorschaubild, N
 - **Datenschätzung**: `dataQuotaGo` / `dataBitrateKbps` (siehe „Kontingent & Supervision").
 
 ## Kameras hinzufügen
+
+![Liste der IMOU-Geräte nach der Synchronisation](images/imou_screenshot3.png)
 
 - Klicken Sie auf **IMOU-Kameras synchronisieren**: Das Plugin ruft die Kameras des Kontos ab und erstellt **ein Gerät pro
   Kamera** (eines pro Kanal bei Mehrkanalgeräten).
@@ -90,6 +94,8 @@ kein Abonnement). Wenn Sie ein Cloud-Abonnement haben: Machen Sie den Befehl **C
 deaktivieren Sie dessen Kontrollkästchen „Vom automatischen Aktualisieren ausschließen", um die Überwachung zu aktivieren (einmal pro Stunde geprüft).
 
 ## Die Kamerakachel (Dashboard und Mobil)
+
+![IMOU-Kamerakachel im Dashboard](images/imou_screenshot2.png)
 
 Im Dashboard und auf Mobilgeräten wird jede Kamera als **eigene Kachel** angezeigt (Dashboard:
 Standardbreite 320 px, eine manuell eingestellte Breite wird beibehalten; Mobil: siehe „Auf Mobilgeräten"). Titel, Größenänderung und Bearbeitungsmodus bleiben die von Jeedom.
@@ -214,6 +220,8 @@ Mobilgeräten laden Sie die Seite neu).
   Ereignis aus).
 
 ## Das „Kamera-Wall"-Panel
+
+![IMOU-Panel „Kamera-Wall"](images/imou_screenshot1.png)
 
 Das Plugin fügt dem Jeedom-Menü eine **eigene Seite** hinzu, die ein Raster der Live-Streams Ihrer Kameras anzeigt (mit
 PTZ, Sirene, Scheinwerfer je nach Modell). Aktivieren Sie es in der **Plugin-Verwaltung** (Kontrollkästchen „Desktop-Panel anzeigen"),

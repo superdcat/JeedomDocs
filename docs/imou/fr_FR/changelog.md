@@ -6,6 +6,9 @@
 
 # 12/12/2026
 
+- **1.3 — Ajout : annonce des nouvelles versions** : chaque installation ou mise à jour du plugin laisse une ligne dans le centre de messages de Jeedom, avec la version installée et les liens vers les nouveautés et la documentation.
+- **1.3 — Ajout : soutien** : carte « Offre-moi un café » (PayPal) sur la page des équipements, et captures d'écran dans la documentation et sur le Market.
+- **1.3 — Évolution : sécurité** : liste des équipements : le nom des caméras venu du cloud IMOU est désormais affiché sans risque d'injection de code.
 - **1.2 — Ajout : nouvelle tuile caméra** : sur le dashboard, chaque caméra s'affiche dans une tuile ordonnée (état en ligne et batterie, image cliquable pour ouvrir le direct, boutons caméra, surveillance et projecteur, sirène avec confirmation, dernière alarme, pavé PTZ), avec une option pour revenir à l'affichage standard.
 - **1.2 — Ajout : tuile caméra sur mobile** : dans l'application mobile et la vue mobile de Jeedom, les caméras s'affichent avec la même tuile, en pleine largeur et utilisable au doigt (confirmation native de la sirène, direct en plein écran).
 - **1.2 — Ajout : caméra désactivée** : quand une caméra est en mode privé, le direct de la tuile affiche « Caméra désactivée » au lieu de retenter en boucle et de consommer du quota, reprend seul à la réactivation et propose un bouton « Réessayer ».

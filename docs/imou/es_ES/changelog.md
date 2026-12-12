@@ -6,6 +6,9 @@
 
 # 12/12/2026
 
+- **1.3 — Añadido: anuncio de nuevas versiones**: cada instalación o actualización del plugin deja una línea en el centro de mensajes de Jeedom, con la versión instalada y enlaces a las novedades y a la documentación.
+- **1.3 — Añadido: apoyo**: tarjeta «Invítame a un café» (PayPal) en la página de equipos, y capturas de pantalla en la documentación y en el Market.
+- **1.3 — Evolución: seguridad**: lista de equipos: los nombres de las cámaras procedentes de la nube IMOU se muestran ahora sin riesgo de inyección de código.
 - **1.2 — Añadido: nuevo mosaico de cámara**: en el dashboard, cada cámara se muestra en un mosaico ordenado (estado en línea y batería, imagen clicable para abrir el directo, botones de cámara, vigilancia y foco, sirena con confirmación, última alarma, mando PTZ), con una opción para volver a la visualización estándar.
 - **1.2 — Añadido: mosaico de cámara en móvil**: en la aplicación móvil y la vista móvil de Jeedom, las cámaras se muestran con el mismo mosaico, a ancho completo y utilizable con el dedo (confirmación nativa de la sirena, directo a pantalla completa).
 - **1.2 — Añadido: cámara desactivada**: cuando una cámara está en modo privado, el directo del mosaico muestra «Cámara desactivada» en lugar de reintentar sin fin y consumir cuota, se reanuda solo al reactivarla y ofrece un botón «Reintentar».

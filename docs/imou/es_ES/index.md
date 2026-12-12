@@ -30,6 +30,8 @@ foco/sirena, visión nocturna, ajustes de imagen, transmisión en vivo, miniatur
 
 ## Configuración del plugin
 
+![Configuración del plugin IMOU: credenciales, cuota y consumo de llamadas](images/imou_screenshot4.png)
+
 1. Active el plugin (Plugins → Gestión de plugins → IMOU) y deje que Jeedom instale las dependencias.
 2. En la configuración del plugin, introduzca:
    - **App ID**: el identificador de su aplicación IMOU;
@@ -48,6 +50,8 @@ foco/sirena, visión nocturna, ajustes de imagen, transmisión en vivo, miniatur
 - **Estimación del consumo de datos**: `dataQuotaGo` / `dataBitrateKbps` (véase «Cuota y supervisión»).
 
 ## Añadir cámaras
+
+![Lista de equipos IMOU tras la sincronización](images/imou_screenshot3.png)
 
 - Haga clic en **Sincronizar las cámaras IMOU**: el plugin recupera las cámaras de la cuenta y crea **un equipo por
   cámara** (uno por canal para los dispositivos multicanal).
@@ -93,6 +97,8 @@ abono). Si tiene un abono cloud: haga visible el comando **Cloud activo** y
 desmarque su casilla «Excluir de la actualización automática» para activar el seguimiento (comprobado una vez por hora).
 
 ## El mosaico de cámara (dashboard y móvil)
+
+![Mosaico de cámara IMOU en el dashboard](images/imou_screenshot2.png)
 
 En el dashboard y en móvil, cada cámara se muestra como un **mosaico dedicado** (dashboard: ancho por
 defecto de 320 px, un ancho ajustado a mano se respeta; móvil: véase «En móvil»). El título, el cambio de tamaño y el modo de edición siguen siendo los de Jeedom.
@@ -209,6 +215,8 @@ modos. Guarde: el cambio es visible sin vaciar la caché (en móvil, recargue la
 - «Actualizado hace…» envejece mientras no cambie ningún valor (un valor sin cambios no emite evento).
 
 ## El panel «muro de cámaras»
+
+![Panel «muro de cámaras» IMOU](images/imou_screenshot1.png)
 
 El plugin añade una **página dedicada** al menú de Jeedom que muestra una cuadrícula de las transmisiones en vivo de sus cámaras (con
 PTZ, sirena, foco según los modelos). Actívela en la **gestión del plugin** (casilla «Mostrar panel desktop»),
