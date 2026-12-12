@@ -2,6 +2,7 @@
 
 # 12/12/2026
 
+- **Passage en stable 1.4**
 - **1.3.5 — Ajout** : carte « Documentation » en haut de la page des équipements, à côté de « Configuration » : elle ouvre la documentation du plugin dans un nouvel onglet.
 - **1.3.4 — Documentation** : exemple de scénario (caméra allumée, détection humaine activée, orientation sur un préréglage), coût en quota des préréglages et des réglages LED, détection humaine et suivi intelligent, place de ces commandes dans la tuile et nouvelles entrées de dépannage <!-- UC599 -->
 - **1.3.3 — Documentation** : préréglages PTZ décrits dans la liste des commandes disponibles, la tuile caméra, le dépannage et les limites connues <!-- UC502 -->
