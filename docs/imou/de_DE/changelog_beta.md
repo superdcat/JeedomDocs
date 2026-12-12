@@ -2,6 +2,8 @@
 
 # 12.12.2026
 
+- **1.2.1 — Dokumentation**: Screenshots in der Dokumentation und auf der Market-Seite ergänzt: Panel „Kamera-Wall", Kachel, Geräteliste und Plugin-Konfiguration
+- **1.2.1 — Neu**: jede neue Version wird im Jeedom-Nachrichtencenter in einer Zeile angekündigt: installierte Version, Links zu den Neuigkeiten und zur Dokumentation; Karte „Spendier mir einen Kaffee“ (PayPal) auf der Geräteseite; Kameranamen in der Geräteliste sicher maskiert
 - **Freigabe als Stable 1.2**
 - **1.1.13 — Dokumentation**: Dokumentation der Live-Ansicht bei deaktivierter Kamera (Privatmodus): Anzeige, automatische Fortsetzung und Schaltfläche „Erneut versuchen“. <!-- UC103 -->
 - **1.1.13 — Neu**: Wenn eine Kamera deaktiviert ist (Privatmodus), zeigt die Live-Ansicht der Kachel „Kamera deaktiviert“ an, statt endlos neue Versuche zu starten (und Kontingent zu verbrauchen), setzt nach der Reaktivierung von selbst fort und bietet eine Schaltfläche „Erneut versuchen“. <!-- UC103 -->

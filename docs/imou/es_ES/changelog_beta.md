@@ -2,6 +2,8 @@
 
 # 12/12/2026
 
+- **1.2.1 — Documentación**: capturas de pantalla añadidas a la documentación y a la ficha del Market: panel «muro de cámaras», mosaico, lista de equipos y configuración del plugin
+- **1.2.1 — Añadido**: cada nueva versión se anuncia en el centro de mensajes de Jeedom, en una línea: versión instalada, enlaces a las novedades y a la documentación; tarjeta «Invítame a un café» (PayPal) en la página de equipos; nombres de las cámaras escapados de forma segura en la lista de equipos
 - **Paso a estable 1.2**
 - **1.1.13 — Documentación**: documentación del directo cuando la cámara está desactivada (modo privado): visualización, reanudación automática y botón «Reintentar». <!-- UC103 -->
 - **1.1.13 — Añadido**: cuando una cámara está desactivada (modo privado), el directo del mosaico muestra «Cámara desactivada» en lugar de reintentar sin fin (y consumir cuota), se reanuda solo en cuanto se reactiva la cámara y ofrece un botón «Reintentar». <!-- UC103 -->

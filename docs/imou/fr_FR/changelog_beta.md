@@ -2,6 +2,8 @@
 
 # 12/12/2026
 
+- **1.2.1 — Documentation** : captures d'écran ajoutées à la documentation et à la fiche Market : panneau « mur de caméras », tuile, liste des équipements et configuration du plugin
+- **1.2.1 — Ajout** : annonce de chaque nouvelle version dans le centre de messages de Jeedom, sur une ligne : version installée, liens vers les nouveautés et la documentation ; carte « Offre-moi un café » (PayPal) sur la page des équipements ; nom des caméras protégé à l'affichage dans la liste des équipements
 - **Passage en stable 1.2**
 - **1.1.13 — Documentation** : documentation du direct quand la caméra est désactivée (mode privé) : affichage, reprise automatique et bouton « Réessayer ». <!-- UC103 -->
 - **1.1.13 — Ajout** : quand une caméra est désactivée (mode privé), le direct de la tuile affiche « Caméra désactivée » au lieu de retenter en boucle (et de consommer du quota), reprend seul dès la réactivation et propose un bouton « Réessayer ». <!-- UC103 -->

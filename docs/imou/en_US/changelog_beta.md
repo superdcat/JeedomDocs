@@ -2,6 +2,8 @@
 
 # 12/12/2026
 
+- **1.2.1 — Documentation: screenshots added to the documentation and the Market page**: "camera wall" panel, tile, equipment list and plugin configuration
+- **1.2.1 — Added**: each new version is announced in the Jeedom message centre, on one line: installed version, links to what's new and to the documentation; "Buy me a coffee" card (PayPal) on the equipment page; camera names safely escaped in the equipment list
 - **Released as stable 1.2**
 - **1.1.13 — Documentation**: documentation of the live view when the camera is disabled (privacy mode): display, automatic resume and “Retry” button. <!-- UC103 -->
 - **1.1.13 — Added**: when a camera is disabled (privacy mode), the tile's live view shows “Camera disabled” instead of retrying endlessly (and consuming quota), resumes on its own as soon as the camera is re-enabled, and offers a “Retry” button. <!-- UC103 -->
