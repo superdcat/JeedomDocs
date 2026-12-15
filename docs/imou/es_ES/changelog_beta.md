@@ -1,5 +1,9 @@
 # Changelog plugin Imou - beta
 
+# 15/12/2026
+
+- **1.4.1 — Evolución**: la descripción emergente de la tarjeta «Invítame a un café» invita a indicar el nombre del plugin en la nota del pago de PayPal.
+
 # 12/12/2026
 
 - **Paso a estable 1.4**

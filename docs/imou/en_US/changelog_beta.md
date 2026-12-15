@@ -1,5 +1,9 @@
 # Changelog plugin Imou - beta
 
+# 12/15/2026
+
+- **1.4.1 — Change**: the tooltip of the “Buy me a coffee” card asks you to mention the plugin name in the PayPal payment note.
+
 # 12/12/2026
 
 - **Released as stable 1.4**
