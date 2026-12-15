@@ -2,6 +2,15 @@
 
 # 12/15/2026
 
+- **0.68.5 — Documentation: functions by proxy**: a new prerequisites section shows, function by function, whether it needs wimaha 2.3.0, wimaha 2.4.0 or later, or the fork proxy, and the command and troubleshooting pages have been updated accordingly <!-- UC113 -->
+- **0.68.5 — Added: wimaha 2.4.0 and later functions**: with the official wimaha proxy in version 2.4.0 or later, the temperature setpoints, opening the rear trunk and the frunk, the charge schedule and the driving information (odometer, gear, speed, power) work without the fork, from the cycle that follows the version detection; with wimaha 2.5.0, a full queue is reported as a timeout <!-- UC113 -->
+- **0.68.4 — Documentation: fork action badges**: the documentation describes the "Function unavailable" and "Insufficient role" badges of the actions that require the fork proxy, in the key role, charge schedule and troubleshooting sections <!-- UC112 -->
+- **0.68.4 — Added: fork action badges**: in the Commands tab, the actions that require the fork proxy (temperature setpoints, seat and steering wheel heating, max defrost, climate keeper, trunks, charge schedule) now show the "Function unavailable" badge when your proxy does not support them, and the "Insufficient role" badge for those that need an Owner key, like the other actions <!-- UC112 -->
+- **0.68.3 — Fix: lock file security**: a lock file replaced by a symbolic link no longer makes its target writable by every user of the system
+- **0.68.2 — Documentation: official forum topic**: the documentation and the plugin page now point to the Tesla BLE presentation topic on the Jeedom community forum, to ask a question or report a problem
+- **0.68.1 — Added: equipment page cards**: "Documentation" opens the plugin documentation in a new tab and "Buy me a coffee" lets you support the author via PayPal
+- **0.68.1 — Added: new version notice**: each installation or update of the plugin is announced on one line in the Jeedom message center, with the installed version and links to what's new and to the documentation
+- **0.68.1 — Fix: vehicle list**: a vehicle name is now escaped in the list on the equipment page, so a name containing HTML code can no longer run there
 - **Released as stable 0.68**
 - **0.68 — Fix: installation security**: the plugin_info/configuration.txt file, a working copy of the configuration page, is no longer shipped and is removed from existing installations
 

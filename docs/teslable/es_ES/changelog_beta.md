@@ -2,6 +2,15 @@
 
 # 15/12/2026
 
+- **0.68.5 — Documentación: funciones según el proxy**: una nueva sección de requisitos indica, función por función, si necesita wimaha 2.3.0, wimaha 2.4.0 o posterior, o el proxy del fork, y las páginas de comandos y de solución de problemas se han actualizado en consecuencia <!-- UC113 -->
+- **0.68.5 — Añadido: funciones de wimaha 2.4.0 y posteriores**: con el proxy oficial wimaha en la versión 2.4.0 o posterior, las consignas de temperatura, la apertura del maletero trasero y del delantero, la programación de carga y la información de conducción (kilometraje, marcha, velocidad, potencia) funcionan sin el fork, desde el ciclo que sigue a la detección de la versión; con wimaha 2.5.0, una cola llena se indica como tiempo de espera agotado <!-- UC113 -->
+- **0.68.4 — Documentación: insignias de las acciones del fork**: la documentación describe las insignias «Función no disponible» y «Rol insuficiente» de las acciones que requieren el proxy del fork, en las secciones rol de la clave, programación de carga y resolución de problemas <!-- UC112 -->
+- **0.68.4 — Añadido: insignias de las acciones del fork**: en la pestaña Comandos, las acciones que requieren el proxy del fork (consignas de temperatura, calefacción de asientos y volante, desescarchado máximo, mantenimiento de clima, maleteros, programación de carga) muestran ahora la insignia «Función no disponible» cuando su proxy no las admite, y la insignia «Rol insuficiente» para las que requieren una clave Owner, como las demás acciones <!-- UC112 -->
+- **0.68.3 — Corrección: seguridad de los archivos de bloqueo**: un archivo de bloqueo sustituido por un enlace simbólico ya no hace que su destino sea modificable por todos los usuarios del sistema
+- **0.68.2 — Documentación: tema oficial del foro**: la documentación y la ficha del plugin remiten ahora al tema de presentación de Tesla BLE en el foro de la comunidad Jeedom, para hacer una pregunta o señalar un problema
+- **0.68.1 — Añadido: tarjetas de la página de dispositivos**: «Documentación» abre la documentación del plugin en una pestaña nueva e «Invítame a un café» permite apoyar al autor a través de PayPal
+- **0.68.1 — Añadido: aviso de nuevas versiones**: cada instalación o actualización del plugin se anuncia en una línea del centro de mensajes de Jeedom, con la versión instalada y enlaces a las novedades y a la documentación
+- **0.68.1 — Corrección: lista de vehículos**: el nombre de un vehículo ahora se escapa en la lista de la página de dispositivos, un nombre con código HTML ya no puede ejecutarse allí
 - **Paso a estable 0.68**
 - **0.68 — Corrección: seguridad de la instalación**: el archivo plugin_info/configuration.txt, copia de trabajo de la página de configuración, ya no se distribuye y se elimina de las instalaciones existentes
 

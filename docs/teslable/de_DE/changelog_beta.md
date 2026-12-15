@@ -2,6 +2,15 @@
 
 # 15.12.2026
 
+- **0.68.5 — Dokumentation: Funktionen je nach Proxy**: ein neuer Abschnitt der Voraussetzungen zeigt Funktion für Funktion, ob sie wimaha 2.3.0, wimaha ab 2.4.0 oder den Fork-Proxy benötigt, und die Seiten zu Befehlen und Fehlerbehebung wurden entsprechend aktualisiert <!-- UC113 -->
+- **0.68.5 — Neu: Funktionen ab wimaha 2.4.0**: mit dem offiziellen wimaha-Proxy ab Version 2.4.0 funktionieren die Temperatur-Sollwerte, das Öffnen des Kofferraums und des Frunks, der Ladeplan und die Fahrinformationen (Kilometerstand, Gang, Geschwindigkeit, Leistung) ohne den Fork, ab dem Zyklus nach der Erkennung der Version; mit wimaha 2.5.0 wird eine volle Warteschlange als Zeitüberschreitung gemeldet <!-- UC113 -->
+- **0.68.4 — Dokumentation: Badges der Fork-Aktionen**: Die Dokumentation beschreibt die Badges „Funktion nicht verfügbar“ und „Unzureichende Rolle“ der Aktionen, die den Proxy des Forks erfordern, in den Abschnitten Schlüsselrolle, Ladeplanung und Fehlerbehebung <!-- UC112 -->
+- **0.68.4 — Neu: Badges der Fork-Aktionen**: Im Reiter Befehle tragen die Aktionen, die den Proxy des Forks erfordern (Temperatursollwerte, Sitz- und Lenkradheizung, maximales Enteisen, Klimaerhaltung, Kofferräume, Ladeplanung), jetzt das Badge „Funktion nicht verfügbar“, wenn Ihr Proxy sie nicht unterstützt, und das Badge „Unzureichende Rolle“ für diejenigen, die einen Owner-Schlüssel erfordern, wie die anderen Aktionen <!-- UC112 -->
+- **0.68.3 — Korrektur: Sicherheit der Sperrdateien**: Eine durch einen symbolischen Link ersetzte Sperrdatei macht ihr Ziel nicht mehr für alle Benutzer des Systems beschreibbar
+- **0.68.2 — Dokumentation: offizielles Forumsthema**: Die Dokumentation und die Plugin-Seite verweisen jetzt auf das Vorstellungsthema von Tesla BLE im Forum der Jeedom-Community, um eine Frage zu stellen oder einen Fehler zu melden
+- **0.68.1 — Neu: Karten der Geräteseite**: „Dokumentation“ öffnet die Dokumentation des Plugins in einem neuen Tab und „Spendier mir einen Kaffee“ ermöglicht es, den Autor über PayPal zu unterstützen
+- **0.68.1 — Neu: Hinweis auf neue Versionen**: Jede Installation oder Aktualisierung des Plugins wird in einer Zeile im Nachrichtencenter von Jeedom angekündigt, mit der installierten Version und Links zu den Neuerungen und zur Dokumentation
+- **0.68.1 — Korrektur: Fahrzeugliste**: Der Name eines Fahrzeugs wird in der Liste der Geräteseite jetzt maskiert, ein Name mit HTML-Code kann dort nicht mehr ausgeführt werden
 - **Freigabe als Stable 0.68**
 - **0.68 — Korrektur: Sicherheit der Installation**: Die Datei plugin_info/configuration.txt, eine Arbeitskopie der Konfigurationsseite, wird nicht mehr ausgeliefert und aus bestehenden Installationen entfernt
 
