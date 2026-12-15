@@ -2,9 +2,6 @@
 
 # 15.12.2026
 
-- **0.68.1 — Neu: Karten der Geräteseite**: „Dokumentation“ öffnet die Dokumentation des Plugins in einem neuen Tab und „Spendier mir einen Kaffee“ ermöglicht es, den Autor über PayPal zu unterstützen
-- **0.68.1 — Neu: Hinweis auf neue Versionen**: Jede Installation oder Aktualisierung des Plugins wird in einer Zeile im Nachrichtencenter von Jeedom angekündigt, mit der installierten Version und Links zu den Neuerungen und zur Dokumentation
-- **0.68.1 — Korrektur: Fahrzeugliste**: Der Name eines Fahrzeugs wird in der Liste der Geräteseite jetzt maskiert, ein Name mit HTML-Code kann dort nicht mehr ausgeführt werden
 - **Freigabe als Stable 0.68**
 - **0.68 — Korrektur: Sicherheit der Installation**: Die Datei plugin_info/configuration.txt, eine Arbeitskopie der Konfigurationsseite, wird nicht mehr ausgeliefert und aus bestehenden Installationen entfernt
 

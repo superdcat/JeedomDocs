@@ -2,9 +2,6 @@
 
 # 12/15/2026
 
-- **0.68.1 — Added: equipment page cards**: "Documentation" opens the plugin documentation in a new tab and "Buy me a coffee" lets you support the author via PayPal
-- **0.68.1 — Added: new version notice**: each installation or update of the plugin is announced on one line in the Jeedom message center, with the installed version and links to what's new and to the documentation
-- **0.68.1 — Fix: vehicle list**: a vehicle name is now escaped in the list on the equipment page, so a name containing HTML code can no longer run there
 - **Released as stable 0.68**
 - **0.68 — Fix: installation security**: the plugin_info/configuration.txt file, a working copy of the configuration page, is no longer shipped and is removed from existing installations
 

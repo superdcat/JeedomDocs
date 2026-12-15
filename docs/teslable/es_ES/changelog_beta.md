@@ -2,9 +2,6 @@
 
 # 15/12/2026
 
-- **0.68.1 — Añadido: tarjetas de la página de dispositivos**: «Documentación» abre la documentación del plugin en una pestaña nueva e «Invítame a un café» permite apoyar al autor a través de PayPal
-- **0.68.1 — Añadido: aviso de nuevas versiones**: cada instalación o actualización del plugin se anuncia en una línea del centro de mensajes de Jeedom, con la versión instalada y enlaces a las novedades y a la documentación
-- **0.68.1 — Corrección: lista de vehículos**: el nombre de un vehículo ahora se escapa en la lista de la página de dispositivos, un nombre con código HTML ya no puede ejecutarse allí
 - **Paso a estable 0.68**
 - **0.68 — Corrección: seguridad de la instalación**: el archivo plugin_info/configuration.txt, copia de trabajo de la página de configuración, ya no se distribuye y se elimina de las instalaciones existentes
 

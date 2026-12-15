@@ -1417,9 +1417,9 @@ The plugin is published on the Jeedom Market in two versions: the **stable** one
 
 ### Reading the changelog
 
-The [changelog](changelog.md) is **single**: it serves both the stable and the beta. Entries are dated, the most recent at the top, and prefixed with **Added**, **Fix**, **Change** or **Documentation**.
+There are two changelogs: the [stable](changelog.md) one summarises each stable version (X.Y); the [beta](changelog_beta.md) one details each beta version (X.Y.n). Entries are dated, the most recent at the top, preceded by their version and prefixed with **Added**, **Fix**, **Change** or **Documentation**.
 
-It is published before the stable version: a recent entry may describe a new feature that is only available in beta for now. A plugin update with no changelog entry only concerns documentation, a translation or text.
+The beta changelog also describes new features that are only available in beta for now: the line "Released as stable X.Y" separates what is already in the stable. A plugin update with no changelog entry only concerns documentation, a translation or text.
 
 ### Available languages
 

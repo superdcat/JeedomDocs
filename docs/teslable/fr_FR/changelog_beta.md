@@ -2,9 +2,6 @@
 
 # 15/12/2026
 
-- **0.68.1 — Ajout : cartes de la page des équipements** : « Documentation » ouvre la documentation du plugin dans un nouvel onglet et « Offre-moi un café » permet de soutenir l'auteur via PayPal
-- **0.68.1 — Ajout : annonce des nouvelles versions** : chaque installation ou mise à jour du plugin est annoncée sur une ligne du centre de messages de Jeedom, avec la version installée et des liens vers les nouveautés et la documentation
-- **0.68.1 — Correctif : liste des véhicules** : le nom d'un véhicule est désormais échappé dans la liste de la page des équipements, un nom contenant du code HTML ne peut plus s'y exécuter
 - **Passage en stable 0.68**
 - **0.68 — Correctif : sécurité de l'installation** : le fichier plugin_info/configuration.txt, copie de travail de la page de configuration, n'est plus livré et il est supprimé des installations existantes
 
