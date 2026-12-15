@@ -1,5 +1,9 @@
 # Changelog plugin Badger Fork - beta
 
+# 15/12/2026
+
+- **0.28.4 — Évolution** : la carte « Documentation » de la page des équipements suit désormais l'adresse de documentation déclarée par le plugin et s'ouvre dans un nouvel onglet ; l'explication au survol de la carte « Offre-moi un café » invite à préciser le nom du plugin dans la note du paiement PayPal
+
 # 12/12/2026
 
 - **0.28.3 — Ajout** : chaque nouvelle version du plugin est annoncée une fois dans le centre de messages de Jeedom, sur une ligne : version installée, liens vers les nouveautés, la documentation et le forum ; une simple réactivation du plugin ne la répète pas. La page des équipements gagne aussi une carte « Offre-moi un café », à côté de « Documentation », pour soutenir l'auteur via PayPal.
