@@ -1,7 +1,13 @@
 # Changelog plugin Stellantis Cars - beta
 
+# 15/12/2026
+
+- **1.1.14 — Evolución: apoyo**: el texto al pasar el ratón sobre la tarjeta «Invítame a un café» invita a indicar el nombre del plugin en la nota del pago de PayPal.
+- **1.1.13 — Añadido: documentación**: una tarjeta «Documentación» en la parte superior de la página de equipos, entre «Configuración» e «Invítame a un café», abre la documentación del plugin en una nueva pestaña.
+
 # 11/12/2026
 
+- **1.1.12 — Evolución: apoyo**: el botón de PayPal pasa de la configuración del plugin a una tarjeta «Invítame a un café» en la parte superior de la página de equipos, junto a «Configuración».
 - **1.1.11 — Corrección: mosaico del vehículo**: en Jeedom 4.4.7 y 4.4.8, cuando el mosaico no podía mostrarse, podía reaparecer la versión antigua del mosaico en lugar del widget estándar.
 - **1.1.11 — Corrección: seguridad**: el nombre de los vehículos se muestra ahora de forma segura en la lista de equipos de la página del plugin.
 - **1.1.11 — Añadido: actualizaciones**: tras cada instalación o actualización, un mensaje en el centro de mensajes indica la nueva versión con enlaces a las novedades, la documentación y el foro; la página de configuración también ofrece apoyar el plugin con PayPal.

@@ -1,7 +1,13 @@
 # Changelog plugin Stellantis Cars - beta
 
+# 15/12/2026
+
+- **1.1.14 — Évolution : soutien** : l'explication au survol de la carte « Offre-moi un café » invite à préciser le nom du plugin dans la note du paiement PayPal.
+- **1.1.13 — Ajout : documentation** : une carte « Documentation » en haut de la page des équipements, entre « Configuration » et « Offre-moi un café », ouvre la documentation du plugin dans un nouvel onglet.
+
 # 11/12/2026
 
+- **1.1.12 — Évolution : soutien** : le bouton PayPal quitte la configuration du plugin pour une carte « Offre-moi un café » en haut de la page des équipements, à côté de « Configuration ».
 - **1.1.11 — Correctif : tuile du véhicule** : sur les versions 4.4.7 et 4.4.8 de Jeedom, si la tuile ne pouvait pas s'afficher, l'ancienne version de la tuile pouvait réapparaître au lieu du widget standard.
 - **1.1.11 — Correctif : sécurité** : le nom des véhicules est désormais affiché de façon sûre dans la liste des équipements de la page du plugin.
 - **1.1.11 — Ajout : mises à jour** : après chaque installation ou mise à jour, un message dans le centre de messages indique la nouvelle version avec des liens vers les nouveautés, la documentation et le forum ; la page de configuration propose aussi de soutenir le plugin via PayPal.

@@ -1,7 +1,13 @@
 # Changelog plugin Stellantis Cars - beta
 
+# 12/15/2026
+
+- **1.1.14 — Change: support**: the hover text of the “Buy me a coffee” card asks you to mention the plugin name in the PayPal payment note.
+- **1.1.13 — Added: documentation**: a “Documentation” card at the top of the equipment page, between “Configuration” and “Buy me a coffee”, opens the plugin documentation in a new tab.
+
 # 12/11/2026
 
+- **1.1.12 — Change: support**: the PayPal button moves from the plugin configuration to a "Buy me a coffee" card at the top of the equipment page, next to "Configuration".
 - **1.1.11 — Fix: vehicle tile**: on Jeedom 4.4.7 and 4.4.8, when the tile could not be displayed, the old version of the tile could reappear instead of the standard widget.
 - **1.1.11 — Fix: security**: vehicle names are now displayed safely in the equipment list of the plugin page.
 - **1.1.11 — Added: updates**: after each installation or update, a message in the message centre shows the new version with links to what's new, the documentation and the forum; the configuration page also offers to support the plugin via PayPal.

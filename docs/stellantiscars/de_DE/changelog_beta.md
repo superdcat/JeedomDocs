@@ -1,7 +1,13 @@
 # Changelog plugin Stellantis Cars - beta
 
+# 15.12.2026
+
+- **1.1.14 — Weiterentwicklung: Unterstützung**: Der Hinweistext der Karte „Spendier mir einen Kaffee“ bittet darum, den Namen des Plugins in der PayPal-Zahlungsnotiz anzugeben.
+- **1.1.13 — Neu: Dokumentation**: Eine Karte „Dokumentation“ oben auf der Geräteseite, zwischen „Konfiguration“ und „Spendier mir einen Kaffee“, öffnet die Dokumentation des Plugins in einem neuen Tab.
+
 # 11.12.2026
 
+- **1.1.12 — Weiterentwicklung: Unterstützung**: Der PayPal-Button wandert aus der Plugin-Konfiguration auf eine Karte „Spendier mir einen Kaffee“ oben auf der Geräteseite, neben „Konfiguration“.
 - **1.1.11 — Korrektur: Fahrzeugkachel**: Unter Jeedom 4.4.7 und 4.4.8 konnte, wenn die Kachel nicht angezeigt werden konnte, die alte Version der Kachel statt des Standard-Widgets erscheinen.
 - **1.1.11 — Korrektur: Sicherheit**: Fahrzeugnamen werden jetzt in der Geräteliste der Plugin-Seite sicher angezeigt.
 - **1.1.11 — Neu: Aktualisierungen**: Nach jeder Installation oder Aktualisierung zeigt eine Nachricht im Nachrichtencenter die neue Version mit Links zu den Neuerungen, der Dokumentation und dem Forum; die Konfigurationsseite bietet außerdem an, das Plugin über PayPal zu unterstützen.
