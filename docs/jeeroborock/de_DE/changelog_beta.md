@@ -1,5 +1,9 @@
 # Changelog JeeRoborock - beta
 
+# 15.12.2026
+
+- **1.1.2 — Neu**: auf der Geräteseite erscheint neben „Konfiguration“ eine Karte „Dokumentation“, die die Dokumentation des Plugins in einem neuen Tab öffnet; der Hinweis der Karte „Spendier mir einen Kaffee“ bittet darum, den Namen des Plugins in der PayPal-Zahlungsnotiz anzugeben
+
 # 11.12.2026
 
 - **1.1.1 — Dokumentation**: Dokumentation der Liste „Fehlerverlauf“ der Kachel <!-- UC72 -->

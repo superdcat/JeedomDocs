@@ -1,5 +1,9 @@
 # Changelog JeeRoborock - beta
 
+# 15/12/2026
+
+- **1.1.2 — Ajout** : une carte « Documentation » apparaît à côté de « Configuration » sur la page des équipements et ouvre la documentation du plugin dans un nouvel onglet ; l'explication de la carte « Offre-moi un café » invite à préciser le nom du plugin dans la note du paiement PayPal
+
 # 11/12/2026
 
 - **1.1.1 — Documentation** : documentation de la liste « Historique des erreurs » de la tuile <!-- UC72 -->

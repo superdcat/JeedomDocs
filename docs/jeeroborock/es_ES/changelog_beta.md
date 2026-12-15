@@ -1,5 +1,9 @@
 # Changelog JeeRoborock - beta
 
+# 15/12/2026
+
+- **1.1.2 — Añadido**: una tarjeta «Documentación» aparece junto a «Configuración» en la página de equipos y abre la documentación del plugin en una nueva pestaña; la explicación de la tarjeta «Invítame a un café» pide indicar el nombre del plugin en la nota del pago de PayPal
+
 # 11/12/2026
 
 - **1.1.1 — Documentación**: documentación de la lista «Historial de errores» del mosaico <!-- UC72 -->

@@ -1,5 +1,9 @@
 # JeeRoborock Changelog - beta
 
+# 12/15/2026
+
+- **1.1.2 — Added**: a “Documentation” card now appears next to “Configuration” on the devices page and opens the plugin documentation in a new tab; the “Buy me a coffee” card's tooltip asks you to mention the plugin's name in the PayPal payment note
+
 # 12/11/2026
 
 - **1.1.1 — Documentation**: documentation of the tile's "Error history" list <!-- UC72 -->
