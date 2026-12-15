@@ -1,5 +1,9 @@
 # Changelog plugin SmartClim - beta
 
+# 15/12/2026
+
+- **1.1.1 — Ajout : page des équipements** : nouvelle carte « Documentation » qui ouvre la documentation du plugin dans un nouvel onglet ; l'infobulle « Offre-moi un café » invite à préciser le nom du plugin dans la note du paiement.
+
 # 12/12/2026
 
 - **Passage en stable 1.1**
