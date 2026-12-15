@@ -1,0 +1,35 @@
+{#-
+  En-tete des pages d'un plugin : fil d'Ariane, lien vers la fiche Market et
+  onglets Documentation / Changelog (puis Stable / Beta sur les changelogs).
+  Les donnees viennent de hooks/plugin_pages.py (variable 'jeedom_plugin').
+-#}
+{% set p = jeedom_plugin %}
+{% set l = p.labels %}
+{% set changelog = p.changelog or p.beta %}
+<div class="jd-head jd-head--{{ p.kind }}">
+  <nav class="jd-crumbs" aria-label="breadcrumb">
+    <a href="{{ nav.homepage.url | url }}">{{ l.home }}</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ p.doc.url | url }}">{{ p.title }}</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ l.changelog if p.kind != "doc" else l.doc }}</span>
+    {% if p.market %}
+      <a class="jd-market" href="{{ p.market | e }}" target="_blank" rel="noopener">
+        {% include ".icons/material/storefront-outline.svg" %}
+        {{ l.market }}
+      </a>
+    {% endif %}
+  </nav>
+  {% if changelog %}
+    <nav class="jd-tabs" aria-label="{{ p.title }}">
+      <a href="{{ p.doc.url | url }}" class="jd-tabs__link{% if p.kind == 'doc' %} is-active{% endif %}"{% if p.kind == 'doc' %} aria-current="page"{% endif %}>{{ l.doc }}</a>
+      <a href="{{ changelog.url | url }}" class="jd-tabs__link{% if p.kind != 'doc' %} is-active{% endif %}"{% if p.kind != 'doc' %} aria-current="page"{% endif %}>{{ l.changelog }}</a>
+    </nav>
+    {% if p.kind != "doc" and p.changelog and p.beta %}
+      <nav class="jd-switch" aria-label="{{ l.versions }}">
+        <a href="{{ p.changelog.url | url }}" class="jd-switch__link{% if p.kind == 'changelog' %} is-active{% endif %}">{{ l.stable }}</a>
+        <a href="{{ p.beta.url | url }}" class="jd-switch__link jd-switch__link--beta{% if p.kind == 'beta' %} is-active{% endif %}">{{ l.beta }}</a>
+      </nav>
+    {% endif %}
+  {% endif %}
+</div>

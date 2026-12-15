@@ -1,9 +1,9 @@
-/* Habillage Jeedom du theme MkDocs Material.
+/* Habillage du theme MkDocs Material.
  *
- * Reprend l'identite de doc.jeedom.com (vert #95C12B, barre du haut blanche,
- * titres numerotes, sommaire a gauche) sans rien enlever a Material : la
- * recherche, les quatre langues, la navigation par plugin et le mode sombre
- * restent en place.
+ * Objectif : une documentation sobre et lisible. Fond neutre, une seule
+ * couleur d'accent (le vert Jeedom, utilise avec parcimonie), police Inter,
+ * titres sombres, filets discrets. Material garde tout le reste : recherche,
+ * quatre langues, navigation par plugin, theme clair / sombre / automatique.
  *
  * Pour revenir au theme d'origine : retirer 'custom_dir' et 'extra_css' de
  * mkdocs.yml. Aucun fichier de documentation n'est concerne.
@@ -14,50 +14,123 @@
  * ------------------------------------------------------------------ */
 
 :root {
-  /* Vert de marque, tel qu'il est utilise par Jeedom. */
   --jeedom-vert: #95c12b;
-  --jeedom-vert-sombre: #7da324;
+  /* Le vert de marque n'est pas assez contraste pour du texte sur fond
+   * clair : variante assombrie pour les liens et les elements actifs. */
+  --jeedom-vert-texte: #5f8519;
+  /* Variante eclaircie, lisible sur fond sombre. */
+  --jeedom-vert-clair: #b0d65a;
 
-  /* Variante assombrie pour le texte : le vert de marque sur fond blanc
-   * n'atteint pas le contraste minimal, meme pour un titre. */
-  --jeedom-vert-titre: #6f9620;
-
-  /* Variante eclaircie, lisible sur le fond du mode sombre. */
-  --jeedom-vert-clair: #a9d143;
+  --jd-radius: 0.4rem;
+  --jd-radius-sm: 0.25rem;
 }
 
-/* Accent (survols, elements actifs, barre de defilement). */
+/* Theme clair */
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #ffffff;
+  --md-default-fg-color: rgba(17, 24, 39, 0.92);
+  --md-default-fg-color--light: rgba(17, 24, 39, 0.62);
+  --md-default-fg-color--lighter: rgba(17, 24, 39, 0.3);
+  --md-default-fg-color--lightest: rgba(17, 24, 39, 0.07);
+  --md-typeset-color: #1f2937;
+  --md-code-bg-color: #f5f6f8;
+  --md-code-fg-color: #1f2937;
+
+  --jd-heading: #111827;
+  --jd-surface: #f6f7f9;
+  --jd-border: #e5e7eb;
+  --jd-link: var(--jeedom-vert-texte);
+  --jd-accent-soft: rgba(149, 193, 43, 0.14);
+  --jd-beta: #9a6a00;
+  --jd-beta-soft: rgba(217, 164, 65, 0.16);
+}
+
+/* Theme sombre */
+[data-md-color-scheme="slate"] {
+  --md-hue: 215;
+  --md-default-bg-color: #0f1419;
+  --md-default-fg-color: rgba(229, 234, 240, 0.92);
+  --md-default-fg-color--light: rgba(229, 234, 240, 0.62);
+  --md-default-fg-color--lighter: rgba(229, 234, 240, 0.3);
+  --md-default-fg-color--lightest: rgba(229, 234, 240, 0.08);
+  --md-typeset-color: #d5dce4;
+  --md-code-bg-color: #161d25;
+  --md-code-fg-color: #d5dce4;
+  --md-footer-bg-color: #0b0f13;
+  --md-footer-bg-color--dark: #080b0e;
+
+  --jd-heading: #f3f5f8;
+  --jd-surface: #151b22;
+  --jd-border: #232c36;
+  --jd-link: var(--jeedom-vert-clair);
+  --jd-accent-soft: rgba(149, 193, 43, 0.16);
+  --jd-beta: #e3b25a;
+  --jd-beta-soft: rgba(217, 164, 65, 0.16);
+}
+
+/* Barre du haut : fond de page, texte sombre, simple filet en dessous. */
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--md-default-bg-color);
+  --md-primary-fg-color--light: var(--md-default-bg-color);
+  --md-primary-fg-color--dark: var(--md-default-bg-color);
+  --md-primary-bg-color: var(--md-default-fg-color);
+  --md-primary-bg-color--light: var(--md-default-fg-color--light);
+  --md-typeset-a-color: var(--jd-link);
+}
+
 [data-md-color-accent="custom"] {
-  --md-accent-fg-color: var(--jeedom-vert);
-  --md-accent-fg-color--transparent: rgba(149, 193, 43, 0.1);
-}
-
-/* Liens : le theme force l'indigo quand la barre du haut est blanche ou noire,
- * d'ou la specificite. */
-[data-md-color-scheme="default"][data-md-color-primary="white"] {
-  --md-typeset-a-color: var(--jeedom-vert-titre);
-}
-
-[data-md-color-scheme="slate"][data-md-color-primary="black"] {
-  --md-typeset-a-color: var(--jeedom-vert-clair);
+  --md-accent-fg-color: var(--jd-link);
+  --md-accent-fg-color--transparent: var(--jd-accent-soft);
+  --md-accent-bg-color: #fff;
 }
 
 /* ------------------------------------------------------------------ *
  * 2. Barre du haut
  * ------------------------------------------------------------------ */
 
-/* Ombre legerement verte, comme la navbar Jeedom. */
 .md-header {
-  box-shadow:
-    0 2px 5px 0 rgba(149, 193, 43, 0.16),
-    0 2px 10px 0 rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid var(--jd-border);
+  box-shadow: none;
 }
 
-/* Logo Jeedom, un peu plus haut que le logo par defaut du theme. */
+.md-header--shadow {
+  box-shadow: none;
+}
+
 .md-header__button.md-logo img,
 .md-header__button.md-logo svg {
-  height: 1.6rem;
-  width: 1.6rem;
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+.md-header__topic:first-child {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* Champ de recherche : pastille grise discrete. */
+.md-search__form {
+  background-color: var(--jd-surface);
+  border: 1px solid var(--jd-border);
+  border-radius: 999px;
+}
+
+.md-search__form:hover {
+  background-color: var(--jd-surface);
+  border-color: var(--md-default-fg-color--lighter);
+}
+
+[data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+  border-radius: var(--jd-radius) var(--jd-radius) 0 0;
+}
+
+.md-search__input {
+  color: var(--md-default-fg-color);
+}
+
+.md-search__input::placeholder,
+.md-search__icon {
+  color: var(--md-default-fg-color--light);
 }
 
 /* Liens vers l'ecosysteme Jeedom (Site, Blog, Community, Market, Doc). */
@@ -74,21 +147,21 @@
 }
 
 .md-jeedom__link {
-  border-radius: 0.1rem;
-  color: currentcolor;
+  border-radius: var(--jd-radius-sm);
+  color: var(--md-default-fg-color--light);
   display: block;
-  font-size: 0.62rem;
-  opacity: 0.8;
-  padding: 0.2rem 0.3rem;
+  font-size: 0.64rem;
+  font-weight: 500;
+  padding: 0.25rem 0.45rem;
   white-space: nowrap;
   text-decoration: none;
-  transition: opacity 125ms, background-color 125ms;
+  transition: color 125ms, background-color 125ms;
 }
 
 .md-jeedom__link:hover,
 .md-jeedom__link:focus {
-  background-color: rgba(149, 193, 43, 0.15);
-  opacity: 1;
+  background-color: var(--jd-surface);
+  color: var(--md-default-fg-color);
 }
 
 /* Sous 1220px le theme bascule sur le menu lateral : les liens Jeedom, qui
@@ -100,39 +173,102 @@
 }
 
 /* ------------------------------------------------------------------ *
- * 3. Titres
+ * 3. Texte et titres
  * ------------------------------------------------------------------ */
+
+.md-typeset {
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
 
 .md-typeset h1,
 .md-typeset h2,
 .md-typeset h3,
 .md-typeset h4 {
-  color: var(--jeedom-vert-titre);
-  font-weight: 400;
+  color: var(--jd-heading);
+  font-weight: 650;
+  letter-spacing: -0.015em;
 }
 
-[data-md-color-scheme="slate"] .md-typeset h1,
-[data-md-color-scheme="slate"] .md-typeset h2,
-[data-md-color-scheme="slate"] .md-typeset h3,
-[data-md-color-scheme="slate"] .md-typeset h4 {
-  color: var(--jeedom-vert-clair);
-}
-
-/* Echelle de titres de la documentation Jeedom, un cran au-dessus de celle
- * de Material. */
 .md-typeset h1 {
-  font-size: 2.1em;
+  font-size: 2em;
+  font-weight: 700;
   line-height: 1.2;
-  margin-bottom: 0.6em;
+  margin: 0 0 0.8em;
 }
 
 .md-typeset h2 {
-  font-size: 1.7em;
+  border-top: 1px solid var(--jd-border);
+  font-size: 1.4em;
   line-height: 1.3;
+  margin-top: 2em;
+  padding-top: 1.2em;
 }
 
 .md-typeset h3 {
-  font-size: 1.3em;
+  font-size: 1.12em;
+  margin-top: 1.8em;
+}
+
+.md-typeset a {
+  text-decoration: none;
+}
+
+.md-typeset a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.md-typeset code {
+  border-radius: var(--jd-radius-sm);
+  font-size: 0.84em;
+}
+
+.md-typeset pre > code {
+  border-radius: var(--jd-radius);
+}
+
+.md-typeset img {
+  border-radius: var(--jd-radius);
+}
+
+.md-typeset hr {
+  border-bottom-color: var(--jd-border);
+}
+
+/* Encarts : fond leger, liseré a gauche, sans ombre. */
+.md-typeset .admonition,
+.md-typeset details {
+  border-width: 0 0 0 3px;
+  border-radius: var(--jd-radius-sm);
+  box-shadow: none;
+  font-size: 0.78rem;
+}
+
+.md-typeset blockquote {
+  background-color: var(--jd-surface);
+  border-left: 3px solid var(--md-default-fg-color--lighter);
+  border-radius: 0 var(--jd-radius-sm) var(--jd-radius-sm) 0;
+  color: var(--md-typeset-color);
+  padding: 0.1rem 1rem;
+}
+
+/* Tableaux : filets fins, en-tete discret. */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--jd-border);
+  border-radius: var(--jd-radius);
+  box-shadow: none;
+  font-size: 0.74rem;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--jd-surface);
+  color: var(--jd-heading);
+  font-weight: 600;
+}
+
+.md-typeset table:not([class]) td {
+  border-top-color: var(--jd-border);
 }
 
 /* ------------------------------------------------------------------ *
@@ -161,18 +297,24 @@
   counter-increment: jeedom-titre-3;
 }
 
+.md-typeset h2::before,
+.md-typeset h3::before {
+  color: var(--md-default-fg-color--lighter);
+  font-weight: 600;
+}
+
 .md-typeset h2::before {
-  content: var(--jeedom-numerotation, counter(jeedom-titre-2) ") ");
+  content: var(--jeedom-numerotation, counter(jeedom-titre-2) ". ");
 }
 
 .md-typeset h3::before {
   content: var(
     --jeedom-numerotation,
-    counter(jeedom-titre-2) "." counter(jeedom-titre-3) ") "
+    counter(jeedom-titre-2) "." counter(jeedom-titre-3) " "
   );
 }
 
-/* Sommaire de la page : memes numeros, en vert comme chez Jeedom. */
+/* Sommaire de la page (colonne de droite) : memes numeros. */
 .md-nav--secondary > .md-nav__list {
   counter-reset: jeedom-sommaire-2;
 }
@@ -182,8 +324,8 @@
 }
 
 .md-nav--secondary > .md-nav__list > .md-nav__item > .md-nav__link > .md-ellipsis::before {
-  color: var(--jeedom-vert);
-  content: var(--jeedom-numerotation, counter(jeedom-sommaire-2) ") ");
+  color: var(--md-default-fg-color--lighter);
+  content: var(--jeedom-numerotation, counter(jeedom-sommaire-2) ". ");
 }
 
 .md-nav--secondary > .md-nav__list > .md-nav__item > .md-nav > .md-nav__list {
@@ -202,83 +344,281 @@
   > .md-nav__item
   > .md-nav__link
   > .md-ellipsis::before {
-  color: var(--jeedom-vert);
+  color: var(--md-default-fg-color--lighter);
   content: var(
     --jeedom-numerotation,
-    counter(jeedom-sommaire-2) "." counter(jeedom-sommaire-3) ") "
+    counter(jeedom-sommaire-2) "." counter(jeedom-sommaire-3) " "
   );
 }
 
 /* ------------------------------------------------------------------ *
- * 5. Navigation : les rubriques de plugin au premier plan
- *
- * Le premier niveau de la colonne de gauche est une rubrique de plugin
- * (ou la page d'accueil). Il porte un libelle plus grand et plus contraste
- * que les pages qu'il contient, qui restent repliees tant qu'on n'est pas
- * dans la rubrique.
+ * 5. Navigation
  * ------------------------------------------------------------------ */
 
-.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link {
+.md-nav {
+  font-size: 0.72rem;
+}
+
+.md-nav__title {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Une rubrique de plugin : icone + libelle, sur une ligne aeree. */
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link,
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container > a.md-nav__link {
   color: var(--md-default-fg-color);
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding-bottom: 0.3rem;
-  padding-top: 0.3rem;
+  font-weight: 600;
 }
 
-/* Un peu d'air entre deux rubriques. */
 .md-nav--primary > .md-nav__list > .md-nav__item {
-  margin-top: 0.3rem;
+  margin-top: 0.15rem;
 }
 
-/* Rubrique ouverte : son titre passe au vert Jeedom. */
-.md-nav--primary
-  > .md-nav__list
-  > .md-nav__item
-  > .md-nav__toggle:checked
-  + .md-nav__link {
-  color: var(--jeedom-vert-titre);
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link,
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container {
+  border-radius: var(--jd-radius-sm);
+  padding: 0.2rem 0.3rem;
+  margin-left: -0.3rem;
+  transition: background-color 125ms;
 }
 
-[data-md-color-scheme="slate"]
-  .md-nav--primary
-  > .md-nav__list
-  > .md-nav__item
-  > .md-nav__toggle:checked
-  + .md-nav__link {
-  color: var(--jeedom-vert-clair);
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container > .md-nav__link {
+  margin-top: 0;
 }
 
-/* Le chevron de depliage suit la taille du libelle. */
-.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link .md-nav__icon {
-  height: 0.8rem;
-  width: 0.8rem;
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link:hover,
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container:hover {
+  background-color: var(--jd-surface);
+}
+
+/* Rubrique ouverte. */
+.md-nav--primary > .md-nav__list > .md-nav__item--active > .md-nav__link,
+.md-nav--primary > .md-nav__list > .md-nav__item--active > .md-nav__container {
+  background-color: var(--jd-accent-soft);
+}
+
+.md-nav--primary > .md-nav__list > .md-nav__item--active > .md-nav__container > a.md-nav__link,
+.md-nav--primary > .md-nav__list > .md-nav__item--active > .md-nav__link {
+  color: var(--jd-heading);
+}
+
+/* Libelle de rubrique : texte, sans le decor typographique du contenu. */
+.md-nav__link .md-typeset {
+  display: inline-flex;
+  align-items: center;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Icone du plugin (hooks/plugin_pages.py). */
+.jd-nav-icon {
+  border-radius: 0.2rem;
+  flex: none;
+  height: 1.25rem;
+  margin-right: 0.55rem;
+  object-fit: contain;
+  width: 1.1rem;
+}
+
+/* Pages annexes d'une rubrique : en retrait, sous l'icone. */
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav > .md-nav__list {
+  border-left: 1px solid var(--jd-border);
+  margin: 0.2rem 0 0.4rem 0.55rem;
+  padding-left: 0.6rem;
+}
+
+.md-nav__link--active {
+  font-weight: 600;
 }
 
 /* ------------------------------------------------------------------ *
- * 6. Details
+ * 6. En-tete des pages d'un plugin
+ *    (overrides/partials/plugin-head.html)
  * ------------------------------------------------------------------ */
 
-/* Titre du sommaire integre a la colonne de gauche, facon Jeedom. */
-.md-nav--secondary .md-nav__title {
-  color: var(--jeedom-vert-titre);
+.jd-head {
+  margin: 0 0 1.6rem;
 }
 
-[data-md-color-scheme="slate"] .md-nav--secondary .md-nav__title {
-  color: var(--jeedom-vert-clair);
+.jd-crumbs {
+  align-items: center;
+  color: var(--md-default-fg-color--light);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.68rem;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
 }
 
-/* Le theme laisse le logo du depot en gris : on le rattache a la marque. */
+.jd-crumbs a {
+  color: var(--md-default-fg-color--light);
+}
+
+.jd-crumbs a:hover {
+  color: var(--md-default-fg-color);
+}
+
+.jd-crumbs > span[aria-hidden] {
+  color: var(--md-default-fg-color--lighter);
+}
+
+/* Lien vers la fiche Market : pastille poussee a droite. */
+.md-typeset .jd-market,
+.jd-crumbs .jd-market {
+  align-items: center;
+  border: 1px solid var(--jd-border);
+  border-radius: 999px;
+  color: var(--md-default-fg-color);
+  display: inline-flex;
+  font-weight: 500;
+  gap: 0.3rem;
+  margin-left: auto;
+  padding: 0.15rem 0.65rem 0.15rem 0.5rem;
+  transition: border-color 125ms, background-color 125ms;
+}
+
+.jd-crumbs .jd-market:hover {
+  background-color: var(--jd-surface);
+  border-color: var(--md-default-fg-color--lighter);
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+
+.jd-market svg {
+  fill: currentcolor;
+  height: 0.85rem;
+  width: 0.85rem;
+}
+
+/* Onglets Documentation / Changelog. */
+.jd-tabs {
+  border-bottom: 1px solid var(--jd-border);
+  display: flex;
+  gap: 1.4rem;
+}
+
+.md-typeset .jd-tabs__link {
+  border-bottom: 2px solid transparent;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: -1px;
+  padding: 0.35rem 0 0.55rem;
+  transition: color 125ms, border-color 125ms;
+}
+
+.md-typeset .jd-tabs__link:hover {
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+
+.md-typeset .jd-tabs__link.is-active {
+  border-bottom-color: var(--jeedom-vert);
+  color: var(--jd-heading);
+}
+
+/* Choix Stable / Beta, sous les onglets d'un changelog. */
+.jd-switch {
+  background-color: var(--jd-surface);
+  border: 1px solid var(--jd-border);
+  border-radius: 999px;
+  display: inline-flex;
+  gap: 0.15rem;
+  margin-top: 1rem;
+  padding: 0.15rem;
+}
+
+.md-typeset .jd-switch__link {
+  border-radius: 999px;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.9rem;
+  transition: color 125ms, background-color 125ms;
+}
+
+.md-typeset .jd-switch__link:hover {
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+
+.md-typeset .jd-switch__link.is-active {
+  background-color: var(--md-default-bg-color);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  color: var(--jd-heading);
+}
+
+.md-typeset .jd-switch__link--beta.is-active {
+  background-color: var(--jd-beta-soft);
+  box-shadow: none;
+  color: var(--jd-beta);
+}
+
+/* ------------------------------------------------------------------ *
+ * 7. Changelogs : une carte par date
+ *
+ * Les changelogs Jeedom ouvrent une section de premier niveau ('# 12/12/2026')
+ * par mise a jour. Le premier titre reste le titre de la page ; les suivants
+ * deviennent des en-tetes de version compacts.
+ * ------------------------------------------------------------------ */
+
+.jd-head--changelog ~ h1 ~ h1,
+.jd-head--beta ~ h1 ~ h1 {
+  align-items: center;
+  border-top: 1px solid var(--jd-border);
+  display: flex;
+  font-size: 1.05em;
+  gap: 0.5rem;
+  margin: 2rem 0 0.6rem;
+  padding-top: 1.4rem;
+}
+
+.jd-head--changelog ~ h1 ~ h1::before,
+.jd-head--beta ~ h1 ~ h1::before {
+  background-color: var(--jeedom-vert);
+  border-radius: 999px;
+  content: "";
+  flex: none;
+  height: 0.5rem;
+  width: 0.5rem;
+}
+
+.jd-head--beta ~ h1 ~ h1::before {
+  background-color: var(--jd-beta);
+}
+
+/* ------------------------------------------------------------------ *
+ * 8. Page d'accueil
+ * ------------------------------------------------------------------ */
+
+/* Icone du plugin dans le tableau des plugins (hooks/plugin_index.py). */
+.md-typeset .jd-table-icon {
+  border-radius: 0.2rem;
+  height: 1.4rem;
+  margin-right: 0.5rem;
+  object-fit: contain;
+  vertical-align: middle;
+  width: 1.25rem;
+}
+
+.md-typeset .md-button {
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.5em 1.3em;
+}
+
 .md-typeset .md-button--primary {
   background-color: var(--jeedom-vert);
   border-color: var(--jeedom-vert);
   color: #fff;
 }
 
-/* ------------------------------------------------------------------ *
- * Bouton de don PayPal (pages d'accueil)
- * ------------------------------------------------------------------ */
-
+/* Bouton de don PayPal (pages d'accueil). */
 .md-typeset .md-button.bouton-paypal {
   background-color: #0070ba;
   border-color: #0070ba;
@@ -294,4 +634,39 @@
 
 .md-typeset .md-button.bouton-paypal .twemoji {
   margin-right: 0.3em;
+}
+
+/* ------------------------------------------------------------------ *
+ * 9. Pied de page
+ * ------------------------------------------------------------------ */
+
+.md-footer-meta {
+  border-top: 1px solid var(--jd-border);
+}
+
+/* Theme clair : pied de page sur fond gris clair, donc texte sombre. Les
+ * variables du theme couvrent tous ses elements (copyright, « Made with »,
+ * icones sociales, liens precedent / suivant). */
+[data-md-color-scheme="default"] {
+  --md-footer-bg-color: var(--jd-surface);
+  --md-footer-bg-color--dark: var(--jd-surface);
+  --md-footer-fg-color: var(--md-default-fg-color);
+  --md-footer-fg-color--light: var(--md-default-fg-color--light);
+  --md-footer-fg-color--lighter: var(--md-default-fg-color--light);
+}
+
+/* ------------------------------------------------------------------ *
+ * 10. Ajustements de la navigation
+ * ------------------------------------------------------------------ */
+
+/* Rubrique sans page annexe : pas de filet de sous-niveau vide. */
+.md-nav--primary .md-nav__list:not(:has(> .md-nav__item)) {
+  display: none;
+}
+
+/* Sur grand ecran, le nom du site est deja dans la barre du haut. */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__title {
+    display: none;
+  }
 }

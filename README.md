@@ -18,8 +18,11 @@ docs/
 ├── index.en.md
 ├── index.de.md
 ├── index.es.md
+├── assets/icons/<plugin>.png  icône de repli, si le plugin n'en publie pas
 └── imou/                      une rubrique = un dossier plugin
     ├── .title                 libellé affiché (facultatif)
+    ├── .market                fiche Market : numéro ou URL (facultatif)
+    ├── icon.png               icône du plugin (plugin_info/<id>_icon.png)
     ├── fr_FR/
     │   ├── index.md           la documentation
     │   ├── changelog.md       le journal des modifications
@@ -48,6 +51,14 @@ Points qui en découlent :
   dans `docs/index.*.md`, rempli par `hooks/plugin_index.py`).
 - Le lien « éditer cette page » pointe vers le vrai fichier du dépôt
   (`docs/imou/fr_FR/index.md`), pas vers la copie de build.
+
+Chaque page d'un plugin s'ouvre sur un en-tête (`hooks/plugin_pages.py`,
+`overrides/partials/plugin-head.html`) : fil d'Ariane, lien « Fiche Market »
+quand `.market` existe, et onglets **Documentation / Changelog**. Les
+changelogs ne figurent pas dans le menu de gauche ; sur un changelog, un
+sélecteur **Stable / Bêta** apparaît si `changelog_beta.md` existe. L'icône
+et `.market` sont fournis par le dépôt du plugin à la publication ; sans
+`.market`, aucun lien n'est affiché.
 
 Le fichier `.title` sert uniquement à forcer un libellé différent du nom du
 dossier (`mqtt-manager` → `MQTT Manager`). Il est écrit par le workflow de

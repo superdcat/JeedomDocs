@@ -23,36 +23,43 @@ theme:
   favicon: assets/logo.png
   icon:
     repo: fontawesome/brands/github
-  # Barre du haut blanche comme sur doc.jeedom.com ; le vert Jeedom est
-  # defini en accent dans docs/assets/jeedom.css.
+  # Police sobre et lisible, chargee par le theme.
+  font:
+    text: Inter
+    code: JetBrains Mono
+  # Theme automatique : suit le reglage clair / sombre du systeme. Le bouton
+  # de la barre du haut fait defiler auto -> clair -> sombre, et le choix est
+  # memorise par le navigateur. Les couleurs sont dans docs/assets/jeedom.css.
   palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Passer au thème clair
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: white
-      accent: custom
-      toggle:
-        icon: material/weather-night
-        name: Passer au thème sombre
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: black
+      primary: custom
       accent: custom
       toggle:
         icon: material/weather-sunny
-        name: Passer au thème clair
+        name: Passer au thème sombre
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Suivre le thème du système
   features:
     - navigation.tracking
     # Pas de 'navigation.sections' : les rubriques restent repliables, et les
     # pages d'un plugin n'apparaissent que lorsqu'on est dedans.
-    # 'navigation.indexes' est incompatible avec 'toc.integrate' : le theme
-    # ne range le sommaire dans la colonne de gauche que pour la page
-    # courante, et une page d'index de rubrique n'en est pas une.
-    # La documentation d'un plugin apparait donc comme une entree de sa
-    # rubrique, au meme titre que son changelog.
+    # La rubrique d'un plugin est un lien vers sa documentation ; ses pages
+    # annexes eventuelles se deplient en dessous. Les changelogs n'y figurent
+    # pas : on y accede par les onglets en tete de page (hooks/plugin_pages.py).
+    - navigation.indexes
     - navigation.top
+    # Sommaire de la page dans la colonne de droite.
     - toc.follow
-    # Sommaire de la page range dans la colonne de gauche, comme chez Jeedom.
-    - toc.integrate
     - search.suggest
     - search.highlight
     - search.share
@@ -153,6 +160,8 @@ hooks:
   - hooks/heading_numbers.py
   # Tableau des plugins des pages d'accueil.
   - hooks/plugin_index.py
+  # Onglets Documentation / Changelog, icones et fiche Market des plugins.
+  - hooks/plugin_pages.py
 
 validation:
   omitted_files: warn

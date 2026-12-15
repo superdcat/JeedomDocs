@@ -23,6 +23,10 @@
 #   docs/es_ES/index.md
 # Toutes les pages sont reprises, pas seulement index et changelog. Une langue
 # absente retombe automatiquement sur le francais sur le site.
+#
+# ICONE ET FICHE MARKET : l'icone plugin_info/<id>_icon.png est publiee avec la
+# doc. Pour afficher le lien vers la fiche Market, ecrire dans docs/.market le
+# numero de la fiche (le id=... de son URL) ou son URL complete. Facultatif.
 
 name: Publier la documentation
 
@@ -75,6 +79,11 @@ jobs:
           cp -R plugin/docs/. "$target"/
           # Libelle de la rubrique dans la navigation du site.
           printf '%s\n' "$PLUGIN_NAME" > "$target/.title"
+          # Icone du plugin (menu et page d'accueil du site).
+          for icone in plugin/plugin_info/*_icon.png; do
+            [ -f "$icone" ] && cp "$icone" "$target/icon.png"
+            break
+          done
           find "$target" -type f | sort
 
       - name: Commiter et pousser

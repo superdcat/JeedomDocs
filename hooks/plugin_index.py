@@ -5,7 +5,7 @@ Les pages d'accueil (docs/index.<langue>.md) contiennent un marqueur :
     <!-- liste-des-plugins -->
 
 Ce hook le remplace, au build, par un tableau liste des rubriques presentes
-dans docs/ : libelle du plugin, lien vers sa documentation, lien vers son
+dans docs/ : icone et libelle du plugin, lien vers sa documentation, lien vers son
 changelog. Un plugin qui arrive dans le depot apparait donc tout seul, sans
 edition des quatre pages d'accueil.
 
@@ -19,8 +19,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from jeedom_docs import default_title, read_title  # noqa: E402
+from plugin_pages import icon_uri  # noqa: E402
 
 log = logging.getLogger("mkdocs.hooks.plugin_index")
 
@@ -84,6 +86,8 @@ def on_page_markdown(markdown: str, page, config, files) -> str:
     ]
     for title, slug, has_changelog in plugins:
         changelog = f"[{changelog_label}]({slug}/changelog.md)" if has_changelog else "—"
-        lines.append(f"| **{title}** | [{doc_label}]({slug}/index.md) | {changelog} |")
+        icon = icon_uri(slug, files)
+        icon = f"![]({icon}){{ .jd-table-icon }}" if icon else ""
+        lines.append(f"| {icon}**{title}** | [{doc_label}]({slug}/index.md) | {changelog} |")
 
     return markdown.replace(MARKER, "\n".join(lines))
