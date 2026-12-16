@@ -1,7 +1,13 @@
 # Changelog plugin Tesla BLE - beta
 
+# 12/16/2026
+
+- **0.68.9 — Documentation**: the documentation recommends the fork proxy image 2.5.0-tb.3 (2.5.0-tb.2 was never published).
+
 # 12/15/2026
 
+- **0.68.8 — Documentation: documentation rewritten to be easier to follow**: a single installation path (fork proxy image 2.5.0-tb.2), checks through the Test and Check pairing buttons, short prerequisites for each function, technical details grouped under “Going further”, troubleshooting for the proxy dashboard (trustedOrigins setting).
+- **0.68.7 — Change**: the plugin is now released under the GPL v3 or later licence (licence file and plugin record aligned with the code headers). <!-- UC011 -->
 - **0.68.5 — Documentation: functions by proxy**: a new prerequisites section shows, function by function, whether it needs wimaha 2.3.0, wimaha 2.4.0 or later, or the fork proxy, and the command and troubleshooting pages have been updated accordingly <!-- UC113 -->
 - **0.68.5 — Added: wimaha 2.4.0 and later functions**: with the official wimaha proxy in version 2.4.0 or later, the temperature setpoints, opening the rear trunk and the frunk, the charge schedule and the driving information (odometer, gear, speed, power) work without the fork, from the cycle that follows the version detection; with wimaha 2.5.0, a full queue is reported as a timeout <!-- UC113 -->
 - **0.68.4 — Documentation: fork action badges**: the documentation describes the "Function unavailable" and "Insufficient role" badges of the actions that require the fork proxy, in the key role, charge schedule and troubleshooting sections <!-- UC112 -->
