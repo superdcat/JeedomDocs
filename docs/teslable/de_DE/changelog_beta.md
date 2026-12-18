@@ -1,5 +1,9 @@
 # Changelog plugin Tesla BLE - beta
 
+# 18.12.2026
+
+- **0.68.10 — Korrektur**: Das Hinzufügen oder Speichern eines Fahrzeugs schlug mit dem Fehler „Unknown column 'positionsCommandes' in 'INSERT INTO'“ fehl (danke an das Forumsmitglied, das ihn gemeldet und analysiert hat). <!-- UC704 -->
+
 # 16.12.2026
 
 - **0.68.9 — Dokumentation**: Die Dokumentation empfiehlt das Proxy-Image des Forks 2.5.0-tb.3 (2.5.0-tb.2 wurde nie veröffentlicht).
