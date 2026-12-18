@@ -2,6 +2,7 @@
 
 # 12/18/2026
 
+- **0.68.11 — Documentation**: the documentation recommends the fork proxy image 2.5.0-tb.4 (versions 2.5.0-tb.1 to 2.5.0-tb.3 were never published).
 - **0.68.10 — Fix**: adding or saving a vehicle failed with the error “Unknown column 'positionsCommandes' in 'INSERT INTO'” (thanks to the forum member who reported and diagnosed it). <!-- UC704 -->
 
 # 12/16/2026
