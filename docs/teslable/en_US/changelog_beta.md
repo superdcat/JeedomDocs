@@ -1,5 +1,9 @@
 # Changelog plugin Tesla BLE - beta
 
+# 12/19/2026
+
+- **0.68.12 — Documentation**: new “Questions everyone asks at first” section at the top of the documentation (vehicle wake-up, old data without error, choice of interval, arrival seen late), and a recommended refresh interval of 5 minutes, also given in the help of the setting.
+
 # 12/18/2026
 
 - **0.68.11 — Documentation**: the documentation recommends the fork proxy image 2.5.0-tb.4 (versions 2.5.0-tb.1 to 2.5.0-tb.3 were never published).

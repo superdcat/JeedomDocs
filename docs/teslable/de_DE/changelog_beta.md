@@ -1,5 +1,9 @@
 # Changelog plugin Tesla BLE - beta
 
+# 19.12.2026
+
+- **0.68.12 — Dokumentation**: Neuer Abschnitt „Die Fragen, die man sich am Anfang stellt“ am Anfang der Dokumentation (Aufwecken des Fahrzeugs, alte Daten ohne Fehler, Wahl des Intervalls, verspätet erkannte Ankunft) und ein empfohlenes Aktualisierungsintervall von 5 Minuten, auch in der Hilfe der Einstellung.
+
 # 18.12.2026
 
 - **0.68.11 — Dokumentation**: Die Dokumentation empfiehlt das Proxy-Image des Forks 2.5.0-tb.4 (die Versionen 2.5.0-tb.1 bis 2.5.0-tb.3 wurden nie veröffentlicht).
