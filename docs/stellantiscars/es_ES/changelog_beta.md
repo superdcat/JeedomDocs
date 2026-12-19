@@ -1,5 +1,9 @@
 # Changelog plugin Stellantis Cars - beta
 
+# 19/12/2026
+
+- **1.1.16 — Corrección: bloqueo**: el comando «Bloqueo» ahora se rellena; permanecía vacío porque no se reconocía el estado enviado por la API.
+
 # 15/12/2026
 
 - **1.1.14 — Evolución: apoyo**: el texto al pasar el ratón sobre la tarjeta «Invítame a un café» invita a indicar el nombre del plugin en la nota del pago de PayPal.

@@ -1,5 +1,9 @@
 # Changelog plugin Stellantis Cars - beta
 
+# 12/19/2026
+
+- **1.1.16 — Fix: locking**: the "Locked" command is now filled in; it stayed empty because the state sent by the API was not recognised.
+
 # 12/15/2026
 
 - **1.1.14 — Change: support**: the hover text of the “Buy me a coffee” card asks you to mention the plugin name in the PayPal payment note.

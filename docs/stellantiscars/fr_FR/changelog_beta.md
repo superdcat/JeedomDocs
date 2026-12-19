@@ -1,5 +1,9 @@
 # Changelog plugin Stellantis Cars - beta
 
+# 19/12/2026
+
+- **1.1.16 — Correctif : verrouillage** : la commande « Verrouillage » est désormais renseignée ; elle restait vide car l'état transmis par l'API n'était pas reconnu.
+
 # 15/12/2026
 
 - **1.1.14 — Évolution : soutien** : l'explication au survol de la carte « Offre-moi un café » invite à préciser le nom du plugin dans la note du paiement PayPal.

@@ -1,5 +1,9 @@
 # Changelog plugin Stellantis Cars - beta
 
+# 19.12.2026
+
+- **1.1.16 — Korrektur: Verriegelung**: Der Befehl „Verriegelung“ wird jetzt befüllt; er blieb leer, weil der von der API gesendete Zustand nicht erkannt wurde.
+
 # 15.12.2026
 
 - **1.1.14 — Weiterentwicklung: Unterstützung**: Der Hinweistext der Karte „Spendier mir einen Kaffee“ bittet darum, den Namen des Plugins in der PayPal-Zahlungsnotiz anzugeben.
