@@ -2,6 +2,7 @@
 
 # 20/12/2026
 
+- **1.1.18 — Correctif : statistiques d'usage** : texte et tableau lisibles en thème clair (ils reprennent les couleurs du thème).
 - **1.1.17 — Correctif** : sans pilotage à distance activé (pas d'OTP), le bouton de rafraîchissement relit les données sans message d'erreur, et la tuile n'affiche plus les boutons de commande ; la documentation précise que les trajets sont détectés par le plugin (ceux de l'application constructeur ne sont pas repris).
 
 # 19/12/2026

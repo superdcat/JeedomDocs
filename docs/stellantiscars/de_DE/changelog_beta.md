@@ -2,6 +2,7 @@
 
 # 20.12.2026
 
+- **1.1.18 — Korrektur: Nutzungsstatistiken**: Text und Tabelle sind im hellen Design lesbar (sie übernehmen die Farben des Designs).
 - **1.1.17 — Korrektur**: Ohne aktivierte Fernsteuerung (kein OTP) liest die Aktualisieren-Schaltfläche die Daten ohne Fehlermeldung neu ein, und die Kachel zeigt keine Befehlsschaltflächen mehr; die Dokumentation erklärt, dass Fahrten vom Plugin erkannt werden (die aus der Hersteller-App werden nicht übernommen).
 
 # 19.12.2026
