@@ -1,5 +1,9 @@
 # Changelog plugin Stellantis Cars - beta
 
+# 20/12/2026
+
+- **1.1.17 — Correctif** : sans pilotage à distance activé (pas d'OTP), le bouton de rafraîchissement relit les données sans message d'erreur, et la tuile n'affiche plus les boutons de commande ; la documentation précise que les trajets sont détectés par le plugin (ceux de l'application constructeur ne sont pas repris).
+
 # 19/12/2026
 
 - **1.1.16 — Correctif : verrouillage** : la commande « Verrouillage » est désormais renseignée ; elle restait vide car l'état transmis par l'API n'était pas reconnu.

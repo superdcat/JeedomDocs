@@ -1,5 +1,9 @@
 # Changelog plugin Stellantis Cars - beta
 
+# 20/12/2026
+
+- **1.1.17 — Corrección**: sin el control remoto activado (sin OTP), el botón de actualizar vuelve a leer los datos sin mensaje de error y la tarjeta ya no muestra los botones de mando; la documentación indica que los trayectos los detecta el plugin (los de la aplicación del fabricante no se importan).
+
 # 19/12/2026
 
 - **1.1.16 — Corrección: bloqueo**: el comando «Bloqueo» ahora se rellena; permanecía vacío porque no se reconocía el estado enviado por la API.

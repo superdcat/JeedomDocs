@@ -1,5 +1,9 @@
 # Changelog plugin Stellantis Cars - beta
 
+# 20.12.2026
+
+- **1.1.17 — Korrektur**: Ohne aktivierte Fernsteuerung (kein OTP) liest die Aktualisieren-Schaltfläche die Daten ohne Fehlermeldung neu ein, und die Kachel zeigt keine Befehlsschaltflächen mehr; die Dokumentation erklärt, dass Fahrten vom Plugin erkannt werden (die aus der Hersteller-App werden nicht übernommen).
+
 # 19.12.2026
 
 - **1.1.16 — Korrektur: Verriegelung**: Der Befehl „Verriegelung“ wird jetzt befüllt; er blieb leer, weil der von der API gesendete Zustand nicht erkannt wurde.

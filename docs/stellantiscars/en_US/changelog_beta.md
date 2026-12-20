@@ -1,5 +1,9 @@
 # Changelog plugin Stellantis Cars - beta
 
+# 12/20/2026
+
+- **1.1.17 — Fix**: without remote control enabled (no OTP), the refresh button reads the data again without an error message, and the tile no longer shows the command buttons; the documentation now states that trips are detected by the plugin (those from the manufacturer's app are not imported).
+
 # 12/19/2026
 
 - **1.1.16 — Fix: locking**: the "Locked" command is now filled in; it stayed empty because the state sent by the API was not recognised.
