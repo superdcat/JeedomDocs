@@ -2,6 +2,7 @@
 
 # 21/12/2026
 
+- **Passage en stable 0.3**
 - **0.2.5 — Documentation : la documentation gagne une section « PTZ » d'ensemble** : caméras concernées et mise en service (case « Caméra PTZ » puis synchronisation), toutes les commandes PTZ et leur valeur, un exemple de ronde entre préréglages en scénario, le dépannage des messages PTZ et les limites <!-- UC399 -->
 - **0.2.4 — Documentation** : la documentation décrit la section « PTZ » de la tuile d'une caméra : contenu du pavé, appui à durée fixe, état indisponible et conditions d'affichage <!-- UC304 -->
 - **0.2.4 — Ajout** : la tuile d'une caméra PTZ affiche sous l'image une section « PTZ » repliable : pavé de huit directions avec Stop au centre, zoom avant et arrière, retour au centre et sélecteur de préréglages avec le préréglage actif ; elle n'apparaît qu'aux utilisateurs autorisés à piloter la caméra <!-- UC304 -->
