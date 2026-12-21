@@ -2,6 +2,22 @@
 
 # 21/12/2026
 
+- **Passage en stable 0.4**
+- **0.3.8 — Documentation** : nouveau chapitre « Médias et vidéo » qui récapitule captures, vidéo en direct, enregistrements récents, liens vers Agent DVR, envois FTP et cloud et diffusion RTMP, exemple pas à pas d'une capture envoyée par Telegram sur alerte, nouvelles entrées de dépannage et limites <!-- UC499 -->
+- **0.3.7 — Documentation** : nouvelle section « Diffusion RTMP » (commandes de la caméra, première destination libre, messages de refus, limites) et info « Diffusion en cours » dans les infos et la phrase d'état de la tuile <!-- UC407 -->
+- **0.3.7 — Ajout** : chaque caméra reçoit les actions « Démarrer la diffusion » et « Arrêter la diffusion » vers une destination RTMP configurée dans Agent DVR, et l'info « Diffusion en cours », qui s'affiche dans la phrase d'état de la tuile quand une diffusion est active ; les actions restent hors de la tuile et utilisables en scénario <!-- UC407 -->
+- **0.3.6 — Documentation** : nouvelle section « Envois FTP et cloud » (actions de la caméra et du micro seul, aucun état affiché, messages de refus, limites) et action « Arrêter les envois cloud » du serveur <!-- UC406 -->
+- **0.3.6 — Ajout** : chaque caméra reçoit des actions pour activer ou couper l'envoi FTP et cloud de ses photos et de ses enregistrements (l'envoi cloud des enregistrements aussi sur un micro seul) et pour envoyer tout de suite une image sur le FTP ; le serveur reçoit une action « Arrêter les envois cloud », confirmée par défaut ; ces actions restent hors de la tuile <!-- UC406 -->
+- **0.3.5 — Documentation** : nouvelle section « Ouvrir l'interface d'Agent DVR » (où sont les liens, liens désactivés, « Accès refusé » hors session Jeedom). <!-- UC405 -->
+- **0.3.5 — Ajout** : la tuile et la page des caméras, micros et serveurs proposent des liens pour ouvrir l'interface d'Agent DVR dans un nouvel onglet (caméra, enregistrements, timeline) ; l'adresse d'Agent n'apparaît pas dans la page, elle n'est donnée qu'au clic. <!-- UC405 -->
+- **0.3.4 — Documentation : la documentation décrit la vidéo en direct** : bouton de la tuile, réglages du serveur, mode direct et limites. <!-- UC404 -->
+- **0.3.4 — Ajout** : un bouton « Voir en direct » sur la tuile d'une caméra ouvre sa vidéo en continu dans une fenêtre, relayée par Jeedom (durée maximale réglable par serveur, 4 vidéos simultanées au plus), avec un mode direct facultatif par serveur. <!-- UC404 -->
+- **0.3.3 — Documentation : la documentation décrit les enregistrements récents** : compteur sur 24 h, date et vignette du dernier enregistrement, rythme de mise à jour et rangée de la tuile. <!-- UC403 -->
+- **0.3.3 — Ajout** : chaque caméra et chaque micro seul affichent le nombre d'enregistrements des dernières 24 h et la date du dernier ; la tuile d'une caméra montre aussi une vignette de son dernier enregistrement. <!-- UC403 -->
+- **0.3.2 — Documentation** : journal des alertes du serveur et image de la dernière alerte (infos, tuiles). <!-- UC402 -->
+- **0.3.2 — Ajout** : le serveur affiche un journal de ses 10 dernières alertes (date, appareil, motif, message), et la tuile de chaque caméra ou micro seul peut montrer l'image de sa dernière alerte. <!-- UC402 -->
+- **0.3.1 — Documentation : la documentation décrit la capture locale** : actions « Capturer » et info « Chemin de la capture », dossier non accessible par le web, cinq captures gardées par caméra, fichiers perdus au redémarrage, messages de refus et exemple de scénario avec pièce jointe <!-- UC401 -->
+- **0.3.1 — Ajout** : chaque caméra reçoit une action « Capturer » et une info « Chemin de la capture » : un scénario peut enregistrer dans Jeedom une image pleine résolution de la caméra et la joindre à un message d'un plugin de notification <!-- UC401 -->
 - **Passage en stable 0.3**
 - **0.2.5 — Documentation : la documentation gagne une section « PTZ » d'ensemble** : caméras concernées et mise en service (case « Caméra PTZ » puis synchronisation), toutes les commandes PTZ et leur valeur, un exemple de ronde entre préréglages en scénario, le dépannage des messages PTZ et les limites <!-- UC399 -->
 - **0.2.4 — Documentation** : la documentation décrit la section « PTZ » de la tuile d'une caméra : contenu du pavé, appui à durée fixe, état indisponible et conditions d'affichage <!-- UC304 -->
