@@ -2,6 +2,15 @@
 
 # 21/12/2026
 
+- **0.2.5 — Documentation : la documentation gagne une section « PTZ » d'ensemble** : caméras concernées et mise en service (case « Caméra PTZ » puis synchronisation), toutes les commandes PTZ et leur valeur, un exemple de ronde entre préréglages en scénario, le dépannage des messages PTZ et les limites <!-- UC399 -->
+- **0.2.4 — Documentation** : la documentation décrit la section « PTZ » de la tuile d'une caméra : contenu du pavé, appui à durée fixe, état indisponible et conditions d'affichage <!-- UC304 -->
+- **0.2.4 — Ajout** : la tuile d'une caméra PTZ affiche sous l'image une section « PTZ » repliable : pavé de huit directions avec Stop au centre, zoom avant et arrière, retour au centre et sélecteur de préréglages avec le préréglage actif ; elle n'apparaît qu'aux utilisateurs autorisés à piloter la caméra <!-- UC304 -->
+- **0.2.3 — Documentation** : la documentation décrit le planificateur PTZ et la commande étendue : où les actions apparaissent, l'entrée facultative du planificateur, les caractères acceptés et les messages de refus <!-- UC303 -->
+- **0.2.3 — Ajout** : les caméras PTZ reçoivent les actions « Activer le planificateur PTZ » et « Désactiver le planificateur PTZ » (tout le planificateur ou une seule de ses entrées) et une action « Commande étendue » qui transmet à la caméra une commande propre à son modèle, utilisables depuis le widget standard et les scénarios <!-- UC303 -->
+- **0.2.2 — Documentation : la documentation décrit les préréglages PTZ** : l'action « Préréglage », l'info « Préréglage actif », la mise à jour de la liste et les messages de refus <!-- UC302 -->
+- **0.2.2 — Ajout** : les caméras PTZ reçoivent une action « Préréglage » qui envoie la caméra sur une position mémorisée dans Agent DVR (liste tenue à jour, utilisable en scénario par le nom) et une info « Préréglage actif » <!-- UC302 -->
+- **0.2.1 — Documentation** : la documentation décrit les actions PTZ (déplacements, zoom, stop) : quand elles apparaissent, la case « Caméra PTZ », la durée du mouvement, l'usage en scénario et les messages de refus <!-- UC301 -->
+- **0.2.1 — Ajout** : les caméras PTZ reçoivent douze nouvelles actions (huit directions, centre, zoom avant, zoom arrière et stop), utilisables depuis le widget standard et les scénarios, avec une durée de mouvement réglable par caméra ; une case « Caméra PTZ » fait apparaître ces actions sur une caméra qu'Agent DVR ne signale pas (sans préréglage PTZ) <!-- UC301 -->
 - **Passage en stable 0.2**
 - **0.1.26 — Documentation** : la documentation gagne une section « Enregistrement et détection » qui indique où trouver chaque commande et sur quels appareils, cinq exemples de scénarios pas à pas (enregistrer 30 secondes à l'ouverture d'une porte, passer en Continu en partant, baisser la sensibilité la nuit, désarmer avec réarmement différé, alerte sur un seuil de son), ainsi que de nouvelles entrées de dépannage et de limites <!-- UC299 -->
 - **0.1.25 — Documentation** : la documentation décrit l'option « Lire les niveaux de détection », les nouvelles infos de niveau et la bonne façon de les utiliser dans un scénario <!-- UC207 -->
