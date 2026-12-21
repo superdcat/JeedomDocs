@@ -9,9 +9,10 @@ Le plugin AgentDVR relie Jeedom à un serveur **Agent DVR** (iSpyConnect) pour s
 - [Configuration du plugin](#configuration-du-plugin) : [serveur](#serveur-agent-dvr), [réglages communs](#réglages-communs), [tester la connexion](#tester-la-connexion)
 - [Synchroniser les équipements](#synchroniser-les-équipements)
 - [Commandes du serveur](#commandes-du-serveur) (dont l'[armement avancé](#armement-avancé) et la [lecture des niveaux de détection](#lire-les-niveaux-de-détection))
-- [Caméras et micros : les infos](#caméras-et-micros--les-infos) (dont les [niveaux de mouvement et de son](#niveaux-de-mouvement-et-de-son)) et [les actions](#caméras-et-micros--les-actions) (dont [PTZ : déplacements et zoom](#ptz--déplacements-et-zoom), [PTZ : préréglages](#ptz--préréglages) et [PTZ : planificateur et commande étendue](#ptz--planificateur-et-commande-étendue))
+- [Caméras et micros : les infos](#caméras-et-micros--les-infos) (dont les [niveaux de mouvement et de son](#niveaux-de-mouvement-et-de-son)) et [les actions](#caméras-et-micros--les-actions) (dont [PTZ : déplacements et zoom](#ptz--déplacements-et-zoom), [PTZ : préréglages](#ptz--préréglages) et [PTZ : planificateur et commande étendue](#ptz--planificateur-et-commande-étendue) et [Capture locale pour les scénarios](#capture-locale-pour-les-scénarios) et [Vidéo en direct](#vidéo-en-direct) et [Ouvrir l'interface d'Agent DVR](#ouvrir-linterface-dagent-dvr) et [Envois FTP et cloud](#envois-ftp-et-cloud) et [Diffusion RTMP](#diffusion-rtmp))
 - [Enregistrement et détection](#enregistrement-et-détection) : le point d'entrée vers toutes les commandes d'enregistrement, de détection et d'armement fin
 - [PTZ](#ptz) : le point d'entrée vers les commandes de caméras motorisées (déplacements, zoom, préréglages, planificateur) et une [ronde en scénario](#faire-une-ronde-entre-préréglages)
+- [Médias et vidéo](#médias-et-vidéo) : le point d'entrée vers les captures, la vidéo en direct, les enregistrements récents, les liens vers Agent DVR, les envois FTP et cloud et la diffusion RTMP, et un exemple de [capture envoyée par Telegram](#envoyer-une-capture-par-telegram-sur-alerte)
 - [La tuile sur le dashboard](#la-tuile-sur-le-dashboard)
 - [Événements temps réel (webhook)](#événements-temps-réel-webhook)
 - [Exemples de scénarios](#exemples-de-scénarios)
@@ -230,7 +231,7 @@ Si vous **supprimez à la main** un équipement de caméra ou de micro, ou une c
 
 # Commandes du serveur
 
-L'équipement **serveur** porte les infos globales d'Agent DVR et les actions qui pilotent tout le serveur. Ces commandes sont créées d'après le serveur lui-même. Le seul réglage propre à cet équipement est la cadence d'interrogation.
+L'équipement **serveur** porte les infos globales d'Agent DVR et les actions qui pilotent tout le serveur. Ces commandes sont créées d'après le serveur lui-même. Ses réglages propres sont la [cadence d'interrogation](#cadence-dinterrogation), la [lecture des niveaux de détection](#lire-les-niveaux-de-détection) et les [réglages de la vidéo en direct](#réglages-de-la-vidéo-en-direct).
 
 ## Cadence d'interrogation
 
@@ -252,6 +253,17 @@ Près de la cadence, la case **Lire les niveaux de détection** (rubrique « Niv
 - Décochée, les lectures s'arrêtent, les commandes de niveau sont **masquées** et leur valeur est **vidée**. Elles ne sont pas supprimées et leur **historique est conservé**.
 - Recochée, les commandes de niveau sont **réaffichées**, sauf celles que vous aviez masquées à la main.
 
+## Réglages de la vidéo en direct
+
+Sous les niveaux de détection, la rubrique **Vidéo en direct** règle le bouton **Voir en direct** des tuiles de caméra (voir [Vidéo en direct](#vidéo-en-direct)). Ces réglages sont propres à chaque serveur.
+
+| Champ | Ce qu'il fait |
+|---|---|
+| **Mode direct** | Case **décochée par défaut** : Jeedom relaie la vidéo. Cochée, le navigateur lit la vidéo **directement chez Agent DVR**, sans passer par Jeedom. **L'adresse d'Agent DVR apparaît alors dans la page**, visible de tout utilisateur qui a le droit de lecture sur la caméra. Le mode direct est **refusé** dans plusieurs cas (voir [Mode direct](#mode-direct)). |
+| **Durée maximale d'un visionnage (s)** | Durée après laquelle le flux s'arrête de lui-même. **De 30 à 1800 secondes** ; **champ vide = 300 secondes**. Un bouton permet de relancer le flux. |
+
+Une durée invalide est **refusée à la sauvegarde** avec le message « Durée maximale du visionnage invalide : nombre entier de secondes de 30 à 1800 attendu ».
+
 ## Quand les commandes apparaissent
 
 - Elles apparaissent après une **synchronisation** (voir [Synchroniser les équipements](#synchroniser-les-équipements)).
@@ -271,11 +283,21 @@ Elles sont mises à jour par le cycle périodique, la synchronisation, le bouton
 | En enregistrement | Nombre d'appareils en cours d'enregistrement. |
 | En erreur | Nombre d'appareils en erreur. |
 | Alertes non lues | Nombre d'alertes non lues dans Agent DVR. |
+| Journal des alertes | Les 10 dernières alertes du serveur, une par ligne (voir ci-dessous). |
 | Mise à jour disponible | « À jour » s'il n'y a rien de nouveau, sinon la version annoncée par Agent DVR. |
 | Version | Version d'Agent DVR. |
 | Accès distant | Vaut 1 si l'accès distant d'Agent DVR est activé. |
 
 **Alertes non lues** reste vide juste après le démarrage d'Agent DVR, tant qu'il n'a pas chargé ses alertes. Elle se remplit au cycle suivant : ce n'est pas une panne.
+
+### Journal des alertes
+
+- Il contient les **10 dernières alertes au plus**, **la plus récente en tête**, une ligne par alerte : `date · appareil · motif · message`. Le nom de l'appareil est celui de l'équipement dans Jeedom. Une alerte d'un micro couplé est inscrite au nom de sa caméra.
+- Sans alerte, il affiche **« Aucune alerte »**.
+- Il est mis à jour **au cycle qui suit une nouvelle alerte**. Si le serveur est injoignable, il **garde sa dernière valeur**.
+- Après une mise à jour du plugin, la commande est créée au premier cycle et le journal se remplit au **deuxième**.
+- **N'historisez pas cette info** : sa valeur est trop longue pour l'historique de Jeedom. Elle est créée non historisée.
+- **Portée** : le journal montre les alertes de **toutes les caméras du serveur**, y compris celles pour lesquelles un utilisateur n'a pas de droit. Réservez l'accès à cette info aux utilisateurs autorisés sur **tout le serveur**.
 
 ## Les actions
 
@@ -287,6 +309,7 @@ Elles sont mises à jour par le cycle périodique, la synchronisation, le bouton
 | Tout activer | Active toutes les caméras et tous les micros **de ce serveur**. |
 | Tout désactiver | Désactive toutes les caméras et tous les micros **de ce serveur**. L'interface demande une confirmation. |
 | Rafraîchir | Relit l'état du serveur. C'est le bouton ⟳ du bandeau de l'équipement. |
+| Arrêter les envois cloud | Annule tous les envois cloud en cours ou en attente **de ce serveur** Agent DVR. L'interface demande une confirmation par défaut (modifiable dans la configuration de la commande). Hors tuile. Voir [Envois FTP et cloud](#envois-ftp-et-cloud). |
 
 - Après chaque action, le plugin relit l'état : **Armé** ou **Profil actif** change tout de suite.
 - **Tout activer** et **Tout désactiver** ne touchent jamais les appareils d'un autre serveur Agent DVR déclaré dans Jeedom.
@@ -368,6 +391,9 @@ Chaque caméra et chaque micro seul expose des **infos** d'état et d'activité,
 | Fonctionnement | Voir ci-dessous. |
 | Dernière alerte | Date de la dernière alerte. |
 | Motif de la dernière alerte | Texte d'Agent DVR décrivant l'alerte, ou « Aucun ». |
+| Enregistrements sur 24 h | Nombre d'enregistrements débutés pendant les dernières 24 heures. Historisée. Voir [Enregistrements récents](#enregistrements-récents). |
+| Dernier enregistrement | Date de début du plus récent de ces enregistrements, ou « Aucun enregistrement ». Voir [Enregistrements récents](#enregistrements-récents). |
+| Diffusion en cours | **Caméra seulement.** Vaut 1 tant qu'une diffusion RTMP de cette caméra est active, 0 sinon. Voir [Diffusion RTMP](#diffusion-rtmp). |
 
 - **Micro couplé** : les mêmes infos du micro figurent dans l'équipement de la caméra, préfixées **« Micro »** (ex. « Micro Détection »), **après** celles de la caméra. Une caméra sans micro couplé n'a aucune info « Micro ».
 - **Micro seul** : il a ses propres infos, sans préfixe. Sa **Détection** correspond à un son.
@@ -419,6 +445,28 @@ Si un scénario compare le texte de **Fonctionnement**, mettez-le à jour : « D
 - Si plusieurs alertes arrivent entre deux lectures, seule la plus récente de chaque appareil est publiée.
 - Juste après la première synchronisation, la dernière alerte déjà présente dans Agent DVR est publiée : un scénario qui s'y déclenche peut démarrer une fois à ce moment-là.
 
+### Image de la dernière alerte
+
+- Une caméra et un micro seul disposent de l'**image de leur dernière alerte**, visible dans la [tuile](#tuile-dune-caméra) (section repliable **« Image de la dernière alerte »**).
+- Pour une alerte levée par un **micro couplé**, l'image affichée est celle de la **caméra**.
+- Sans alerte, ou si Agent DVR n'a pas d'image pour cette alerte (ce qui peut arriver pour un micro), la tuile affiche **« Pas d'image d'alerte »**.
+- L'image est **récupérée à l'ouverture de la section**, puis **conservée**. Elle reste servie même si le serveur est coupé, tant qu'elle a déjà été ouverte (conservation jusqu'à 7 jours, et jusqu'au redémarrage de la machine Jeedom).
+- Une image **jamais ouverte avant une panne** n'est **pas disponible** pendant la panne.
+
+### Enregistrements récents
+
+Une caméra et un micro seul exposent deux infos sur leurs enregistrements : **Enregistrements sur 24 h** (le nombre) et **Dernier enregistrement** (la date de début du plus récent). Un micro couplé n'a pas ces infos : elles sont sur sa caméra.
+
+- La période est de **24 heures glissantes** : un enregistrement compte selon l'heure de son **début**.
+- Le nombre reprend **tous les enregistrements listés par Agent DVR**, **timelapses compris**. Un enregistrement en cours est déjà compté.
+- **Enregistrements sur 24 h** est **historisée** : utilisable dans un scénario ou une courbe. Sans enregistrement, elle vaut **0**.
+- **Dernier enregistrement** est une date au format `2026-12-21 17:20:57`, en heure de Jeedom. Sans enregistrement dans la période, elle affiche **« Aucun enregistrement »**.
+- Une **vignette** du dernier enregistrement est affichée dans la [tuile](#tuile-dune-caméra), **pour une caméra seulement** (pas pour un micro seul). Sans enregistrement, elle affiche **« Aucun enregistrement »** ; si l'image ne peut pas être obtenue, **« Image indisponible »**.
+- Juste après le début d'un enregistrement, la vignette peut être **provisoire** (une image d'attente d'Agent DVR). Elle est **remplacée sous 15 minutes**.
+- Si le serveur est coupé, les **valeurs sont conservées** (leur date de mise à jour s'arrête). La vignette déjà reçue reste affichée, **jusqu'à 7 jours**, et **jusqu'au redémarrage de la machine Jeedom**.
+- Le plugin **lit seulement** : il n'est **pas possible de supprimer** un enregistrement depuis Jeedom.
+- Un micro seul qui enregistre : Agent DVR **devrait** le lister comme une caméra, mais ce n'est **pas vérifié**. Si le nombre reste à 0 alors que le micro enregistre, signalez-le.
+
 ## Quand les valeurs se mettent à jour
 
 Les infos sont mises à jour par un **cycle permanent**, à la cadence réglée sur l'équipement serveur (par défaut chaque minute : voir [Cadence d'interrogation](#cadence-dinterrogation)), que l'option **Créer automatiquement les nouveaux appareils** soit cochée ou non. Cette option ne règle que la création des nouveaux appareils.
@@ -429,6 +477,8 @@ Elles sont aussi mises à jour :
 - juste après **Tout activer** et **Tout désactiver** (l'info **Activé** change tout de suite) ;
 - après chaque **action** sur l'appareil, et après la commande **Rafraîchir** (voir [Caméras et micros : les actions](#caméras-et-micros--les-actions)) ;
 - en **quasi temps réel** si vous avez configuré les événements d'Agent DVR (voir [Événements temps réel (webhook)](#événements-temps-réel-webhook)) ; c'est aussi le cas de **Armé** et **Profil actif** du serveur (voir [Événements système (armement, profil)](#événements-système-armement-profil)). Ce réglage est facultatif : sans lui, tout fonctionne au rythme du cycle.
+
+Les infos [Enregistrements sur 24 h et Dernier enregistrement](#enregistrements-récents) suivent leur propre rythme : relues **toutes les 15 minutes** pour chaque appareil, **plus tôt** quand un enregistrement commence ou se termine, et après la commande **Rafraîchir**. Agent DVR met environ 4 secondes à lister un nouvel enregistrement : un **Rafraîchir** lancé juste après le début d'un enregistrement ne le voit pas encore, la relecture suivante le rattrape.
 
 Cas particuliers :
 
@@ -466,13 +516,14 @@ Chaque caméra et chaque micro seul reçoit des **actions** pour le piloter depu
 | Désactiver les alertes | Désactive les alertes de l'appareil. |
 | Activer le détecteur | Active le détecteur. |
 | Désactiver le détecteur | Désactive le détecteur. |
-| Photo | **Caméra seule.** Prend une photo, **stockée dans Agent DVR** : elle n'est pas renvoyée dans Jeedom. |
+| Photo | **Caméra seule.** Prend une photo, **stockée dans Agent DVR** : elle n'est pas renvoyée dans Jeedom. Pour récupérer une image dans Jeedom, utilisez **Capturer**. |
+| Capturer | **Caméra seule.** Enregistre une image pleine résolution **sur le serveur Jeedom** et en donne le chemin dans l'info **Chemin de la capture**. Voir [Capture locale pour les scénarios](#capture-locale-pour-les-scénarios). |
 | Déclencher une alerte | Déclenche une alerte, avec un **message facultatif**. |
 | Déclencher la détection | Simule un capteur externe qui signale une détection. |
 | Rafraîchir | Relit l'état de l'appareil. C'est le bouton ⟳ du bandeau de l'équipement. |
 
-- **Micro couplé** : la caméra reçoit les mêmes actions pour son micro, préfixées **« Micro »** (ex. « Micro Activer »), **sauf Photo et Rafraîchir**. **Rafraîchir** de la caméra relit aussi son micro.
-- **Micro seul** : il a ses propres actions, sans préfixe et sans **Photo**.
+- **Micro couplé** : la caméra reçoit les mêmes actions pour son micro, préfixées **« Micro »** (ex. « Micro Activer »), **sauf Photo, Capturer et Rafraîchir** (il n'y a pas de « Micro Capturer »). **Rafraîchir** de la caméra relit aussi son micro.
+- **Micro seul** : il a ses propres actions, sans préfixe et sans **Photo** ni **Capturer**.
 - Après chaque action, le plugin relit l'état de l'appareil : l'info correspondante (**Activé**, **Enregistrement**, **Alertes activées**, **Détecteur activé**) change tout de suite. Si Agent DVR tarde à refléter l'action, l'info se met à jour au cycle suivant.
 - **Dernière alerte** n'est pas relue juste après **Déclencher une alerte** : elle se met à jour au cycle suivant.
 
@@ -646,6 +697,219 @@ Trois actions pilotent le **planificateur PTZ** d'Agent DVR (les rondes programm
 - **Tuile** : ces commandes **ne figurent pas dans la tuile**. Elles sont visibles avec **Utiliser le widget standard Jeedom**, sur la page de l'équipement et dans les scénarios.
 - Messages de refus : voir [Quand une action est refusée](#quand-une-action-est-refusée-1) (« Entrée du planificateur invalide », « Commande étendue invalide », « Commande étendue refusée »…).
 
+## Capture locale pour les scénarios
+
+**Capturer** récupère une image de la caméra et l'enregistre **sur le serveur Jeedom**, pour la joindre à une notification dans un scénario. Contrairement à **Photo** (stockée dans Agent DVR), l'image est disponible côté Jeedom.
+
+| Commande | Type | Rôle |
+|---|---|---|
+| **Capturer** | Action | Prend une image **JPEG en pleine résolution** et l'enregistre. |
+| **Chemin de la capture** | Info (texte) | Chemin **absolu** du fichier de la dernière capture réussie. |
+
+- **Où elles existent** : sur chaque **caméra** seulement. Pas de **Capturer** sur un micro seul, et pas de **Micro Capturer** pour un micro couplé. Les caméras existantes reçoivent les deux commandes à la prochaine synchronisation.
+- **Où est le fichier** : dans le dossier temporaire de Jeedom, **non accessible par le web** : vous ne pouvez pas l'ouvrir depuis un navigateur. Il sert à être joint par un scénario.
+- **5 captures gardées par caméra** : à la sixième, la plus ancienne est supprimée. Chaque jour, les captures de **plus de 24 heures** sont aussi supprimées, **sauf la plus récente** de chaque caméra.
+- **Fichiers perdus au redémarrage de Jeedom** : le dossier temporaire se trouve en mémoire sur la plupart des installations. Après un redémarrage, le fichier n'existe plus alors que l'info garde l'ancien chemin. **Enchaînez toujours « Capturer » puis l'envoi dans le même scénario**, sans réutiliser un ancien chemin.
+- **En cas d'échec** : l'action est refusée avec un message, et l'info **Chemin de la capture** **garde sa dernière valeur**.
+
+| Message | Signification |
+|---|---|
+| Capture impossible : caméra hors ligne | La caméra n'est pas connectée à Agent DVR, **ou elle est désactivée** dans Agent DVR. |
+| Serveur Agent DVR injoignable / Capture impossible : serveur injoignable | Agent DVR est arrêté ou ne répond plus. |
+| Capture impossible : stockage local indisponible | Jeedom ne peut pas écrire dans son dossier temporaire (dossier inutilisable, moins de 64 Mo libres, écriture impossible). |
+| Capture impossible : *motif* | Autre refus (image illisible ou trop volumineuse, délai dépassé, identifiants refusés…). Le motif reprend le message habituel du plugin. |
+
+Les refus généraux (équipement absent, serveur désactivé, « serveur différent ») sont ceux de [Quand une action est refusée](#quand-une-action-est-refusée-1).
+
+### Exemple de scénario
+
+1. Ajoutez l'action **Capturer** de la caméra.
+2. Ajoutez ensuite la commande d'envoi de votre plugin de notification (messagerie, Telegram…). Passez-lui comme **pièce jointe** la valeur de l'info **Chemin de la capture** de la même caméra.
+
+**La façon de passer une pièce jointe dépend du plugin de notification** : consultez sa documentation pour connaître le champ ou l'option attendue. Exemple pas à pas : [Envoyer une capture par Telegram sur alerte](#envoyer-une-capture-par-telegram-sur-alerte).
+
+### À savoir
+
+- **Capturer** n'est **pas un bouton de la tuile**, et **Chemin de la capture** n'y est pas affiché. Ces commandes sont visibles avec **Utiliser le widget standard Jeedom**, sur la page de l'équipement et dans les scénarios.
+- Agent DVR devrait refuser l'image d'une caméra hors ligne ; le plugin le vérifie avant de la demander.
+
+## Vidéo en direct
+
+Le bouton **Voir en direct** de la tuile d'une caméra ouvre une **fenêtre** avec la vidéo continue de la caméra, au lieu de l'image rafraîchie toutes les 10 secondes. Ce n'est **pas une commande** : il n'existe ni dans un scénario ni dans le widget standard. Les réglages se trouvent sur le serveur (voir [Réglages de la vidéo en direct](#réglages-de-la-vidéo-en-direct)).
+
+### Ouvrir et fermer
+
+- Cliquez sur **Voir en direct** sous l'image de la tuile. La vidéo démarre tout de suite. Une seule fenêtre vidéo est ouverte par page : en ouvrir une autre ferme la précédente.
+- **Par défaut, Jeedom relaie la vidéo** : la page ne contient **ni l'adresse d'Agent DVR, ni identifiant** (les [liens vers l'interface d'Agent](#ouvrir-linterface-dagent-dvr) n'en révèlent l'adresse qu'au clic). Le droit de **lecture** sur la caméra suffit ; sans ce droit, la vidéo est refusée.
+- La vidéo est **bornée** : **5 images par seconde**, et une taille choisie d'après l'écran (grande sur un écran large de 1100 pixels ou plus, **réduite sur mobile** et sur les petits écrans).
+- Pour **fermer** : cliquez sur **×**, appuyez sur **Échap** ou cliquez **en dehors de la vidéo**. Sur mobile, le **geste ou le bouton Retour** ferme la fenêtre sans quitter la page. La fermeture coupe immédiatement le flux et libère la connexion à Agent DVR.
+- Si vous **masquez l'onglet** ou quittez la page, le flux **s'arrête** et la fenêtre propose de le relancer.
+
+### Durée maximale et relance
+
+- Au bout de la durée maximale du serveur (**300 secondes par défaut**), le flux s'arrête et le bouton affiche **« Flux arrêté — relancer »**. Cliquez dessus pour reprendre.
+- Pendant la lecture, un bouton discret **Relancer** redémarre le flux à tout moment. Il sert aussi après un message d'erreur.
+
+### Au plus 4 flux à la fois
+
+**Quatre flux vidéo au plus** peuvent tourner **en même temps pour toute l'installation**, tous serveurs et tous utilisateurs confondus. Au-delà, l'image affiche **« Limite de flux atteinte »** et les flux en cours ne sont pas touchés. Fermez une vidéo ou attendez qu'une durée maximale expire, puis cliquez sur **Relancer**. Un seul utilisateur peut occuper les quatre places : la durée maximale limite cette occupation.
+
+### Messages dans la fenêtre
+
+| Message | Cause | Action |
+|---|---|---|
+| Caméra hors ligne | La caméra n'est pas connectée à Agent DVR, ou elle est désactivée. | Rétablissez la caméra, puis **Relancer**. |
+| Serveur indisponible | Agent DVR est arrêté, injoignable, désactivé dans Jeedom, ou en état « serveur différent » ou « certificat changé ». | Voir [État de la connexion et page Santé](#état-de-la-connexion-et-page-santé). |
+| Vidéo indisponible | Autre échec : réponse d'Agent DVR illisible, délai dépassé, caméra absente, ou stockage des verrous impossible côté Jeedom. | **Relancer**, puis consultez le journal du plugin. |
+| Limite de flux atteinte | Les 4 flux autorisés sont déjà ouverts. | Voir ci-dessus. |
+| Image indisponible | L'image n'a pas pu être chargée par le navigateur. | **Relancer**. |
+
+### Mode direct
+
+Le **mode direct** est une option du serveur, **désactivée par défaut**. Le navigateur charge alors la vidéo **directement depuis Agent DVR**, sans relais par Jeedom. L'adresse d'Agent DVR est donc **visible dans la page** pour tout utilisateur qui a le droit de lecture sur la caméra. N'activez l'option que si vous acceptez cela.
+
+Le mode direct est **refusé**, et la vidéo est relayée par Jeedom, dans ces cas. Un message s'affiche dans la fenêtre :
+
+| Cas | Message |
+|---|---|
+| Le serveur utilise une **authentification** (identifiant et mot de passe) : Jeedom ne remet jamais d'identifiants au navigateur. | Flux direct indisponible : le serveur exige des identifiants |
+| Le serveur est en **HTTPS avec un certificat auto-signé** : le navigateur devrait le refuser. | Flux direct indisponible : certificat non reconnu par le navigateur |
+| La **page Jeedom est en HTTPS** et le serveur Agent DVR en HTTP : le navigateur bloque ce mélange. | Flux direct indisponible : page en HTTPS, serveur en HTTP |
+| L'**adresse du serveur** est locale à la machine Jeedom (`localhost`, `127.0.0.1`, `::1`, `0.0.0.0`, adresses en `169.254.` ou `fe80:`) : elle ne désigne pas Agent DVR depuis un autre poste. | Flux direct injoignable : vidéo relayée par Jeedom |
+| Le navigateur **n'arrive pas à charger** la vidéo directe (adresse injoignable depuis ce poste, blocage par le navigateur ou par Jeedom, pas d'image au bout de 5 secondes). | Flux direct injoignable : vidéo relayée par Jeedom |
+
+En mode direct, **l'adresse utilisée est celle configurée pour le serveur dans Jeedom** : elle doit être joignable depuis les navigateurs qui affichent la tuile. Sinon, la vidéo passe par le relais de Jeedom après quelques secondes.
+
+### À savoir
+
+- Le plugin a mesuré le flux vidéo sur Agent DVR 8.4.3.0 sans authentification. Le comportement d'une caméra hors ligne côté Agent DVR, de l'authentification Basic et de HTTPS devrait être celui décrit ici, mais n'a pas été confirmé.
+- En relayé, **chaque spectateur occupe un processus du serveur web** de Jeedom pendant la lecture : voir [Limites](#limites).
+
+## Ouvrir l'interface d'Agent DVR
+
+Pour tout ce que le plugin ne montre pas (lire un enregistrement, régler Agent), des **liens** ouvrent l'interface web d'Agent DVR **dans un nouvel onglet**. Ce sont des liens, pas des commandes : le droit de **lecture** sur l'équipement suffit, et ils n'existent ni dans un scénario ni dans le widget standard.
+
+### Où sont les liens
+
+| Équipement | Liens |
+|---|---|
+| **Caméra** | Dans le **pied de la tuile** : un lien discret **Agent**, qui ouvre la caméra agrandie dans Agent, et une petite flèche qui déplie un menu avec **Enregistrements dans Agent** et **Timeline dans Agent**. |
+| **Micro seul** | Les mêmes liens, dans le même pied de tuile. |
+| **Micro couplé** | Pas de liens propres : utilisez ceux de sa caméra. |
+| **Serveur** | Un lien **Ouvrir Agent DVR** dans le pied de la tuile : il ouvre l'interface générale d'Agent. |
+| **Appareil absent d'Agent DVR** | Un seul lien de repli vers l'interface générale d'Agent (pas de menu). |
+
+Sur la **page de l'équipement**, le bloc **Interface Agent DVR** propose les mêmes liens sous forme de boutons : **Ouvrir dans Agent**, **Enregistrements dans Agent**, **Timeline dans Agent** et, pour le serveur, **Ouvrir Agent DVR**. Les liens suivent l'adresse saisie pour le serveur : si vous la changez, ils s'adaptent après enregistrement, sans resynchronisation.
+
+### Authentification
+
+**Aucun identifiant, mot de passe ou jeton n'est jamais transmis à Agent DVR par ces liens.** Si l'authentification est activée dans Agent, **Agent vous demande lui-même** ses identifiants à l'ouverture de l'onglet.
+
+### Liens désactivés
+
+Quand le lien ne peut pas être proposé sans risque d'erreur, il est **grisé** et la **raison** s'affiche (sous les boutons sur la page de l'équipement, dans le pied de la tuile). Le menu de la tuile n'est alors pas proposé.
+
+| Raison affichée | Cause | Action |
+|---|---|---|
+| Liens indisponibles : serveur non joignable par adresse valide | L'adresse du serveur est vide, non valide, ou **locale à la machine Jeedom** (`localhost`, `127.0.0.1`, `::1`, `0.0.0.0`, adresses en `169.254.` ou `fe80:`) : elle ne désignerait pas Agent depuis votre poste. | Saisissez dans la configuration une adresse joignable depuis votre poste, puis enregistrez. |
+| Liens indisponibles : serveur différent de celui mémorisé | Le serveur est en état « serveur différent ». | Voir [Bandeau « Serveur différent »](#bandeau--serveur-différent-). |
+| Liens indisponibles : certificat du serveur modifié | Le certificat auto-signé a changé. | Voir [Certificat auto-signé modifié](#certificat-auto-signé-modifié). |
+
+Un serveur injoignable, arrêté ou désactivé dans Jeedom **n'inactive pas** les liens : vous voyez alors la réponse d'Agent lui-même. Si l'état du serveur change entre l'affichage de la tuile et votre clic, l'onglet affiche la raison en texte brut au lieu d'ouvrir Agent.
+
+### Accès refusé
+
+Si le lien s'ouvre sur **« Accès refusé : ouvrez ce lien depuis Jeedom, connecté avec un compte autorisé à voir cet équipement »**, la session Jeedom n'est pas disponible dans l'onglet ouvert. C'est le cas dans un **autre navigateur**, dans une **web-app iOS posée sur l'écran d'accueil** ou dans l'**application mobile**. Ouvrez Jeedom dans ce navigateur, connectez-vous, puis cliquez de nouveau sur le lien. Le même message s'affiche sans droit de lecture sur l'équipement.
+
+### À savoir
+
+- **Enregistrements dans Agent** et **Timeline dans Agent** devraient ouvrir le bon écran d'Agent, sur le bon serveur, mais **sans filtre sur la caméra** : filtrez ensuite dans Agent. Comportement relevé sur Agent DVR 8.4.3.0, à confirmer.
+- **L'adresse d'Agent doit être joignable depuis l'appareil que vous utilisez** (poste, téléphone), pas seulement depuis Jeedom. Sinon, l'onglet ne charge rien.
+- L'adresse d'Agent **n'est pas dans la page**, mais elle **apparaît dans la barre d'adresse** de l'onglet après le clic : tout utilisateur qui a le droit de lecture sur la caméra peut la voir. Si des **profils restreints** ont accès aux caméras, activez l'authentification d'Agent DVR.
+
+## Envois FTP et cloud
+
+Agent DVR peut envoyer les photos et les enregistrements d'une caméra vers un **serveur FTP** ou vers un **fournisseur cloud**. Le plugin ne fait qu'**activer ou désactiver** ces envois, par des actions que vous placez dans un scénario ou que vous lancez à la main.
+
+**Le paramétrage reste dans Agent DVR.** Le serveur FTP, le fournisseur cloud et leurs identifiants se configurent dans Agent, dans les paramètres du serveur (sections **FTP** et **Cloud**), puis dans l'onglet **FTP** ou **Cloud** de la caméra. Le plugin **ne lit ni n'écrit aucun identifiant** FTP ou cloud.
+
+### Les actions
+
+Ces actions sont sur la **caméra** :
+
+| Commande | Effet |
+|---|---|
+| Activer l’envoi FTP des photos | Active l'envoi FTP des photos de la caméra. |
+| Désactiver l’envoi FTP des photos | Le désactive. |
+| Activer l’envoi FTP des enregistrements | Active l'envoi FTP des enregistrements de la caméra. |
+| Désactiver l’envoi FTP des enregistrements | Le désactive. |
+| Activer l’envoi cloud des photos | Active l'envoi cloud des photos de la caméra. |
+| Désactiver l’envoi cloud des photos | Le désactive. |
+| Activer l’envoi cloud des enregistrements | Active l'envoi cloud des enregistrements de la caméra. |
+| Désactiver l’envoi cloud des enregistrements | Le désactive. |
+| Envoyer une image en FTP maintenant | Envoie tout de suite une image de la caméra en FTP. |
+
+Un **micro seul** n'a que **deux** de ces actions : **Activer l’envoi cloud des enregistrements** et **Désactiver l’envoi cloud des enregistrements**. Un micro couplé se pilote depuis sa caméra.
+
+Pour annuler d'un coup tous les envois cloud en cours du serveur, voir **Arrêter les envois cloud** dans [Commandes du serveur](#commandes-du-serveur).
+
+### Aucun état affiché
+
+**Agent DVR ne publie pas l'état de ces envois** : le plugin n'affiche donc aucune info « envoi FTP activé » ou « envoi cloud activé ». Ces actions sont **hors tuile** : elles se lancent depuis le **widget standard**, la **page de l'équipement** (onglet des commandes) ou un **scénario**.
+
+### Messages de refus
+
+| Message | Cause | Action |
+|---|---|---|
+| FTP non configuré dans Agent DVR (ou désactivé sur cet appareil) : … | Agent signale qu'aucun FTP n'est utilisable pour cet appareil. | Dans Agent, ajoutez un serveur dans les paramètres du serveur, section FTP, puis choisissez-le dans l'onglet FTP de l'appareil. |
+| Cloud non configuré dans Agent DVR (ou désactivé sur cet appareil) : … | Agent signale qu'aucun cloud n'est utilisable pour cet appareil. | Dans Agent, connectez un fournisseur dans les paramètres du serveur, section Cloud, puis choisissez-le dans l'onglet Cloud de l'appareil. |
+| Envoi FTP refusé par Agent DVR : … / Envoi cloud refusé par Agent DVR : … | Agent a refusé la commande. | Vérifiez le serveur FTP ou le fournisseur cloud, et l'onglet correspondant de l'appareil. |
+
+### À savoir
+
+- **Agent peut accepter une bascule alors que le FTP ou le cloud n'est pas configuré.** Dans ce cas le plugin ne voit aucune erreur, **mais rien n'arrive** à destination. Si les fichiers n'arrivent pas, **regardez le journal d'Agent DVR**.
+- Pour qu'une photo prise par **Photo** parte en FTP, la case FTP de l'**onglet Photos** de la caméra, dans Agent, semble compter aussi. Comportement à confirmer.
+
+## Diffusion RTMP
+
+Agent DVR peut diffuser l'image d'une caméra vers une destination **RTMP** (un serveur de diffusion). Le plugin permet de **démarrer** et d'**arrêter** cette diffusion, depuis un scénario ou à la main, et de savoir si elle est en cours.
+
+**Le paramétrage reste dans Agent DVR.** La ou les destinations RTMP se déclarent dans les **paramètres du serveur** d'Agent DVR, pas dans le plugin. Le plugin **ne lit, ne stocke et ne journalise jamais** l'adresse ni la clé de diffusion.
+
+### Les commandes
+
+Elles existent sur la **caméra** seulement (ni sur un micro seul, ni sur un micro couplé) :
+
+| Commande | Type | Effet |
+|---|---|---|
+| Démarrer la diffusion | Action | Démarre la diffusion de la caméra vers la **première destination libre**. |
+| Arrêter la diffusion | Action | Arrête la ou les destinations qui diffusent **cette caméra**. Les diffusions d'autres caméras ne sont pas touchées. |
+| Diffusion en cours | Info (0 ou 1) | Vaut 1 quand une destination diffuse cette caméra. Non historisée. |
+
+- Les deux actions sont **hors tuile** : lancez-les depuis le **widget standard**, la **page de l'équipement** (onglet des commandes) ou un **scénario**.
+- **Démarrer** une diffusion déjà en cours, ou **arrêter** une caméra qui ne diffuse pas, **ne fait rien** et ne produit **aucune erreur**.
+- L'info est relue **juste après chaque action**, puis **à chaque cycle** d'interrogation du serveur : une diffusion lancée ou arrêtée directement dans Agent DVR est donc reflétée **au cycle suivant**.
+- Sur la tuile, la phrase d'état ajoute **« Diffusion en cours »** seulement quand l'info vaut 1.
+- Pour les équipements existants, les trois commandes apparaissent **au cycle suivant** la mise à jour du plugin.
+
+### Messages de refus
+
+| Message | Cause | Action |
+|---|---|---|
+| Diffusion RTMP non configurée dans Agent DVR : ajoutez un serveur RTMP dans les paramètres du serveur | Agent n'a aucune destination RTMP. | Dans Agent, déclarez une destination RTMP dans les paramètres du serveur. |
+| Diffusion impossible : caméra hors ligne | Agent indique que la caméra est éteinte (désactivée), hors ligne ou non connectée. | Rétablissez la caméra, puis relancez. |
+| Diffusion impossible : toutes les destinations RTMP d’Agent DVR diffusent déjà un autre appareil | Aucune destination n'est libre. | Arrêtez une autre diffusion, ou ajoutez une destination dans Agent. |
+| Diffusion non identifiable : donnez à cette caméra un nom unique dans Agent DVR, autre que View | Le nom de la caméra est vide, porté par une autre caméra du serveur, ou égal à « View ». | Renommez la caméra dans Agent DVR. |
+| Démarrage de la diffusion refusé par Agent DVR / Arrêt de la diffusion refusé par Agent DVR | Agent a refusé la commande. | Vérifiez la destination et l'état de la caméra dans Agent DVR. |
+
+### À savoir
+
+- **Le plugin rapproche une diffusion de sa caméra par le nom de la caméra dans Agent.** Un nom vide, partagé entre plusieurs caméras ou égal à « View » rend la caméra non identifiable : les actions sont refusées, et l'info reste à 0 tant qu'aucune diffusion ne porte ce nom (si une diffusion le porte, l'info n'est pas mise à jour).
+- Une destination **configurée mais invalide** peut faire afficher brièvement **« Diffusion en cours »** (1), puis l'info **retombe à 0** au cycle suivant.
+- Si deux actions « Démarrer » partent en même temps vers une seule destination libre, le résultat dépend d'Agent DVR (comportement non vérifié).
+- La diffusion elle-même (flux reçu à la destination, délai de démarrage) dépend d'Agent DVR et de la destination : le plugin ne le mesure pas. Si rien n'arrive, regardez le journal d'Agent DVR.
+- La prise en charge de ces commandes par les versions d'Agent proches de la version minimale (8.2.1.0) **devrait** exister, mais **n'est pas confirmée**.
+
 ## Dans un scénario
 
 - **Déclencher une alerte** accepte un **message** : 255 caractères au plus, **au-delà il est tronqué**. Laissé vide, Agent DVR enregistre le motif « command ».
@@ -784,6 +1048,43 @@ Aucune commande ne lit la **position** de la caméra ni l'état du planificateur
 
 Pour enchaîner des préréglages avec des pauses, suivez l'exemple [Faire une ronde entre préréglages](#faire-une-ronde-entre-préréglages). En cas de refus, voir [Quand une action est refusée](#quand-une-action-est-refusée-1) et le [Dépannage](#dépannage).
 
+# Médias et vidéo
+
+Cette section est un **point d'entrée** : elle liste tout ce que le plugin offre autour des images, de la vidéo et des enregistrements, dit **sur quel équipement** et **où le trouver**, et renvoie vers le détail. Rien n'y remplace les sous-sections indiquées.
+
+## Tout ce qui touche aux médias
+
+- **Hors tuile** : la commande n'a pas de bouton dans la tuile. Lancez-la depuis le **widget standard** (case **Utiliser le widget standard Jeedom**), la **page de l'équipement** (onglet des commandes) ou un **scénario**.
+- Les lignes marquées **Pas une commande** sont des éléments d'affichage ou des liens : ils n'existent ni dans un scénario ni dans le widget standard.
+- Un **micro couplé** n'a rien de propre : ses médias sont ceux de sa caméra.
+
+| Nom | Type | Équipement | Place | Détail |
+|---|---|---|---|---|
+| **Capturer** | Action | Caméra | Hors tuile | [Capture locale pour les scénarios](#capture-locale-pour-les-scénarios) |
+| **Chemin de la capture** | Info (texte) | Caméra | Hors tuile | [Capture locale pour les scénarios](#capture-locale-pour-les-scénarios) |
+| **Enregistrements sur 24 h** | Info (numérique, historisée) | Caméra, micro seul | Tuile (rangée « Enregistrements ») | [Enregistrements récents](#enregistrements-récents) |
+| **Dernier enregistrement** | Info (texte) | Caméra, micro seul | Tuile (rangée « Enregistrements ») | [Enregistrements récents](#enregistrements-récents) |
+| **Journal des alertes** | Info (texte) | Serveur | Tuile du serveur | [Journal des alertes](#journal-des-alertes) |
+| **Diffusion en cours** | Info (binaire, 0 ou 1) | Caméra | Phrase d'état de la tuile seulement | [Diffusion RTMP](#diffusion-rtmp) |
+| **Démarrer la diffusion**, **Arrêter la diffusion** | Action | Caméra | Hors tuile | [Diffusion RTMP](#diffusion-rtmp) |
+| **Activer l’envoi FTP des photos**, **Désactiver l’envoi FTP des photos**, **Activer l’envoi FTP des enregistrements**, **Désactiver l’envoi FTP des enregistrements**, **Envoyer une image en FTP maintenant** | Action | Caméra | Hors tuile | [Envois FTP et cloud](#envois-ftp-et-cloud) |
+| **Activer l’envoi cloud des photos**, **Désactiver l’envoi cloud des photos** | Action | Caméra | Hors tuile | [Envois FTP et cloud](#envois-ftp-et-cloud) |
+| **Activer l’envoi cloud des enregistrements**, **Désactiver l’envoi cloud des enregistrements** | Action | Caméra, micro seul | Hors tuile | [Envois FTP et cloud](#envois-ftp-et-cloud) |
+| **Arrêter les envois cloud** | Action (confirmation par défaut) | Serveur | Hors tuile | [Envois FTP et cloud](#envois-ftp-et-cloud) |
+| Image de la dernière alerte | **Pas une commande** : section repliable de la tuile | Caméra, micro seul | Tuile | [Image de la dernière alerte](#image-de-la-dernière-alerte) |
+| Vignette du dernier enregistrement | **Pas une commande** : image de la tuile | Caméra | Tuile | [Enregistrements récents](#enregistrements-récents) |
+| Bouton **Voir en direct** | **Pas une commande** : bouton de la tuile | Caméra | Tuile du dashboard et du mobile | [Vidéo en direct](#vidéo-en-direct) |
+| Liens **Agent**, **Enregistrements dans Agent**, **Timeline dans Agent**, **Ouvrir Agent DVR** | **Pas des commandes** : liens | Caméra, micro seul, serveur | Pied de la tuile et page de l'équipement | [Ouvrir l'interface d'Agent DVR](#ouvrir-linterface-dagent-dvr) |
+
+Les réglages de la vidéo en direct (mode direct, durée maximale) sont sur la page du serveur : voir [Réglages de la vidéo en direct](#réglages-de-la-vidéo-en-direct).
+
+## Par où commencer
+
+- Envoyer une image à votre téléphone sur alerte : suivez l'exemple [Envoyer une capture par Telegram sur alerte](#envoyer-une-capture-par-telegram-sur-alerte).
+- Regarder la caméra en continu : bouton **Voir en direct** de la tuile.
+- Lire un enregistrement : les liens vers Agent DVR (le plugin ne lit ni ne supprime les enregistrements).
+- En cas de refus ou de message d'erreur : voir le [Dépannage](#dépannage).
+
 # La tuile sur le dashboard
 
 Chaque équipement (serveur, caméra, micro seul) s'affiche sur le dashboard et sur mobile avec une **tuile dédiée** : l'état d'un coup d'œil et les actions courantes sans ouvrir l'équipement. Il n'y a rien à configurer. La tuile se met à jour toute seule quand une info change.
@@ -793,10 +1094,13 @@ Chaque équipement (serveur, caméra, micro seul) s'affiche sur le dashboard et 
 De haut en bas :
 
 - **L'image en direct**, rafraîchie **toutes les 10 secondes**. Le rafraîchissement est **suspendu quand l'onglet du navigateur est masqué** et reprend à son retour. Si l'image ne peut pas être obtenue, la tuile affiche **« Image indisponible »**.
-- **Une phrase d'état** : « Enregistre », « Mouvement », « Alerte » (séparés par un point, s'il y en a plusieurs), « Aucune activité », « Hors ligne » ou « Appareil désactivé ». Une ligne **« Mis à jour il y a… »** indique l'âge de la dernière valeur reçue. Si la caméra est hors ligne, l'erreur signalée par Agent DVR s'ajoute en dessous.
+- **Une phrase d'état** : « Enregistre », « Mouvement », « Alerte » et « Diffusion en cours » (séparés par un point, s'il y en a plusieurs ; « Diffusion en cours » n'apparaît que quand une diffusion RTMP de la caméra est active, voir [Diffusion RTMP](#diffusion-rtmp)), « Aucune activité », « Hors ligne » ou « Appareil désactivé ». Une ligne **« Mis à jour il y a… »** indique l'âge de la dernière valeur reçue. Si la caméra est hors ligne, l'erreur signalée par Agent DVR s'ajoute en dessous.
 - **Quatre bascules** : **Activé**, **Alertes**, **Détecteur** et **Enregistrement**. Chacune affiche **Oui** ou **Non** ; un clic inverse l'état.
 - **Trois boutons** : **Photo**, **Alerte manuelle** et **Déclencher la détection**. La photo est stockée dans Agent DVR (voir [Les actions](#les-actions-1)).
 - **Les détails** : mode d'enregistrement, fonctionnement, dernière alerte et son motif.
+- **Une section « Image de la dernière alerte »** sous les détails, **repliée** au premier affichage : cliquez sur son en-tête pour l'ouvrir et charger l'image (voir [Image de la dernière alerte](#image-de-la-dernière-alerte)). Elle n'est pas grisée quand le serveur est indisponible : une image déjà ouverte reste affichée. Elle disparaît si l'info **Dernière alerte** est masquée.
+- **Une rangée « Enregistrements »** : la **vignette du dernier enregistrement** à gauche, et à droite deux lignes, **Enregistrements sur 24 h** et **Dernier enregistrement** (voir [Enregistrements récents](#enregistrements-récents)). Elle est **grisée** quand le serveur est indisponible. Elle est **absente** si la caméra est marquée absente ou si l'info **Enregistrements sur 24 h** est masquée.
+- **Un bouton « Voir en direct »**, juste sous l'image et au-dessus du pavé PTZ : il ouvre la vidéo continue de la caméra (voir [Vidéo en direct](#vidéo-en-direct)). Il est **masqué si la caméra est hors ligne** ou si la tuile est grisée, et absent si la caméra est marquée absente.
 - **Une section « PTZ »** sous l'image, pour une caméra PTZ. Elle est **repliée** au premier affichage : cliquez sur son en-tête pour la déplier. Dépliée, elle montre :
   - un **pavé de huit flèches** (haut, bas, gauche, droite et les quatre diagonales) avec **Stop** au centre ;
   - une colonne **Zoom +**, **Zoom −** et **Centre** ;
@@ -805,20 +1109,23 @@ De haut en bas :
 
   **Un appui = un mouvement** de la durée réglée sur la caméra (voir [PTZ : déplacements et zoom](#ptz--déplacements-et-zoom)) : il n'y a pas d'appui maintenu, et **Stop** arrête le mouvement en cours. Si la tuile est grisée (voir [Quand la tuile est grisée](#quand-la-tuile-est-grisée)), l'en-tête devient **« PTZ indisponible »** et le pavé est grisé.
 - **Une section « Micro »** si un micro est couplé à la caméra : connecté, son détecté, alerte, ses propres bascules et boutons, ses détails.
+- **Un pied de liens**, tout en bas : le lien **Agent** et son menu **Enregistrements dans Agent** / **Timeline dans Agent** (voir [Ouvrir l'interface d'Agent DVR](#ouvrir-linterface-dagent-dvr)). Il n'est pas grisé quand la tuile l'est, et absent sans droit de lecture.
 
 Un message bref sous les boutons confirme l'envoi (« Commande envoyée ») ou rend l'échec (« Échec : … »).
 
 ## Tuile d'un micro seul
 
-Même tuile que la caméra, **sans image ni bouton Photo**. La phrase d'état dit « Son détecté » à la place de « Mouvement ».
+Même tuile que la caméra, **sans image en direct ni bouton Photo**, avec le même pied de liens vers Agent. La phrase d'état dit « Son détecté » à la place de « Mouvement ». La section repliable **« Image de la dernière alerte »** est présente aussi ; elle affiche « Pas d'image d'alerte » si Agent DVR n'a pas d'image pour l'alerte du micro. La rangée **« Enregistrements »** est présente aussi, **sans vignette** : seulement les deux lignes **Enregistrements sur 24 h** et **Dernier enregistrement**. Elle est grisée si le serveur est indisponible, et absente si le micro est marqué absent ou si l'info **Enregistrements sur 24 h** est masquée.
 
 ## Tuile du serveur
 
 - **Armé** ou **Désarmé** en grand : un clic bascule. **Désarmer demande confirmation** (boîte de dialogue de Jeedom) ; en cas d'annulation, rien n'est envoyé.
 - Le **profil actif**, avec un **sélecteur** pour en changer (s'il y a des profils et que vous avez le droit d'agir).
 - **Quatre compteurs** : **Actifs** (sous la forme « actifs / total »), **En enregistrement**, **En erreur** et **Alertes non lues**. Les deux derniers passent en orange dès qu'ils dépassent zéro.
+- Le **Journal des alertes**, juste sous les compteurs : une ligne par alerte, dans un cadre défilant. Il est grisé avec les compteurs si le serveur est indisponible, et absent si l'info est masquée (voir [Journal des alertes](#journal-des-alertes)).
 - Un badge **« Mise à jour disponible : <version> »** quand Agent DVR en signale une.
 - Les boutons **Tout activer** et **Tout désactiver** (ce dernier demande confirmation), puis la version d'Agent DVR et l'accès distant.
+- Un pied avec le lien **Ouvrir Agent DVR** (voir [Ouvrir l'interface d'Agent DVR](#ouvrir-linterface-dagent-dvr)).
 
 ## Quand la tuile est grisée
 
@@ -833,7 +1140,7 @@ Dans ces cas, la tuile affiche un message en orange, **grise ses commandes** et 
 ## À savoir
 
 - **« — »** signifie que la valeur **n'a jamais été reçue** (ou qu'elle est illisible), pas qu'elle vaut zéro ou « non ».
-- **Lecture seule** : si votre compte Jeedom n'a pas le droit d'exécuter les commandes, la tuile n'a **aucun bouton** : elle affiche seulement les états.
+- **Lecture seule** : si votre compte Jeedom n'a pas le droit d'exécuter les commandes, la tuile n'a **aucun bouton d'action** : elle affiche seulement les états. Le bouton **Voir en direct** reste visible, car il ne pilote rien : le droit de **lecture** suffit.
 - Une ligne n'apparaît que si la commande info correspondante est **visible**, et un bouton que si son action est visible.
 - Les actions **Choisir le mode d’enregistrement** et **Choisir le fonctionnement** n'ont pas de bouton dans la tuile : utilisez le widget standard, la page de l'équipement ou un scénario. Il en va de même pour les autres commandes de [Enregistrement et détection](#enregistrement-et-détection) : enregistrement temporisé et étiquettes, timelapse, planning (et l'info **Planning activé**), réglages de détection, armement avancé et niveaux de mouvement et de son.
 - La section **PTZ** n'apparaît qu'avec le **droit d'exécuter** les commandes de l'équipement, et seulement pour une caméra dont les commandes PTZ existent et sont **visibles** (case **Caméra PTZ** cochée ou préréglages connus, puis synchronisation). **Masquer une commande PTZ retire son bouton.**
@@ -1147,6 +1454,21 @@ Cas : une caméra PTZ visite plusieurs positions mémorisées dans Agent DVR (pa
 - Choisissez une **périodicité plus longue que la durée totale de la ronde** (pauses comprises) : une ronde doit être finie avant que la suivante ne démarre.
 - **Alternative** : le **planificateur PTZ** d'Agent DVR enchaîne lui-même des positions à heures fixes (voir [PTZ : planificateur et commande étendue](#ptz--planificateur-et-commande-étendue)). **Ne cumulez pas** les deux : si vous gardez la ronde par scénario, désactivez le planificateur avec **Désactiver le planificateur PTZ**.
 
+## Envoyer une capture par Telegram sur alerte
+
+Cas : à chaque alerte d'une caméra, vous recevez sur Telegram une image prise à cet instant. Prérequis : le plugin Telegram de Jeedom est installé et configuré, et la caméra a la commande **Capturer** (voir [Capture locale pour les scénarios](#capture-locale-pour-les-scénarios)).
+
+1. Créez un scénario. Dans **Déclencheur**, ajoutez l'info **Dernière alerte** de la caméra (par exemple `#[Maison][Entrée][Dernière alerte]#`, nom d'exemple). La date est écrite **en dernier** : elle est faite pour déclencher un scénario (voir [Dernière alerte](#dernière-alerte)).
+2. Dans **Scénario**, ajoutez une **Action** : commande **Capturer** de la même caméra. Elle prend une image JPEG en pleine résolution, sur le serveur Jeedom.
+3. Ajoutez ensuite une **Action** d'envoi du **plugin Telegram** (envoi de message ou de fichier, selon ce que votre version propose). Placez la valeur `#[Maison][Entrée][Chemin de la capture]#` (noms d'exemple) dans **le champ que le plugin Telegram prévoit pour joindre un fichier**. Ce champ et sa syntaxe dépendent du plugin Telegram : consultez sa documentation, ils ne sont pas décrits ici.
+4. Sauvegardez, puis lancez le scénario à la main pour essayer : vous devez recevoir l'image.
+
+- L'info **Chemin de la capture** est **à jour dès la fin de Capturer** : l'action suivante lit le bon chemin, aucune pause n'est nécessaire.
+- Si **Capturer** est refusée (caméra hors ligne, stockage indisponible…), l'info **garde l'ancien chemin**, dont le fichier peut ne plus exister. Si le scénario continue après ce refus, l'envoi part alors avec l'**image précédente**, ou échoue si son fichier n'existe plus. Enchaînez toujours **Capturer** puis l'envoi dans le même scénario, et consultez le journal du scénario si l'image reçue paraît ancienne (voir [Dépannage](#dépannage)).
+- **Ne déclenchez pas Capturer sur l'info Photo prise** : une capture pourrait lever cet événement et relancer le scénario en boucle. Ce risque n'a pas été vérifié sur une caméra, mais le plus sûr est de l'éviter.
+- Le fichier est dans le dossier temporaire de Jeedom, **hors web**, et il est **perdu au redémarrage** de Jeedom.
+- Des alertes rapprochées déclenchent le scénario plusieurs fois : seules les cinq dernières captures de la caméra sont gardées.
+
 ## Surveiller le serveur lui-même
 
 - Déclencheur : info **Serveur joignable** passe à 0. Action : notification « Agent DVR ne répond plus » (voir [État de la connexion et page Santé](#état-de-la-connexion-et-page-santé)).
@@ -1292,6 +1614,22 @@ Cherchez votre symptôme dans ce tableau. Le plugin ne réessaie jamais seul une
 | « Durée du mouvement invalide » à la sauvegarde de la caméra | Le champ **Durée du mouvement (ms)** n'est pas un entier de 100 à 10000. | Corrigez la valeur, ou videz le champ (1000 ms). |
 | La section PTZ n'apparaît pas dans la tuile | Pas de droit d'exécuter ; caméra sans commandes PTZ ; commandes PTZ masquées ; case cochée sans synchronisation. | Vérifiez votre droit d'exécuter, les commandes de la caméra et leur visibilité, puis **synchronisez**. Voir [Tuile d'une caméra](#tuile-dune-caméra). |
 | En-tête « PTZ indisponible » sur la tuile, pavé grisé | Toute la tuile est grisée : serveur indisponible (injoignable, certificat changé, serveur différent ou désactivé dans Jeedom) ou caméra absente d'Agent DVR. Une caméra seulement hors ligne ne grise pas le pavé : c'est alors Agent DVR qui refuse l'ordre. | Rétablissez le serveur ou la caméra : voir [Quand la tuile est grisée](#quand-la-tuile-est-grisée). |
+| « Capture impossible : caméra hors ligne », « Diffusion impossible : caméra hors ligne » ou « Caméra hors ligne » dans la fenêtre vidéo | La caméra est déconnectée ou **désactivée** dans Agent DVR. | Rétablissez la caméra, puis relancez. Voir [Capture locale pour les scénarios](#capture-locale-pour-les-scénarios), [Messages dans la fenêtre](#messages-dans-la-fenêtre) et [Diffusion RTMP](#diffusion-rtmp). |
+| « Capture impossible : stockage local indisponible » | Jeedom ne peut pas écrire dans son dossier temporaire (dossier inutilisable, moins de 64 Mo libres). | Libérez de la place ou corrigez les droits du dossier temporaire de Jeedom. Voir [Capture locale pour les scénarios](#capture-locale-pour-les-scénarios). |
+| Le fichier de **Chemin de la capture** n'existe plus (envoi en échec) | Le dossier temporaire est perdu au redémarrage de Jeedom ; l'info garde l'ancien chemin. | Enchaînez **Capturer** puis l'envoi dans le même scénario. Voir [Envoyer une capture par Telegram sur alerte](#envoyer-une-capture-par-telegram-sur-alerte). |
+| « FTP non configuré dans Agent DVR (ou désactivé sur cet appareil) » ou « Cloud non configuré dans Agent DVR (ou désactivé sur cet appareil) » | Aucun FTP ou cloud utilisable pour cette caméra dans Agent DVR. | Configurez-le dans Agent DVR (paramètres du serveur, puis onglet FTP ou Cloud de la caméra). Voir [Messages de refus](#messages-de-refus). |
+| « Envoi FTP refusé par Agent DVR » ou « Envoi cloud refusé par Agent DVR » | Agent DVR refuse la commande. | Vérifiez le serveur FTP ou le fournisseur cloud. Voir [Envois FTP et cloud](#envois-ftp-et-cloud). |
+| Les fichiers n'arrivent pas en FTP ou dans le cloud, sans message d'erreur | Agent DVR accepte la bascule même si le FTP ou le cloud n'est pas configuré. | Regardez le journal d'Agent DVR. Voir [Envois FTP et cloud](#envois-ftp-et-cloud). |
+| « Diffusion RTMP non configurée dans Agent DVR », « Diffusion impossible : toutes les destinations RTMP d’Agent DVR diffusent déjà un autre appareil » ou « Diffusion non identifiable : donnez à cette caméra un nom unique dans Agent DVR, autre que View » | Pas de destination RTMP, aucune destination libre, ou nom de caméra vide, partagé ou égal à « View ». | Voir [Diffusion RTMP](#diffusion-rtmp). |
+| « Démarrage de la diffusion refusé par Agent DVR » ou « Arrêt de la diffusion refusé par Agent DVR » | Agent DVR refuse la commande. | Vérifiez la destination et l'état de la caméra dans Agent DVR. Voir [Diffusion RTMP](#diffusion-rtmp). |
+| « Flux arrêté — relancer » | La durée maximale du visionnage est atteinte. | Cliquez dessus pour reprendre. Voir [Durée maximale et relance](#durée-maximale-et-relance). |
+| « Limite de flux atteinte » | Les 4 flux vidéo autorisés pour toute l'installation sont déjà ouverts. | Fermez une vidéo, ou attendez la fin d'une durée maximale, puis **Relancer**. Voir [Au plus 4 flux à la fois](#au-plus-4-flux-à-la-fois). |
+| « Vidéo indisponible » | Réponse d'Agent DVR illisible, délai dépassé, caméra absente ou stockage des verrous impossible. | **Relancer**, puis consultez le journal du plugin. Voir [Messages dans la fenêtre](#messages-dans-la-fenêtre). |
+| « Flux direct indisponible : … » ou « Flux direct injoignable : vidéo relayée par Jeedom » | Le mode direct est refusé ou le navigateur n'atteint pas Agent DVR. | Voir [Mode direct](#mode-direct), ou décochez **Mode direct** sur le serveur. |
+| « Durée maximale du visionnage invalide : nombre entier de secondes de 30 à 1800 attendu » | Valeur refusée à la sauvegarde du serveur. | Corrigez la valeur, ou videz le champ (300 secondes). Voir [Réglages de la vidéo en direct](#réglages-de-la-vidéo-en-direct). |
+| « Liens indisponibles : … » (lien grisé) | Adresse du serveur vide ou locale à Jeedom, serveur différent, ou certificat modifié. | Voir [Liens désactivés](#liens-désactivés). |
+| « Accès refusé : ouvrez ce lien depuis Jeedom, connecté avec un compte autorisé à voir cet équipement » | La session Jeedom n'est pas disponible dans l'onglet ouvert, ou le droit de lecture manque. | Ouvrez Jeedom dans ce navigateur, connectez-vous, recliquez. Voir [Accès refusé](#accès-refusé). |
+| Le **Journal des alertes** affiche « Aucune alerte », ou reste vide juste après une mise à jour | Aucune alerte dans Agent DVR, ou commande créée au premier cycle et remplie au deuxième. | Attendez un cycle. Voir [Journal des alertes](#journal-des-alertes). |
 
 # Limites et fonctions exclues
 
@@ -1312,6 +1650,15 @@ Cherchez votre symptôme dans ce tableau. Le plugin ne réessaie jamais seul une
 - **Armement par groupes** : **Armer les groupes** arme **aussi le serveur**. Un groupe dont le nom contient d'autres caractères que lettres, chiffres, espace, tiret et souligné ne peut pas être visé depuis Jeedom.
 - **Niveaux de mouvement et de son** : ce sont des **échantillons** pris à la cadence du serveur, pas un suivi continu. L'option coûte **un appel par appareil et par cycle** ; elle est décochée par défaut.
 - **Non confirmé en recette** : l'effet des modes et de la sensibilité sur un micro, la cible `objets` sans reconnaissance d'objets configurée, l'annulation d'un délai d'armement par un armement simple, et la relecture de **Manuel** (parfois affiché **Désactivé** selon la version d'Agent DVR). En cas de doute, vérifiez dans Agent DVR.
+- **Vidéo en direct, coût** : en mode relayé, **chaque spectateur occupe un processus du serveur web** de Jeedom pendant toute la lecture. C'est pourquoi l'installation est limitée à **4 flux simultanés** (voir [Vidéo en direct](#vidéo-en-direct)).
+- **Vidéo en direct, adresse visible** : en **mode direct**, l'adresse d'Agent DVR est visible des utilisateurs qui ont le droit de lecture sur la caméra. Le mode direct est désactivé par défaut.
+- **Vidéo en direct, coupure d'Agent DVR** : si Agent DVR s'arrête pendant la lecture, **l'image reste figée** jusqu'à la durée maximale ou jusqu'à ce que vous cliquiez sur **Relancer**.
+- **Vidéo en direct, rafraîchissement de la tuile** : un nouvel affichage de la tuile (par exemple après une synchronisation manuelle) **ferme la vidéo ouverte**. Rouvrez-la avec **Voir en direct**.
+- **Vidéo en direct, où la trouver** : le bouton n'existe que dans la tuile du dashboard et du mobile. Il n'y en a **pas avec le widget standard**, ni dans les designs et les vues.
+- **Médias et vidéo, captures** : les captures de **Capturer** sont dans le dossier temporaire de Jeedom, **hors web**, souvent **en mémoire** (perdues au redémarrage), **5 par caméra** ; l'info **Chemin de la capture** garde l'ancien chemin si une capture échoue (voir [Capture locale pour les scénarios](#capture-locale-pour-les-scénarios)).
+- **Médias et vidéo, liens vers Agent** : ils ouvrent Agent DVR dans un nouvel onglet **sans connexion automatique** : Agent demande lui-même ses identifiants, et son adresse doit être joignable depuis votre appareil (voir [Ouvrir l'interface d'Agent DVR](#ouvrir-linterface-dagent-dvr)).
+- **Médias et vidéo, envois FTP et cloud** : le plugin ne fait que les activer ou désactiver ; Agent DVR ne publie **aucun état** de ces envois, et le paramétrage reste dans Agent DVR (voir [Envois FTP et cloud](#envois-ftp-et-cloud)).
+- **Médias et vidéo non confirmés en recette** : les formes d'adresse des liens **Enregistrements dans Agent** et **Timeline dans Agent** (relevées sur Agent DVR 8.4.3.0), l'envoi FTP des photos (case de l'onglet Photos d'Agent), la diffusion RTMP sur les versions proches de 8.2.1.0, le comptage des enregistrements d'un micro seul, la caméra hors ligne et l'authentification Basic en vidéo en direct, et le risque de boucle d'une capture déclenchée par **Photo prise**. En cas de doute, vérifiez dans Agent DVR.
 - **Icône** : le plugin utilise un pictogramme de caméra de remplacement ; il n'y a pas de logo officiel.
 
 ## Fonctions exclues
@@ -1322,7 +1669,7 @@ Le plugin ne fait pas :
 - l'**écriture libre de règles** dans Agent DVR : la seule écriture du plugin est la création et la suppression de **ses propres** règles de webhook (voir [Créer les webhooks automatiquement](#créer-les-webhooks-automatiquement)) ; les autres règles d'Agent DVR ne sont jamais touchées ;
 - l'**analytique** (reconnaissance d'objets, de visages, etc.) ;
 - la **création et la modification des préréglages PTZ** et des **entrées du planificateur PTZ** : faites-le dans Agent DVR ;
-- la **purge d'enregistrements** ;
+- la **purge d'enregistrements** et la **suppression d'un enregistrement depuis Jeedom** : le plugin lit seulement la liste des enregistrements, supprimez-les dans Agent DVR ;
 - la **parole vers la caméra** (talk) ;
 - l'interface **MCP** d'Agent DVR ;
 - toute connexion au **portail ispyconnect.com**.

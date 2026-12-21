@@ -6,6 +6,10 @@
 
 # 21/12/2026
 
+- **0.4 — Ajout : captures et vidéo en direct** : chaque caméra peut enregistrer une image dans Jeedom pour la joindre à une notification, et un bouton de la tuile ouvre sa vidéo en direct relayée par Jeedom
+- **0.4 — Ajout : alertes et enregistrements** : le serveur garde le journal de ses 10 dernières alertes, et chaque caméra ou micro seul affiche l'image de sa dernière alerte et ses enregistrements des dernières 24 heures
+- **0.4 — Ajout : liens vers Agent DVR** : la tuile et la page des équipements ouvrent l'interface d'Agent DVR sur la caméra, ses enregistrements ou sa timeline, sans montrer l'adresse d'Agent dans la page
+- **0.4 — Ajout : envois et diffusion** : de nouvelles actions, utilisables en scénario, activent ou coupent les envois FTP et cloud d'une caméra et démarrent ou arrêtent sa diffusion RTMP
 - **0.3 — Ajout : pilotage des caméras PTZ** : huit directions, zoom avant et arrière, retour au centre et stop, depuis le widget ou vos scénarios, avec une durée de mouvement réglable par caméra
 - **0.3 — Ajout : préréglages PTZ** : envoyez une caméra sur une position mémorisée dans Agent DVR, depuis le widget ou un scénario, et suivez le préréglage actif
 - **0.3 — Ajout : pavé PTZ dans la tuile** : directions, zoom, retour au centre et sélecteur de préréglages sous l'image, visible seulement des utilisateurs autorisés à piloter
