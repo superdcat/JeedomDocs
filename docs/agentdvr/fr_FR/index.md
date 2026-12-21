@@ -9,8 +9,9 @@ Le plugin AgentDVR relie Jeedom à un serveur **Agent DVR** (iSpyConnect) pour s
 - [Configuration du plugin](#configuration-du-plugin) : [serveur](#serveur-agent-dvr), [réglages communs](#réglages-communs), [tester la connexion](#tester-la-connexion)
 - [Synchroniser les équipements](#synchroniser-les-équipements)
 - [Commandes du serveur](#commandes-du-serveur) (dont l'[armement avancé](#armement-avancé) et la [lecture des niveaux de détection](#lire-les-niveaux-de-détection))
-- [Caméras et micros : les infos](#caméras-et-micros--les-infos) (dont les [niveaux de mouvement et de son](#niveaux-de-mouvement-et-de-son)) et [les actions](#caméras-et-micros--les-actions)
+- [Caméras et micros : les infos](#caméras-et-micros--les-infos) (dont les [niveaux de mouvement et de son](#niveaux-de-mouvement-et-de-son)) et [les actions](#caméras-et-micros--les-actions) (dont [PTZ : déplacements et zoom](#ptz--déplacements-et-zoom), [PTZ : préréglages](#ptz--préréglages) et [PTZ : planificateur et commande étendue](#ptz--planificateur-et-commande-étendue))
 - [Enregistrement et détection](#enregistrement-et-détection) : le point d'entrée vers toutes les commandes d'enregistrement, de détection et d'armement fin
+- [PTZ](#ptz) : le point d'entrée vers les commandes de caméras motorisées (déplacements, zoom, préréglages, planificateur) et une [ronde en scénario](#faire-une-ronde-entre-préréglages)
 - [La tuile sur le dashboard](#la-tuile-sur-le-dashboard)
 - [Événements temps réel (webhook)](#événements-temps-réel-webhook)
 - [Exemples de scénarios](#exemples-de-scénarios)
@@ -576,6 +577,75 @@ Options : **Aucun détecteur**, **Simple**, **Fils de déclenchement**, **Vitess
 
 Exemple : « baisser la sensibilité au mouvement la nuit ». Planifiez le scénario le soir, avec l'action **Sensibilité** de la caméra : **Cible** `mouvement`, **Niveau** `bas`. Un second scénario le matin remet `moyen` (ou `40`).
 
+## PTZ : déplacements et zoom
+
+Douze actions déplacent une caméra motorisée (ou à PTZ numérique) : **Haut**, **Bas**, **Gauche**, **Droite**, **Haut gauche**, **Haut droite**, **Bas gauche**, **Bas droite**, **Centre**, **Zoom avant**, **Zoom arrière** et **Stop**. Elles n'ont **aucune valeur à saisir**.
+
+- Elles existent sur les **caméras** seulement : pas sur un micro seul, et pas de double « Micro … » pour un micro couplé.
+- **Quand elles apparaissent** : Agent DVR n'indique pas si une caméra est motorisée. Le plugin se fie donc aux **préréglages PTZ** :
+  - une caméra qui a **au moins un préréglage PTZ** dans Agent DVR reçoit les actions **automatiquement**, à la synchronisation suivante ;
+  - sinon, ouvrez la page de la caméra et cochez **Caméra PTZ (motorisée ou numérique)**, puis sauvegardez. Les actions apparaissent à la synchronisation suivante.
+- **Décocher la case** sur une caméra sans préréglage **masque** les actions. Elles ne sont jamais supprimées. Une action que vous avez masquée vous-même reste masquée.
+- **Durée du mouvement (ms)** : champ de la page de la caméra, qui s'applique aux dix actions de déplacement et de zoom. Laissé **vide**, il vaut **1000 ms**. Saisissez un entier de **100 à 10000**. Agent DVR arrête le mouvement **tout seul** à la fin de la durée.
+- **Centre** et **Stop** n'ont **pas de durée** : **Centre** recentre la caméra, **Stop** arrête le mouvement en cours.
+- Pour un mouvement **plus long** que 10 secondes, dans un scénario : **Gauche**, puis une **pause** de la durée voulue, puis **Stop**.
+- Après un déplacement, le plugin ne relit aucune information : aucune commande info ne suit la position de la caméra.
+- Ces actions figurent dans la section **PTZ** de la tuile (voir [Tuile d'une caméra](#tuile-dune-caméra)). Le widget standard de Jeedom, la page de l'équipement et les scénarios restent possibles.
+- Les refus suivent le tableau [Quand une action est refusée](#quand-une-action-est-refusée-1).
+
+## PTZ : préréglages
+
+Deux commandes permettent d'envoyer la caméra sur une position mémorisée dans Agent DVR et de savoir laquelle est active :
+
+| Commande | Type | Rôle |
+|---|---|---|
+| **Préréglage** | Action (liste) | Envoie la caméra sur le préréglage choisi. La liste reprend les préréglages d'Agent DVR. |
+| **Préréglage actif** | Info (texte) | Nom du dernier préréglage appliqué. Vaut **Aucun** si aucun n'est actif. |
+
+- **Où elles existent** : sur toute caméra PTZ, c'est-à-dire une caméra qui a des préréglages dans Agent DVR **ou** dont la case **Caméra PTZ (motorisée ou numérique)** est cochée (voir [PTZ : déplacements et zoom](#ptz--déplacements-et-zoom)). Sur une caméra à case cochée sans préréglage, la liste est **vide** tant qu'Agent DVR n'en a pas. Décocher la case sur une caméra sans préréglage masque les deux commandes.
+- **Création et modification des préréglages** : dans Agent DVR uniquement. Le plugin ne les crée pas.
+- **Dans un scénario** : l'action **Préréglage** reçoit le **nom** du préréglage. La casse et les espaces de bord sont ignorés (`maison` et `MAISON` désignent le même préréglage). Aucune valeur n'est liée à l'action.
+- **Préréglage actif** vaut **Aucun** quand aucun préréglage n'est actif, et **après un déplacement** par les flèches, le zoom ou **Centre**. **Stop** ne change rien.
+- **Tuile** : le sélecteur de préréglages figure dans la section **PTZ** de la tuile (voir [Tuile d'une caméra](#tuile-dune-caméra)). Le widget standard de Jeedom, la page de l'équipement et les scénarios restent possibles.
+- **Coexistence** : l'info **Préréglage PTZ appliqué** (événement reçu d'Agent DVR, horodaté, sans nom) reste distincte de **Préréglage actif** (état, avec le nom).
+
+### Mise à jour de la liste
+
+- Caméra qui a **déjà des préréglages** : la liste et **Préréglage actif** sont relus à chaque cycle.
+- Caméra qui **n'en avait pas** : la liste apparaît à la **synchronisation manuelle**, ou dans l'**heure** qui suit.
+- **Rafraîchir** sur la caméra relit la liste tout de suite.
+- Avant chaque envoi, le plugin relit la liste dans Agent DVR.
+
+### À savoir
+
+- Les caractères spéciaux d'un nom sont affichés par des **caractères voisins** : `Porte;1` s'affiche `Porte；1`. Le nom d'origine reste accepté dans un scénario.
+- Deux préréglages de **même nom** sont suffixés « (2) », « (3) »… dans l'ordre d'Agent DVR. Les espaces en début et fin de nom sont retirés.
+- Au plus **100** préréglages sont affichés dans la liste.
+- Un préréglage nommé **Aucun** ne se distingue pas de l'absence de préréglage actif.
+- **Renommer ou supprimer** un préréglage dans Agent DVR casse les scénarios qui l'utilisent : ils échouent avec « Préréglage inconnu dans Agent DVR ». La liste est alors relue ; corrigez le nom dans le scénario.
+- Messages de refus : voir [Quand une action est refusée](#quand-une-action-est-refusée-1) (« Aucun préréglage », « Préréglage inconnu dans Agent DVR »…).
+
+## PTZ : planificateur et commande étendue
+
+Trois actions pilotent le **planificateur PTZ** d'Agent DVR (les rondes programmées) et les commandes propres à un modèle de caméra :
+
+| Commande | Type | Champ | Rôle |
+|---|---|---|---|
+| **Activer le planificateur PTZ** | Action (message) | **Entrée du planificateur**, facultatif | Active le planificateur. |
+| **Désactiver le planificateur PTZ** | Action (message) | **Entrée du planificateur**, facultatif | Désactive le planificateur. |
+| **Commande étendue** | Action (message) | **Nom de la commande** | Envoie à la caméra une commande propre à son modèle. |
+
+- **Où elles existent** : sur les mêmes caméras que les autres commandes PTZ, c'est-à-dire une caméra qui a des préréglages dans Agent DVR **ou** dont la case **Caméra PTZ (motorisée ou numérique)** est cochée (voir [PTZ : déplacements et zoom](#ptz--déplacements-et-zoom)). Décocher la case sur une caméra sans préréglage masque ces trois commandes.
+- **Entrée du planificateur** : laissé **vide**, l'ordre vise **tout le planificateur** de la caméra. Sinon, saisissez l'**identifiant d'une entrée**, copié depuis la liste « PTZ Schedule » d'Agent DVR : Jeedom ne liste pas les entrées. L'identifiant tient en **64 caractères au plus**, sans espace, en caractères ASCII (lettres sans accent, chiffres, signes).
+- **Nom de la commande** : le nom **tel que défini pour le modèle de la caméra** dans Agent DVR. Il compte **1 à 64 caractères** parmi les lettres, les chiffres, l'espace, le point, le tiret, le souligné, les parenthèses, le plus et la virgule, et ne commence ni par un signe, ni par `http`. Les espaces de bord sont retirés.
+- **Commande étendue sur toute caméra PTZ** : Agent DVR ne publie pas la liste des commandes d'un modèle. Le plugin la propose donc sur toute caméra PTZ, même si son modèle n'a pas la commande : Agent DVR devrait alors la refuser (voir ci-dessous) ; s'il l'accepte sans effet, le plugin ne peut pas le savoir.
+- **Création et modification des entrées du planificateur** : dans Agent DVR uniquement. Le plugin ne les crée pas.
+- **Aucune info d'état** : Agent DVR ne permet pas de lire l'état du planificateur. Le plugin ne sait pas s'il est actif.
+- **Activer ne déplace pas forcément la caméra tout de suite** : les entrées s'exécutent **à leur heure**. Agent DVR peut aussi **suspendre** le planificateur après un pilotage manuel ou une détection.
+- **Dans un scénario** : le champ reçoit le texte à envoyer (laissez-le vide pour tout le planificateur).
+- **Tuile** : ces commandes **ne figurent pas dans la tuile**. Elles sont visibles avec **Utiliser le widget standard Jeedom**, sur la page de l'équipement et dans les scénarios.
+- Messages de refus : voir [Quand une action est refusée](#quand-une-action-est-refusée-1) (« Entrée du planificateur invalide », « Commande étendue invalide », « Commande étendue refusée »…).
+
 ## Dans un scénario
 
 - **Déclencher une alerte** accepte un **message** : 255 caractères au plus, **au-delà il est tronqué**. Laissé vide, Agent DVR enregistre le motif « command ».
@@ -624,6 +694,14 @@ Un message s'affiche (et le journal du plugin le consigne). Rien n'est réessay�
 | Étiquette invalide : 1 à 32 caractères parmi lettres, chiffres, espace, tiret et souligné | L'étiquette est vide, trop longue ou contient un autre caractère. | Utilisez 1 à 32 caractères : lettres, chiffres, espace, tiret, souligné. |
 | Aucun enregistrement en cours sur cet appareil | **Étiqueter l’enregistrement** n'agit que sur un enregistrement en cours. | Démarrez l'enregistrement, attendez 1 à 2 secondes, puis étiquetez. |
 | Le dernier enregistrement de cet appareil ne porte pas cette étiquette | **Retirer l’étiquette** ne vise que le dernier enregistrement. Rien n'est modifié. | Vérifiez l'étiquette saisie, ou retirez-la dans Agent DVR. |
+| Droit PTZ insuffisant dans Agent DVR | Le compte utilisé par le plugin n'a pas le droit de piloter la caméra (PTZ) dans Agent DVR. | Utilisez un compte administrateur d'Agent DVR (voir [Identifiant et mot de passe](#identifiant-et-mot-de-passe)). |
+| Commande PTZ refusée par Agent DVR | Agent DVR a refusé le mouvement ou l'ordre au planificateur (par exemple une caméra sans PTZ, hors ligne, ou une entrée du planificateur inconnue). | Vérifiez la caméra dans Agent DVR. Sans PTZ réel, décochez **Caméra PTZ (motorisée ou numérique)** sur la page de la caméra. |
+| Entrée du planificateur invalide : 64 caractères au plus, sans espace ; vide pour tout le planificateur | Le champ **Entrée du planificateur** contient une espace ou un caractère non ASCII, ou dépasse 64 caractères. Rien n'est envoyé à Agent DVR. | Copiez l'identifiant tel qu'affiché dans la liste « PTZ Schedule » d'Agent DVR, ou laissez le champ vide. |
+| Commande étendue invalide : 1 à 64 caractères parmi lettres, chiffres, espace, point, tiret, souligné, parenthèses, plus et virgule, sans commencer par http | Le **Nom de la commande** est vide, trop long, contient un autre caractère, ou commence par `http`. Rien n'est envoyé à Agent DVR. | Saisissez le nom exact défini pour le modèle de la caméra dans Agent DVR. |
+| Commande étendue refusée : inconnue de cette caméra ou non prise en charge par Agent DVR | Agent DVR ne connaît pas cette commande pour le modèle de la caméra, ou ne la prend pas en charge. | Vérifiez l'orthographe et la définition du modèle dans Agent DVR. |
+| Aucun préréglage | Agent DVR n'a aucun préréglage PTZ pour cette caméra. | Créez un préréglage dans Agent DVR, puis utilisez **Rafraîchir** sur la caméra. |
+| Préréglage inconnu dans Agent DVR | Le préréglage demandé n'existe plus (renommé ou supprimé). La liste est relue. | Choisissez un préréglage de la liste mise à jour, ou corrigez le nom dans le scénario. Rien n'est envoyé. |
+| Durée du mouvement invalide : nombre entier de millisecondes de 100 à 10000 attendu | Le champ **Durée du mouvement (ms)** de la page de la caméra n'est pas un entier de 100 à 10000. Le refus a lieu à **Sauvegarder**. | Saisissez un entier de 100 à 10000, ou videz le champ (1000 ms). |
 | Serveur Agent DVR désactivé dans Jeedom | L'équipement serveur est désactivé. | Réactivez-le. Aucune requête n'est envoyée. |
 | Serveur injoignable, délai dépassé | Agent DVR éteint ou lent. | L'échec arrive en quelques secondes avec un message : voir [Test en échec](#test-en-échec). |
 
@@ -659,6 +737,53 @@ Les infos de niveau n'existent que si l'option **Lire les niveaux de détection*
 
 Un micro **couplé** à une caméra n'a pas d'équipement propre : ses commandes sont dans la caméra, préfixées **« Micro »**. Un micro **seul** a ses commandes dans son propre équipement, sans préfixe. Seuls le **Mode d’alerte**, le **Type de détecteur** et le **Timelapse** n'existent pas pour un micro.
 
+# PTZ
+
+Cette section est un **point d'entrée** : elle dit sur quelles caméras existent les commandes PTZ, comment les obtenir, et ce que chacune attend. Le détail est dans les sous-sections indiquées.
+
+## Quelles caméras reçoivent les commandes PTZ
+
+- Les commandes PTZ n'existent que sur les **caméras** : jamais sur un micro seul, ni dans les commandes « Micro … » d'un micro couplé.
+- Agent DVR **n'indique pas** si une caméra est motorisée ou à PTZ numérique. Le plugin ne la reconnaît donc pas tout seul, sauf si elle a des préréglages :
+  - **au moins un préréglage PTZ** dans Agent DVR : les commandes apparaissent **automatiquement**, à la synchronisation suivante ;
+  - **aucun préréglage** : une caméra PTZ n'est **pas reconnue seule**. Ouvrez la page de la caméra, cochez **Caméra PTZ (motorisée ou numérique)**, cliquez sur **Sauvegarder**, puis sur **Synchroniser**.
+- **Sans PTZ**, une caméra n'a **aucune** commande PTZ. Si vous **décochez** la case sur une caméra sans préréglage, les commandes sont **masquées**, jamais supprimées : cocher de nouveau les réaffiche.
+
+## Mettre en service une caméra PTZ
+
+1. Si la caméra a déjà des préréglages dans Agent DVR, passez à l'étape 3.
+2. Sinon, ouvrez la page de la caméra, cochez **Caméra PTZ (motorisée ou numérique)** et sauvegardez.
+3. Lancez une **synchronisation** (voir [Lancer la synchronisation](#lancer-la-synchronisation)). Les commandes PTZ apparaissent.
+4. Facultatif : réglez **Durée du mouvement (ms)** sur la page de la caméra (vide = 1000 ms, de 100 à 10000).
+5. Essayez une flèche ou un préréglage depuis la page de l'équipement, puis depuis la tuile (voir [Tuile d'une caméra](#tuile-dune-caméra)).
+
+## Toutes les commandes PTZ
+
+| Commande | Type | Valeur attendue | Détail |
+|---|---|---|---|
+| **Haut**, **Bas**, **Gauche**, **Droite**, **Haut gauche**, **Haut droite**, **Bas gauche**, **Bas droite**, **Zoom avant**, **Zoom arrière** | Action | Aucune. Mouvement de la durée réglée sur la caméra | [PTZ : déplacements et zoom](#ptz--déplacements-et-zoom) |
+| **Centre**, **Stop** | Action | Aucune. **Centre** recentre la caméra, **Stop** arrête le mouvement en cours | [PTZ : déplacements et zoom](#ptz--déplacements-et-zoom) |
+| **Préréglage** | Action (liste) | Le **nom** d'un préréglage d'Agent DVR (casse ignorée) | [PTZ : préréglages](#ptz--préréglages) |
+| **Préréglage actif** | Info (texte) | Le nom du dernier préréglage appliqué, ou **Aucun** | [PTZ : préréglages](#ptz--préréglages) |
+| **Activer le planificateur PTZ**, **Désactiver le planificateur PTZ** | Action (message) | **Entrée du planificateur** : facultatif, vide = tout le planificateur | [PTZ : planificateur et commande étendue](#ptz--planificateur-et-commande-étendue) |
+| **Commande étendue** | Action (message) | **Nom de la commande** propre au modèle de la caméra | [PTZ : planificateur et commande étendue](#ptz--planificateur-et-commande-étendue) |
+| **Préréglage PTZ appliqué** | Info (événement) | Aucune : horodatage reçu d'Agent DVR par webhook, sans le nom. Seulement sur une caméra qui a au moins un préréglage | [Événements supplémentaires](#événements-supplémentaires) |
+| Réglage **Durée du mouvement (ms)** (page de la caméra, pas une commande) | Réglage | Entier de 100 à 10000 ; vide = 1000 | [PTZ : déplacements et zoom](#ptz--déplacements-et-zoom) |
+
+Aucune commande ne lit la **position** de la caméra ni l'état du planificateur.
+
+## Le pavé PTZ de la tuile
+
+- La tuile d'une caméra PTZ a une section **PTZ**, **repliée** au premier affichage : cliquez sur son en-tête pour la déplier. Elle réunit les flèches, **Stop**, le zoom, **Centre** et le sélecteur de préréglages.
+- Elle n'apparaît qu'avec le **droit d'exécuter** les commandes de l'équipement.
+- Sur mobile, c'est la **même tuile**, avec des cibles tactiles plus grandes.
+- **Un appui = un mouvement** de durée fixe (celle réglée sur la caméra) : il n'y a pas d'appui maintenu.
+- Détail : [Tuile d'une caméra](#tuile-dune-caméra). Les commandes du planificateur et la commande étendue ne sont pas dans la tuile.
+
+## Automatiser une ronde
+
+Pour enchaîner des préréglages avec des pauses, suivez l'exemple [Faire une ronde entre préréglages](#faire-une-ronde-entre-préréglages). En cas de refus, voir [Quand une action est refusée](#quand-une-action-est-refusée-1) et le [Dépannage](#dépannage).
+
 # La tuile sur le dashboard
 
 Chaque équipement (serveur, caméra, micro seul) s'affiche sur le dashboard et sur mobile avec une **tuile dédiée** : l'état d'un coup d'œil et les actions courantes sans ouvrir l'équipement. Il n'y a rien à configurer. La tuile se met à jour toute seule quand une info change.
@@ -672,6 +797,13 @@ De haut en bas :
 - **Quatre bascules** : **Activé**, **Alertes**, **Détecteur** et **Enregistrement**. Chacune affiche **Oui** ou **Non** ; un clic inverse l'état.
 - **Trois boutons** : **Photo**, **Alerte manuelle** et **Déclencher la détection**. La photo est stockée dans Agent DVR (voir [Les actions](#les-actions-1)).
 - **Les détails** : mode d'enregistrement, fonctionnement, dernière alerte et son motif.
+- **Une section « PTZ »** sous l'image, pour une caméra PTZ. Elle est **repliée** au premier affichage : cliquez sur son en-tête pour la déplier. Dépliée, elle montre :
+  - un **pavé de huit flèches** (haut, bas, gauche, droite et les quatre diagonales) avec **Stop** au centre ;
+  - une colonne **Zoom +**, **Zoom −** et **Centre** ;
+  - le **sélecteur de préréglages**, avec le préréglage actif, ou la mention **« Aucun préréglage »** si la caméra n'en a pas ;
+  - un message de retour ou d'erreur de l'ordre envoyé, dans la section.
+
+  **Un appui = un mouvement** de la durée réglée sur la caméra (voir [PTZ : déplacements et zoom](#ptz--déplacements-et-zoom)) : il n'y a pas d'appui maintenu, et **Stop** arrête le mouvement en cours. Si la tuile est grisée (voir [Quand la tuile est grisée](#quand-la-tuile-est-grisée)), l'en-tête devient **« PTZ indisponible »** et le pavé est grisé.
 - **Une section « Micro »** si un micro est couplé à la caméra : connecté, son détecté, alerte, ses propres bascules et boutons, ses détails.
 
 Un message bref sous les boutons confirme l'envoi (« Commande envoyée ») ou rend l'échec (« Échec : … »).
@@ -704,6 +836,8 @@ Dans ces cas, la tuile affiche un message en orange, **grise ses commandes** et 
 - **Lecture seule** : si votre compte Jeedom n'a pas le droit d'exécuter les commandes, la tuile n'a **aucun bouton** : elle affiche seulement les états.
 - Une ligne n'apparaît que si la commande info correspondante est **visible**, et un bouton que si son action est visible.
 - Les actions **Choisir le mode d’enregistrement** et **Choisir le fonctionnement** n'ont pas de bouton dans la tuile : utilisez le widget standard, la page de l'équipement ou un scénario. Il en va de même pour les autres commandes de [Enregistrement et détection](#enregistrement-et-détection) : enregistrement temporisé et étiquettes, timelapse, planning (et l'info **Planning activé**), réglages de détection, armement avancé et niveaux de mouvement et de son.
+- La section **PTZ** n'apparaît qu'avec le **droit d'exécuter** les commandes de l'équipement, et seulement pour une caméra dont les commandes PTZ existent et sont **visibles** (case **Caméra PTZ** cochée ou préréglages connus, puis synchronisation). **Masquer une commande PTZ retire son bouton.**
+- Le préréglage affiché peut rester **celui d'avant** si la caméra a été déplacée directement dans Agent DVR, jusqu'au cycle suivant. **Rafraîchir** le corrige.
 - Les libellés de la tuile sont les **noms par défaut** des commandes : **renommer une commande ne change pas la tuile**.
 
 ## Revenir au widget standard de Jeedom
@@ -997,6 +1131,22 @@ Prérequis : l'option **Lire les niveaux de détection** est cochée sur le serv
 - **Gardez toujours le test Connecté en premier.** Un appareil indisponible a un niveau **vide**, que Jeedom peut lire comme 0 : `'' > -60` serait alors **vrai** et déclencherait l'alerte à tort. Le niveau en dB est **négatif** (-100 dB = silence) : choisissez un seuil négatif, par exemple `-40`.
 - Chaque valeur est un échantillon : un bruit bref entre deux cycles peut passer inaperçu. Pour réagir à un son en temps réel, utilisez l'événement de son (voir [Être prévenu d'un mouvement](#être-prévenu-dun-mouvement)).
 
+## Faire une ronde entre préréglages
+
+Cas : une caméra PTZ visite plusieurs positions mémorisées dans Agent DVR (par exemple `Porte` puis `Jardin`), puis revient à sa position de repos (par exemple `Repos`). Prérequis : la caméra a ses préréglages dans Agent DVR et ses commandes PTZ (voir [PTZ](#ptz)).
+
+1. Créez un scénario. Dans **Déclencheur**, choisissez la **programmation** (par exemple toutes les 30 minutes : `*/30 * * * *`).
+2. Facultatif : ajoutez un bloc **Si** pour ne tourner que dans certaines conditions (par exemple l'info **Armé** du serveur vaut 1), et mettez les étapes suivantes dans son **Alors**.
+3. Ajoutez une **Action** : commande **Préréglage** de la caméra. Dans le champ de valeur, saisissez le nom du premier préréglage, `Porte`.
+4. Ajoutez une **pause** de `10` secondes (action **Pause** des scénarios Jeedom, en secondes), pour laisser la caméra arriver et filmer la position.
+5. Ajoutez une deuxième **Action** : **Préréglage**, avec `Jardin`. Puis une autre **pause**, et ainsi de suite pour les positions suivantes.
+6. Terminez par une **Action** **Préréglage** avec le préréglage de repos, `Repos`.
+7. Sauvegardez et lancez le scénario à la main pour le vérifier : l'info **Préréglage actif** de la caméra affiche le nom du dernier préréglage appliqué.
+
+- Saisissez les noms **tels qu'ils s'affichent dans la liste** de la commande **Préréglage**. La casse est ignorée. Un nom renommé ou supprimé dans Agent DVR est refusé (« Préréglage inconnu dans Agent DVR »).
+- Choisissez une **périodicité plus longue que la durée totale de la ronde** (pauses comprises) : une ronde doit être finie avant que la suivante ne démarre.
+- **Alternative** : le **planificateur PTZ** d'Agent DVR enchaîne lui-même des positions à heures fixes (voir [PTZ : planificateur et commande étendue](#ptz--planificateur-et-commande-étendue)). **Ne cumulez pas** les deux : si vous gardez la ronde par scénario, désactivez le planificateur avec **Désactiver le planificateur PTZ**.
+
 ## Surveiller le serveur lui-même
 
 - Déclencheur : info **Serveur joignable** passe à 0. Action : notification « Agent DVR ne répond plus » (voir [État de la connexion et page Santé](#état-de-la-connexion-et-page-santé)).
@@ -1133,6 +1283,15 @@ Cherchez votre symptôme dans ce tableau. Le plugin ne réessaie jamais seul une
 | Événement reçu (« Dernier webhook reçu ») mais info inchangée | Appareil désactivé, absent ; serveur désactivé, différent ou au certificat changé ; événement supplémentaire sans info sur l'appareil. | Voir [Appels ignorés](#appels-ignorés) ; **Synchronisez** si l'appareil est récent. |
 | Image « Image indisponible » | Serveur indisponible, appareil absent ou désactivé. | Voir [La tuile sur le dashboard](#la-tuile-sur-le-dashboard) ; cochez « Utiliser le widget standard Jeedom » si besoin. |
 | « Serveur indisponible » grisé sur la tuile | Serveur injoignable, certificat changé, serveur différent ou désactivé. | Consultez la page Santé. |
+| Aucune commande PTZ sur une caméra qui est motorisée | Agent DVR n'indique pas si une caméra est PTZ : sans préréglage dans Agent DVR, le plugin ne la reconnaît pas ; ou la case a été cochée sans **Synchroniser** ; ou les commandes sont masquées. | Cochez **Caméra PTZ (motorisée ou numérique)** sur la page de la caméra, sauvegardez, **synchronisez**, et vérifiez que les commandes ne sont pas masquées. Voir [PTZ](#ptz). |
+| « Droit PTZ insuffisant dans Agent DVR » | Le compte utilisé par le plugin ne peut pas piloter la caméra. | Utilisez un compte administrateur d'Agent DVR. Voir [Quand une action est refusée](#quand-une-action-est-refusée-1). |
+| « Commande PTZ refusée par Agent DVR » | Agent DVR refuse l'ordre : caméra sans PTZ, hors ligne, ou entrée du planificateur inconnue. | Vérifiez la caméra dans Agent DVR ; sans PTZ réel, décochez la case **Caméra PTZ**. Voir [Quand une action est refusée](#quand-une-action-est-refusée-1). |
+| « Aucun préréglage » ou « Préréglage inconnu dans Agent DVR » | La caméra n'a aucun préréglage, ou le préréglage a été renommé ou supprimé. | Créez le préréglage dans Agent DVR, **Rafraîchissez** la caméra, corrigez le nom dans le scénario. Voir [PTZ : préréglages](#ptz--préréglages). |
+| « Commande étendue invalide » ou « Commande étendue refusée » | Nom mal saisi (refus par le plugin, rien n'est envoyé), ou commande inconnue du modèle de la caméra dans Agent DVR. | Saisissez le nom exact défini pour le modèle. Voir [PTZ : planificateur et commande étendue](#ptz--planificateur-et-commande-étendue). |
+| « Entrée du planificateur invalide » | Identifiant avec espace, caractère non ASCII, ou de plus de 64 caractères. | Copiez l'identifiant depuis « PTZ Schedule » dans Agent DVR, ou laissez vide. Voir [Quand une action est refusée](#quand-une-action-est-refusée-1). |
+| « Durée du mouvement invalide » à la sauvegarde de la caméra | Le champ **Durée du mouvement (ms)** n'est pas un entier de 100 à 10000. | Corrigez la valeur, ou videz le champ (1000 ms). |
+| La section PTZ n'apparaît pas dans la tuile | Pas de droit d'exécuter ; caméra sans commandes PTZ ; commandes PTZ masquées ; case cochée sans synchronisation. | Vérifiez votre droit d'exécuter, les commandes de la caméra et leur visibilité, puis **synchronisez**. Voir [Tuile d'une caméra](#tuile-dune-caméra). |
+| En-tête « PTZ indisponible » sur la tuile, pavé grisé | Toute la tuile est grisée : serveur indisponible (injoignable, certificat changé, serveur différent ou désactivé dans Jeedom) ou caméra absente d'Agent DVR. Une caméra seulement hors ligne ne grise pas le pavé : c'est alors Agent DVR qui refuse l'ordre. | Rétablissez le serveur ou la caméra : voir [Quand la tuile est grisée](#quand-la-tuile-est-grisée). |
 
 # Limites et fonctions exclues
 
@@ -1145,6 +1304,8 @@ Cherchez votre symptôme dans ce tableau. Le plugin ne réessaie jamais seul une
 - **Précision** : sans événements temps réel, les valeurs sont celles du dernier cycle (par défaut une minute).
 - **Événements sans équivalent au polling** : les six [événements supplémentaires](#événements-supplémentaires) (photo prise, préréglage PTZ, franchissement de ligne, caméra masquée, échec de reconnexion, échec d'enregistrement) n'arrivent **que par webhook**. Sans webhook, leurs infos ne bougent jamais. Les événements système (armé, désarmé, profil appliqué) ont, eux, un équivalent : **Armé** et **Profil actif** suivent le cycle.
 - **PTZ et lignes de franchissement** : les infos de préréglage PTZ et de franchissement de ligne n'existent que sur les caméras qui ont au moins un préréglage PTZ, ou dont le détecteur de mouvement est en lignes de franchissement. Elles apparaissent à la synchronisation suivante (jusqu'à une heure d'attente si vous venez de régler la caméra).
+- **PTZ non confirmé en recette** : l'effet réel des déplacements, du zoom, des préréglages, du planificateur, de la commande étendue et du pavé de la tuile n'a pas été vérifié sur une caméra. En cas de doute, vérifiez dans Agent DVR.
+- **Pas d'appui maintenu** : un appui sur une flèche ou un zoom envoie un mouvement de durée fixe, puis Agent DVR l'arrête (voir [PTZ : déplacements et zoom](#ptz--déplacements-et-zoom)).
 - **Timelapse** : Jeedom pilote l'activation et la désactivation, mais ne lit pas son état ; le planning d'Agent DVR peut le changer ensuite.
 - **Réglages de détection** : la sensibilité, le mode d'alerte et le type de détecteur sont **écrits** dans Agent DVR mais **jamais lus** : Jeedom ne les affiche pas.
 - **Planning** : les plages horaires se modifient **uniquement dans Agent DVR**. **Appliquer le planning à tous les appareils** touche **tous les appareils du serveur Agent DVR**, y compris ceux qui ne sont pas importés dans Jeedom.
@@ -1160,6 +1321,7 @@ Le plugin ne fait pas :
 - la **création ou la configuration d'appareils** dans Agent DVR (ajout de caméra, réglages d'une caméra) : faites-le dans Agent DVR ;
 - l'**écriture libre de règles** dans Agent DVR : la seule écriture du plugin est la création et la suppression de **ses propres** règles de webhook (voir [Créer les webhooks automatiquement](#créer-les-webhooks-automatiquement)) ; les autres règles d'Agent DVR ne sont jamais touchées ;
 - l'**analytique** (reconnaissance d'objets, de visages, etc.) ;
+- la **création et la modification des préréglages PTZ** et des **entrées du planificateur PTZ** : faites-le dans Agent DVR ;
 - la **purge d'enregistrements** ;
 - la **parole vers la caméra** (talk) ;
 - l'interface **MCP** d'Agent DVR ;
