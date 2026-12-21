@@ -2,6 +2,14 @@
 
 # 21/12/2026
 
+- **Passage en stable 0.2**
+- **0.1.26 — Documentation** : la documentation gagne une section « Enregistrement et détection » qui indique où trouver chaque commande et sur quels appareils, cinq exemples de scénarios pas à pas (enregistrer 30 secondes à l'ouverture d'une porte, passer en Continu en partant, baisser la sensibilité la nuit, désarmer avec réarmement différé, alerte sur un seuil de son), ainsi que de nouvelles entrées de dépannage et de limites <!-- UC299 -->
+- **0.1.25 — Documentation** : la documentation décrit l'option « Lire les niveaux de détection », les nouvelles infos de niveau et la bonne façon de les utiliser dans un scénario <!-- UC207 -->
+- **0.1.25 — Ajout** : nouvelle option « Lire les niveaux de détection » sur le serveur (décochée par défaut) : chaque caméra et chaque micro indique son niveau de mouvement ou de son en pourcentage, et un micro aussi en décibels (−100 dB pour le silence), pour vos scénarios et vos courbes <!-- UC207 -->
+- **0.1.24 — Documentation** : la documentation décrit l'armement avancé (délai, groupes, profil) : quelle commande choisir, les saisies acceptées en scénario et les messages de refus <!-- UC206 -->
+- **0.1.24 — Ajout** : nouvelles actions du serveur « Armer avec délai », « Désarmer avec délai », « Armer les groupes », « Désarmer les groupes », « Armer avec le profil » et « Désarmer avec le profil », utilisables en scénario ; les désarmements demandent une confirmation <!-- UC206 -->
+- **0.1.23 — Documentation** : la documentation décrit les réglages de sensibilité, de mode d'alerte et de type de détecteur, avec les mots-clés à saisir en scénario et les messages de refus <!-- UC205 -->
+- **0.1.23 — Ajout** : nouvelles actions « Sensibilité » (mouvement, objets ou son, niveau 1 à 100 ou bas, moyen, haut), « Mode d’alerte » et « Type de détecteur » sur les caméras et les micros, utilisables en scénario ; une valeur refusée par Agent DVR est signalée <!-- UC205 -->
 - **0.1.22 — Documentation** : la documentation décrit les actions de planning des caméras, des micros et du serveur, et précise que « Appliquer à tous » touche aussi les appareils d'Agent DVR non importés dans Jeedom. <!-- UC204 -->
 - **0.1.22 — Ajout** : nouvelles actions de planning sur les caméras et les micros, « Activer le planning », « Désactiver le planning » et « Appliquer le planning maintenant », et sur le serveur « Appliquer le planning à tous les appareils » (avec confirmation) ; l'information « Planning activé » quitte la tuile et reste disponible dans le widget standard et les scénarios. <!-- UC204 -->
 - **0.1.21 — Documentation** : la documentation décrit les actions de timelapse d'une caméra et comment vérifier son état dans Agent DVR. <!-- UC203 -->
