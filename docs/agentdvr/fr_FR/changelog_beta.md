@@ -2,6 +2,12 @@
 
 # 21/12/2026
 
+- **0.1.22 — Documentation** : la documentation décrit les actions de planning des caméras, des micros et du serveur, et précise que « Appliquer à tous » touche aussi les appareils d'Agent DVR non importés dans Jeedom. <!-- UC204 -->
+- **0.1.22 — Ajout** : nouvelles actions de planning sur les caméras et les micros, « Activer le planning », « Désactiver le planning » et « Appliquer le planning maintenant », et sur le serveur « Appliquer le planning à tous les appareils » (avec confirmation) ; l'information « Planning activé » quitte la tuile et reste disponible dans le widget standard et les scénarios. <!-- UC204 -->
+- **0.1.21 — Documentation** : la documentation décrit les actions de timelapse d'une caméra et comment vérifier son état dans Agent DVR. <!-- UC203 -->
+- **0.1.21 — Ajout** : deux nouvelles actions sur les caméras, « Timelapse activé » et « Timelapse désactivé », pour démarrer ou arrêter le timelapse depuis le widget ou un scénario (l'état du timelapse n'est pas affiché : Agent DVR ne le publie pas). <!-- UC203 -->
+- **0.1.20 — Documentation** : la documentation décrit l'enregistrement pour une durée, le redémarrage de l'enregistrement, les étiquettes et les nouveaux messages de refus. <!-- UC202 -->
+- **0.1.20 — Ajout** : quatre nouvelles actions sur les caméras et les micros, utilisables depuis le widget et les scénarios : enregistrer pendant N secondes (un nouvel appel prolonge l'enregistrement), redémarrer l'enregistrement, étiqueter l'enregistrement en cours et retirer l'étiquette du dernier enregistrement. <!-- UC202 -->
 - **0.1.19 — Documentation** : choix du mode d'enregistrement et du fonctionnement d'une caméra ou d'un micro : options proposées, codes à utiliser dans un scénario, effets croisés et nouveaux libellés de l'info « Fonctionnement » <!-- UC201 -->
 - **0.1.19 — Évolution** : l'info « Fonctionnement » d'une caméra ou d'un micro affiche désormais « Toujours + détection » au lieu de « Détection + enregistrement » et « Enregistrement permanent » au lieu de « Enregistrement » : à adapter dans les scénarios qui comparent ces valeurs <!-- UC201 -->
 - **0.1.19 — Ajout** : chaque caméra et chaque micro propose deux listes de choix, « Choisir le mode d’enregistrement » (sur détection, sur alerte, manuel, continu) et « Choisir le fonctionnement » (éteint, surveillance, sur détection, toujours + détection, enregistrement permanent), utilisables depuis la page de l'équipement ou un scénario ; l'état de l'appareil est relu aussitôt après le changement <!-- UC201 -->
