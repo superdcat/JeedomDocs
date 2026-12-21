@@ -1,5 +1,9 @@
 # Changelog plugin Tesla BLE - beta
 
+# 21.12.2026
+
+- **Freigabe als Stable 0.69**
+
 # 19.12.2026
 
 - **0.68.12 — Dokumentation**: Neuer Abschnitt „Die Fragen, die man sich am Anfang stellt“ am Anfang der Dokumentation (Aufwecken des Fahrzeugs, alte Daten ohne Fehler, Wahl des Intervalls, verspätet erkannte Ankunft) und ein empfohlenes Aktualisierungsintervall von 5 Minuten, auch in der Hilfe der Einstellung.

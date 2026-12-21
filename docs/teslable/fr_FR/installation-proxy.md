@@ -10,7 +10,7 @@ Comptez environ une heure, appairage compris. Vous n'avez besoin d'aucune connai
 
 > **IMPORTANT**
 >
-> Le plugin exige **TeslaBleHttpProxy 2.3.0 minimum**. L'image du fork recommandée ci-dessous (`2.3.0-tb.2`) respecte ce minimum : le plugin ignore le suffixe `-tb.N` du numéro de version.
+> Installez l'**image du fork recommandée** : `ghcr.io/superdcat/tesla-ble-http-proxy:2.5.0-tb.4`. Elle respecte le minimum exigé par le plugin (TeslaBleHttpProxy 2.3.0).
 
 ## 1. Pourquoi un Raspberry Pi Zero 2 W ?
 
@@ -144,7 +144,7 @@ Le proxy est distribué sous forme d'image **Docker**, ce qui simplifie l'instal
    ```yaml
    services:
      tesla-ble-http-proxy:
-       image: ghcr.io/superdcat/tesla-ble-http-proxy:2.3.0-tb.2
+       image: ghcr.io/superdcat/tesla-ble-http-proxy:2.5.0-tb.4
        container_name: tesla-ble-http-proxy
        volumes:
          - ~/TeslaBleHttpProxy/key:/key
@@ -163,7 +163,7 @@ Le proxy est distribué sous forme d'image **Docker**, ce qui simplifie l'instal
    ```
 
    Ces lignes ont chacune un rôle :
-   - `image` : l'image du fork, avec un **numéro de version précis** (recommandé : le proxy ne change que lorsque vous le décidez, voir [Mettre à jour l'image du proxy](#mettre-a-jour-limage-du-proxy)). Pour une version plus récente, consultez les [versions publiées](https://github.com/superdcat/TeslaBleHttpProxy/releases) ; `:latest` est possible, mais déconseillé comme réglage par défaut ;
+   - `image` : l'image du fork, avec un **numéro de version précis** (recommandé : le proxy ne change que lorsque vous le décidez, voir [Mettre à jour l'image du proxy](#mettre-a-jour-limage-du-proxy)). Pour une version plus récente, consultez les [versions publiées](https://github.com/superdcat/TeslaBleHttpProxy/releases) ;
    - `volumes` : le dossier `key` conserve la clé du véhicule en dehors du conteneur, elle survit aux mises à jour ; `/var/run/dbus` donne accès au Bluetooth du Raspberry Pi ;
    - `restart: always` : le proxy redémarre tout seul après une coupure de courant (sans changer d'image : voir [Mettre à jour l'image du proxy](#mettre-a-jour-limage-du-proxy)) ;
    - `network_mode: host`, `privileged` et `cap_add` : le proxy a besoin d'un accès direct au réseau et à l'adaptateur Bluetooth ;
@@ -176,21 +176,23 @@ Le proxy est distribué sous forme d'image **Docker**, ce qui simplifie l'instal
    docker compose up -d
    ```
 
-6. Vérifiez qu'il répond : depuis un navigateur de votre ordinateur, ouvrez `http://<ip_du_pi>:8080/api/proxy/1/version`. Vous devez obtenir une réponse JSON contenant la version (`2.3.0-tb.2` avec l'image ci-dessus) et `"flavor":"superdcat"`.
+6. Vérifiez qu'il répond : depuis un navigateur de votre ordinateur, ouvrez `http://<ip_du_pi>:8080/api/proxy/1/version`. Une petite page de texte s'affiche, avec le numéro de version du proxy (`2.5.0-tb.4` avec l'image ci-dessus). Si rien ne s'affiche, voir [Dépannage](#12-depannage).
 
 ### Image du fork ou image wimaha
 
-Le proxy est un logiciel libre de **wimaha** ([TeslaBleHttpProxy](https://github.com/wimaha/TeslaBleHttpProxy)). Cette page recommande le **fork** `ghcr.io/superdcat/tesla-ble-http-proxy`, qui reprend ses routes et ses réponses à l'identique : le plugin (et evcc) fonctionnent de la même façon avec l'un ou l'autre, sans rien changer à leur configuration.
+Le proxy est un logiciel libre créé par **wimaha** ([TeslaBleHttpProxy](https://github.com/wimaha/TeslaBleHttpProxy)). Cette page vous fait installer le **fork** maintenu pour ce plugin (`ghcr.io/superdcat/tesla-ble-http-proxy`) : il reprend le fonctionnement de l'original et y ajoute des fonctions. Le plugin (et evcc) se configurent de la même façon avec l'un ou l'autre.
 
-Le fork ajoute notamment : une route `/api/proxy/1/capabilities` qui liste ce que le proxy sait faire (et le rôle de la clé active), des commandes et des données supplémentaires, un jeton d'accès facultatif (`apiToken`), le choix de l'adaptateur Bluetooth (`btAdapter`), le réglage de la durée de maintien de la connexion (`connectionTimeout`) et la libération de l'adaptateur Bluetooth au repos (`releaseAdapterWhenIdle`).
+Le fork ajoute notamment : plus de commandes (sièges chauffants, volant chauffant, dégivrage maximal, maintien de climat) et plus de données (pneus, mise à jour logicielle, position), un jeton d'accès facultatif (`apiToken`) et le choix de l'adaptateur Bluetooth (`btAdapter`).
 
 > **Astuce**
 >
-> L'image **wimaha** (`wimaha/tesla-ble-http-proxy`) reste utilisable **en alternative**, à partir de la version 2.3.0 : le plugin fonctionne avec. Il lui manque tout ce qui précède : pas de route `capabilities`, pas de jeton, pas de choix de l'adaptateur Bluetooth ni de réglage du maintien de la connexion. Pour l'utiliser, remplacez simplement la ligne `image:` du fichier `docker-compose.yml` par `image: wimaha/tesla-ble-http-proxy`. Le plugin n'en dépend pas : avec le fork, il lit la route `capabilities` pour savoir d'emblée quelles commandes votre proxy accepte ; avec l'image wimaha, il le découvre à l'usage, quand le proxy refuse une commande.
+> L'image **wimaha** (`wimaha/tesla-ble-http-proxy`, version 2.3.0 ou plus récente) reste utilisable **en alternative** : le plugin fonctionne avec, mais avec moins de fonctions. Pour l'utiliser, remplacez la ligne `image:` du fichier `docker-compose.yml` par `image: wimaha/tesla-ble-http-proxy`. Le tableau des fonctions disponibles selon l'image est dans la documentation du plugin : [Fonctions selon le proxy](index.md#fonctions-selon-le-proxy).
 
 ### Réglages facultatifs
 
-Le proxy accepte quelques réglages, à ajouter dans `docker-compose.yml` sous `container_name`, puis à appliquer avec `docker compose up -d` :
+Le proxy fonctionne sans réglage supplémentaire. Deux réglages sont toutefois utiles, et vous en aurez peut-être besoin plus tard : `scanTimeout` et `apiToken`.
+
+Pour en ajouter un, ouvrez `docker-compose.yml` (`nano docker-compose.yml`) et ajoutez ces lignes sous `container_name`, en gardant les espaces de début de ligne :
 
 ```yaml
     environment:
@@ -198,26 +200,36 @@ Le proxy accepte quelques réglages, à ajouter dans `docker-compose.yml` sous `
       - logLevel=info
 ```
 
-| Réglage | Défaut | Quand le changer |
+Enregistrez, puis appliquez avec `docker compose up -d`.
+
+| Réglage | Valeur par défaut | Quand le changer |
 |---|---|---|
-| `scanTimeout` | 5 s | Le véhicule n'est **pas toujours trouvé** : passez à 10 ou 15 secondes. |
-| `logLevel` | `info` | Mettez `debug` le temps d'un diagnostic. |
-| `vehicleDataCacheTime` | 30 s | Durée pendant laquelle le proxy resservit les mêmes données de charge et de climatisation. Gardez la valeur par défaut. |
-| `httpListenAddress` | `:8080` | Changez le port seulement s'il est déjà pris ; reportez alors le nouveau port dans l'URL du plugin. |
-| `apiToken` | vide (aucune authentification) | Protège le proxy par un jeton : saisissez la **même valeur** dans **Jeton d'API du proxy** (configuration du plugin). Générez-le par exemple avec `openssl rand -hex 32`. Utilisez le même jeton sur tous vos proxys. Voir l'encadré ci-dessous. |
-| `btAdapter` | vide (adaptateur par défaut) | Le Raspberry Pi a **plusieurs adaptateurs Bluetooth** (par exemple une clé USB) et le proxy doit utiliser l'un d'eux : `hci0` à `hci15`, en minuscules (par exemple `hci1`). Disponible à partir de `2.3.0-tb.2`. |
-| `connectionTimeout` | 29 s | Durée pendant laquelle la connexion Bluetooth reste ouverte après une commande, de 10 à 120 secondes. Le délai se compte **depuis l'ouverture** de la connexion : les commandes suivantes ne le relancent pas. Une valeur plus longue occupe plus longtemps l'un des 3 emplacements Bluetooth du véhicule. Une valeur invalide est remplacée par 29. Disponible à partir de `2.3.0-tb.2`. |
-| `releaseAdapterWhenIdle` | `false` | Mettez `true` **seulement** si un autre service du Raspberry Pi doit pouvoir utiliser l'adaptateur Bluetooth quand le proxy ne travaille pas. Chaque première commande prend alors un peu plus de temps. Voir les limites dans les [variables d'environnement du fork](https://github.com/superdcat/TeslaBleHttpProxy/blob/main/docs/environment_variables.md#releaseadapterwhenidle). Disponible à partir de `2.3.0-tb.2`. |
+| `scanTimeout` | 5 secondes | Le véhicule n'est **pas toujours trouvé** : passez à 10 ou 15 secondes. C'est le temps que le proxy passe à chercher la voiture avant d'abandonner. |
+| `apiToken` | vide (aucun mot de passe) | Protège le proxy par un « mot de passe » (le **jeton**). Voir l'encadré ci-dessous. |
+| `logLevel` | `info` | Mettez `debug` le temps d'un diagnostic : le proxy note alors plus de détails dans ses journaux. |
 
 > **IMPORTANT**
 >
 > **Activer `apiToken` avec Jeedom**, dans cet ordre :
 >
-> 1. ajoutez la ligne `- apiToken=<votre jeton>` dans `docker-compose.yml`, puis `docker compose up -d` ;
+> 1. choisissez un jeton, par exemple en tapant `openssl rand -hex 32` sur le Raspberry Pi, puis ajoutez la ligne `- apiToken=<votre jeton>` dans `docker-compose.yml` et tapez `docker compose up -d` ;
 > 2. dans Jeedom, **Plugins > Gestion des plugins > Tesla BLE**, saisissez le même jeton dans **Jeton d'API du proxy**, puis **Sauvegarder** ;
 > 3. cliquez sur **Tester** : il doit afficher **« Jeton d'API accepté par le proxy »**.
 >
-> Le jeton : 1 à 256 caractères ASCII imprimables (lettres, chiffres, ponctuation), sans accent ni retour à la ligne. Une fois le jeton actif, le tableau de bord du proxy demande un identifiant dans le navigateur : nom d'utilisateur libre, mot de passe = le jeton. **evcc** ne sait pas envoyer ce jeton : ne l'activez pas si evcc utilise le même proxy. Le jeton circule en clair sur le réseau local : il ne remplace pas l'isolement du réseau (voir [Sécurité](#11-securite)).
+> Le jeton : 1 à 256 caractères ASCII imprimables (lettres, chiffres, ponctuation), sans accent ni retour à la ligne. Utilisez le même jeton sur tous vos proxys. Une fois le jeton actif, le tableau de bord du proxy demande un identifiant dans le navigateur : nom d'utilisateur libre, mot de passe = le jeton. **evcc** ne sait pas envoyer ce jeton : n'activez pas `apiToken` si evcc utilise le même proxy. Le jeton circule en clair sur le réseau local : il ne remplace pas l'isolement du réseau (voir [Sécurité](#11-securite)).
+
+#### Réglages avancés (vous n'en avez normalement pas besoin)
+
+Laissez ces réglages à leur valeur par défaut, sauf si vous reconnaissez votre situation dans la colonne de droite. Ils s'ajoutent de la même façon que les précédents.
+
+| Réglage | Valeur par défaut | À quoi il sert, et quand le changer |
+|---|---|---|
+| `connectionTimeout` | 29 secondes | Combien de temps la liaison Bluetooth reste ouverte après une commande (de 10 à 120 secondes). Une valeur plus longue garde plus longtemps occupé l'un des 3 emplacements Bluetooth du véhicule. Une valeur invalide est remplacée par 29. |
+| `releaseAdapterWhenIdle` | `false` | Mettez `true` **seulement** si un autre service du Raspberry Pi doit pouvoir utiliser le Bluetooth quand le proxy ne travaille pas. Chaque première commande prend alors un peu plus de temps. Pour une libération rapide, ajoutez `connectionTimeout=10`. Voir les limites dans les [variables d'environnement du fork](https://github.com/superdcat/TeslaBleHttpProxy/blob/main/docs/environment_variables.md#releaseadapterwhenidle) (en anglais). |
+| `vehicleDataCacheTime` | 30 secondes | Durée pendant laquelle le proxy redonne les mêmes données de charge et de climatisation sans réinterroger la voiture. Gardez la valeur par défaut. |
+| `httpListenAddress` | `:8080` | Le numéro de port du proxy. Changez-le seulement si ce port est déjà pris, puis reportez le nouveau port dans l'**URL du proxy** du plugin. |
+| `btAdapter` | vide (adaptateur par défaut) | À renseigner seulement si le Raspberry Pi a **plusieurs adaptateurs Bluetooth** (par exemple une clé USB) et que le proxy doit en utiliser un précis : `hci0` à `hci15`, en minuscules (par exemple `hci1`). |
+| `trustedOrigins` | vide | À renseigner **seulement** si vous ouvrez le tableau de bord du proxy par un nom de domaine, un NAS ou un reverse proxy en HTTP, et que les boutons **Generate** ou **Send key** répondent « 403 Forbidden ». Indiquez l'adresse que vous tapez dans le navigateur, par exemple `trustedOrigins=http://nas.local:8080`. Inutile si vous ouvrez `http://<ip_du_pi>:8080/dashboard` directement, ou en HTTPS. |
 
 ## 8. Générer la clé et l'appairer avec le véhicule
 
@@ -235,7 +247,7 @@ Le proxy n'a **aucune authentification par défaut** (le jeton d'API du fork est
 ### Appairer
 
 1. Ouvrez le tableau de bord du proxy dans un navigateur : `http://<ip_du_pi>:8080/dashboard`.
-2. Cliquez sur **Generate** en face du rôle choisi. La clé est créée, enregistrée dans le dossier `key` et activée.
+2. Cliquez sur **Generate** en face du rôle choisi. La clé est créée, enregistrée dans le dossier `key` et activée. Si le bouton répond « 403 Forbidden », voir [Dépannage](#12-depannage).
 3. Dans **Setup Vehicle**, saisissez le **VIN** du véhicule (17 caractères, visible en bas de l'écran principal de l'application Tesla).
 4. **Réveillez le véhicule** : ouvrez l'application Tesla sur votre téléphone ou ouvrez une portière. L'envoi de la clé échoue si la voiture dort.
 5. Cliquez sur **Send key**.
@@ -244,7 +256,15 @@ Le proxy n'a **aucune authentification par défaut** (le jeton d'API du fork est
 
 ### Vérifier l'appairage
 
-Ouvrez dans un navigateur `http://<ip_du_pi>:8080/api/1/vehicles/<VIN>/body_controller_state`. Une réponse JSON avec `"result":true` confirme que le proxy joint le véhicule en Bluetooth avec sa clé. Cette lecture **ne réveille pas** la voiture.
+Le plus simple : une fois le plugin configuré (étape suivante), ouvrez l'équipement du véhicule dans Jeedom et cliquez sur **Vérifier l'appairage**. Le message **« Appairage vérifié : le véhicule répond à la clé du proxy »** confirme que tout fonctionne. Cette vérification **ne réveille pas** la voiture.
+
+> **Pour aller plus loin**
+>
+> Vous pouvez aussi contrôler à la main, depuis un navigateur : `http://<ip_du_pi>:8080/api/1/vehicles/<VIN>/body_controller_state`. Une réponse contenant `"result":true` confirme que le proxy joint le véhicule avec sa clé. Cette lecture ne réveille pas non plus la voiture.
+
+### Le tableau de bord du proxy
+
+Le tableau de bord (`http://<ip_du_pi>:8080/dashboard`) sert à gérer les clés, mais il affiche aussi l'**état** du proxy et des véhicules qu'il a rencontrés : connexion, veille, batterie et charge, climatisation, verrouillage, dernier contact et dernière erreur. L'ouvrir ne réveille jamais la voiture : il montre ce que le proxy sait déjà. Les boutons **Refresh** et **Wake & refresh** (ce dernier réveille d'abord le véhicule, après confirmation) mettent les valeurs à jour.
 
 ## 9. Configurer le plugin
 
@@ -259,7 +279,7 @@ Ajoutez ensuite un équipement par véhicule avec son VIN, comme décrit dans [C
 | Voir les journaux du proxy | `docker logs --since 12h tesla-ble-http-proxy` |
 | Mettre à jour le proxy | Voir [Mettre à jour l'image du proxy](#mettre-a-jour-limage-du-proxy) |
 | Télécharger l'image de la version écrite dans `docker-compose.yml` | `docker compose pull` |
-| Télécharger l'image du fork à la main | `docker pull ghcr.io/superdcat/tesla-ble-http-proxy:2.3.0-tb.2` (remplacez le numéro) |
+| Télécharger l'image du fork à la main | `docker pull ghcr.io/superdcat/tesla-ble-http-proxy:2.5.0-tb.4` (remplacez le numéro) |
 | Redémarrer le proxy | `docker compose restart` |
 | Redémarrer le Raspberry Pi | `sudo reboot` |
 
@@ -280,7 +300,7 @@ Si votre proxy tourne déjà avec l'image `wimaha/tesla-ble-http-proxy`, changez
 2. Ouvrez le fichier : `nano docker-compose.yml`. Changez **uniquement** la ligne `image:` :
 
    ```yaml
-       image: ghcr.io/superdcat/tesla-ble-http-proxy:2.3.0-tb.2
+       image: ghcr.io/superdcat/tesla-ble-http-proxy:2.5.0-tb.4
    ```
 
    Ne touchez ni à `volumes` ni au reste. Enregistrez avec `Ctrl + X`, puis `Y` et `Entrée`.
@@ -291,9 +311,8 @@ Si votre proxy tourne déjà avec l'image `wimaha/tesla-ble-http-proxy`, changez
    ```
 
    Le téléchargement peut prendre plusieurs minutes sur un Raspberry Pi Zero 2 W.
-4. Contrôlez, dans un navigateur, `http://<ip_du_pi>:8080/api/proxy/1/version` : la réponse doit contenir `"flavor":"superdcat"` et la version `2.3.0-tb.2`.
-5. Ouvrez aussi `http://<ip_du_pi>:8080/api/proxy/1/capabilities` : la réponse liste les commandes et les données du proxy, et `key_role` indique le rôle de votre clé (`owner` ou `charging_manager`). Si `key_role` est vide, aucune clé n'est reconnue : vérifiez que le dossier `key` est bien monté.
-6. Dans Jeedom, cliquez sur **Tester** dans la configuration du plugin : il affiche la version du proxy. Rien d'autre n'est à modifier côté plugin ni côté evcc.
+4. Dans Jeedom, **Plugins > Gestion des plugins > Tesla BLE**, cliquez sur **Tester** : le message doit indiquer **« Proxy joignable — version 2.5.0-tb.4 »**. Rien d'autre n'est à modifier côté plugin ni côté evcc.
+5. Si le plugin affiche ensuite **« Proxy sans clé : appairage à faire »**, aucune clé n'est reconnue : vérifiez que le dossier `key` est bien celui de l'ancienne installation, puis relancez le proxy (`docker compose up -d`).
 
 **Revenir en arrière** : remettez la ligne `image: wimaha/tesla-ble-http-proxy` dans `docker-compose.yml`, puis `docker compose pull && docker compose up -d`. La clé du dossier `key` fonctionne avec les deux images.
 
@@ -305,12 +324,12 @@ Si votre proxy tourne déjà avec l'image `wimaha/tesla-ble-http-proxy`, changez
 
 **Option 1 (recommandée) : un numéro de version précis, mise à jour à la main**
 
-Le proxy pilote votre voiture. Une mise à jour non contrôlée peut changer un comportement au mauvais moment (une charge programmée qui ne démarre plus, par exemple), et le téléchargement prend plusieurs minutes sur un Raspberry Pi Zero 2 W. Gardez donc un tag précis dans `docker-compose.yml` (`image: ghcr.io/superdcat/tesla-ble-http-proxy:2.3.0-tb.2`) et mettez à jour quand vous le décidez :
+Le proxy pilote votre voiture. Une mise à jour non contrôlée peut changer un comportement au mauvais moment (une charge programmée qui ne démarre plus, par exemple), et le téléchargement prend plusieurs minutes sur un Raspberry Pi Zero 2 W. Gardez donc un tag précis dans `docker-compose.yml` (`image: ghcr.io/superdcat/tesla-ble-http-proxy:2.5.0-tb.4`) et mettez à jour quand vous le décidez :
 
 1. Lisez les notes de la nouvelle version sur la page des [versions du fork](https://github.com/superdcat/TeslaBleHttpProxy/releases).
 2. Sur le Raspberry Pi, dans `~/TeslaBleHttpProxy`, changez le numéro de version à la fin de la ligne `image:` (`nano docker-compose.yml`).
 3. Lancez `docker compose pull && docker compose up -d`.
-4. Contrôlez `http://<ip_du_pi>:8080/api/proxy/1/version` : la version affichée doit être la nouvelle. Le dossier `key` est conservé, aucun nouvel appairage.
+4. Dans Jeedom, cliquez sur **Tester** dans la configuration du plugin : la version affichée doit être la nouvelle. Le dossier `key` est conservé, aucun nouvel appairage.
 
 **Option 2 (facultative) : `latest` et mise à jour automatique la nuit**
 
@@ -325,13 +344,14 @@ Vous acceptez que le proxy suive chaque nouvelle version sans que vous l'ayez lu
    ```
 
    `docker compose pull -q` télécharge la dernière image sans afficher de détail, `docker compose up -d` ne relance le proxy que si l'image a changé, et `docker image prune -f` supprime les anciennes images qui occupent la carte microSD.
-4. Enregistrez et quittez. Vérifiez le lendemain `http://<ip_du_pi>:8080/api/proxy/1/version`.
+4. Enregistrez et quittez. Le lendemain, cliquez sur **Tester** dans la configuration du plugin pour voir la version installée.
 
 Pour revenir à l'option 1, supprimez la ligne de `crontab -e` et remettez un numéro de version précis.
 
 ## 11. Sécurité
 
 - Par défaut, le proxy **n'a ni mot de passe ni chiffrement** : quiconque accède à votre réseau local peut lui envoyer des commandes. Le fork sait demander un jeton (`apiToken`) : activez-le et saisissez-le dans la configuration du plugin (voir [Réglages facultatifs](#reglages-facultatifs)). Le jeton circule en clair sur le réseau : il complète l'isolement du réseau, il ne le remplace pas.
+- Le proxy du fork refuse les actions envoyées par une page web d'un **autre site** ouverte dans votre navigateur (changer les clés, envoyer une commande) : une page visitée par hasard ne peut pas piloter votre voiture. Jeedom et evcc ne sont pas concernés.
 - N'ouvrez **jamais** le port 8080 vers Internet (pas de redirection de port sur la box).
 - Si votre box le permet, placez le Raspberry Pi sur un réseau isolé, avec Jeedom comme seul appareil autorisé à le joindre.
 - Préférez une clé **Charging Manager** si vous ne pilotez que la charge.
@@ -339,21 +359,22 @@ Pour revenir à l'option 1, supprimez la ligne de `crontab -e` et remettez un nu
 
 ## 12. Dépannage
 
-| Symptôme | Cause probable | Que faire |
+| Ce que vous voyez | Cause probable | Que faire |
 |---|---|---|
-| `usermod: group 'docker' does not exist` (étape 6) | L'installation de Docker n'est pas allée au bout : le moteur n'est pas installé, seul le client l'est | Vérifiez l'espace avec `df -h /` : la racine doit occuper presque toute la carte. Relancez `sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin` et lisez l'erreur. Si `df` reste à environ 2 Go après agrandissement, ou si `dmesg` montre des `I/O error` sur `mmcblk0`, la carte est défaillante : remplacez-la. |
-| La page `/api/proxy/1/version` ne s'ouvre pas | Proxy arrêté, mauvaise IP ou mauvais port | `docker ps` doit lister `tesla-ble-http-proxy` ; sinon `docker compose up -d`. Vérifiez l'IP dans la box. |
-| `bluetoothctl list` n'affiche rien | Bluetooth du Raspberry Pi indisponible | `sudo reboot`. Vérifiez l'alimentation (5 V / 2,5 A). |
-| « Vehicle is not in range » ou véhicule pas toujours trouvé | Portée Bluetooth insuffisante | Rapprochez le Raspberry Pi, évitez le boîtier métallique, augmentez `scanTimeout`. |
+| Docker ne s'installe pas : message `usermod: group 'docker' does not exist` (étape 6) | L'installation de Docker n'est pas allée au bout | La carte microSD est probablement défectueuse, ou son espace n'a pas été agrandi : remplacez-la par une carte de marque et recommencez à l'étape 4. Contrôles, si vous voulez confirmer : `df -h /` doit montrer presque toute la capacité de la carte (et non environ 2 Go) ; `dmesg` qui affiche des `I/O error` sur `mmcblk0` confirme une carte défaillante. Sinon, relancez `sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin` et lisez l'erreur. |
+| La page de version ne s'ouvre pas dans le navigateur | Proxy arrêté, mauvaise adresse IP ou mauvais port | Sur le Raspberry Pi, tapez `docker ps` (liste les programmes en cours) : `tesla-ble-http-proxy` doit apparaître ; sinon tapez `docker compose up -d`. Vérifiez l'adresse IP dans votre box. |
+| Le Raspberry Pi ne voit pas le Bluetooth (`bluetoothctl list` n'affiche rien) | Bluetooth du Raspberry Pi indisponible | Redémarrez : `sudo reboot`. Vérifiez l'alimentation (5 V / 2,5 A). |
+| Le véhicule n'est pas toujours trouvé, ou message « Vehicle is not in range » | Portée Bluetooth insuffisante | Rapprochez le Raspberry Pi, évitez le boîtier métallique, augmentez `scanTimeout`. |
 | L'envoi de la clé ne fait rien | Véhicule endormi, ou carte-clé non posée | Réveillez la voiture, renvoyez la clé, posez la carte sur la console. |
-| Certaines commandes sont refusées | Clé **Charging Manager** | Normal pour le verrouillage, le klaxon, les feux, la sentinelle et la climatisation : générez une clé **Owner** si besoin. |
-| Coupures régulières après quelques heures | Wi-Fi en économie d'énergie, alimentation faible, ou adaptateur Bluetooth figé | Désactivez l'économie d'énergie Wi-Fi, changez d'alimentation, redémarrez le proxy. |
-| Connexions intermittentes avec la voiture | Trop d'appareils Bluetooth connectés | Le véhicule accepte **3 appareils connectés à la fois** (téléphones, montre, proxy). |
-| Le conteneur redémarre en boucle (`docker ps` : « Restarting »), le plugin affiche **Proxy injoignable** ; `docker logs tesla-ble-http-proxy` indique `Cannot start with this Bluetooth adapter` | `btAdapter` invalide (autre chose que `hci0` à `hci15` en minuscules) ou adaptateur absent / impossible à ouvrir | Corrigez la valeur ou retirez la ligne `btAdapter`, puis `docker compose up -d`. Cherchez le nom de l'adaptateur avec `bluetoothctl list` ou `hciconfig -a`. |
-| Toutes les lectures et commandes échouent avec **« Jeton d'API refusé par le proxy »** (dernière erreur, commande) ; **Tester** affiche « Le proxy exige un jeton d'API » ou « Jeton d'API refusé par le proxy » | `apiToken` est défini dans `docker-compose.yml`, et le plugin n'a pas de jeton ou un jeton différent | Saisissez dans **Jeton d'API du proxy** exactement la valeur de `apiToken`, **Sauvegarder**, puis **Tester**. |
-| **« Commande refusée par le véhicule : invalid request body: … »** | Le proxy du fork a refusé le contenu de la commande (clé manquante, mauvais type, valeur hors limites) avant de l'envoyer | Le plugin vérifie ses valeurs avant l'envoi : si cela arrive, relevez le texte après les deux-points (il nomme la clé) et signalez-le avec le log du plugin en Debug. |
-| **« Cette commande nécessite une clé de rôle Owner : la clé du proxy a probablement le rôle Charging Manager… »**, ou information **Rôle de clé** à **Charging Manager** | La clé a le rôle **Charging Manager** | Générez et appairez une clé **Owner** (voir [Choisir le rôle de la clé](#choisir-le-role-de-la-cle)). Le rôle de la clé active se lit dans `key_role` à l'adresse `http://<ip_du_pi>:8080/api/proxy/1/capabilities`. |
-| Le véhicule n'est plus trouvé après l'installation d'un autre logiciel Bluetooth | Ce logiciel occupe l'adaptateur | Le proxy a besoin de l'adaptateur pour lui seul : retirez l'autre service Bluetooth de ce Raspberry Pi. |
+| Le véhicule refuse certaines commandes (verrouillage, klaxon, feux, sentinelle, climatisation) | Votre clé a le rôle **Charging Manager** | Normal avec ce rôle : générez une clé **Owner** si vous en avez besoin. |
+| Le proxy se coupe régulièrement après quelques heures | Wi-Fi en économie d'énergie, alimentation trop faible, ou adaptateur Bluetooth figé | Désactivez l'économie d'énergie du Wi-Fi, changez d'alimentation, redémarrez le proxy. |
+| La liaison avec la voiture est intermittente | Trop d'appareils Bluetooth connectés au véhicule | Le véhicule accepte **3 appareils connectés à la fois** (téléphones, montre, proxy). Déconnectez-en un. |
+| Le plugin affiche **Proxy injoignable** alors que le Raspberry Pi est allumé ; `docker ps` indique « Restarting » ; `docker logs tesla-ble-http-proxy` contient `Cannot start with this Bluetooth adapter` | Le réglage `btAdapter` est invalide (autre chose que `hci0` à `hci15` en minuscules) ou l'adaptateur n'existe pas : le proxy s'arrête et Docker le relance sans fin | Corrigez la valeur ou retirez la ligne `btAdapter` du fichier `docker-compose.yml`, puis `docker compose up -d`. Cherchez le nom de l'adaptateur avec `bluetoothctl list` ou `hciconfig -a`. |
+| Les boutons **Generate** ou **Send key** du tableau de bord répondent **« 403 Forbidden »** | Le proxy refuse les actions envoyées depuis une page web d'un autre site. Cela arrive quand vous ouvrez le tableau de bord par un nom de domaine, un NAS ou un reverse proxy en HTTP, et non directement par l'adresse IP | Ouvrez `http://<ip_du_pi>:8080/dashboard` directement, ou ajoutez le réglage `trustedOrigins` avec l'adresse que vous tapez dans le navigateur (voir [Réglages avancés](#reglages-avances-vous-nen-avez-normalement-pas-besoin)). |
+| Toutes les lectures et commandes échouent avec **« Jeton d'API refusé par le proxy »** ; **Tester** affiche « Le proxy exige un jeton d'API » ou « Jeton d'API refusé par le proxy » | `apiToken` est défini dans `docker-compose.yml`, et le plugin n'a pas de jeton ou un jeton différent | Saisissez dans **Jeton d'API du proxy** exactement la valeur de `apiToken`, **Sauvegarder**, puis **Tester**. |
+| Une commande échoue avec **« Commande refusée par le véhicule : invalid request body: … »** (fork) ou **« … Invalid body for … »** (wimaha) | Le proxy a refusé le contenu de la commande (valeur manquante, de mauvais type ou hors limites) avant de l'envoyer | Le plugin vérifie ses valeurs avant l'envoi : si cela arrive, relevez le texte après les deux-points (il nomme le champ en cause) et signalez-le avec le log du plugin en Debug. |
+| Une commande échoue avec **« Cette commande nécessite une clé de rôle Owner : la clé du proxy a probablement le rôle Charging Manager… »**, ou l'information **Rôle de clé** vaut **Charging Manager** | La clé a le rôle **Charging Manager** | Générez et appairez une clé **Owner** (voir [Choisir le rôle de la clé](#choisir-le-role-de-la-cle)). |
+| Le véhicule n'est plus trouvé après l'installation d'un autre logiciel Bluetooth | Ce logiciel occupe l'adaptateur Bluetooth | Le proxy a besoin de l'adaptateur pour lui seul : retirez l'autre service Bluetooth de ce Raspberry Pi. |
 
 ## Références
 
