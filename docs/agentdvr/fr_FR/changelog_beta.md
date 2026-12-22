@@ -2,6 +2,13 @@
 
 # 22/12/2026
 
+- **0.4.26 — Évolution : suppression d'un serveur** : les choix s'affichent maintenant dans une fenêtre au centre de l'écran, avec le nom du serveur ; un serveur sans caméra ni micro se supprime avec un seul bouton
+- **0.4.25 — Correctif : suppression d'un serveur** : le bouton « Supprimer ce serveur » semblait ne rien faire, car son panneau de choix s'ouvrait tout en bas de la page ; il s'ouvre maintenant juste sous le bouton, avec une icône d'attente pendant la préparation
+- **0.4.24 — Documentation** : raccordement MQTT expliqué de bout en bout (quand le choisir, réglages dans Agent DVR et dans Jeedom, renommage, dépannage), et limite des webhooks d'un micro couplé précisée <!-- UC899 -->
+- **0.4.23 — Documentation : résultats IA par MQTT** : conditions, usage avec le webhook, fréquence des messages et messages du journal <!-- UC805 -->
+- **0.4.23 — Ajout : résultats de reconnaissance IA reçus aussi par MQTT** : les infos « Dernier objet », « Dernier visage », « Dernière plaque » et « Dernier son reconnu » se mettent à jour sans webhook, et un même résultat reçu par les deux voies ne compte qu'une fois <!-- UC805 -->
+- **0.4.22 — Documentation : nouvelle section « Compteurs de franchissement »** : origine des valeurs (webhook ou MQTT), remise à zéro, messages d'échec et usage dans un scénario <!-- UC804 -->
+- **0.4.22 — Ajout : compteurs de franchissement sur la tuile des caméras** : passages à gauche, à droite et total, mis à jour aussi par MQTT, avec un bouton « Remettre à zéro les compteurs » qui agit aussi dans Agent DVR <!-- UC804 -->
 - **0.4.21 — Documentation : piloter un serveur Agent DVR par MQTT** : choix du transport des commandes, ce qui reste en HTTP, cas d'échec et sécurité du broker <!-- UC803 -->
 - **0.4.21 — Ajout : un serveur Agent DVR peut désormais être piloté par MQTT** : le choix « Transport des commandes » (HTTP ou MQTT) apparaît sur la page du serveur dès que MQTT est activé pour lui, et l'armement ainsi que les actions des caméras et des micros passent alors par le broker <!-- UC803 -->
 - **0.4.20 — Documentation : documentation du raccordement MQTT mise à jour** : états lus, renommage d'un appareil, cohabitation avec le webhook, sécurisation du broker et info « Timelapse actif » <!-- UC802 -->
