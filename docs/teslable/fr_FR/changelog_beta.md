@@ -1,5 +1,9 @@
 # Changelog plugin Tesla BLE - beta
 
+# 22/12/2026
+
+- **0.69.1 — Évolution : carte « Offre-moi un café »** : elle ouvre une fenêtre de soutien avec quelques mots sur le plugin, le nom du plugin à copier pour la note du paiement, puis le lien vers PayPal
+
 # 21/12/2026
 
 - **Passage en stable 0.69**

@@ -1,5 +1,9 @@
 # Changelog plugin Tesla BLE - beta
 
+# 12/22/2026
+
+- **0.69.1 — Change: "Buy me a coffee" card**: it opens a support window with a few words about the plugin, the plugin name to copy for the payment note, then the link to PayPal
+
 # 12/21/2026
 
 - **Released as stable 0.69**

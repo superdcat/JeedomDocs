@@ -1,5 +1,9 @@
 # Changelog plugin Tesla BLE - beta
 
+# 22.12.2026
+
+- **0.69.1 — Weiterentwicklung: Karte „Spendier mir einen Kaffee“**: Sie öffnet ein Fenster mit einigen Worten zum Plugin, dem Namen des Plugins zum Kopieren für den Verwendungszweck der Zahlung und dem Link zu PayPal
+
 # 21.12.2026
 
 - **Freigabe als Stable 0.69**

@@ -1,5 +1,9 @@
 # Changelog plugin Tesla BLE - beta
 
+# 22/12/2026
+
+- **0.69.1 — Evolución: tarjeta «Invítame a un café»**: abre una ventana de apoyo con unas palabras sobre el plugin, el nombre del plugin para copiar en la nota del pago y el enlace a PayPal
+
 # 21/12/2026
 
 - **Paso a estable 0.69**
