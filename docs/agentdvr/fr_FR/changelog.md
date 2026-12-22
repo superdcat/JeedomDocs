@@ -4,6 +4,15 @@
 >
 >S'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+# 22/12/2026
+
+- **0.5 — Ajout : reconnaissance IA** : activez et réglez la reconnaissance d'objets, de visages, de plaques et de sons, lancez une analyse à la demande et déclenchez vos scénarios sur ce qui est reconnu
+- **0.5 — Ajout : plusieurs serveurs** : ajoutez et gérez plusieurs serveurs Agent DVR, chacun avec sa page, ses identifiants et sa synchronisation, et choisissez le sort de ses caméras quand vous en supprimez un
+- **0.5 — Ajout : supervision du serveur** : charge du processeur, de la mémoire et des disques, accès distant et sessions ouvertes, message quand une nouvelle version d'Agent DVR sort, et menu « Maintenance » avec redémarrage
+- **0.5 — Ajout : mQTT en option** : avec le plugin MQTT Manager, les états, les résultats de reconnaissance et les compteurs de franchissement de ligne arrivent par votre broker, et les commandes peuvent aussi y passer
+- **0.5 — Ajout : parole et sons** : une caméra dont le haut-parleur est configuré dans Agent DVR peut dire un texte ou jouer un son depuis un scénario
+- **0.5 — Ajout : actions et tâches d'Agent DVR** : un scénario peut lancer les actions, les tâches et les commandes de plugins définies dans Agent DVR, et afficher un message dans ses sessions ouvertes
+
 # 21/12/2026
 
 - **0.4 — Ajout : captures et vidéo en direct** : chaque caméra peut enregistrer une image dans Jeedom pour la joindre à une notification, et un bouton de la tuile ouvre sa vidéo en direct relayée par Jeedom

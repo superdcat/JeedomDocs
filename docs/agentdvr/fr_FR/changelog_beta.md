@@ -2,6 +2,7 @@
 
 # 22/12/2026
 
+- **Passage en stable 0.5**
 - **0.4.26 — Évolution : suppression d'un serveur** : les choix s'affichent maintenant dans une fenêtre au centre de l'écran, avec le nom du serveur ; un serveur sans caméra ni micro se supprime avec un seul bouton
 - **0.4.25 — Correctif : suppression d'un serveur** : le bouton « Supprimer ce serveur » semblait ne rien faire, car son panneau de choix s'ouvrait tout en bas de la page ; il s'ouvre maintenant juste sous le bouton, avec une icône d'attente pendant la préparation
 - **0.4.24 — Documentation** : raccordement MQTT expliqué de bout en bout (quand le choisir, réglages dans Agent DVR et dans Jeedom, renommage, dépannage), et limite des webhooks d'un micro couplé précisée <!-- UC899 -->
