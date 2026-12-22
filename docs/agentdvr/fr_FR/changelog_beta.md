@@ -2,6 +2,7 @@
 
 # 22/12/2026
 
+- **Passage en stable 0.7**
 - **0.6.4 — Correctif : fin de mouvement** : « Créer les webhooks » crée aussi cet événement avec les versions récentes d'Agent DVR, et la Détection repasse à 0 dès la fin du mouvement. Cliquez une fois sur « Créer les webhooks » pour l'ajouter <!-- UC101 -->
 - **0.6.3 — Évolution : messages de « Créer les webhooks »** : les longs avertissements en anglais d'Agent DVR sont remplacés par une ligne en français par cause, avec les événements concernés. Un événement impossible avec vos réglages (alertes coupées, pas de détecteur de franchissement de ligne) est présenté comme une simple information <!-- UC101 -->
 - **0.6.2 — Correctif : événements reçus en double** : chaque clic sur « Créer les webhooks » ajoutait des règles dans Agent DVR sans retirer les anciennes, et « Supprimer les webhooks » n'en retirait presque aucune. Après la mise à jour, cliquez une fois sur « Créer les webhooks » pour retirer les doublons. Quand Agent DVR refuse un événement, le message ne demande plus de relancer <!-- UC101 -->
