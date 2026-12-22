@@ -2,6 +2,11 @@
 
 # 22/12/2026
 
+- **0.5.12 — Correctif : liste des équipements** : les photos des caméras ne se touchent plus, et la liste s'intitule « Mes équipements Agent DVR » <!-- UC408 -->
+- **0.5.11 — Documentation : captures d'écran ajoutées** : mur de caméras, liste avec photos, page d'un serveur, page d'une caméra, webhooks et configuration du plugin
+- **0.5.10 — Correctif : case « Confirmer le blocage » d'un serveur** : elle est décochée quand vous changez l'adresse, le protocole ou le port. Recochez-la si la nouvelle adresse passe aussi par votre réseau local <!-- UC702 -->
+- **0.5.9 — Correctif** : niveaux de mouvement et de son d'un appareil éteint ou déconnecté : la valeur devient bien vide sur Jeedom 4.5 et plus, au lieu de passer à 0 (en dB, 0 est le son maximal). Ce passage à vide ne déclenche plus de scénario et n'ajoute plus de point à l'historique <!-- UC207 -->
+- **0.5.8 — Correctif : événements d'un micro couplé à une caméra** : ses webhooks (son détecté, son reconnu, échecs) mettent maintenant à jour les infos « Micro … » de la caméra. Ils étaient refusés si le micro était déjà couplé à la première synchronisation. Rien à refaire dans Agent DVR <!-- UC009 -->
 - **0.5.7 — Documentation : section « Mur de caméras » complétée** : mise en service pas à pas, droits des utilisateurs, limites et dépannage du mur <!-- UC999 -->
 - **0.5.6 — Documentation : section « Mur de caméras » complétée** : afficher le mur sur téléphone, gestes, confirmations et accès dans l'application Jeedom <!-- UC904 -->
 - **0.5.6 — Ajout : mur de caméras sur téléphone** : dans la webapp mobile et l'application Jeedom, avec les mêmes images, alertes et actions, après avoir coché « Afficher le panneau mobile » dans la configuration du plugin. <!-- UC904 -->
