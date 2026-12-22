@@ -2,6 +2,7 @@
 
 # 22/12/2026
 
+- **0.6.2 — Correctif : événements reçus en double** : chaque clic sur « Créer les webhooks » ajoutait des règles dans Agent DVR sans retirer les anciennes, et « Supprimer les webhooks » n'en retirait presque aucune. Après la mise à jour, cliquez une fois sur « Créer les webhooks » pour retirer les doublons. Quand Agent DVR refuse un événement, le message ne demande plus de relancer <!-- UC101 -->
 - **0.6.1 — Évolution : carte « Offre-moi un café »** : elle ouvre une fenêtre de soutien avec quelques mots sur le plugin, son nom à copier pour la note du paiement, puis le lien vers PayPal
 - **Passage en stable 0.6**
 - **0.5.12 — Correctif : liste des équipements** : les photos des caméras ne se touchent plus, et la liste s'intitule « Mes équipements Agent DVR » <!-- UC408 -->
