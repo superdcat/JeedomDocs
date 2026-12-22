@@ -6,6 +6,10 @@
 
 # 22/12/2026
 
+- **0.7 — Correctif : événements reçus en double** : « Créer les webhooks » n'ajoute plus de règles en double dans Agent DVR et « Supprimer les webhooks » les retire bien toutes ; après la mise à jour, cliquez une fois sur « Créer les webhooks » pour faire le ménage
+- **0.7 — Correctif : fin de mouvement** : avec les versions récentes d'Agent DVR, « Créer les webhooks » ajoute aussi cet événement, pour que la Détection repasse à 0 dès la fin du mouvement
+- **0.7 — Évolution : messages de « Créer les webhooks »** : une ligne en français par cause remplace les longs avertissements en anglais d'Agent DVR, et un événement impossible avec vos réglages est présenté comme une simple information
+- **0.7 — Évolution : carte « Offre-moi un café »** : elle ouvre une fenêtre de soutien avec le nom du plugin à copier pour la note du paiement, puis le lien vers PayPal
 - **0.6 — Ajout : mur de caméras** : une page au menu, sur ordinateur et sur téléphone, montre toutes vos caméras et leurs dernières alertes, et permet d'armer, d'enregistrer ou de prendre une photo ; cochez « Afficher le panneau » dans la configuration du plugin pour l'afficher
 - **0.6 — Ajout : photo des caméras** : la liste des équipements montre une photo de chaque caméra, à renouveler ou à remplacer par l'icône sur la page de la caméra
 - **0.6 — Évolution : configuration d'un serveur** : tout se règle sur la page de l'équipement serveur, la configuration du plugin ne garde que les réglages communs ; rien à ressaisir
