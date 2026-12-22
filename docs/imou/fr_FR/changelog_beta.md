@@ -1,5 +1,9 @@
 # Changelog plugin IMOU - beta
 
+# 22/12/2026
+
+- **1.4.2 — Évolution : la carte « Offre-moi un café » ouvre une fenêtre de soutien** : quelques mots sur le plugin, le nom du plugin à copier pour la note du paiement, puis le lien vers PayPal.
+
 # 15/12/2026
 
 - **1.4.1 — Évolution** : l'explication au survol de la carte « Offre-moi un café » invite à préciser le nom du plugin dans la note du paiement PayPal.

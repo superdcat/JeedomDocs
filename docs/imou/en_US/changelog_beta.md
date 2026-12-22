@@ -1,5 +1,9 @@
 # Changelog plugin Imou - beta
 
+# 12/22/2026
+
+- **1.4.2 — Change: the "Buy me a coffee" card opens a support window**: a few words about the plugin, the plugin name to copy for the payment note, then the link to PayPal.
+
 # 12/15/2026
 
 - **1.4.1 — Change**: the tooltip of the “Buy me a coffee” card asks you to mention the plugin name in the PayPal payment note.

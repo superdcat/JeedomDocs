@@ -1,5 +1,9 @@
 # Changelog plugin Imou - beta
 
+# 22.12.2026
+
+- **1.4.2 — Weiterentwicklung**: die Karte „Spendier mir einen Kaffee“ öffnet ein Unterstützungsfenster: ein paar Worte zum Plugin, der Name des Plugins zum Kopieren für den Verwendungszweck der Zahlung, dann der Link zu PayPal.
+
 # 15.12.2026
 
 - **1.4.1 — Weiterentwicklung**: der Hinweis beim Überfahren der Karte „Spendier mir einen Kaffee“ bittet darum, den Namen des Plugins in der PayPal-Zahlungsnotiz anzugeben.
