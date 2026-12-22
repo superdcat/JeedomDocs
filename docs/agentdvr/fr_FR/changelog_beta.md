@@ -2,6 +2,7 @@
 
 # 22/12/2026
 
+- **0.6.1 — Évolution : carte « Offre-moi un café »** : elle ouvre une fenêtre de soutien avec quelques mots sur le plugin, son nom à copier pour la note du paiement, puis le lien vers PayPal
 - **Passage en stable 0.6**
 - **0.5.12 — Correctif : liste des équipements** : les photos des caméras ne se touchent plus, et la liste s'intitule « Mes équipements Agent DVR » <!-- UC408 -->
 - **0.5.11 — Documentation : captures d'écran ajoutées** : mur de caméras, liste avec photos, page d'un serveur, page d'une caméra, webhooks et configuration du plugin
