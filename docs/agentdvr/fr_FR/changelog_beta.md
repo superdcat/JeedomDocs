@@ -2,6 +2,9 @@
 
 # 22/12/2026
 
+- **0.5.7 — Documentation : section « Mur de caméras » complétée** : mise en service pas à pas, droits des utilisateurs, limites et dépannage du mur <!-- UC999 -->
+- **0.5.6 — Documentation : section « Mur de caméras » complétée** : afficher le mur sur téléphone, gestes, confirmations et accès dans l'application Jeedom <!-- UC904 -->
+- **0.5.6 — Ajout : mur de caméras sur téléphone** : dans la webapp mobile et l'application Jeedom, avec les mêmes images, alertes et actions, après avoir coché « Afficher le panneau mobile » dans la configuration du plugin. <!-- UC904 -->
 - **0.5.5 — Ajout : bandeau des dernières alertes sur le mur de caméras** : chaque alerte montre son image, sa date et son motif, de la plus récente à la plus ancienne ; un clic agrandit l'image, un clic sur le nom montre la caméra sur le mur <!-- UC903 -->
 - **0.5.5 — Documentation : section « Mur de caméras » complétée** : bandeau « Dernières alertes », délai d'apparition, images manquantes et messages <!-- UC903 -->
 - **0.5.4 — Documentation : section « Mur de caméras » complétée** : agir depuis le mur, conditions d'apparition des boutons et messages <!-- UC902 -->
