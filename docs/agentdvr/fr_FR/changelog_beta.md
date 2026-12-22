@@ -2,6 +2,17 @@
 
 # 22/12/2026
 
+- **0.5.5 — Ajout : bandeau des dernières alertes sur le mur de caméras** : chaque alerte montre son image, sa date et son motif, de la plus récente à la plus ancienne ; un clic agrandit l'image, un clic sur le nom montre la caméra sur le mur <!-- UC903 -->
+- **0.5.5 — Documentation : section « Mur de caméras » complétée** : bandeau « Dernières alertes », délai d'apparition, images manquantes et messages <!-- UC903 -->
+- **0.5.4 — Documentation : section « Mur de caméras » complétée** : agir depuis le mur, conditions d'apparition des boutons et messages <!-- UC902 -->
+- **0.5.4 — Ajout : actions depuis le mur de caméras** : armez ou désarmez chaque serveur, changez de profil, démarrez ou arrêtez l'enregistrement d'une caméra et prenez une photo sans quitter la page ; l'attente, le succès ou la raison d'un échec s'affichent à l'endroit du clic <!-- UC902 -->
+- **0.5.3 — Documentation : nouvelle section « Image de l'équipement »** : photo, icône, renouvellement et confidentialité <!-- UC408 -->
+- **0.5.3 — Ajout : photo de la caméra en image d'équipement** : la liste des équipements montre une photo de chaque caméra au lieu de l'icône ; sur la page de la caméra, un bouton prend une nouvelle photo et un choix permet de revenir à l'icône du plugin <!-- UC408 -->
+- **0.5.2 — Évolution : configuration d'un serveur Agent DVR sur une seule page** : l'adresse, les identifiants, le test et la synchronisation se règlent uniquement sur la page de l'équipement serveur ; la configuration du plugin ne garde que les réglages communs. Vos serveurs déjà configurés sont conservés, sans rien à ressaisir <!-- UC705 -->
+- **0.5.2 — Correctif** : « Tester la connexion » et « Synchroniser » sont refusés avec un message, sans perdre la saisie, tant que des modifications ou des identifiants ne sont pas enregistrés ; le test pouvait auparavant porter sur l'ancienne connexion <!-- UC705 -->
+- **0.5.2 — Documentation** : nouvelle section « Configurer un serveur » (ajout, champs de connexion, test), installation et dépannage mis à jour <!-- UC705 -->
+- **0.5.1 — Documentation : nouvelle section « Mur de caméras »** : affichage de la page, choix des caméras, états, filtres, agrandissement et messages <!-- UC901 -->
+- **0.5.1 — Ajout : page « Mur de caméras »** : elle montre en direct toutes vos caméras avec leur état, des filtres par pièce et par serveur, et un agrandissement au clic ; elle s'affiche au menu d'accueil en cochant « Afficher le panneau desktop » dans la configuration du plugin, et une case sur chaque caméra permet de l'en retirer <!-- UC901 -->
 - **Passage en stable 0.5**
 - **0.4.26 — Évolution : suppression d'un serveur** : les choix s'affichent maintenant dans une fenêtre au centre de l'écran, avec le nom du serveur ; un serveur sans caméra ni micro se supprime avec un seul bouton
 - **0.4.25 — Correctif : suppression d'un serveur** : le bouton « Supprimer ce serveur » semblait ne rien faire, car son panneau de choix s'ouvrait tout en bas de la page ; il s'ouvre maintenant juste sous le bouton, avec une icône d'attente pendant la préparation
