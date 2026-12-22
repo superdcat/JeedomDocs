@@ -2,6 +2,7 @@
 
 # 22/12/2026
 
+- **Passage en stable 0.6**
 - **0.5.12 — Correctif : liste des équipements** : les photos des caméras ne se touchent plus, et la liste s'intitule « Mes équipements Agent DVR » <!-- UC408 -->
 - **0.5.11 — Documentation : captures d'écran ajoutées** : mur de caméras, liste avec photos, page d'un serveur, page d'une caméra, webhooks et configuration du plugin
 - **0.5.10 — Correctif : case « Confirmer le blocage » d'un serveur** : elle est décochée quand vous changez l'adresse, le protocole ou le port. Recochez-la si la nouvelle adresse passe aussi par votre réseau local <!-- UC702 -->

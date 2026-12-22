@@ -1,6 +1,6 @@
 # Plugin AgentDVR
 
-Le plugin AgentDVR relie Jeedom à un serveur **Agent DVR** (iSpyConnect) pour superviser et piloter vos caméras et micros depuis Jeedom : armement et profils, états, enregistrement, alertes, détection, photo, image en direct, reconnaissance IA (objets, visages, plaques, sons) et événements en temps réel pour vos scénarios.
+Le plugin AgentDVR relie Jeedom à un serveur **Agent DVR** (iSpyConnect) pour superviser et piloter vos caméras et micros depuis Jeedom : armement et profils, états, enregistrement, alertes, détection, photo, image en direct, reconnaissance IA (objets, visages, plaques, sons) et événements en temps réel pour vos scénarios. Un [mur de caméras](#mur-de-cameras) réunit toutes vos caméras sur une page, sur ordinateur et sur téléphone.
 
 ## Présentation et prérequis
 
@@ -13,16 +13,44 @@ Le plugin AgentDVR relie Jeedom à un serveur **Agent DVR** (iSpyConnect) pour s
 ## Installation
 
 1. Installez le plugin **AgentDVR** depuis le Market de Jeedom, puis **activez-le** (**Plugins > Gestion des plugins**). Il n'y a ni dépendance à installer ni démon à démarrer.
-2. Renseignez et sauvegardez le serveur : voir [Configuration du plugin](#configuration-du-plugin).
+2. Ouvrez **Plugins > Sécurité > AgentDVR** et cliquez sur **Ajouter un serveur** : la page du serveur s'ouvre. Renseignez sa connexion, cliquez sur **Sauvegarder**, puis, si Agent DVR demande un compte, sur **Enregistrer les identifiants** : voir [Ajouter un serveur](#ajouter-un-serveur).
 3. Cliquez sur **Tester la connexion** : voir [Tester la connexion](#tester-la-connexion).
-4. Ouvrez **Plugins > Sécurité > AgentDVR** et cliquez sur la carte **Synchroniser** : vos caméras et micros apparaissent (voir [Synchroniser les équipements](#synchroniser-les-equipements)). Rangez-les ensuite dans l'objet de votre choix.
-5. Facultatif : configurez les événements temps réel (voir [Événements temps réel (webhook)](#evenements-temps-reel-webhook)).
+4. Cliquez sur **Synchroniser**, sur la même page : vos caméras et micros apparaissent (voir [Synchroniser les équipements](#synchroniser-les-equipements)). Rangez-les ensuite dans l'objet de votre choix.
+5. Facultatif : configurez les événements temps réel (voir [Événements temps réel (webhook)](#evenements-temps-reel-webhook)) et les réglages communs à tous les serveurs (voir [Configuration du plugin](#configuration-du-plugin)).
 
-## Configuration du plugin
+## Configurer un serveur
 
-Ouvrez **Plugins > Gestion des plugins > AgentDVR**, puis la configuration du plugin. Le formulaire se charge quelques instants : tant qu'il est grisé, attendez. Cliquez sur **Sauvegarder** pour enregistrer.
+Chaque serveur Agent DVR est un équipement du plugin, qui se déclare et se règle sur sa propre page.
 
-### Serveur Agent DVR
+### Ajouter un serveur
+
+1. Ouvrez la page du plugin (**Plugins > Sécurité > AgentDVR**) et cliquez sur la carte **Ajouter un serveur**.
+2. La page du nouvel équipement serveur s'ouvre. Son nom par défaut est « Serveur Agent DVR » (suivi d'un numéro si ce nom existe déjà) : renommez-le comme vous voulez.
+3. Renseignez le bloc **Connexion au serveur** (voir ci-dessous) : protocole, hôte (par exemple `192.168.1.50`), port, authentification.
+4. Cliquez sur **Sauvegarder**.
+5. Si le serveur demande un compte, saisissez l'identifiant et le mot de passe, puis cliquez sur **Enregistrer les identifiants** (ils ne sont pas enregistrés par **Sauvegarder**).
+6. Cliquez sur **Tester la connexion** : le test confirme que ce serveur répond et qu'il n'est pas déjà déclaré (voir [Un serveur ne se déclare qu'une fois](#un-serveur-ne-se-declare-quune-fois)).
+7. Cliquez sur **Synchroniser** : les caméras et micros de ce serveur sont créés (voir [Synchroniser les équipements](#synchroniser-les-equipements)).
+
+Tant qu'aucun serveur n'est déclaré, la page du plugin le signale et propose aussi un bouton **Ajouter un serveur** au-dessus de la liste.
+
+Pour un serveur supplémentaire, procédez de même : ceux que vous aviez déjà restent en place, sans rien à reconfigurer (mêmes équipements, commandes et historiques).
+
+### La page d'un serveur
+
+Tout ce qui concerne un serveur se règle sur la page de son équipement. Le bloc **Connexion au serveur** contient les [champs de connexion](#les-champs-de-connexion), le test, la synchronisation et la suppression.
+
+- **Sauvegarder** enregistre la connexion, sans contacter Agent DVR : une adresse erronée ou un serveur éteint ne produit aucune erreur à ce stade. Une valeur invalide est refusée avec un message qui précise laquelle (par exemple « Port invalide (1 à 65535) »), et rien n'est enregistré.
+- **L'identifiant et le mot de passe s'enregistrent à part**, par le bouton **Enregistrer les identifiants**. Ils sont en écriture seule : jamais réaffichés, champs vides = valeurs conservées, et **Sauvegarder** ne les modifie pas. Si vous les saisissez puis cliquez sur **Sauvegarder** sans passer par ce bouton, un avertissement vous le rappelle : « Identifiants saisis mais non enregistrés : utilisez « Enregistrer les identifiants » ». L'indicateur **Identifiants enregistrés** confirme qu'un couple est mémorisé.
+- **Tester la connexion** et **Synchroniser** agissent sur **ce** serveur. Tous deux utilisent la connexion **enregistrée** : ils sont refusés tant que des modifications ne sont pas sauvegardées. Voir [Tester la connexion](#tester-la-connexion).
+- La ligne **État** de l'équipement indique si le serveur est joignable et, sinon, pourquoi (voir [État de la connexion et page Santé](#etat-de-la-connexion-et-page-sante)).
+- Les réglages d'un serveur (cadence, niveaux de détection, vidéo en direct, webhooks, [MQTT](#raccordement-mqtt-option)) se trouvent aussi sur sa page.
+
+### Les champs de connexion
+
+![Page d'un serveur Agent DVR : connexion, test, synchronisation et réglages](images/agentdvr_screenshot4.png)
+
+Ces champs se trouvent dans le bloc **Connexion au serveur** de la page du serveur.
 
 | Champ | Ce qu'il attend |
 |---|---|
@@ -38,10 +66,11 @@ Ouvrez **Plugins > Gestion des plugins > AgentDVR**, puis la configuration du pl
 #### Identifiant et mot de passe
 
 - Ces deux champs sont en **écriture seule** : une fois enregistrés, ils ne sont jamais réaffichés.
+- Ils s'enregistrent par le bouton **Enregistrer les identifiants**, pas par **Sauvegarder**.
 - Un indicateur vert **Identifiants enregistrés** confirme qu'un couple est déjà mémorisé.
 - **Champ laissé vide = valeur conservée.** Pour changer seulement le mot de passe, remplissez uniquement ce champ.
 - Si vous repassez à **Aucune**, les identifiants mémorisés sont **conservés** : en revenant à HTTP Basic, vous n'avez pas à les ressaisir.
-- En HTTP Basic, l'identifiant et le mot de passe doivent exister (saisis, ou déjà enregistrés) pour pouvoir sauvegarder.
+- Au premier enregistrement, l'identifiant **et** le mot de passe sont exigés. **Sauvegarder** ne vérifie pas leur présence : un serveur en HTTP Basic sans identifiants enregistrés est sauvegardé, mais ne peut pas être joint.
 - Si Agent DVR est protégé, le compte utilisé doit être un compte **administrateur** pour pouvoir le piloter.
 
 #### Protect API dans Agent DVR
@@ -65,27 +94,11 @@ Si vous choisissez HTTP Basic avec le protocole `http`, un message d'avertisseme
 - Si le certificat du serveur change (renouvellement, remplacement), le test demande une **nouvelle confirmation**. Tant qu'elle n'est pas donnée, le plugin n'émet plus aucun appel vers ce serveur : voir [Certificat auto-signé modifié](#certificat-auto-signe-modifie).
 - L'empreinte confirmée est **effacée** si vous modifiez le protocole, l'hôte ou le port, ou si vous décochez la case. Il faut alors refaire le test.
 
-### Réglages communs
-
-| Champ | Ce qu'il attend |
-|---|---|
-| Adresse de Jeedom vue par Agent DVR | L'adresse par laquelle Agent DVR joint Jeedom pour envoyer ses événements (ex. `http://192.168.1.10`). **Vide = automatique** : Jeedom utilise son adresse interne. Saisissez une URL `http` ou `https` sans identifiant ni paramètres. |
-| Délai de retombée du mouvement (s) | Temps au bout duquel la détection repasse au repos si Agent DVR n'envoie pas de fin de mouvement : de 10 à 3600 secondes. Défaut : **60**. |
-| Créer automatiquement les nouveaux appareils | Case cochée par défaut : les nouvelles caméras et nouveaux micros découverts sur le serveur seront créés d'eux-mêmes. Cette option ne règle **que** la création des nouveaux appareils : décochée, les appareils déjà présents sont tout de même mis à jour à chaque cycle (voir [Quand les valeurs se mettent à jour](#quand-les-valeurs-se-mettent-a-jour)). |
-| Prévenir lorsqu'une mise à jour d'Agent DVR est disponible | Case cochée par défaut : Jeedom écrit un message dans le centre de messages, une fois par serveur et par version proposée. Décochée, aucun message n'est émis, mais l'info **Mise à jour disponible** reste à jour pour vos scénarios. Détails : [Nouvelle version d'Agent DVR](#nouvelle-version-dagent-dvr). |
-
-### Ce que fait « Sauvegarder »
-
-- Toutes les valeurs sont vérifiées avant l'enregistrement. Si l'une est refusée, un message précise laquelle (par exemple « Port invalide (1 à 65535) ») et **rien n'est enregistré**.
-- Au premier enregistrement, le plugin **crée l'équipement serveur** « Serveur Agent DVR ». Aux suivants, il le met à jour.
-- Sauvegarder **ne contacte pas Agent DVR** : une adresse erronée ou un serveur éteint ne produit aucune erreur à ce stade.
-- Si le message « Jeedom n'a pas répondu : rechargez la page avant de réessayer » apparaît, rechargez la page : la configuration n'a pas pu être lue ou enregistrée.
-
 ### Tester la connexion
 
-Le bouton **Tester la connexion** se trouve sous le formulaire.
+Le bouton **Tester la connexion** se trouve sur la page du serveur, sous les champs de connexion.
 
-- Le test porte sur la configuration **enregistrée**, pas sur ce qui est saisi à l'écran. **Cliquez d'abord sur Sauvegarder**, puis testez. Sinon le message « Enregistrez la configuration avant de la tester » s'affiche.
+- Le test porte sur la configuration **enregistrée**, pas sur ce qui est saisi à l'écran. **Cliquez d'abord sur Sauvegarder**, puis testez. Sinon le test est refusé avec « Modifications non sauvegardées : cliquez d'abord sur « Sauvegarder » », et votre saisie est conservée. De même, un identifiant ou un mot de passe saisi doit d'abord être enregistré par **Enregistrer les identifiants**.
 - Le test dure **10 secondes au plus**, ou le délai d'attente configuré s'il est plus long.
 - Il ne modifie ni Agent DVR ni ses réglages.
 
@@ -121,7 +134,7 @@ Après confirmation, les caméras et micros déjà présents dans Jeedom sont **
 | Serveur Agent DVR injoignable | Serveur éteint, mauvaise adresse ou mauvais port, pare-feu. | Vérifiez l'hôte, le port et que Agent DVR est démarré ; sauvegardez puis relancez. |
 | Délai dépassé | Agent DVR ne répond pas à temps. | Vérifiez le réseau ; augmentez le délai d'attente (jusqu'à 30 s) si le serveur est lent. |
 | Le serveur exige des identifiants (réglage Protect API d'Agent DVR) | Agent DVR est protégé et la configuration est en authentification « Aucune ». | Passez en HTTP Basic et renseignez un compte. |
-| Identifiants refusés | Identifiant ou mot de passe incorrect. | Ressaisissez-les, sauvegardez, relancez le test. |
+| Identifiants refusés | Identifiant ou mot de passe incorrect. | Ressaisissez-les, cliquez sur **Enregistrer les identifiants**, relancez le test. |
 | Ce compte n'est pas administrateur | Le compte est reconnu mais ne peut pas piloter. | Utilisez un compte administrateur d'Agent DVR. |
 | Agent DVR 8.2.1.0 minimum requis | Version d'Agent DVR trop ancienne. | Mettez Agent DVR à jour. |
 | Certificat non approuvé : si Agent DVR utilise un certificat auto-signé, cochez « Accepter un certificat auto-signé » | Serveur en https avec un certificat non reconnu, case décochée. | Cochez la case, sauvegardez, relancez le test et confirmez le certificat. |
@@ -130,40 +143,35 @@ Après confirmation, les caméras et micros déjà présents dans Jeedom sont **
 | Échec de la négociation TLS : vérifier le protocole (http/https) et le port | Protocole https choisi sur un port en http (ou l'inverse). | Corrigez le protocole ou le port. |
 | Certificat auto-signé non confirmé : confirmez-le par le test de connexion | Case cochée mais aucune empreinte confirmée : le plugin refuse l'appel. | Lancez le test de connexion et cliquez sur **Faire confiance à ce certificat**. |
 | Épinglage du certificat non pris en charge par cette installation : appel refusé | L'installation de Jeedom ne permet pas de vérifier l'empreinte. | Utilisez `http`, ou un certificat reconnu (non auto-signé) ; pas de contournement possible. |
-| Configuration du serveur Agent DVR incomplète | Hôte, port ou identifiants manquants. | Complétez la configuration, sauvegardez, relancez le test. |
+| Configuration du serveur Agent DVR incomplète | Hôte, port ou identifiants manquants. | Complétez la connexion et cliquez sur **Sauvegarder** ; en HTTP Basic, saisissez aussi les identifiants et cliquez sur **Enregistrer les identifiants**. Relancez le test. |
 | Réponse invalide d'Agent DVR | Le serveur répond autre chose qu'Agent DVR (mauvais port, proxy), ou une réponse illisible. | Vérifiez l'hôte et le port ; vérifiez qu'Agent DVR est à jour. |
 | Fonction absente de cette version d'Agent | Agent DVR ne propose pas cette fonction. | Mettez Agent DVR à jour. |
 | Configuration modifiée pendant le test : relancez le test | La configuration a changé (autre onglet ou autre utilisateur) pendant le test. | Relancez le test. |
 
+## Configuration du plugin
+
+![Configuration du plugin : réglages communs et cadre Panel](images/agentdvr_screenshot6.png)
+
+La page de configuration du plugin ne contient que les réglages **communs à tous les serveurs**. Les serveurs eux-mêmes (adresse, authentification, identifiants, test) se règlent sur la page de leur équipement : voir [Configurer un serveur](#configurer-un-serveur). Le bouton **Ouvrir la page des serveurs** vous y conduit.
+
+Ouvrez **Plugins > Gestion des plugins > AgentDVR**, puis la configuration du plugin. Le formulaire se charge quelques instants : tant qu'il est grisé, attendez. Cliquez sur **Sauvegarder** pour enregistrer.
+
+### Réglages communs
+
+| Champ | Ce qu'il attend |
+|---|---|
+| Adresse de Jeedom vue par Agent DVR | L'adresse par laquelle Agent DVR joint Jeedom pour envoyer ses événements (ex. `http://192.168.1.10`). **Vide = automatique** : Jeedom utilise son adresse interne. Saisissez une URL `http` ou `https` sans identifiant ni paramètres. |
+| Délai de retombée du mouvement (s) | Temps au bout duquel la détection repasse au repos si Agent DVR n'envoie pas de fin de mouvement : de 10 à 3600 secondes. Défaut : **60**. |
+| Créer automatiquement les nouveaux appareils | Case cochée par défaut : les nouvelles caméras et nouveaux micros découverts sur le serveur seront créés d'eux-mêmes. Cette option ne règle **que** la création des nouveaux appareils : décochée, les appareils déjà présents sont tout de même mis à jour à chaque cycle (voir [Quand les valeurs se mettent à jour](#quand-les-valeurs-se-mettent-a-jour)). |
+| Prévenir lorsqu'une mise à jour d'Agent DVR est disponible | Case cochée par défaut : Jeedom écrit un message dans le centre de messages, une fois par serveur et par version proposée. Décochée, aucun message n'est émis, mais l'info **Mise à jour disponible** reste à jour pour vos scénarios. Détails : [Nouvelle version d'Agent DVR](#nouvelle-version-dagent-dvr). |
+
+- Toutes les valeurs sont vérifiées avant l'enregistrement. Si l'une est refusée, un message précise laquelle et **rien n'est enregistré**.
+- Ces réglages s'enregistrent même si aucun serveur n'est encore déclaré.
+- Si le message « Jeedom n'a pas répondu : rechargez la page avant de réessayer » apparaît, rechargez la page : la configuration n'a pas pu être lue ou enregistrée.
+
 ## Plusieurs serveurs
 
 Le plugin sait gérer **plusieurs serveurs Agent DVR** (par exemple le site principal et une résidence secondaire). Chaque serveur est un équipement à part, avec ses propres caméras, micros, réglages et états : un serveur coupé ou suspendu n'empêche pas les autres de fonctionner.
-
-### Ajouter un serveur
-
-1. Ouvrez la page du plugin (**Plugins > Sécurité > AgentDVR**) et cliquez sur la carte **Ajouter un serveur**.
-2. La page du nouvel équipement serveur s'ouvre. Son nom par défaut est « Serveur Agent DVR » (suivi d'un numéro si ce nom existe déjà) : renommez-le comme vous voulez.
-3. Renseignez le bloc **Connexion au serveur** (voir ci-dessous) : protocole, hôte (par exemple `192.168.1.50`), port, authentification.
-4. Cliquez sur **Sauvegarder**.
-5. Si le serveur demande un compte, saisissez l'identifiant et le mot de passe, puis cliquez sur **Enregistrer les identifiants** (ils ne sont pas enregistrés par **Sauvegarder**).
-6. Cliquez sur **Tester la connexion** : le test confirme que ce serveur répond et qu'il n'est pas déjà déclaré (voir [Un serveur ne se déclare qu'une fois](#un-serveur-ne-se-declare-quune-fois)).
-7. Cliquez sur **Synchroniser** : les caméras et micros de ce serveur sont créés (voir [Synchroniser les équipements](#synchroniser-les-equipements)).
-
-Le serveur que vous aviez déjà reste en place, sans rien à reconfigurer : mêmes équipements, commandes et historiques.
-
-### La page d'un serveur
-
-Le bloc **Connexion au serveur** reprend les champs décrits dans [Serveur Agent DVR](#serveur-agent-dvr) : protocole, hôte, port, authentification, identifiant et mot de passe, **Accepter un certificat auto-signé**, **Délai d'attente (s)**. Les règles sont les mêmes (hôte sans schéma ni port ni chemin, avertissement HTTP Basic en http, certificat à confirmer).
-
-- **Sauvegarder** enregistre la connexion, sans contacter Agent DVR.
-- **L'identifiant et le mot de passe s'enregistrent à part**, par le bouton **Enregistrer les identifiants**. Ils sont en écriture seule : jamais réaffichés, champs vides = valeurs conservées, et **Sauvegarder** ne les modifie pas. Si vous les saisissez puis cliquez sur **Sauvegarder** sans passer par ce bouton, un avertissement vous le rappelle : « Identifiants saisis mais non enregistrés : utilisez « Enregistrer les identifiants » ». L'indicateur **Identifiants enregistrés** confirme qu'un couple est mémorisé.
-- **Tester la connexion** et **Synchroniser** agissent sur **ce** serveur. Le test fonctionne comme [décrit plus haut](#tester-la-connexion), y compris la confirmation du certificat (**Faire confiance à ce certificat**) et du serveur (**Confirmer ce serveur**). Comme pour la page du plugin, enregistrez avant de tester.
-- La ligne **État** de l'équipement indique si le serveur est joignable et, sinon, pourquoi (voir [État de la connexion et page Santé](#etat-de-la-connexion-et-page-sante)).
-- Les réglages d'un serveur (cadence, niveaux de détection, vidéo en direct, webhooks, [MQTT](#raccordement-mqtt-option)) se trouvent sur sa page, comme pour le premier.
-
-### La page de configuration du plugin
-
-La page de configuration du plugin continue d'éditer **le premier serveur** (celui qui existait avant). C'est le même serveur que sur sa propre page d'équipement : les deux emplacements présentent les mêmes valeurs. Dès qu'il y a au moins deux serveurs, une ligne **Serveur édité ici :** en rappelle le nom, avec la mention « Les autres serveurs se configurent depuis leur propre page d'équipement ». Les [réglages communs](#reglages-communs) s'appliquent à tous les serveurs.
 
 ### Un serveur ne se déclare qu'une fois
 
@@ -196,14 +204,14 @@ La synchronisation fait apparaître dans Jeedom les caméras et micros du serveu
 
 ### Lancer la synchronisation
 
-- Ouvrez la page du plugin (**Plugins > Sécurité > AgentDVR**) et cliquez sur la carte **Synchroniser**. Dès qu'il y a **deux serveurs ou plus**, cette carte disparaît : synchronisez alors depuis la page de chaque serveur, avec son bouton **Synchroniser** (voir [Plusieurs serveurs](#plusieurs-serveurs)).
-- Configurez et sauvegardez d'abord le serveur (voir [Configuration du plugin](#configuration-du-plugin)).
+- Ouvrez la page du plugin (**Plugins > Sécurité > AgentDVR**) et cliquez sur la carte **Synchroniser**. Cette carte n'existe que s'il y a **un seul serveur** : avec plusieurs, synchronisez depuis la page de chacun, avec son bouton **Synchroniser** (voir [La page d'un serveur](#la-page-dun-serveur)).
+- Configurez et sauvegardez d'abord le serveur (voir [Configurer un serveur](#configurer-un-serveur)).
 - Un **compte rendu** s'affiche en fin de synchronisation : **Créés**, **Mis à jour**, **Fusionnés**, **Absents**. Ces nombres comptent ce qui a changé pendant **cette** synchronisation : une seconde synchronisation sans changement côté Agent DVR affiche 0 partout. D'éventuels avertissements s'ajoutent sous le relevé.
 - Jeedom synchronise aussi seul, **en permanence**, à la cadence réglée sur l'équipement serveur (par défaut **chaque minute** : voir [Cadence d'interrogation](#cadence-dinterrogation)). Chaque cycle met à jour le serveur, les caméras et les micros, et marque **Absents** les appareils retirés d'Agent DVR.
 - L'option **Créer automatiquement les nouveaux appareils** ne décide que de la **création** : cochée, une caméra ajoutée dans Agent DVR apparaît au cycle suivant, sans clic ; décochée, elle n'apparaît qu'après un clic sur **Synchroniser**.
 - Le cycle automatique saute sans bruit un serveur injoignable, désactivé ou suspendu (« serveur différent »).
 - Si Agent DVR renvoie une liste d'appareils dont certaines entrées sont illisibles, un message du centre de messages vous prévient : voir [Liste des appareils illisible en partie](#liste-des-appareils-illisible-en-partie).
-- Si Jeedom enregistre déjà quelque chose au même moment (autre synchronisation, sauvegarde de la configuration), un message « Enregistrement déjà en cours, réessayez » s'affiche : réessayez dans un instant.
+- Si Jeedom enregistre déjà quelque chose au même moment (autre synchronisation, enregistrement des identifiants), un message « Enregistrement déjà en cours, réessayez » s'affiche : réessayez dans un instant.
 
 ### Ce qui est créé
 
@@ -211,7 +219,7 @@ Les équipements dépendent de ce que votre serveur contient : deux utilisateurs
 
 | Dans Agent DVR | Dans Jeedom |
 |---|---|
-| Le serveur | Un équipement serveur (créé à la première sauvegarde de la configuration). |
+| Le serveur | L'équipement serveur que vous avez ajouté (voir [Ajouter un serveur](#ajouter-un-serveur)). |
 | Une caméra | **Un équipement** par caméra. |
 | Un micro couplé à une caméra | **Aucun équipement propre** : ses commandes sont dans l'équipement de la caméra, préfixées **« Micro »** (ex. « Micro Connecté »). |
 | Un micro seul (non couplé) | Un équipement micro à part. |
@@ -484,7 +492,7 @@ Les commandes **Bloquer l’accès externe** et **Débloquer l’accès externe*
   - adresse du serveur en **IP du réseau privé ou locale** : blocage autorisé ;
   - adresse **hors réseau local** (y compris un nom d'hôte qui pointe vers une adresse publique) : blocage **toujours refusé** ;
   - **nom d'hôte** (même résolu en adresse locale) ou adresse de plage partagée (type 100.64.x.x, utilisée par certains VPN) : blocage **refusé**, sauf si la case **Confirmer le blocage** est cochée.
-- **Case Confirmer le blocage** : dans l'équipement serveur, rubrique **Accès externe**, **décochée par défaut**. Cochez-la seulement si vous savez que Jeedom joint Agent DVR par le réseau local. Elle n'est **pas remise à zéro** quand vous changez l'hôte, le protocole ou le port du serveur : après un tel changement, vérifiez-la (une adresse hors du réseau local reste de toute façon toujours refusée).
+- **Case Confirmer le blocage** : dans l'équipement serveur, rubrique **Accès externe**, **décochée par défaut**. Cochez-la seulement si vous savez que Jeedom joint Agent DVR par le réseau local. Si vous changez l'hôte, le protocole ou le port du serveur, elle est **décochée à la sauvegarde** : recochez-la si la nouvelle adresse passe aussi par le réseau local (une adresse hors du réseau local reste toujours refusée).
 - **Limite** : si Jeedom est sur un autre sous-réseau ou derrière un VPN, Agent DVR peut le voir comme « externe » et le bloquer aussi.
 - **Voie de secours** : sur le réseau local, ouvrez l'interface d'Agent DVR, **Server Settings**, et débloquez l'option **Block External Access**.
 - **Confirmation** : elle n'est demandée que dans l'interface. Un scénario bloque sans confirmation, mais le garde-fou réseau s'applique aussi en scénario.
@@ -591,7 +599,7 @@ Ces infos n'existent que si l'option **Lire les niveaux de détection** est coch
 
 - Chaque valeur est un **échantillon pris à la cadence du serveur** : ce n'est pas un suivi continu. Pour réagir en temps réel, utilisez les événements de mouvement et de son (voir [Événements temps réel (webhook)](#evenements-temps-reel-webhook)).
 - Un niveau à 0 n'a de sens que si la **détection est active** sur l'appareil.
-- **Valeur vide** : l'appareil est indisponible (éteint, déconnecté ou absent). Le widget standard l'affiche alors **0**, et la **date de mise à jour** de la commande s'arrête.
+- **Valeur vide** : l'appareil est indisponible (éteint, déconnecté ou absent). Le widget standard l'affiche alors **0**, et la **date de mise à jour** de la commande s'arrête. Le passage à vide **ne déclenche aucun scénario** et n'ajoute **aucun point** à l'historique.
 - **Valeur figée** : le serveur est injoignable ou la lecture a échoué. Consultez la **date de mise à jour** de la commande pour savoir si la valeur est récente.
 - Ces infos ne sont **pas historisées** par défaut : cochez **Historiser** sur la commande pour obtenir une courbe.
 - Elles sont **absentes de la tuile**. Elles restent visibles avec le widget standard, dans les scénarios et dans l'historique.
@@ -666,6 +674,7 @@ Si un scénario compare le texte de **Fonctionnement**, mettez-le à jour : « D
 - Une alerte levée par un **micro couplé** est reportée sur la **caméra**, dans « Dernière alerte » et aussi dans « Micro Dernière alerte ».
 - Une même alerte lue deux fois ne produit pas de doublon.
 - Si plusieurs alertes arrivent entre deux lectures, seule la plus récente de chaque appareil est publiée.
+- Pour voir les alertes récentes de toutes vos caméras avec leur image, ouvrez le [bandeau du mur de caméras](#dernieres-alertes).
 - Juste après la première synchronisation, la dernière alerte déjà présente dans Agent DVR est publiée : un scénario qui s'y déclenche peut démarrer une fois à ce moment-là.
 
 #### Image de la dernière alerte
@@ -717,6 +726,28 @@ Un appareil **retiré d'Agent DVR** voit **Connecté**, **Enregistrement**, **D�
 - Si un nom de commande est déjà pris dans l'équipement, la nouvelle commande reçoit un suffixe : « Détection (2) ».
 - Une commande que vous renommez garde son nom aux synchronisations suivantes.
 - Les noms et motifs venant d'Agent DVR s'affichent comme du texte : un contenu HTML n'est jamais interprété.
+
+### Image de l'équipement
+
+![Liste des équipements : une photo par caméra, l'icône pour le serveur](images/agentdvr_screenshot2.png)
+
+![Page d'une caméra : choix de l'image et bouton Prendre une nouvelle photo](images/agentdvr_screenshot3.png)
+
+Dans la liste des équipements, une caméra est illustrée par une **photo qu'elle a prise**. Les micros et les serveurs gardent l'icône du plugin.
+
+La photo est prise au premier affichage de la liste, si la caméra est en ligne. Ce premier affichage peut durer quelques secondes de plus. La photo ne change ensuite que si vous le demandez.
+
+Sur la page de la caméra, le bloc **Image de l'équipement** propose :
+
+- **Photo de la caméra (par défaut)** ou **Icône du plugin** : l'aperçu change aussitôt, cliquez sur **Sauvegarder** pour conserver ce choix ;
+- **Prendre une nouvelle photo** : la photo est remplacée tout de suite, sans **Sauvegarder**. Le résultat s'affiche à côté du bouton.
+
+À savoir :
+
+- Une caméra éteinte ou injoignable **garde sa dernière photo**. L'icône apparaît seulement si aucune photo n'a encore pu être prise.
+- Si une nouvelle photo échoue, la raison s'affiche et l'ancienne photo est conservée.
+- Une image déposée dans la **Configuration avancée** de l'équipement (Jeedom 4.5 et plus) reste prioritaire.
+- **Confidentialité** : la photo n'est visible que des utilisateurs connectés à Jeedom qui ont le droit de voir la caméra. Elle est comprise dans les sauvegardes de Jeedom. Elle est supprimée avec l'équipement, ou dès que vous enregistrez le choix **Icône du plugin**.
 
 ## Caméras et micros : les actions
 
@@ -1044,7 +1075,7 @@ Quand le lien ne peut pas être proposé sans risque d'erreur, il est **grisé**
 
 | Raison affichée | Cause | Action |
 |---|---|---|
-| Liens indisponibles : serveur non joignable par adresse valide | L'adresse du serveur est vide, non valide, ou **locale à la machine Jeedom** (`localhost`, `127.0.0.1`, `::1`, `0.0.0.0`, adresses en `169.254.` ou `fe80:`) : elle ne désignerait pas Agent depuis votre poste. | Saisissez dans la configuration une adresse joignable depuis votre poste, puis enregistrez. |
+| Liens indisponibles : serveur non joignable par adresse valide | L'adresse du serveur est vide, non valide, ou **locale à la machine Jeedom** (`localhost`, `127.0.0.1`, `::1`, `0.0.0.0`, adresses en `169.254.` ou `fe80:`) : elle ne désignerait pas Agent depuis votre poste. | Saisissez sur la page du serveur une adresse joignable depuis votre poste, puis enregistrez. |
 | Liens indisponibles : serveur différent de celui mémorisé | Le serveur est en état « serveur différent ». | Voir [Bandeau « Serveur différent »](#bandeau-serveur-different). |
 | Liens indisponibles : certificat du serveur modifié | Le certificat auto-signé a changé. | Voir [Certificat auto-signé modifié](#certificat-auto-signe-modifie). |
 
@@ -1440,6 +1471,183 @@ Un message s'affiche (et le journal du plugin le consigne). Rien n'est réessay�
 
 - Si le serveur à l'adresse configurée n'est **plus le même** ou si son **certificat a changé**, **aucune action n'est envoyée** : voir [Serveur différent](#serveur-different) et [Test en échec](#test-en-echec).
 
+## Mur de caméras
+
+![Mur de caméras : armement du serveur, dernières alertes et vignettes des caméras](images/agentdvr_screenshot1.png)
+
+La page **Mur de caméras** montre toutes vos caméras en grille, tous serveurs confondus, avec leur image et leur état. Vous y voyez aussi les [dernières alertes](#dernieres-alertes), et vous pouvez y [agir](#agir-depuis-le-mur) : armer un serveur, appliquer un profil, enregistrer, prendre une photo.
+
+### Mettre le mur en service
+
+1. Synchronisez votre serveur pour créer les caméras : voir [Synchroniser les équipements](#synchroniser-les-equipements).
+2. Affichez la page sur ordinateur, sur téléphone, ou les deux. Les deux affichages sont **masqués par défaut** : voir [Afficher la page](#afficher-la-page) et [Sur téléphone](#sur-telephone).
+3. Ouvrez l'entrée **AgentDVR** du menu.
+4. S'il manque une caméra, ou pour en retirer une, réglez la case **Visible sur le mur de caméras** sur la page de son équipement, puis cliquez sur **Sauvegarder** : voir [Choisir les caméras affichées](#choisir-les-cameras-affichees).
+5. Limitez l'affichage avec les filtres : voir [Filtrer et agrandir](#filtrer-et-agrandir).
+6. Si d'autres personnes utilisent votre Jeedom, réglez leurs droits : voir [Droits des utilisateurs](#droits-des-utilisateurs).
+
+### Afficher la page
+
+Dans la page de configuration du plugin, cochez la case de Jeedom **Afficher le panneau desktop** (décochée par défaut), dans le cadre **Panel**, puis cliquez sur le bouton **Sauvegarder** de ce cadre. La page apparaît alors au menu d'accueil sous le nom du plugin, **AgentDVR**, et non « Mur de caméras », qui est le titre de la page. Elle exige d'être connecté à Jeedom. Pour la consulter sur un téléphone, voyez [Sur téléphone](#sur-telephone).
+
+### Choisir les caméras affichées
+
+Une caméra apparaît si les trois conditions sont réunies :
+
+- son équipement est activé dans Jeedom ;
+- la case **Visible sur le mur de caméras** de son équipement est cochée (elle l'est par défaut) ;
+- l'utilisateur connecté a le droit de voir l'équipement.
+
+La case **Visible** du dashboard ne change rien au mur. Un micro seul, sans image, n'y apparaît pas. Un micro couplé fait partie de sa caméra.
+
+### Ce que montre une caméra
+
+Chaque vignette porte le nom de la caméra, le nom de son serveur (dès deux serveurs), son image et son état :
+
+| État affiché | Signification |
+|---|---|
+| **Enregistre**, **Mouvement**, **Son détecté**, **Alerte**, **Diffusion en cours** | Activité en cours. Plusieurs états peuvent s'afficher ensemble. |
+| **Aucune activité** | La caméra ne signale rien. |
+| **—** | L'état de la caméra n'est pas connu. |
+| **Hors ligne** | Agent DVR n'est pas connecté à la caméra. L'erreur signalée (**Erreur : …**) s'ajoute si la commande **Erreur** est visible. |
+| **Appareil désactivé** | La caméra est désactivée dans Agent DVR. |
+| **Appareil absent d'Agent DVR** | La caméra a été retirée d'Agent DVR. |
+| **Serveur indisponible** | Jeedom ne peut pas utiliser le serveur. La cause s'affiche en dessous quand elle est connue. |
+
+Pour les quatre derniers états, le texte remplace l'image et les boutons de la caméra, s'ils sont proposés, sont grisés. Une caméra absente d'Agent DVR n'a aucun bouton. Les autres caméras continuent de se mettre à jour.
+
+### Filtrer et agrandir
+
+- **Pièce** : **Toutes les pièces** (choix par défaut) ou un objet Jeedom. Seules les caméras rangées directement dans cet objet sont gardées, pas celles de ses objets enfants. Ce filtre apparaît dès qu'une caméra affichée est rangée dans un objet que vous avez le droit de voir.
+- **Serveur** : **Tous les serveurs** (choix par défaut) ou l'un de vos serveurs. Ce filtre apparaît seulement avec au moins deux serveurs.
+- Les deux filtres se cumulent.
+- Les deux filtres s'appliquent aussi aux [dernières alertes](#dernieres-alertes).
+- Vos choix sont gardés le temps de la session du navigateur.
+- Cliquez sur une caméra pour l'agrandir. Pour fermer, cliquez en dehors de la zone des boutons d'action ou appuyez sur Échap.
+
+### Agir depuis le mur
+
+Le mur utilise les commandes de vos équipements.
+
+#### La barre d'un serveur
+
+Au-dessus de la grille, chaque serveur a sa barre. Elle porte son nom et, selon vos réglages et vos droits :
+
+- l'état **Armé** ou **Désarmé**, avec le bouton **Armer** ou **Désarmer** ;
+- le **Profil** actif, avec la liste **Appliquer un profil**. **Choisir une ligne applique aussitôt le profil** ; la liste revient ensuite à sa première ligne.
+
+La barre apparaît si le serveur est activé dans Jeedom, si vous avez le droit de le voir et si au moins une de ses caméras est sur le mur. Elle suit le filtre **Serveur**, pas le filtre **Pièce**. Quand le serveur est indisponible, la cause remplace l'état et le profil, et les commandes sont grisées.
+
+#### Les boutons d'une caméra
+
+Sous chaque caméra et dans l'image agrandie :
+
+- **Démarrer l'enregistrement** ou **Arrêter l'enregistrement**, selon l'état de la caméra ;
+- **Photo**. Le message **Photo prise** signifie qu'Agent DVR a accepté l'ordre. Le mur n'affiche pas la photo.
+
+#### Quand un bouton apparaît
+
+- Vous avez le droit d'exécution Jeedom sur l'équipement concerné : le serveur pour sa barre, la caméra pour ses boutons.
+- La case **Afficher** de la commande est restée cochée.
+- **Armer** et **Désarmer** apparaissent ensemble ou pas du tout. De même pour **Démarrer l'enregistrement** et **Arrêter l'enregistrement**.
+- La liste des profils demande aussi que l'info **Profil actif** soit affichée et qu'au moins un profil soit connu.
+
+Les boutons portent les noms d'origine des commandes, même si vous les avez renommées.
+
+#### Confirmation, code d'accès et boutons grisés
+
+Une confirmation ou un code d'accès réglé sur la commande dans Jeedom est aussi demandé depuis le mur. Sur ordinateur, si vous lancez l'action depuis l'image agrandie, celle-ci se ferme pour laisser place à la demande ; le résultat s'affiche sous la caméra. Pour le téléphone, voyez [Sur téléphone](#sur-telephone).
+
+Cliquez sur un bouton grisé pour afficher la raison. Pour les refus d'Agent DVR, voir [Quand une action est refusée](#quand-une-action-est-refusee) (serveur) et [son équivalent pour les caméras](#quand-une-action-est-refusee_1).
+
+### Droits des utilisateurs
+
+La page demande d'être connecté à Jeedom. Les profils **Administrateur** et **Utilisateur** voient et pilotent tous les équipements. Pour restreindre quelqu'un, ouvrez **Réglages > Système > Utilisateurs**, donnez-lui le profil **Utilisateur limité** et sauvegardez. Cliquez ensuite sur son bouton **Droits** et réglez chaque équipement.
+
+| Droit sur l'équipement | Sur une caméra | Sur un serveur |
+|---|---|---|
+| **Aucun** | La caméra n'apparaît pas, ses alertes non plus. | Pas de barre. |
+| **Visualisation** | Image, état et alertes, sans bouton. | Barre en lecture seule, sans commandes. |
+| **Visualisation et exécution** | Les mêmes, avec les boutons. | Barre avec ses commandes. |
+
+La caméra et le serveur ont chacun leur droit. Sans droit sur le serveur, sa barre disparaît, mais ses caméras autorisées gardent leurs boutons et affichent toujours son nom (dès deux serveurs). Les boutons dépendent aussi des conditions de [Quand un bouton apparaît](#quand-un-bouton-apparait).
+
+### Dernières alertes
+
+Entre les barres des serveurs et la grille, le bandeau **Dernières alertes** montre ce qui s'est passé récemment, de la plus récente (à gauche) à la plus ancienne. Faites-le défiler horizontalement pour voir la suite.
+
+Chaque alerte affiche :
+
+- une vignette de l'image de l'alerte ;
+- la date et l'heure, à l'heure de Jeedom (et non à celle de votre navigateur) ;
+- le motif, tel qu'Agent DVR le donne : il est donc parfois en anglais ;
+- le nom du serveur, si vous en avez plusieurs ;
+- le nom de la caméra.
+
+Le bandeau montre **20 alertes au plus**. Il ne reprend que les caméras de votre mur que vous avez le droit de voir. Les alertes d'un micro couplé figurent sous le nom de sa caméra. Celles d'un micro seul ou d'une caméra retirée du mur n'y sont pas. Les filtres **Pièce** et **Serveur** s'appliquent aussi au bandeau.
+
+- **Cliquez sur l'image** pour l'agrandir. Pour fermer, cliquez à nouveau ou appuyez sur Échap.
+- **Cliquez sur le nom de la caméra** : la page va à cette caméra et la met en évidence quelques secondes.
+
+Une nouvelle alerte apparaît à la prochaine lecture du serveur (chaque minute par défaut, voir [Cadence d'interrogation](#cadence-dinterrogation)), puis quelques secondes plus tard sur le mur. Inutile de recharger la page.
+
+Quand une image manque, la vignette affiche **Image d’alerte indisponible** et le reste de l'alerte reste lisible. Le mur la redemande tout seul. Certaines alertes n'ont pas d'image : le message reste alors.
+
+Quand un serveur est indisponible, la mention **Alertes non actualisées : …** en donne la raison. Les alertes déjà connues restent affichées, avec les images déjà obtenues.
+
+**Limite** : le bandeau est établi à partir des **100 dernières alertes de chaque serveur**. Une caméra qui en déclenche beaucoup peut donc en faire disparaître celles des autres.
+
+Une alerte supprimée dans Agent DVR peut rester affichée sur le mur jusqu'à l'alerte suivante de ce serveur.
+
+Pour utiliser les alertes dans un scénario, voyez [Dernière alerte](#derniere-alerte).
+
+### Sur téléphone
+
+Le mur de caméras existe aussi dans la webapp mobile de Jeedom et dans l'application Jeedom. Dans la page de configuration du plugin, cochez la case de Jeedom **Afficher le panneau mobile** (décochée par défaut, indépendante de la case desktop), dans le cadre **Panel**, puis cliquez sur le bouton **Sauvegarder** de ce cadre. Relancez ensuite la webapp : l'entrée s'appelle **AgentDVR**.
+
+Vous y retrouvez les mêmes caméras, états, filtres, actions, alertes et droits que sur ordinateur. La grille tient sur une colonne en portrait, et sur deux en paysage ou sur un grand écran.
+
+- Touchez une caméra ou l'image d'une alerte pour l'agrandir.
+- Touchez l'image ou **Fermer** pour revenir à la grille. Toucher la zone des boutons d'action ne ferme rien.
+- Une confirmation ou un code d'accès est demandé par votre téléphone. Depuis l'image agrandie, si vous acceptez, elle reste ouverte ; si vous annulez, elle se ferme sans message.
+- Le rafraîchissement s'arrête quand la page n'est plus à l'écran. Tant qu'elle est affichée, elle consomme des données mobiles.
+
+Dans l'application Jeedom, un utilisateur non administrateur devrait passer par **Accueil**, puis **Plugins**. Si le rechargement de la page affiche une erreur, repassez par ce chemin.
+
+### Rafraîchissement
+
+Les états et les dernières alertes se mettent à jour environ toutes les 5 secondes, ainsi qu'après une action réussie, les images de la grille environ toutes les 10 secondes et l'image agrandie d'une caméra environ toutes les 5 secondes. L'image d'une alerte, elle, ne change pas. Rien n'est demandé quand l'onglet est masqué : tout reprend au retour.
+
+Le mur affiche des images rafraîchies, **pas une vidéo continue**. Elles passent par Jeedom : le navigateur ne reçoit ni l'adresse ni les identifiants d'Agent DVR.
+
+### Messages du mur
+
+| Message | Que faire |
+|---|---|
+| **Chargement…** | Patientez. |
+| **Aucune caméra à afficher** | Synchronisez les caméras, puis vérifiez la case **Visible sur le mur de caméras**, l'activation des équipements et vos droits. |
+| **Aucune caméra ne correspond aux filtres** | Cliquez sur **Réinitialiser les filtres**. |
+| **Image indisponible** | L'image de cette caméra n'a pas pu être obtenue. Elle est redemandée automatiquement. Si cela dure, vérifiez la caméra dans Agent DVR. |
+| **Aucune alerte récente** | Il n'y a aucune alerte à montrer pour les caméras affichées. Si vous en attendiez une, vérifiez les filtres et patientez jusqu'à la prochaine lecture du serveur. |
+| **Image d’alerte indisponible** | Elle est redemandée automatiquement. Certaines alertes n'ont pas d'image. |
+| **Alertes non actualisées : …** | Un serveur est indisponible. Corrigez la cause indiquée : la mention disparaît ensuite d'elle-même. |
+| **Mise à jour impossible : nouvel essai automatique** | Attendez. Si le message reste, vérifiez que votre Jeedom répond. |
+| **Accès refusé ou session expirée : rechargez la page** | Rechargez la page et reconnectez-vous. Vérifiez aussi que le plugin est activé. |
+| **Envoi en cours…** | Patientez : la barre ou la caméra concernée n'accepte pas d'autre ordre. |
+| **Commande envoyée** | L'ordre a été accepté. Vérifiez l'état affiché. |
+| **Photo prise** | Agent DVR a accepté l'ordre de photo. |
+| **Échec : …** | Lisez la cause qui suit, corrigez, puis recommencez. |
+| **Aucune réponse de Jeedom : vérifiez l’état puis rechargez la page** | L'ordre a peut-être été exécuté. Vérifiez l'état avant de recommencer. |
+| **État inconnu** | L'état de l'armement ou de l'enregistrement n'est pas connu : le bouton reste grisé. Vérifiez la connexion du serveur et de la caméra. |
+
+### Limites du mur
+
+- **Images, pas de vidéo** : le mur affiche des images rafraîchies, sans son. Pour la vidéo, voir [Vidéo en direct](#video-en-direct).
+- **Charge** : chaque page ouverte demande jusqu'à 3 images de la grille en même temps, plus une image d'alerte. Chaque onglet et chaque téléphone s'ajoute. Avec beaucoup de caméras, la charge monte pour Jeedom et pour Agent DVR. Pour la réduire, filtrez, décochez **Visible sur le mur de caméras** sur les caméras inutiles, ou fermez la page.
+- **Données mobiles** : sur téléphone, le mur en consomme tant qu'il est à l'écran.
+- **Alertes** : elles arrivent au rythme de la lecture du serveur, pas instantanément.
+- **Application Jeedom** : l'accès d'un utilisateur non administrateur n'a pas été essayé sur téléphone.
+
 ## Enregistrement et détection
 
 Cette section est un **point d'entrée** : elle dit où trouver chaque commande d'enregistrement, de détection et d'armement fin, et sur quels appareils elle existe. Le détail (champs, valeurs acceptées, refus) est dans la sous-section indiquée dans la dernière colonne.
@@ -1543,6 +1751,7 @@ Cette section est un **point d'entrée** : elle liste tout ce que le plugin offr
 | **Arrêter les envois cloud** | Action (confirmation par défaut) | Serveur | Hors tuile | [Envois FTP et cloud](#envois-ftp-et-cloud) |
 | Image de la dernière alerte | **Pas une commande** : section repliable de la tuile | Caméra, micro seul | Tuile | [Image de la dernière alerte](#image-de-la-derniere-alerte) |
 | Vignette du dernier enregistrement | **Pas une commande** : image de la tuile | Caméra | Tuile | [Enregistrements récents](#enregistrements-recents) |
+| Photo de la caméra | **Pas une commande** : image de l'équipement | Caméra | Liste des équipements et page de la caméra | [Image de l'équipement](#image-de-lequipement) |
 | Bouton **Voir en direct** | **Pas une commande** : bouton de la tuile | Caméra | Tuile du dashboard et du mobile | [Vidéo en direct](#video-en-direct) |
 | Liens **Agent**, **Enregistrements dans Agent**, **Timeline dans Agent**, **Ouvrir Agent DVR** | **Pas des commandes** : liens | Caméra, micro seul, serveur | Pied de la tuile et page de l'équipement | [Ouvrir l'interface d'Agent DVR](#ouvrir-linterface-dagent-dvr) |
 
@@ -1643,7 +1852,7 @@ Cette section est un **point d'entrée** : elle liste les infos, actions et opti
 | Redémarrer Agent DVR | Action **Redémarrer Agent** | Aucune valeur. Confirmation toujours demandée dans l'interface ; « Redémarrage en cours » pendant 5 minutes au plus | Serveur (menu **Maintenance** de la tuile) | [Maintenance du serveur](#maintenance-du-serveur) |
 | Lancer la purge et l'archivage d'Agent DVR | Action **Lancer la gestion du stockage** | Aucune valeur | Serveur | [Maintenance du serveur](#maintenance-du-serveur) |
 | Relire la configuration et les appareils | Actions **Recharger la configuration** (configuration et appareils), **Recharger les appareils** (caméras et micros seulement) | Aucune valeur | Serveur | [Maintenance du serveur](#maintenance-du-serveur) |
-| Ajouter, tester, synchroniser ou supprimer un serveur | Carte **Ajouter un serveur**, boutons **Tester la connexion**, **Synchroniser**, **Supprimer ce serveur** | Sans objet | Plugin, serveur | [Plusieurs serveurs](#plusieurs-serveurs) |
+| Ajouter, tester, synchroniser ou supprimer un serveur | Carte **Ajouter un serveur**, boutons **Tester la connexion**, **Synchroniser**, **Supprimer ce serveur** | Sans objet | Plugin, serveur | [Configurer un serveur](#configurer-un-serveur), [Plusieurs serveurs](#plusieurs-serveurs) |
 | Comprendre un refus | Messages « Bloquer l'accès externe vous couperait d'Agent DVR… », « Ce serveur est déjà déclaré sous le nom … », « Redémarrage en cours »… | Sans objet | Serveur | [Dépannage](#depannage) |
 
 ### Où trouver ces commandes
@@ -1749,6 +1958,8 @@ Par défaut, Jeedom relit Agent DVR à chaque cycle (voir [Cadence d'interrogati
 
 ### Créer les webhooks automatiquement
 
+![Page d'un serveur : création des webhooks et adresses des événements système](images/agentdvr_screenshot5.png)
+
 Sur la page de l'équipement **serveur**, le bloc **Événements Agent DVR (webhook)** contient une zone **Webhooks**. Le plugin y pose lui-même, dans Agent DVR, des règles (**Server Settings > Assistant Rules**) : plus rien à coller à la main. Ces règles couvrent **tous les appareils du serveur, y compris ceux ajoutés plus tard**.
 
 La zone affiche l'état des webhooks :
@@ -1843,8 +2054,7 @@ Les trois événements **système** se collent à part, une seule fois :
 - La méthode **GET** ou **POST** est indifférente.
 - **Ne joignez pas d'image** à l'appel : au-delà de 64 Ko, Jeedom refuse la requête.
 - Réglez **Repeat Timeout** dans Agent DVR pour qu'il n'envoie pas l'événement en rafale.
-- Un micro **couplé** à une caméra : ses événements ne mettent à jour les infos **« Micro … »** de la caméra (par exemple **Micro Détection**) que si ce micro a **d'abord été synchronisé seul**, puis couplé (son équipement est alors « Fusionné »).
-- Un micro **déjà couplé à la première synchronisation** n'a pas d'équipement propre : ses appels sont refusés (requête invalide). L'interrogation périodique ou [MQTT](#raccordement-mqtt-option) mettent alors à jour ses états. **Micro Dernier son reconnu** n'arrive que par MQTT. **Micro Échec de reconnexion** et **Micro Échec d'enregistrement** ne sont pas mis à jour.
+- Un micro **couplé** à une caméra : ses événements mettent à jour les infos **« Micro … »** de la caméra (par exemple **Micro Détection**), qu'il ait ou non un équipement « Fusionné ».
 
 ### Événements supplémentaires
 
@@ -1856,8 +2066,8 @@ Six événements d'Agent DVR alimentent des infos qui leur sont propres. Elles s
 | **Préréglage PTZ appliqué** | PTZ Preset Applied | Les caméras qui ont au moins un **préréglage PTZ** dans Agent DVR. |
 | **Franchissement de ligne**, **Compteur gauche**, **Compteur droite**, **Compteur total** | Tripwire Crossed | Les caméras dont le détecteur de mouvement est en **lignes de franchissement** (« TripWires »). Les compteurs peuvent aussi arriver par MQTT. |
 | **Caméra masquée** | Source Covered / Tampered | Toute caméra. |
-| **Échec de reconnexion** | Reconnect Failed | Toute caméra, tout micro seul, et le micro couplé d'une caméra (info **Micro Échec de reconnexion** sur la caméra). Micro couplé : voir la [condition](#configurer-agent-dvr). |
-| **Échec d'enregistrement** | Recording Failed | Comme ci-dessus (**Micro Échec d'enregistrement** pour un micro couplé, sous la même condition). |
+| **Échec de reconnexion** | Reconnect Failed | Toute caméra, tout micro seul, et le micro couplé d'une caméra (info **Micro Échec de reconnexion** sur la caméra). |
+| **Échec d'enregistrement** | Recording Failed | Comme ci-dessus (**Micro Échec d'enregistrement** pour un micro couplé). |
 
 Comment ça se comporte :
 
@@ -1931,7 +2141,7 @@ Pas à pas :
 5. Déclenchez une reconnaissance (ou attendez-en une) : l'info (**Dernier objet**, etc.) prend la valeur reconnue, et le bloc affiche « Dernier webhook reçu le … ». Voir [Vérifier que ça marche](#verifier-que-ca-marche).
 
 - Détail général des adresses et des conditions : [Où trouver les adresses à coller](#ou-trouver-les-adresses-a-coller) et [Configurer Agent DVR](#configurer-agent-dvr).
-- Son d'un micro couplé : le webhook ne s'applique pas toujours (voir [Configurer Agent DVR](#configurer-agent-dvr)). Utilisez alors [MQTT](#resultats-ia-par-mqtt).
+- Son d'un micro couplé : le résultat arrive dans **Micro Dernier son reconnu**, sur l'équipement de la caméra.
 - Si Agent DVR ne joint pas Jeedom, aucun résultat IA n'arrive par webhook : utilisez MQTT, ou voir [Si Agent DVR ne joint pas Jeedom](#si-agent-dvr-ne-joint-pas-jeedom).
 
 Comment ça se comporte :
@@ -2008,7 +2218,7 @@ Jeedom ignore sans erreur l'événement d'un **appareil désactivé**, **absent*
 | Toujours rien, Jeedom sous Docker | Adresse interne de Jeedom = celle du conteneur. | Renseignez l'adresse de l'hôte dans **Adresse de Jeedom vue par Agent DVR**, puis recollez les adresses. |
 | Toujours rien | Pare-feu, ou adresse de base inaccessible depuis le serveur Agent DVR. | Ouvrez le port de Jeedom depuis Agent DVR ; testez l'adresse depuis la machine d'Agent DVR. |
 | Appel refusé (non autorisé) | Accès API du plugin désactivé, limité par IP, ou clé changée depuis le collage. | Réactivez l'accès, autorisez l'IP d'Agent DVR, recollez les adresses à jour. |
-| Appel refusé (requête invalide) | Appareil pas encore synchronisé, adresse modifiée à la main, ou micro couplé dès la première synchronisation. | Cliquez sur **Synchroniser**, recopiez l'adresse. Pour un micro couplé, voir [Configurer Agent DVR](#configurer-agent-dvr). |
+| Appel refusé (requête invalide) | Appareil pas encore synchronisé, ou adresse modifiée à la main. | Cliquez sur **Synchroniser**, recopiez l'adresse. |
 | Appel refusé (corps trop volumineux) | Une image est jointe à l'appel. | Retirez la pièce jointe de l'action Call URL. |
 | Les infos ne changent pas bien que « Dernier webhook reçu » s'affiche | Appareil désactivé ou absent, serveur « différent » ou désactivé. | Voir « Appels ignorés » ci-dessus. |
 | Détection coincée à 1 | « Motion Finished » non configuré. | Ajoutez-le, ou attendez la retombée automatique. |
@@ -2460,7 +2670,7 @@ Cherchez votre symptôme dans ce tableau. Le plugin ne réessaie jamais seul une
 | Serveur Agent DVR injoignable | Serveur éteint, mauvais hôte ou port, pare-feu. | Vérifiez l'hôte, le port et qu'Agent DVR tourne. Voir [Test en échec](#test-en-echec). |
 | Délai dépassé | Agent DVR lent ou réseau chargé. | Augmentez le délai d'attente (jusqu'à 30 s). |
 | Le serveur exige des identifiants (réglage Protect API d'Agent DVR) | Protect API activé, authentification « Aucune ». | Passez en HTTP Basic avec un compte administrateur. Voir [Protect API dans Agent DVR](#protect-api-dans-agent-dvr). |
-| Identifiants refusés | Identifiant ou mot de passe incorrect. | Ressaisissez-les, sauvegardez, relancez le test. |
+| Identifiants refusés | Identifiant ou mot de passe incorrect. | Ressaisissez-les, cliquez sur **Enregistrer les identifiants**, relancez le test. |
 | Ce compte n'est pas administrateur | Le compte ne peut pas piloter. | Utilisez un compte administrateur d'Agent DVR. |
 | Agent DVR 8.2.1.0 minimum requis | Agent DVR trop ancien. | Mettez Agent DVR à jour. |
 | Certificat non approuvé | https avec certificat auto-signé. | Cochez « Accepter un certificat auto-signé », testez, confirmez le certificat. Voir [Certificat auto-signé](#certificat-auto-signe). |
@@ -2468,11 +2678,12 @@ Cherchez votre symptôme dans ce tableau. Le plugin ne réessaie jamais seul une
 | Certificat modifié : reconfirmation requise (message, bandeau rouge, Santé « À reconfirmer ») | Le certificat du serveur a changé. | Voir [Certificat auto-signé modifié](#certificat-auto-signe-modifie). |
 | Échec de la négociation TLS | Protocole `https` sur un port `http`, ou l'inverse. | Corrigez le protocole ou le port. |
 | Épinglage du certificat non pris en charge par cette installation | Jeedom ne peut pas vérifier l'empreinte. | Utilisez `http` ou un certificat reconnu. |
-| Configuration du serveur Agent DVR incomplète | Champ manquant. | Complétez et sauvegardez. |
+| Configuration du serveur Agent DVR incomplète | Hôte, port ou identifiants manquants. | Complétez la connexion et sauvegardez ; en HTTP Basic, cliquez aussi sur **Enregistrer les identifiants**. |
 | Réponse invalide d'Agent DVR | Mauvais port, proxy ou réponse illisible. | Vérifiez l'hôte et le port. |
 | Fonction absente de cette version d'Agent | Fonction inconnue d'Agent DVR. | Mettez Agent DVR à jour. |
 | Configuration modifiée pendant le test : relancez le test | Configuration changée en parallèle. | Relancez le test. |
-| « Enregistrez la configuration avant de la tester » | Test lancé sans sauvegarde. | Cliquez sur **Sauvegarder**, puis testez. |
+| « Modifications non sauvegardées : cliquez d'abord sur « Sauvegarder » » | Test ou synchronisation lancé sans sauvegarde. | Cliquez sur **Sauvegarder**, puis recommencez. |
+| « Identifiants saisis mais non enregistrés : utilisez « Enregistrer les identifiants » » | Identifiant ou mot de passe saisi, puis test, synchronisation ou sauvegarde sans l'enregistrer. | Cliquez sur **Enregistrer les identifiants**, ou videz les deux champs. |
 | « Jeedom n'a pas répondu : rechargez la page… » | Configuration non lue ou non enregistrée. | Rechargez la page. |
 | Serveur différent de celui mémorisé (message, bandeau) | Autre serveur Agent DVR à la même adresse. | Voir [Serveur différent](#serveur-different). |
 | Aucune caméra après synchronisation | Serveur vide, serveur suspendu, ou liste illisible. | Voir [Liste des appareils illisible en partie](#liste-des-appareils-illisible-en-partie). |
@@ -2571,6 +2782,14 @@ Cherchez votre symptôme dans ce tableau. Le plugin ne réessaie jamais seul une
 | « MQTT désactivé : retour au transport HTTP pour le serveur Agent DVR … » | La case MQTT a été décochée. | Pour revenir à MQTT, cochez la case et choisissez de nouveau **MQTT**. |
 | « MQTT Manager absent : retour au transport HTTP pour le serveur Agent DVR … » | MQTT Manager désinstallé ou désactivé. | Réactivez MQTT Manager : le choix **MQTT** est repris. |
 | « Info « Timelapse actif » supprimée de … : MQTT n’est plus utilisé pour son serveur. Elle était utilisée : vérifiez vos scénarios et équipements. » | MQTT décoché, ou MQTT Manager désinstallé ou désactivé. | Retirez l'info de vos scénarios et vues, ou réactivez MQTT puis **Synchronisez**. Voir [Timelapse](#timelapse). |
+| Mur de caméras : l'entrée **AgentDVR** manque au menu ou sur le téléphone | Les affichages sont masqués par défaut, ou la case a été cochée sans sauvegarder son cadre. | Cochez **Afficher le panneau desktop** ou **Afficher le panneau mobile**, puis cliquez sur le **Sauvegarder** du cadre **Panel** ; rechargez la page. Sur téléphone, relancez la webapp. Voir [Mettre le mur en service](#mettre-le-mur-en-service) et [Sur téléphone](#sur-telephone). |
+| Mur de caméras : « Aucune caméra à afficher », « Aucune caméra ne correspond aux filtres » ou une caméra manquante | Pas de synchronisation, équipement désactivé, case **Visible sur le mur de caméras** décochée, droit absent, micro seul, ou filtre actif. | Voir [Choisir les caméras affichées](#choisir-les-cameras-affichees) ; remettez les filtres sur **Toutes les pièces** et **Tous les serveurs**. |
+| Mur de caméras : « Image indisponible » ou « Image d’alerte indisponible » | L'image n'a pas pu être obtenue ; certaines alertes n'en ont pas. | Elle est redemandée automatiquement. Si une caméra reste sans image, vérifiez-la dans Agent DVR. Voir [Messages du mur](#messages-du-mur). |
+| Mur de caméras : « Serveur indisponible » sur une caméra, ou commandes grisées sur la barre d'un serveur | Serveur injoignable, désactivé, certificat changé, serveur différent ou redémarrage en cours : la cause s'affiche quand elle est connue. | Cherchez la cause affichée dans ce tableau, ou voir [État de la connexion et page Santé](#etat-de-la-connexion-et-page-sante). |
+| Mur de caméras : un bouton ou une barre de serveur n'apparaît pas | Droit insuffisant, case **Afficher** de la commande décochée, ou autre condition non remplie. | Voir [Quand un bouton apparaît](#quand-un-bouton-apparait) et [Droits des utilisateurs](#droits-des-utilisateurs). |
+| Mur de caméras : « Échec : … » après une action | L'action a été refusée ; la cause suit le message. Rien n'est réessayé. | Corrigez la cause, puis recommencez. Voir [Quand une action est refusée](#quand-une-action-est-refusee) (serveur) et [pour les caméras](#quand-une-action-est-refusee_1). |
+| Mur de caméras : alertes absentes, « Alertes non actualisées : … » ou alerte supprimée encore affichée | Filtre actif, lecture du serveur pas encore faite, serveur indisponible, ou alerte supprimée dans Agent DVR. | Voir [Dernières alertes](#dernieres-alertes). |
+| Mur de caméras : « Accès refusé ou session expirée : rechargez la page » ou « Mise à jour impossible : nouvel essai automatique » | Session expirée, plugin désactivé, ou Jeedom ne répond pas. | Rechargez la page et reconnectez-vous ; vérifiez que le plugin est activé. Voir [Messages du mur](#messages-du-mur). |
 
 ## Limites et fonctions exclues
 
@@ -2583,7 +2802,6 @@ Cherchez votre symptôme dans ce tableau. Le plugin ne réessaie jamais seul une
 - **Précision** : sans événements temps réel, les valeurs sont celles du dernier cycle (par défaut une minute).
 - **Événements sans équivalent au polling** : les six [événements supplémentaires](#evenements-supplementaires) (photo prise, préréglage PTZ, franchissement de ligne, caméra masquée, échec de reconnexion, échec d'enregistrement) n'arrivent **que par webhook**, sauf les trois compteurs de franchissement, qui peuvent aussi arriver par MQTT. Sans webhook, les autres infos ne bougent jamais. Les événements système (armé, désarmé, profil appliqué) ont, eux, un équivalent : **Armé** et **Profil actif** suivent le cycle.
 - **MQTT** : il ne remplace pas la liaison HTTP de Jeedom vers Agent DVR. Les messages sont rattachés par les **noms** : après un renommage, voir [Renommer un appareil ou le serveur](#renommer-un-appareil-ou-le-serveur). Rien n'a été mesuré avec un broker réel : la casse des topics et les réponses aux ordres restent **à confirmer en recette**.
-- **Micro couplé et webhook** : les appels d'un micro couplé dès la première synchronisation sont refusés (voir [Configurer Agent DVR](#configurer-agent-dvr)).
 - **PTZ et lignes de franchissement** : les infos de préréglage PTZ et de franchissement de ligne n'existent que sur les caméras qui ont au moins un préréglage PTZ, ou dont le détecteur de mouvement est en lignes de franchissement. Elles apparaissent à la synchronisation suivante (jusqu'à une heure d'attente si vous venez de régler la caméra).
 - **PTZ non confirmé en recette** : l'effet réel des déplacements, du zoom, des préréglages, du planificateur, de la commande étendue et du pavé de la tuile n'a pas été vérifié sur une caméra. En cas de doute, vérifiez dans Agent DVR.
 - **Pas d'appui maintenu** : un appui sur une flèche ou un zoom envoie un mouvement de durée fixe, puis Agent DVR l'arrête (voir [PTZ : déplacements et zoom](#ptz-deplacements-et-zoom)).
@@ -2613,6 +2831,7 @@ Cherchez votre symptôme dans ce tableau. Le plugin ne réessaie jamais seul une
 - **Serveur, mise à jour d'Agent DVR** : un seul message par serveur et par version proposée ; il n'est **pas retiré** quand le serveur repasse à jour. La case de notification est **commune à tous les serveurs**.
 - **Serveur, redémarrage** : la fenêtre « Redémarrage en cours » dure 5 minutes au plus ; un Agent DVR sous Docker ou Linux sans superviseur peut ne pas redémarrer seul.
 - **Icône** : le plugin utilise un pictogramme de caméra de remplacement ; il n'y a pas de logo officiel.
+- **Mur de caméras** : des images rafraîchies et non une vidéo continue, avec une charge qui augmente avec le nombre de caméras et de pages ouvertes (voir [Limites du mur](#limites-du-mur)).
 
 ### Fonctions exclues
 

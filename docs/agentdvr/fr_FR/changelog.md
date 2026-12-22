@@ -6,10 +6,16 @@
 
 # 22/12/2026
 
+- **0.6 — Ajout : mur de caméras** : une page au menu, sur ordinateur et sur téléphone, montre toutes vos caméras et leurs dernières alertes, et permet d'armer, d'enregistrer ou de prendre une photo ; cochez « Afficher le panneau » dans la configuration du plugin pour l'afficher
+- **0.6 — Ajout : photo des caméras** : la liste des équipements montre une photo de chaque caméra, à renouveler ou à remplacer par l'icône sur la page de la caméra
+- **0.6 — Évolution : configuration d'un serveur** : tout se règle sur la page de l'équipement serveur, la configuration du plugin ne garde que les réglages communs ; rien à ressaisir
+- **0.6 — Correctif : micros couplés à une caméra** : leurs événements envoyés par Agent DVR mettent bien à jour les infos « Micro … » de la caméra
+- **0.6 — Correctif : niveaux de mouvement et de son** : la valeur d'un appareil éteint ou déconnecté devient vide au lieu de passer à 0 sur Jeedom 4.5 et plus, et ne déclenche plus de scénario
+- **0.6 — Correctif : case « Confirmer le blocage » d'un serveur** : elle se décoche quand vous changez l'adresse, le protocole ou le port ; recochez-la si la nouvelle adresse passe aussi par votre réseau local
 - **0.5 — Ajout : reconnaissance IA** : activez et réglez la reconnaissance d'objets, de visages, de plaques et de sons, lancez une analyse à la demande et déclenchez vos scénarios sur ce qui est reconnu
 - **0.5 — Ajout : plusieurs serveurs** : ajoutez et gérez plusieurs serveurs Agent DVR, chacun avec sa page, ses identifiants et sa synchronisation, et choisissez le sort de ses caméras quand vous en supprimez un
 - **0.5 — Ajout : supervision du serveur** : charge du processeur, de la mémoire et des disques, accès distant et sessions ouvertes, message quand une nouvelle version d'Agent DVR sort, et menu « Maintenance » avec redémarrage
-- **0.5 — Ajout : mQTT en option** : avec le plugin MQTT Manager, les états, les résultats de reconnaissance et les compteurs de franchissement de ligne arrivent par votre broker, et les commandes peuvent aussi y passer
+- **0.5 — Ajout : MQTT en option** : avec le plugin MQTT Manager, les états, les résultats de reconnaissance et les compteurs de franchissement de ligne arrivent par votre broker, et les commandes peuvent aussi y passer
 - **0.5 — Ajout : parole et sons** : une caméra dont le haut-parleur est configuré dans Agent DVR peut dire un texte ou jouer un son depuis un scénario
 - **0.5 — Ajout : actions et tâches d'Agent DVR** : un scénario peut lancer les actions, les tâches et les commandes de plugins définies dans Agent DVR, et afficher un message dans ses sessions ouvertes
 
